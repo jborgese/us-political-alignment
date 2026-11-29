@@ -6,6 +6,8 @@ import { z } from "zod"
 export const TIERS = ["official_act", "influence", "statement"] as const
 export const CATEGORY_ID_PATTERN = /^[a-z0-9-]+$/
 export const MAX_ITEMS_PER_PACKET = 12
+export const BILL_PROGRESS = ["introduced", "reported", "passed-chamber", "law"] as const
+export const BILL_KEY_PATTERN = /^\d+-[a-z]+-\d+$/
 
 const sourcesSchema = z.array(z.url()).min(1)
 const emptySlotsSchema = z.array(z.string().min(1)).default([])
@@ -178,6 +180,16 @@ const panelSchema = z.strictObject({
   ids: z.array(z.string().min(1)).min(1),
 })
 
+const billsSchema = z.record(
+  z.string().regex(BILL_KEY_PATTERN),
+  z.strictObject({
+    slot: z.string().min(1),
+    text: z.string().min(1),
+    progress: z.enum(BILL_PROGRESS),
+    sources: sourcesSchema,
+  }),
+)
+
 type PacketItem = z.infer<typeof packetSchema>["items"][number]
 
 export type Tier = (typeof TIERS)[number]
@@ -192,6 +204,8 @@ export type PlannedCategory = z.infer<typeof plannedCategoriesSchema>[number]
 export type ChamberConfig = z.infer<typeof chambersSchema>[number]
 export type VotesConfig = z.infer<typeof votesConfigSchema>
 export type Systems = z.infer<typeof systemsSchema>
+export type Bills = z.infer<typeof billsSchema>
+export type BillProgress = (typeof BILL_PROGRESS)[number]
 
 export interface Evidence {
   slot: string
@@ -228,6 +242,7 @@ export interface RatingSet {
   placed: Comparison[]
   placedSuperseded: Comparison[]
   panel: string[] | null
+  bills: Bills
 }
 
 export interface CategoryPaths {
@@ -249,6 +264,7 @@ export interface CategoryPaths {
   placedSuperseded: string
   placedBatch: string
   panel: string
+  bills: string
   report: string
   spotCheck: string
 }
@@ -274,6 +290,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     placedSuperseded: path.join(runDir, "placements-superseded.jsonl"),
     placedBatch: path.join(runDir, "placements-batch.json"),
     panel: path.join(runDir, "panel.json"),
+    bills: path.join(root, "bills", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
   }
@@ -395,6 +412,7 @@ export const loadRatingSet = async (root: string, categoryId: string): Promise<R
     placed,
     placedSuperseded,
     panel,
+    bills,
   ] = await Promise.all([
     readJson(paths.category).then((value) => parseAs(categorySchema, value, paths.category)),
     readJson(paths.events).then((value) => parseAs(eventsSchema, value, paths.events)),
@@ -418,6 +436,9 @@ export const loadRatingSet = async (root: string, categoryId: string): Promise<R
     readJson(paths.panel)
       .then((value) => parseAs(panelSchema, value, paths.panel).ids)
       .catch(whenMissing(null)),
+    readJson(paths.bills)
+      .then((value) => parseAs(billsSchema, value, paths.bills))
+      .catch(whenMissing<Bills>({})),
   ])
   const toPacket = ({ file, content }: { file: string; content: z.infer<typeof packetSchema> }): Packet => {
     const id = path.basename(file, ".json")
@@ -453,5 +474,6 @@ export const loadRatingSet = async (root: string, categoryId: string): Promise<R
     placed,
     placedSuperseded,
     panel,
+    bills,
   }
 }

@@ -58,6 +58,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 
 **Key areas:**
 
+- `bills/<category-id>.json`: optional; each bill a built record may cite, worded once and blinded, with its progress; `check` scans it like a record
 - `categories/`: one file per issue category, holding the question put to the rater, the slots every record fills, and the anchor records
 - `events/`: one file per issue category, holding the shared wording of each program change, listed by legislature
 - `key.json`: maps each blinded id to a name, a legislature, and a member's roll call ID, and lists the terms no record may contain

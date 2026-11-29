@@ -55,6 +55,7 @@ export const buildSet = (overrides: Partial<RatingSet> = {}): RatingSet => ({
   placed: [],
   placedSuperseded: [],
   panel: null,
+  bills: {},
   ...overrides,
 })
 

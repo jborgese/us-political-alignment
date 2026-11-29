@@ -115,7 +115,8 @@ const describeDetails = (details: BillDetails | null): string =>
         details.summary ? "summary" : "no summary",
         `${details.costEstimates.length} cost ${details.costEstimates.length === 1 ? "estimate" : "estimates"}`,
         `${details.cosponsors} cosponsors`,
-        details.becameLaw ? "became law" : `latest action ${details.latestAction?.date ?? "none"} ${details.latestAction?.text ?? ""}`.trim(),
+        details.progress,
+        `latest action ${details.latestAction?.date ?? "none"} ${details.latestAction?.text ?? ""}`.trim(),
       ].join("; ")
 
 const bills = async (root: string, categoryId: string): Promise<void> => {

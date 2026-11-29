@@ -153,7 +153,7 @@ flowchart LR
     "slot": "changes-health",
     "text": "a bill to extend public health coverage to every resident under 26, at about $40 billion over ten years",
     "sources": ["https://www.congress.gov/bill/119th-congress/house-bill/1234"],
-    "status": "introduced"
+    "progress": "introduced"
   }
 }
 ```
@@ -267,11 +267,15 @@ As the project owner, I need each bill worded once, blinded, so that records use
 
 **Acceptance Criteria (checkbox-ready):**
 - [ ] `bills/<issue>.json` schema in `src/files.ts`; `check` refuses a revealing term in it.
+- [ ] Each bill's progress (`introduced`, `reported`, `passed-chamber`, `law`) from the bill source, for the consequence rule.
 - [ ] A language model drafts each welfare and health bill's text from its official summary.
 - [ ] Jared reviews a random sample of the drafts; any that breaks the evidence rules is redrafted.
 
 **Callouts:**
 - **Shared types** (`src/files.ts`): the bill file schema.
+- **Order:** the code ships first. Wording is drafted only for the bills the builder picks (Ticket 4), not for every bill a member touched.
+- **Who drafts:** Claude, in a working session, at no API cost. That was Jared's choice on 29 November 2026.
+- **Progress:** "reported" comes from the committee reports listed on the bill itself; "passed-chamber" comes from the bill's actions (Library of Congress codes 8000 and 17000, or a "Passed/agreed to in" action).
 
 **Rollout:**
 **Test plan:** `check`; Jared reviews a sample before any paid run.

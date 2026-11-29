@@ -3,6 +3,7 @@ import path from "node:path"
 
 import { z } from "zod"
 
+import type { BillProgress } from "./files.ts"
 import type { BillRef } from "./votes.ts"
 import { congressApiKey, decodeXml, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
 
@@ -35,7 +36,7 @@ export interface BillDetails {
   policyArea: string | null
   latestAction: BillAction | null
   cosponsors: number
-  becameLaw: boolean
+  progress: BillProgress
   summary: string | null
   costEstimates: CostEstimate[]
 }
@@ -70,6 +71,7 @@ const billSchema = z.object({
     latestAction: actionSchema,
     cosponsors: z.object({ count: z.number() }).nullish(),
     laws: z.array(z.unknown()).nullish(),
+    committeeReports: z.array(z.unknown()).nullish(),
     cboCostEstimates: z
       .array(
         z.object({
@@ -89,7 +91,14 @@ const summariesSchema = z.object({
     .default([]),
 })
 
+const actionsSchema = z.object({
+  actions: z.array(z.object({ actionCode: z.string().nullish(), text: z.string().default("") })).default([]),
+})
+
+const PASSED_CHAMBER_CODES = ["8000", "17000"]
+
 type Listed = z.infer<typeof listedSchema>
+type FoundBill = z.infer<typeof billSchema>["bill"]
 type Summary = z.infer<typeof summariesSchema>["summaries"][number]
 type Get = (route: string, query: Record<string, string>) => Promise<unknown>
 
@@ -141,6 +150,18 @@ const plainText = (html: string): string =>
 
 const toAction = (action: z.infer<typeof actionSchema>): BillAction | null =>
   action?.text ? { date: action.actionDate ?? "", text: action.text } : null
+
+const progressOf = async (get: Get, route: string, bill: FoundBill): Promise<BillProgress> => {
+  if ((bill.laws ?? []).length > 0) return "law"
+  const actionsRoute = `${route}/actions`
+  const actions =
+    parseCongress(actionsSchema, await get(actionsRoute, { limit: String(PAGE_SIZE) }), actionsRoute)?.actions ?? []
+  const passed = actions.some(
+    (action) => PASSED_CHAMBER_CODES.includes(action.actionCode ?? "") || /^Passed\/agreed to in (House|Senate)/.test(action.text),
+  )
+  if (passed) return "passed-chamber"
+  return (bill.committeeReports ?? []).length > 0 ? "reported" : "introduced"
+}
 
 const memberList = async (get: Get, scan: ListScan, position: ListPosition): Promise<Listed[]> => {
   const route = `/member/${scan.bioguideId}/${scan.relation}-legislation`
@@ -204,7 +225,7 @@ export const createBillSources = (cacheDir: string): BillSources => {
         policyArea: found.bill.policyArea?.name ?? null,
         latestAction: toAction(found.bill.latestAction),
         cosponsors: found.bill.cosponsors?.count ?? 0,
-        becameLaw: (found.bill.laws ?? []).length > 0,
+        progress: await progressOf(get, route, found.bill),
         summary: latestSummary(summaries?.summaries ?? []),
         costEstimates: (found.bill.cboCostEstimates ?? []).map((estimate) => ({
           title: estimate.title,
