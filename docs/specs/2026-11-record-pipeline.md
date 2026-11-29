@@ -133,9 +133,11 @@ flowchart LR
 - Each listed bill carries its policy area, so filtering by the issue's areas in `votes.json` needs no extra call.
 - About 535 members × 2 lists × a few pages comes to roughly 3,000 requests, under one hour of the 5,000-request limit. Bill details are fetched only for bills a record may use.
 - Every request has the listener's 60-second timeout and a progress line.
+- **Cache (decided):** responses are saved in the git-ignored `.cache/congress/`, and the bill file is the record of what a build used. Shipped in #38.
+- **Live check (29 November 2026):** cosponsored lists come newest first, so a scan stops at the first earlier Congress; six of ten sponsored lists did not, so those are read to the end.
 
 **Open questions:**
-- Whether the raw cache is committed, for reproducibility, or only the bill file built from it.
+- None.
 
 #### 4.3.3 Bill file
 
@@ -175,6 +177,7 @@ flowchart LR
 
 **Callouts:**
 - **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were reported by a committee; then cosponsored bills that did; then the rest, by the size in the cost estimate, then by the number of cosponsors. It stops at 12 items.
+- **Seen in the live check:** an issue's policy areas can pull in general spending bills (welfare's include public finance), and simple resolutions, such as awareness-month designations, appear among cosponsored bills. The rule leaves out simple resolutions and spending bills that are not about the issue.
 - A member with no bill and no stance on an issue gets `{ "items": [] }`, which the report lists as having no evidence.
 - The builder never overwrites a researched packet. A member with one keeps it.
 - New roll calls change stances, so the listener's daily PR lists the built records to re-place.
