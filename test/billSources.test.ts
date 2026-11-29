@@ -1,0 +1,170 @@
+import { mkdtemp, readdir, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
+import { createBillSources } from "../src/billSources.ts"
+
+const listed = (congress: number, number: number, policyArea: string | null = "Health") => ({
+  congress,
+  type: "HR",
+  number: String(number),
+  title: `Bill ${number}`,
+  introducedDate: "2026-03-01",
+  policyArea: policyArea === null ? null : { name: policyArea },
+  latestAction: { actionDate: "2026-03-02", text: "Referred to the Committee on Energy and Commerce." },
+})
+
+const amendment = { congress: 119, amendmentNumber: "12", number: null, type: null, policyArea: null, title: null }
+
+const page = (field: string, items: unknown[], count?: number) =>
+  Response.json({ [field]: items, ...(count === undefined ? {} : { pagination: { count } }) })
+
+describe("createBillSources", () => {
+  const fetchMock = vi.fn<typeof fetch>()
+  const requestedPaths = (): string[] =>
+    fetchMock.mock.calls.map(([url]) => {
+      const parsed = new URL(String(url))
+      const offset = parsed.searchParams.get("offset")
+      return `${parsed.pathname.replace("/v3", "")}${offset === null ? "" : `?offset=${offset}`}`
+    })
+  const cacheDirs: string[] = []
+  const newCache = async (): Promise<string> => {
+    const dir = await mkdtemp(path.join(tmpdir(), "bill-cache-"))
+    cacheDirs.push(dir)
+    return dir
+  }
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fetchMock)
+    vi.stubEnv("CONGRESS_API_KEY", "secret-key")
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    fetchMock.mockReset()
+  })
+
+  afterEach(async () => {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+    await Promise.all(cacheDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })))
+  })
+
+  it("lists a member's sponsored and cosponsored bills in one Congress and the issue's policy areas", async () => {
+    fetchMock
+      .mockResolvedValueOnce(page("sponsoredLegislation", [listed(119, 7), amendment, listed(119, 8, "Taxation"), listed(118, 3)]))
+      .mockResolvedValueOnce(page("cosponsoredLegislation", [listed(119, 21, "Social Welfare"), listed(119, 22, null)]))
+
+    const bills = await createBillSources(await newCache()).memberBills("A000001", 119, ["Health", "Social Welfare"])
+
+    expect(bills).toEqual([
+      {
+        bill: { congress: 119, type: "hr", number: "7" },
+        relation: "sponsored",
+        title: "Bill 7",
+        policyArea: "Health",
+        introducedDate: "2026-03-01",
+        latestAction: { date: "2026-03-02", text: "Referred to the Committee on Energy and Commerce." },
+      },
+      expect.objectContaining({ bill: { congress: 119, type: "hr", number: "21" }, relation: "cosponsored" }),
+    ])
+    expect(requestedPaths()).toEqual([
+      "/member/A000001/sponsored-legislation?offset=0",
+      "/member/A000001/cosponsored-legislation?offset=0",
+    ])
+  })
+
+  it("stops paging once a newest-first list reaches an earlier Congress", async () => {
+    const full = (congress: number, from: number) => Array.from({ length: 250 }, (_, index) => listed(congress, from + index))
+    fetchMock
+      .mockResolvedValueOnce(page("sponsoredLegislation", full(119, 0), 900))
+      .mockResolvedValueOnce(page("sponsoredLegislation", [...full(119, 250).slice(0, 100), ...full(118, 350).slice(0, 150)], 900))
+      .mockResolvedValueOnce(page("cosponsoredLegislation", []))
+
+    const bills = await createBillSources(await newCache()).memberBills("A000001", 119, ["Health"])
+
+    expect(bills).toHaveLength(350)
+    expect(requestedPaths()).toEqual([
+      "/member/A000001/sponsored-legislation?offset=0",
+      "/member/A000001/sponsored-legislation?offset=250",
+      "/member/A000001/cosponsored-legislation?offset=0",
+    ])
+  })
+
+  it("reads every page when the list is not newest first, so no bill is missed", async () => {
+    const mixed = Array.from({ length: 250 }, (_, index) => listed(index % 2 === 0 ? 118 : 119, index))
+    fetchMock
+      .mockResolvedValueOnce(page("sponsoredLegislation", mixed, 300))
+      .mockResolvedValueOnce(page("sponsoredLegislation", [listed(119, 900), listed(117, 901)], 300))
+      .mockResolvedValueOnce(page("cosponsoredLegislation", []))
+
+    const bills = await createBillSources(await newCache()).memberBills("A000001", 119, ["Health"])
+
+    expect(bills).toHaveLength(126)
+    expect(requestedPaths()).toHaveLength(3)
+  })
+
+  it("gives a bill's latest summary as plain text, its cost estimates, cosponsors and whether it became law", async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        Response.json({
+          bill: {
+            title: "Health Coverage Act",
+            policyArea: { name: "Health" },
+            latestAction: { actionDate: "2026-05-01", text: "Became Public Law No: 119-40." },
+            cosponsors: { count: 31 },
+            laws: [{ number: "119-40", type: "Public Law" }],
+            cboCostEstimates: [
+              { title: "H.R. 7, Health Coverage Act", pubDate: "2026-02-10T17:00:00Z", url: "https://www.cbo.gov/publication/1", description: "<p>As ordered reported &amp; amended</p>" },
+            ],
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          summaries: [
+            { actionDate: "2026-04-01", updateDate: "2026-04-03", text: "<p><strong>Passed House</strong> version.</p>" },
+            { actionDate: "2026-01-15", updateDate: "2026-01-20", text: "<p>Introduced version.</p>" },
+          ],
+        }),
+      )
+
+    const details = await createBillSources(await newCache()).billDetails({ congress: 119, type: "hr", number: "7" })
+
+    expect(details).toEqual({
+      bill: { congress: 119, type: "hr", number: "7" },
+      title: "Health Coverage Act",
+      policyArea: "Health",
+      latestAction: { date: "2026-05-01", text: "Became Public Law No: 119-40." },
+      cosponsors: 31,
+      becameLaw: true,
+      summary: "Passed House version.",
+      costEstimates: [
+        { title: "H.R. 7, Health Coverage Act", date: "2026-02-10T17:00:00Z", url: "https://www.cbo.gov/publication/1", description: "As ordered reported & amended" },
+      ],
+    })
+    expect(requestedPaths()).toEqual(["/bill/119/hr/7", "/bill/119/hr/7/summaries"])
+  })
+
+  it("answers from the cache on a second run, a missing bill included, without fetching again", async () => {
+    const cache = await newCache()
+    fetchMock.mockResolvedValueOnce(new Response("", { status: 404 }))
+
+    expect(await createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })).toBeNull()
+    expect(await createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })).toBeNull()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
+  })
+
+  it("never writes the API key into the cache", async () => {
+    const cache = await newCache()
+    fetchMock
+      .mockResolvedValueOnce(page("sponsoredLegislation", [listed(119, 7)]))
+      .mockResolvedValueOnce(page("cosponsoredLegislation", []))
+
+    await createBillSources(cache).memberBills("A000001", 119, ["Health"])
+
+    expect((await readdir(cache)).join(" ")).not.toContain("secret-key")
+    expect(fetchMock.mock.calls.every(([, init]) => new Headers(init?.headers).get("X-Api-Key") === "secret-key")).toBe(true)
+  })
+})

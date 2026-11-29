@@ -14,7 +14,7 @@ This file provides operational guidance for **all AI agents** (Cursor, Claude Co
 
 **Prerequisites:** Node.js 22.18 or newer (pinned in `.nvmrc` and in `engines` in `package.json`), npm 10 (pinned in `packageManager`). Run `npm ci`.
 
-Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` and `RATER_MODEL`, and `CONGRESS_API_KEY` for `votes`. Tests, `check`, and `report` need none of them.
+Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` and `RATER_MODEL`, and `CONGRESS_API_KEY` for `votes` and `bills`. Tests, `check`, and `report` need none of them.
 
 ---
 
@@ -50,6 +50,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run report -- <category-id>`: writes the report and the blinded spot check from saved comparisons. No network.
 - `npm run site`: writes the overview to `dist/index.html` and one page per published category to `dist/<category-id>/index.html` from saved comparisons. No network.
 - `npm run votes -- <preview|write> [dir]`: reads House roll calls from Congress.gov and Senate roll calls from Senate.gov. It fills member stances on events that name a `rollCall`, resolves roll call IDs, and ends provisional status. It needs `CONGRESS_API_KEY` (free). `write` changes records and `key.json`, so prefer `preview` unless the user asks.
+- `npm run bills -- <category-id>`: lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas, from Congress.gov. It needs `CONGRESS_API_KEY` (free), prints only, and saves responses in the git-ignored `.cache/congress/`.
 
 ---
 
@@ -64,10 +65,10 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `placements/<category-id>/`: packets placed on the finished scale against a fixed panel instead of rated into it; `<id>.<label>.json` is a calibration copy of a subject on the scale
 - `rewordings/<category-id>/`: one file per reworded version of the category's records, used only by the stability test
 - `runs/<category-id>/`: saved comparisons, the report, and the spot check
-- `votes.json`: the Congress.gov policy areas that sort votes to consider under each category; read only by the vote listener
+- `votes.json`: the Congress.gov policy areas that sort votes to consider under each category; read by the vote listener and `bills`
 - `systems/<category-id>.json`: optional policy figures across OECD countries that place each country's own system on a separate scale on the site; never sent to the rater
 - `site/`: the stylesheet and browser scripts of the public pages, inlined by `src/site.ts`; `categories.json`, the issues the site plans to cover and which of them are published; and `chambers.json`, the chamber diagrams and which are published
-- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, and `voteSources.ts` is the only file that fetches roll calls
+- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, `voteSources.ts` is the only file that fetches roll calls, and `billSources.ts` the only one that fetches members' bills
 - `test/`: Vitest tests, one file per `src/` module
 
 **Domain vocabulary:**

@@ -2,8 +2,9 @@ import { writeFile } from "node:fs/promises"
 import path from "node:path"
 import process from "node:process"
 
+import { createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
-import { CATEGORY_ID_PATTERN, loadRatingSet, type RatingSet } from "./files.ts"
+import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
 import { listenForVotes } from "./listener.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
@@ -11,12 +12,18 @@ import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutP
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
 import { MOVE_THAT_NEEDS_BOTH_ORDERS, remainingStabilityMatchups } from "./stability.ts"
+import { congressOn } from "./votes.ts"
+import { inSequence } from "./voteSources.ts"
 
 const USAGE = [
   "Usage: node src/cli.ts <check|rate|stability|place|report> <category-id> [limit]",
   "       node src/cli.ts site",
   "       node src/cli.ts votes <preview|write> [output-dir]",
+  "       node src/cli.ts bills <category-id>",
 ].join("\n")
+
+const BILL_CACHE = path.join(".cache", "congress")
+const PREVIEWED_COSPONSORSHIPS = 5
 
 const placementLines = (set: RatingSet, categoryId: string): string[] => {
   if (set.placements.length === 0) return []
@@ -99,12 +106,53 @@ const votes = async (root: string, mode?: string, outputDir?: string): Promise<v
   console.log(`Wrote ${outcome.pr === null ? "issue.md" : "pr.md and issue.md"} to ${outputDir}`)
 }
 
+const billLabel = ({ bill, title }: ListedBill): string => `${bill.type.toUpperCase()} ${bill.number} ${title}`
+
+const describeDetails = (details: BillDetails | null): string =>
+  details === null
+    ? "not found"
+    : [
+        details.summary ? "summary" : "no summary",
+        `${details.costEstimates.length} cost ${details.costEstimates.length === 1 ? "estimate" : "estimates"}`,
+        `${details.cosponsors} cosponsors`,
+        details.becameLaw ? "became law" : `latest action ${details.latestAction?.date ?? "none"} ${details.latestAction?.text ?? ""}`.trim(),
+      ].join("; ")
+
+const bills = async (root: string, categoryId: string): Promise<void> => {
+  const [set, config] = await Promise.all([loadRatingSet(root, categoryId), loadVotesConfig(root)])
+  const policyAreas = config.policyAreas[categoryId]
+  if (!policyAreas) throw new Error(`votes.json lists no policy areas for ${categoryId}.`)
+  const members = set.key.subjects.flatMap((subject) =>
+    subject.kind === "member" && subject.legislature === "us-house" && subject.rollCallId
+      ? [{ id: subject.id, name: subject.name, bioguideId: subject.rollCallId }]
+      : [],
+  )
+  const sources = createBillSources(path.join(root, BILL_CACHE))
+  const { congress } = congressOn(new Date())
+  console.log(`House members' bills in the ${congress}th Congress, in ${policyAreas.join(", ")}:`)
+  await inSequence(members, async (member) => {
+    const listed = await sources.memberBills(member.bioguideId, congress, policyAreas)
+    const sponsored = listed.filter((item) => item.relation === "sponsored")
+    const cosponsored = listed.filter((item) => item.relation === "cosponsored")
+    const details = await inSequence(sponsored, (item) => sources.billDetails(item.bill))
+    console.log(
+      [
+        `\n${member.name} (${member.id}): ${sponsored.length} sponsored, ${cosponsored.length} cosponsored`,
+        ...sponsored.map((item, index) => `  Sponsored ${billLabel(item)}: ${describeDetails(details[index])}`),
+        ...cosponsored.slice(0, PREVIEWED_COSPONSORSHIPS).map((item) => `  Cosponsored ${billLabel(item)}`),
+        ...(cosponsored.length > PREVIEWED_COSPONSORSHIPS ? [`  and ${cosponsored.length - PREVIEWED_COSPONSORSHIPS} more cosponsored`] : []),
+      ].join("\n"),
+    )
+  })
+}
+
 const COMMANDS = [
   { name: "check", run: check },
   { name: "rate", run: rateWith(rateCategory) },
   { name: "stability", run: rateWith(rateStability) },
   { name: "place", run: rateWith(placeRecords) },
   { name: "report", run: report },
+  { name: "bills", run: bills },
 ]
 
 const main = async (args: string[]): Promise<void> => {
