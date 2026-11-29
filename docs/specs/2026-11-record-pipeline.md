@@ -1,8 +1,8 @@
 # Record pipeline: members' records from roll calls and bills
 
-**Status:** Draft
+**Status:** In Progress
 **Owner:** Jared Borgese
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-29
 **Related:** [Phase 6 placement spec](2026-11-phase-6-placement.md) (Ticket 4 calibration, Ticket 7 count-matched panel); [vote listener spec](2026-11-vote-listener.md); research doc ([US Political Alignment in International Context](https://claude.ai/artifact/FweXcgFWFgWdpf6JHGvvc1)), sections "Chamber diagrams for phase 6" and "Count-matched placement: results"; PR #31
 
 ---
@@ -296,6 +296,7 @@ As the project owner, I need records built by a fixed rule so that every member'
 
 **Callouts:**
 - **Backend logic** (`src/build.ts`): the consequence rule as a pure function, tested without I/O.
+- **Roster (decided 29 November 2026):** the builder reads the House roster from Congress.gov. In `write` mode it adds each missing member to `key.json` with a new blinded id, name, party and Bioguide ID, and Jared reviews the key diff in the pull request.
 
 **Rollout:**
 **Test plan:** unit tests; `check` on welfare and health.
