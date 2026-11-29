@@ -10,7 +10,7 @@ Node.js 22.18 or newer and npm 10.
 
 ```bash
 npm ci
-cp .env.example .env   # then set ANTHROPIC_API_KEY and RATER_MODEL, and CONGRESS_API_KEY for votes
+cp .env.example .env   # then set ANTHROPIC_API_KEY and RATER_MODEL, and CONGRESS_API_KEY for votes and bills
 ```
 
 Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
@@ -26,6 +26,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run report -- welfare-health` | Writes `report.md` and `spot-check.md` under `runs/welfare-health/`. | No |
 | `npm run site` | Writes the public pages to `dist/` from the saved runs: an overview and one page per published category. | No |
 | `npm run votes -- preview` | Reads the House and Senate roll calls that events name, and recent passage votes, and prints what it would change. `write [dir]` changes the records and writes `pr.md` and `issue.md` to `dir`. See [Listening for roll calls](#listening-for-roll-calls). | Yes, free key |
+| `npm run bills -- welfare-health` | Lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas. See [Listing members' bills](#listing-members-bills). | Yes, free key |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -46,7 +47,7 @@ To spend less before a full run:
 | `packets/<category-id>/<subject-id>.json` | The evidence for one subject in one category |
 | `placements/<category-id>/<subject-id>.json` | The evidence for one subject placed on the finished scale rather than rated into it |
 | `rewordings/<category-id>/<version>.json` | One more wording of each record under test, with the same facts |
-| `votes.json` | The Congress.gov policy areas that file a passage vote under each category in the listener's issue |
+| `votes.json` | The Congress.gov policy areas that file a passage vote under each category in the listener's issue, and that `bills` filters members' bills by |
 | `systems/<category-id>.json` | Optional. The policy figures that place each country's own system on a separate scale on the site; never sent to the rater. See [The site](#the-site) |
 | `runs/<category-id>/comparisons.jsonl` | One saved answer per line |
 | `runs/<category-id>/stability.jsonl` | One saved answer per line for the reworded versions |
@@ -197,6 +198,12 @@ Rating every pair costs more with each record added, so records beyond a categor
 - **Provisional status.** See [Members-elect](#members-elect).
 - **Votes to consider.** Passage votes from the last 14 days that no event names, listed under the category whose policy areas in `votes.json` include the bill's. A bill whose policy area belongs to several categories, such as a budget law, is listed once under "Several issues", with the categories named. A bill keeps the policy area of its original text, so a vote used as a vehicle for something else is listed under "Other passage votes".
 - **What it never does.** It doesn't word events, write caucus or party stances, edit calibration copies, add an item past the 12-item limit, or rate. A new stance changes the record's text, so its saved comparisons go stale and the site build refuses them. Before merging the listener's changes, run `rate` or `place` for each category it lists and commit the runs. For the workflow's pull request, do that on its branch: the workflow adds later commits on top and never force-pushes.
+
+## Listing members' bills
+
+`npm run bills -- welfare-health` lists, for each House member in `key.json` with a `rollCallId`, the bills they sponsored and cosponsored in the current Congress whose policy area is one of the category's areas in `votes.json`. For each sponsored bill it shows whether it has a summary, how many cost estimates it has, its cosponsors, and its latest action. It only prints; no record is built from it yet.
+
+It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response in `.cache/congress/`, which git ignores. A second run reads the saved responses and fetches nothing, so delete the folder to fetch fresh lists. Senators aren't listed: their `rollCallId` is an LIS member ID, and the member endpoints take a Bioguide ID.
 
 ## The site
 

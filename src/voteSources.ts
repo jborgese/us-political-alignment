@@ -7,7 +7,7 @@ import type { BillRef, Chamber, ListedVote, MemberVote, RollCall, RollCallRef } 
 const CONGRESS_API = "https://api.congress.gov/v3"
 const SENATE_LIS = "https://www.senate.gov/legislative/LIS"
 const USER_AGENT = "us-political-alignment vote listener (https://github.com/jborgese/us-political-alignment)"
-const PAGE_SIZE = 250
+export const PAGE_SIZE = 250
 const REQUEST_TIMEOUT_SECONDS = 60
 const MOST_RESULTS = 2000
 const HOUSE_BILL_TYPES = ["HR", "S", "HJRES", "SJRES"]
@@ -59,7 +59,7 @@ const billSchema = z.object({
   bill: z.object({ title: z.string().default(""), policyArea: z.object({ name: z.string() }).nullish() }),
 })
 
-const congressApiKey = (): string => {
+export const congressApiKey = (): string => {
   const key = process.env.CONGRESS_API_KEY
   if (!key) throw new Error("Set CONGRESS_API_KEY to a Congress.gov API key. See .env.example.")
   return key
@@ -81,21 +81,28 @@ const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}): P
   }
 }
 
-const getCongress = async <Schema extends z.ZodType>(
-  key: string,
-  route: string,
-  query: Record<string, string>,
-  schema: Schema,
-): Promise<z.infer<Schema> | null> => {
+export const getCongressJson = async (key: string, route: string, query: Record<string, string>): Promise<unknown> => {
   const url = new URL(`${CONGRESS_API}${route}`)
   Object.entries({ ...query, format: "json" }).forEach(([name, value]) => url.searchParams.set(name, value))
   const response = await fetchWithLimit(url, { "X-Api-Key": key })
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`Congress.gov answered ${response.status} for ${route}`)
-  const result = schema.safeParse(await response.json())
+  return response.json()
+}
+
+export const parseCongress = <Schema extends z.ZodType>(schema: Schema, data: unknown, route: string): z.infer<Schema> | null => {
+  if (data === null) return null
+  const result = schema.safeParse(data)
   if (!result.success) throw new Error(`Congress.gov sent an unexpected shape for ${route}:\n${z.prettifyError(result.error)}`)
   return result.data
 }
+
+const getCongress = async <Schema extends z.ZodType>(
+  key: string,
+  route: string,
+  query: Record<string, string>,
+  schema: Schema,
+): Promise<z.infer<Schema> | null> => parseCongress(schema, await getCongressJson(key, route, query), route)
 
 const getText = async (url: string): Promise<string | null> => {
   const response = await fetchWithLimit(new URL(url))
@@ -104,7 +111,7 @@ const getText = async (url: string): Promise<string | null> => {
   return response.text()
 }
 
-const decodeXml = (text: string): string =>
+export const decodeXml = (text: string): string =>
   text
     .replace(/&#x([0-9a-f]+);/gi, (_match, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_match, decimal: string) => String.fromCodePoint(Number(decimal)))
@@ -237,7 +244,7 @@ const houseRollCall = async (key: string, ref: RollCallRef): Promise<RollCall | 
   }
 }
 
-const inSequence = <Item, Result>(items: Item[], run: (item: Item) => Promise<Result>): Promise<Result[]> =>
+export const inSequence = <Item, Result>(items: Item[], run: (item: Item) => Promise<Result>): Promise<Result[]> =>
   items.reduce<Promise<Result[]>>(async (done, item) => [...(await done), await run(item)], Promise.resolve([]))
 
 const houseQuestion = async (key: string, ref: RollCallRef): Promise<string> =>

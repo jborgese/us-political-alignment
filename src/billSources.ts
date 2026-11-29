@@ -1,0 +1,218 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises"
+import path from "node:path"
+
+import { z } from "zod"
+
+import type { BillRef } from "./votes.ts"
+import { congressApiKey, decodeXml, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
+
+export type BillRelation = "sponsored" | "cosponsored"
+
+export interface BillAction {
+  date: string
+  text: string
+}
+
+export interface ListedBill {
+  bill: BillRef
+  relation: BillRelation
+  title: string
+  policyArea: string
+  introducedDate: string
+  latestAction: BillAction | null
+}
+
+export interface CostEstimate {
+  title: string
+  date: string
+  url: string
+  description: string
+}
+
+export interface BillDetails {
+  bill: BillRef
+  title: string
+  policyArea: string | null
+  latestAction: BillAction | null
+  cosponsors: number
+  becameLaw: boolean
+  summary: string | null
+  costEstimates: CostEstimate[]
+}
+
+export interface BillSources {
+  memberBills: (bioguideId: string, congress: number, policyAreas: string[]) => Promise<ListedBill[]>
+  billDetails: (bill: BillRef) => Promise<BillDetails | null>
+}
+
+const actionSchema = z.object({ actionDate: z.string().nullish(), text: z.string().nullish() }).nullish()
+
+const listedSchema = z.object({
+  congress: z.number().nullish(),
+  type: z.string().nullish(),
+  number: z.union([z.string(), z.number()]).nullish(),
+  title: z.string().nullish(),
+  introducedDate: z.string().nullish(),
+  policyArea: z.object({ name: z.string().nullish() }).nullish(),
+  latestAction: actionSchema,
+})
+
+const memberListSchema = z.object({
+  sponsoredLegislation: z.array(listedSchema).optional(),
+  cosponsoredLegislation: z.array(listedSchema).optional(),
+  pagination: z.object({ count: z.number().optional() }).optional(),
+})
+
+const billSchema = z.object({
+  bill: z.object({
+    title: z.string().default(""),
+    policyArea: z.object({ name: z.string().nullish() }).nullish(),
+    latestAction: actionSchema,
+    cosponsors: z.object({ count: z.number() }).nullish(),
+    laws: z.array(z.unknown()).nullish(),
+    cboCostEstimates: z
+      .array(
+        z.object({
+          title: z.string().default(""),
+          pubDate: z.string().default(""),
+          url: z.string().default(""),
+          description: z.string().default(""),
+        }),
+      )
+      .nullish(),
+  }),
+})
+
+const summariesSchema = z.object({
+  summaries: z
+    .array(z.object({ actionDate: z.string().nullish(), updateDate: z.string().nullish(), text: z.string().default("") }))
+    .default([]),
+})
+
+type Listed = z.infer<typeof listedSchema>
+type Summary = z.infer<typeof summariesSchema>["summaries"][number]
+type Get = (route: string, query: Record<string, string>) => Promise<unknown>
+
+interface ListScan {
+  bioguideId: string
+  relation: BillRelation
+  congress: number
+}
+
+interface ListPosition {
+  offset: number
+  newestFirst: boolean
+  lastCongress: number
+}
+
+const FIRST_PAGE: ListPosition = { offset: 0, newestFirst: true, lastCongress: Number.POSITIVE_INFINITY }
+
+const cacheFile = (cacheDir: string, route: string, query: Record<string, string>): string =>
+  path.join(
+    cacheDir,
+    `${[route.slice(1).replaceAll("/", "_"), ...Object.entries(query).map(([name, value]) => `${name}-${value}`)].join("_")}.json`,
+  )
+
+const readSaved = async (file: string): Promise<unknown> => {
+  try {
+    return JSON.parse(await readFile(file, "utf8"))
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    throw error
+  }
+}
+
+const cachedGet =
+  (cacheDir: string, key: string): Get =>
+  async (route, query) => {
+    const file = cacheFile(cacheDir, route, query)
+    const saved = await readSaved(file)
+    if (saved !== undefined) return saved
+    const fetched = await getCongressJson(key, route, query)
+    await mkdir(cacheDir, { recursive: true })
+    await writeFile(file, JSON.stringify(fetched))
+    return fetched
+  }
+
+const plainText = (html: string): string =>
+  decodeXml(html.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim()
+
+const toAction = (action: z.infer<typeof actionSchema>): BillAction | null =>
+  action?.text ? { date: action.actionDate ?? "", text: action.text } : null
+
+const memberList = async (get: Get, scan: ListScan, position: ListPosition): Promise<Listed[]> => {
+  const route = `/member/${scan.bioguideId}/${scan.relation}-legislation`
+  const query = { limit: String(PAGE_SIZE), offset: String(position.offset) }
+  const page = parseCongress(memberListSchema, await get(route, query), route)
+  const items = (scan.relation === "sponsored" ? page?.sponsoredLegislation : page?.cosponsoredLegislation) ?? []
+  const congresses = items.flatMap((item) => (item.congress ? [item.congress] : []))
+  const newestFirst =
+    position.newestFirst &&
+    congresses.every((congress, index) => congress <= (index === 0 ? position.lastCongress : congresses[index - 1]))
+  const pastScan = newestFirst && (congresses.at(-1) ?? scan.congress) < scan.congress
+  const lastPage = items.length < PAGE_SIZE || position.offset + PAGE_SIZE >= (page?.pagination?.count ?? Number.POSITIVE_INFINITY)
+  if (lastPage || pastScan) return items
+  const next = { offset: position.offset + PAGE_SIZE, newestFirst, lastCongress: congresses.at(-1) ?? position.lastCongress }
+  return [...items, ...(await memberList(get, scan, next))]
+}
+
+const toListed =
+  (relation: BillRelation) =>
+  (item: Listed): ListedBill[] =>
+    item.congress && item.type && item.number !== null && item.number !== undefined && item.policyArea?.name
+      ? [
+          {
+            bill: { congress: item.congress, type: item.type.toLowerCase(), number: String(item.number) },
+            relation,
+            title: item.title ?? "",
+            policyArea: item.policyArea.name,
+            introducedDate: item.introducedDate ?? "",
+            latestAction: toAction(item.latestAction),
+          },
+        ]
+      : []
+
+const latestSummary = (summaries: Summary[]): string | null => {
+  const latest = summaries
+    .toSorted((a, b) => (a.actionDate ?? "").localeCompare(b.actionDate ?? "") || (a.updateDate ?? "").localeCompare(b.updateDate ?? ""))
+    .at(-1)
+  return latest ? plainText(latest.text) || null : null
+}
+
+export const createBillSources = (cacheDir: string): BillSources => {
+  const get = cachedGet(cacheDir, congressApiKey())
+  const listed = async (scan: ListScan, policyAreas: string[]): Promise<ListedBill[]> =>
+    (await memberList(get, scan, FIRST_PAGE))
+      .filter((item) => item.congress === scan.congress && policyAreas.includes(item.policyArea?.name ?? ""))
+      .flatMap(toListed(scan.relation))
+  return {
+    memberBills: async (bioguideId, congress, policyAreas) => [
+      ...(await listed({ bioguideId, relation: "sponsored", congress }, policyAreas)),
+      ...(await listed({ bioguideId, relation: "cosponsored", congress }, policyAreas)),
+    ],
+    billDetails: async (bill) => {
+      const route = `/bill/${bill.congress}/${bill.type}/${bill.number}`
+      const found = parseCongress(billSchema, await get(route, {}), route)
+      if (found === null) return null
+      const summariesRoute = `${route}/summaries`
+      const summaries = parseCongress(summariesSchema, await get(summariesRoute, {}), summariesRoute)
+      return {
+        bill,
+        title: found.bill.title,
+        policyArea: found.bill.policyArea?.name ?? null,
+        latestAction: toAction(found.bill.latestAction),
+        cosponsors: found.bill.cosponsors?.count ?? 0,
+        becameLaw: (found.bill.laws ?? []).length > 0,
+        summary: latestSummary(summaries?.summaries ?? []),
+        costEstimates: (found.bill.cboCostEstimates ?? []).map((estimate) => ({
+          title: estimate.title,
+          date: estimate.pubDate,
+          url: estimate.url,
+          description: plainText(estimate.description),
+        })),
+      }
+    },
+  }
+}
