@@ -76,6 +76,15 @@ const leakProblems = (set: RatingSet): string[] => {
   )
 }
 
+const billProblems = (set: RatingSet): string[] => {
+  const terms = forbiddenTerms(set)
+  const slotIds = set.category.slots.map((slot) => slot.id)
+  return Object.entries(set.bills).flatMap(([billKey, bill]) => [
+    ...(slotIds.includes(bill.slot) ? [] : [`bill ${billKey} uses the slot ${bill.slot}, which the category does not have`]),
+    ...terms.filter((term) => mentions(bill.text, term)).map((term) => `bill ${billKey} mentions "${term}": ${bill.text}`),
+  ])
+}
+
 const duplicateIdProblems = (set: RatingSet): string[] => {
   const ids = [...set.category.anchors, ...set.packets].map((packet) => packet.id)
   return ids
@@ -179,5 +188,6 @@ export const findSetProblems = (set: RatingSet): string[] => [
   ...slotProblems(set),
   ...missingStanceProblems(set),
   ...leakProblems(set),
+  ...billProblems(set),
   ...rewordingProblems(set),
 ]

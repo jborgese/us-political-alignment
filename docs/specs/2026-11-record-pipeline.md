@@ -1,8 +1,8 @@
 # Record pipeline: members' records from roll calls and bills
 
-**Status:** Draft
+**Status:** In Progress
 **Owner:** Jared Borgese
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-29
 **Related:** [Phase 6 placement spec](2026-11-phase-6-placement.md) (Ticket 4 calibration, Ticket 7 count-matched panel); [vote listener spec](2026-11-vote-listener.md); research doc ([US Political Alignment in International Context](https://claude.ai/artifact/FweXcgFWFgWdpf6JHGvvc1)), sections "Chamber diagrams for phase 6" and "Count-matched placement: results"; PR #31
 
 ---
@@ -153,7 +153,7 @@ flowchart LR
     "slot": "changes-health",
     "text": "a bill to extend public health coverage to every resident under 26, at about $40 billion over ten years",
     "sources": ["https://www.congress.gov/bill/119th-congress/house-bill/1234"],
-    "status": "introduced"
+    "progress": "introduced"
   }
 }
 ```
@@ -267,11 +267,15 @@ As the project owner, I need each bill worded once, blinded, so that records use
 
 **Acceptance Criteria (checkbox-ready):**
 - [ ] `bills/<issue>.json` schema in `src/files.ts`; `check` refuses a revealing term in it.
+- [ ] Each bill's progress (`introduced`, `reported`, `passed-chamber`, `law`) from the bill source, for the consequence rule.
 - [ ] A language model drafts each welfare and health bill's text from its official summary.
 - [ ] Jared reviews a random sample of the drafts; any that breaks the evidence rules is redrafted.
 
 **Callouts:**
 - **Shared types** (`src/files.ts`): the bill file schema.
+- **Order:** the code ships first. Wording is drafted only for the bills the builder picks (Ticket 4), not for every bill a member touched.
+- **Who drafts:** Claude, in a working session, at no API cost. That was Jared's choice on 29 November 2026.
+- **Progress:** "reported" comes from the committee reports listed on the bill itself; "passed-chamber" comes from the bill's actions (Library of Congress codes 8000 and 17000, or a "Passed/agreed to in" action).
 
 **Rollout:**
 **Test plan:** `check`; Jared reviews a sample before any paid run.
@@ -292,6 +296,7 @@ As the project owner, I need records built by a fixed rule so that every member'
 
 **Callouts:**
 - **Backend logic** (`src/build.ts`): the consequence rule as a pure function, tested without I/O.
+- **Roster (decided 29 November 2026):** the builder reads the House roster from Congress.gov. In `write` mode it adds each missing member to `key.json` with a new blinded id, name, party and Bioguide ID, and Jared reviews the key diff in the pull request.
 
 **Rollout:**
 **Test plan:** unit tests; `check` on welfare and health.

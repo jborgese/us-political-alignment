@@ -58,6 +58,32 @@ describe("findSetProblems", () => {
   })
 })
 
+describe("findSetProblems on the bill file", () => {
+  it("flags a revealing term or a slot the category does not have in a bill's wording", () => {
+    const set = buildSet({
+      bills: {
+        "119-hr-7": {
+          slot: "acts",
+          text: "a bill to open Medicare to everyone over 50",
+          progress: "introduced",
+          sources: ["https://www.congress.gov/bill/119th-congress/house-bill/7"],
+        },
+        "119-hr-8": {
+          slot: "elsewhere",
+          text: "a bill to cap what insurers may charge for insulin",
+          progress: "reported",
+          sources: ["https://www.congress.gov/bill/119th-congress/house-bill/8"],
+        },
+      },
+    })
+
+    expect(findSetProblems(set)).toEqual([
+      'bill 119-hr-7 mentions "Medicare": a bill to open Medicare to everyone over 50',
+      "bill 119-hr-8 uses the slot elsewhere, which the category does not have",
+    ])
+  })
+})
+
 describe("slots", () => {
   const setWithPlansSlot = (packet: Packet) => {
     const set = buildSet({ packets: [packet] })

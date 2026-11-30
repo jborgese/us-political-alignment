@@ -137,13 +137,38 @@ describe("createBillSources", () => {
       policyArea: "Health",
       latestAction: { date: "2026-05-01", text: "Became Public Law No: 119-40." },
       cosponsors: 31,
-      becameLaw: true,
+      progress: "law",
       summary: "Passed House version.",
       costEstimates: [
         { title: "H.R. 7, Health Coverage Act", date: "2026-02-10T17:00:00Z", url: "https://www.cbo.gov/publication/1", description: "As ordered reported & amended" },
       ],
     })
     expect(requestedPaths()).toEqual(["/bill/119/hr/7", "/bill/119/hr/7/summaries"])
+  })
+
+  it("places a bill by how far it got: passed a chamber, reported by a committee, or only introduced", async () => {
+    const bill = (extra: object) => Response.json({ bill: { title: "A bill", ...extra } })
+    const noSummaries = () => Response.json({ summaries: [] })
+    const actions = (...list: { actionCode?: string; text: string }[]) => Response.json({ actions: list })
+    fetchMock
+      .mockResolvedValueOnce(bill({}))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ text: "Passed/agreed to in Senate: Passed Senate without amendment by Unanimous Consent." }))
+      .mockResolvedValueOnce(bill({ committeeReports: [{ citation: "H. Rept. 119-331" }] }))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ actionCode: "5000", text: "Reported (Amended) by the Committee on Energy and Commerce." }))
+      .mockResolvedValueOnce(bill({ committeeReports: [{ citation: "H. Rept. 119-12" }] }))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ actionCode: "8000", text: "On passage Passed by recorded vote." }))
+      .mockResolvedValueOnce(bill({}))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ actionCode: "1000", text: "Introduced in House" }))
+    const sources = createBillSources(await newCache())
+    const progressOf = async (number: string) => (await sources.billDetails({ congress: 119, type: "hr", number }))?.progress
+
+    const found = [await progressOf("1"), await progressOf("2"), await progressOf("3"), await progressOf("4")]
+
+    expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced"])
   })
 
   it("answers from the cache on a second run, a missing bill included, without fetching again", async () => {

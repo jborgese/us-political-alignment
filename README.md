@@ -42,6 +42,7 @@ To spend less before a full run:
 | Path | Holds |
 |---|---|
 | `categories/<category-id>.json` | The question, the two ends of the scale, the slots every record fills, the anchor records listed from the high end to the low end, and optionally a `weighing` rule that replaces the default in the rater's instructions |
+| `bills/<category-id>.json` | Optional. Each bill a built record may cite, keyed like `119-hr-1234`, worded once and blinded, with its slot, its progress (`introduced`, `reported`, `passed-chamber` or `law`) and its sources. `check` refuses a revealing term or an unknown slot in it |
 | `events/<category-id>.json` | For each legislature, the program changes of the period, each worded once |
 | `key.json` | The name and legislature behind each blinded id, each member's roll call ID and party, and the terms no record may contain |
 | `packets/<category-id>/<subject-id>.json` | The evidence for one subject in one category |
@@ -201,7 +202,7 @@ Rating every pair costs more with each record added, so records beyond a categor
 
 ## Listing members' bills
 
-`npm run bills -- welfare-health` lists, for each House member in `key.json` with a `rollCallId`, the bills they sponsored and cosponsored in the current Congress whose policy area is one of the category's areas in `votes.json`. For each sponsored bill it shows whether it has a summary, how many cost estimates it has, its cosponsors, and its latest action. It only prints; no record is built from it yet.
+`npm run bills -- welfare-health` lists, for each House member in `key.json` with a `rollCallId`, the bills they sponsored and cosponsored in the current Congress whose policy area is one of the category's areas in `votes.json`. For each sponsored bill it shows whether it has a summary, how many cost estimates it has, its cosponsors, how far it got (`introduced`, `reported` by a committee, `passed-chamber`, or `law`), and its latest action. It only prints; no record is built from it yet.
 
 It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response in `.cache/congress/`, which git ignores. A second run reads the saved responses and fetches nothing, so delete the folder to fetch fresh lists. Senators aren't listed: their `rollCallId` is an LIS member ID, and the member endpoints take a Bioguide ID.
 
