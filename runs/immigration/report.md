@@ -17,8 +17,8 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Record | Kind | Group | Score |
 |---|---|---|---|
 | anchor-open | anchor |  | 100 |
-| New Democratic Party | party | Canada | 90 |
-| Pramila Jayapal | member | Congressional Progressive Caucus | 88 |
+| Pramila Jayapal | member | Congressional Progressive Caucus | 90 |
+| New Democratic Party | party | Canada | 88 |
 | Congressional Progressive Caucus | caucus | US House | 85 |
 | Alexandria Ocasio-Cortez | member | Congressional Progressive Caucus | 77 |
 | Pete Aguilar | member | New Democrat Coalition | 75 |
@@ -51,8 +51,8 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 | Record | Score | Version a | Version b |
 |---|---|---|---|
-| New Democratic Party | 90 |  |  |
-| Pramila Jayapal | 88 |  |  |
+| Pramila Jayapal | 90 |  |  |
+| New Democratic Party | 88 |  |  |
 | Congressional Progressive Caucus | 85 |  |  |
 | Alexandria Ocasio-Cortez | 77 |  |  |
 | Pete Aguilar | 75 |  |  |
@@ -77,7 +77,7 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 ## Held back from the site
 
-- New Democratic Party: 1 official act, fewer than 3
+- none
 
 ## Not rated
 
