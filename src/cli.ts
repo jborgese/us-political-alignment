@@ -2,10 +2,11 @@ import { writeFile } from "node:fs/promises"
 import path from "node:path"
 import process from "node:process"
 
-import { createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
+import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
 import { listenForVotes } from "./listener.ts"
+import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
@@ -20,9 +21,9 @@ const USAGE = [
   "       node src/cli.ts site",
   "       node src/cli.ts votes <preview|write> [output-dir]",
   "       node src/cli.ts bills <category-id>",
+  "       node src/cli.ts records <category-id> <preview|write> [all]",
 ].join("\n")
 
-const BILL_CACHE = path.join(".cache", "congress")
 const PREVIEWED_COSPONSORSHIPS = 5
 
 const placementLines = (set: RatingSet, categoryId: string): string[] => {
@@ -128,7 +129,7 @@ const bills = async (root: string, categoryId: string): Promise<void> => {
       ? [{ id: subject.id, name: subject.name, bioguideId: subject.rollCallId }]
       : [],
   )
-  const sources = createBillSources(path.join(root, BILL_CACHE))
+  const sources = createBillSources(path.join(root, BILL_CACHE_DIR))
   const { congress } = congressOn(new Date())
   console.log(`House members' bills in the ${congress}th Congress, in ${policyAreas.join(", ")}:`)
   await inSequence(members, async (member) => {
@@ -147,6 +148,25 @@ const bills = async (root: string, categoryId: string): Promise<void> => {
   })
 }
 
+const records = async (root: string, categoryId?: string, mode?: string, scope?: string): Promise<void> => {
+  if (!categoryId || !CATEGORY_ID_PATTERN.test(categoryId) || (mode !== "preview" && mode !== "write") || (scope !== undefined && scope !== "all")) {
+    throw new Error(USAGE)
+  }
+  const write = mode === "write"
+  const outcome = await buildRecords(root, categoryId, { write, all: scope === "all", now: new Date() })
+  const relative = (file: string): string => path.relative(root, file)
+  console.log(`Records for ${categoryId}, ${scope === "all" ? "every House member" : "members with a researched record"}:`)
+  if (outcome.added.length > 0) console.log(`${write ? "Added" : "Would add"} ${outcome.added.length} members to key.json`)
+  outcome.builds.forEach(({ id, name, file, record }) => {
+    const stances = record.content.items.filter((item) => item.event !== undefined).length
+    console.log(
+      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} bills (${record.unworded.length} to word), ${(record.content.noPosition ?? []).length} with no position`,
+    )
+  })
+  console.log(`Bills to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
+  outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
+}
+
 const COMMANDS = [
   { name: "check", run: check },
   { name: "rate", run: rateWith(rateCategory) },
@@ -163,6 +183,7 @@ const main = async (args: string[]): Promise<void> => {
     return site(process.cwd())
   }
   if (commandName === "votes") return votes(process.cwd(), categoryId, limit)
+  if (commandName === "records") return records(process.cwd(), categoryId, limit, args[3])
   const command = COMMANDS.find((candidate) => candidate.name === commandName)
   if (!command || !categoryId || !CATEGORY_ID_PATTERN.test(categoryId)) throw new Error(USAGE)
   await command.run(process.cwd(), categoryId, limit)

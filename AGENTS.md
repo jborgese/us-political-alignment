@@ -51,6 +51,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run site`: writes the overview to `dist/index.html` and one page per published category to `dist/<category-id>/index.html` from saved comparisons. No network.
 - `npm run votes -- <preview|write> [dir]`: reads House roll calls from Congress.gov and Senate roll calls from Senate.gov. It fills member stances on events that name a `rollCall`, resolves roll call IDs, and ends provisional status. It needs `CONGRESS_API_KEY` (free). `write` changes records and `key.json`, so prefer `preview` unless the user asks.
 - `npm run bills -- <category-id>`: lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas, from Congress.gov. It needs `CONGRESS_API_KEY` (free), prints only, and saves responses in the git-ignored `.cache/congress/`.
+- `npm run records -- <category-id> <preview|write> [all]`: builds members' records from their votes on events and their bills, citing only bills worded in `bills/<category-id>.json`. `write` saves records to `placements/`, and with `all` adds missing House members to `key.json`, so prefer `preview` unless the user asks. It needs `CONGRESS_API_KEY` (free).
 
 ---
 
@@ -69,7 +70,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `votes.json`: the Congress.gov policy areas that sort votes to consider under each category; read by the vote listener and `bills`
 - `systems/<category-id>.json`: optional policy figures across OECD countries that place each country's own system on a separate scale on the site; never sent to the rater
 - `site/`: the stylesheet and browser scripts of the public pages, inlined by `src/site.ts`; `categories.json`, the issues the site plans to cover and which of them are published; and `chambers.json`, the chamber diagrams and which are published
-- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, `voteSources.ts` is the only file that fetches roll calls, and `billSources.ts` the only one that fetches members' bills
+- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, `voteSources.ts` is the only file that fetches roll calls, `billSources.ts` the only one that fetches members' bills and the House roster, and `build.ts` holds the record builder's consequence rule
 - `test/`: Vitest tests, one file per `src/` module
 
 **Domain vocabulary:**

@@ -171,7 +171,7 @@ flowchart LR
 
 **Responsibility:** turn a member's stances and bills into a record by a fixed rule.
 
-**Interfaces:** `npm run build -- <issue> [preview|write]`. It writes `placements/<issue>/<id>.json` for members without a researched packet, and `<id>.built.json` calibration copies for the pilot members.
+**Interfaces:** `npm run records -- <issue> <preview|write> [all]` (named `records`, not `build`, because the repo has no build step). It writes `placements/<issue>/<id>.json` for members without a researched packet, and `<id>.built.json` calibration copies for the pilot members.
 
 **Access and data:** none beyond the fetched public data.
 
@@ -290,7 +290,7 @@ As the project owner, I need each bill worded once, blinded, so that records use
 As the project owner, I need records built by a fixed rule so that every member's record is reproducible.
 
 **Acceptance Criteria (checkbox-ready):**
-- [ ] `npm run build -- <issue> preview` prints each record; `write` saves them.
+- [ ] `npm run records -- <issue> preview` prints each record; `write` saves them. By default it builds only members with a researched record, for the calibration gate; `all` builds the whole House.
 - [ ] Never touches a researched packet.
 - [ ] Built copies of the pilot members as `<id>.built.json`.
 
