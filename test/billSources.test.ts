@@ -146,7 +146,7 @@ describe("createBillSources", () => {
     expect(requestedPaths()).toEqual(["/bill/119/hr/7", "/bill/119/hr/7/summaries"])
   })
 
-  it("places a bill by how far it got: passed a chamber, reported by a committee, or only introduced", async () => {
+  it("places a bill by how far it got: passed a chamber, reported or voted out by a committee, or only introduced", async () => {
     const bill = (extra: object) => Response.json({ bill: { title: "A bill", ...extra } })
     const noSummaries = () => Response.json({ summaries: [] })
     const actions = (...list: { actionCode?: string; text: string }[]) => Response.json({ actions: list })
@@ -163,12 +163,47 @@ describe("createBillSources", () => {
       .mockResolvedValueOnce(bill({}))
       .mockResolvedValueOnce(noSummaries())
       .mockResolvedValueOnce(actions({ actionCode: "1000", text: "Introduced in House" }))
+      .mockResolvedValueOnce(bill({}))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ actionCode: "H19000", text: "Ordered to be Reported by the Yeas and Nays: 46 - 0." }))
     const sources = createBillSources(await newCache())
     const progressOf = async (number: string) => (await sources.billDetails({ congress: 119, type: "hr", number }))?.progress
 
-    const found = [await progressOf("1"), await progressOf("2"), await progressOf("3"), await progressOf("4")]
+    const found = [await progressOf("1"), await progressOf("2"), await progressOf("3"), await progressOf("4"), await progressOf("5")]
 
-    expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced"])
+    expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced", "reported"])
+  })
+
+  it("lists the House's voting members of a Congress, by their latest term, with names in reading order", async () => {
+    const member = (bioguideId: string, name: string, state: string, terms: { chamber: string; startYear: number }[]) => ({
+      bioguideId,
+      name,
+      partyName: "Democratic",
+      state,
+      terms: { item: terms },
+    })
+    fetchMock.mockResolvedValueOnce(
+      Response.json({
+        members: [
+          member("A000001", "Adams, Alma S.", "North Carolina", [{ chamber: "House of Representatives", startYear: 2014 }]),
+          member("B000002", "Brown, Sherrod", "Ohio", [{ chamber: "Senate", startYear: 2007 }]),
+          member("C000003", "Carter, John R., Jr.", "Texas", [{ chamber: "House of Representatives", startYear: 2003 }]),
+          member("D000004", "Delegate, Dee", "Guam", [{ chamber: "House of Representatives", startYear: 2023 }]),
+          member("E000005", "Moved, Eve", "Arizona", [
+            { chamber: "House of Representatives", startYear: 2015 },
+            { chamber: "Senate", startYear: 2025 },
+          ]),
+        ],
+      }),
+    )
+
+    const roster = await createBillSources(await newCache()).houseRoster(119)
+
+    expect(roster).toEqual([
+      { bioguideId: "A000001", name: "Alma S. Adams", party: "Democratic" },
+      { bioguideId: "C000003", name: "John R. Carter Jr.", party: "Democratic" },
+    ])
+    expect(requestedPaths()).toEqual(["/member/congress/119?offset=0"])
   })
 
   it("answers from the cache on a second run, a missing bill included, without fetching again", async () => {

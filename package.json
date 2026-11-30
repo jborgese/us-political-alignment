@@ -17,6 +17,7 @@
     "site": "node src/cli.ts site",
     "votes": "node --env-file-if-exists=.env src/cli.ts votes",
     "bills": "node --env-file-if-exists=.env src/cli.ts bills",
+    "records": "node --env-file-if-exists=.env src/cli.ts records",
     "test": "vitest --run",
     "typecheck": "tsc --noEmit"
   },

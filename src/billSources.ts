@@ -3,9 +3,12 @@ import path from "node:path"
 
 import { z } from "zod"
 
+import type { RosterMember } from "./build.ts"
 import type { BillProgress } from "./files.ts"
 import type { BillRef } from "./votes.ts"
 import { congressApiKey, decodeXml, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
+
+export const BILL_CACHE_DIR = path.join(".cache", "congress")
 
 export type BillRelation = "sponsored" | "cosponsored"
 
@@ -44,6 +47,7 @@ export interface BillDetails {
 export interface BillSources {
   memberBills: (bioguideId: string, congress: number, policyAreas: string[]) => Promise<ListedBill[]>
   billDetails: (bill: BillRef) => Promise<BillDetails | null>
+  houseRoster: (congress: number) => Promise<RosterMember[]>
 }
 
 const actionSchema = z.object({ actionDate: z.string().nullish(), text: z.string().nullish() }).nullish()
@@ -85,6 +89,32 @@ const billSchema = z.object({
   }),
 })
 
+const termSchema = z.object({ chamber: z.string().nullish(), startYear: z.number().nullish() })
+
+const rosterSchema = z.object({
+  members: z
+    .array(
+      z.object({
+        bioguideId: z.string(),
+        name: z.string(),
+        partyName: z.string().nullish(),
+        state: z.string().nullish(),
+        terms: z.union([z.object({ item: z.array(termSchema) }), z.array(termSchema)]).nullish(),
+      }),
+    )
+    .default([]),
+})
+
+const HOUSE = "House of Representatives"
+const NON_VOTING_JURISDICTIONS = [
+  "District of Columbia",
+  "Puerto Rico",
+  "Guam",
+  "American Samoa",
+  "Northern Mariana Islands",
+  "Virgin Islands",
+]
+
 const summariesSchema = z.object({
   summaries: z
     .array(z.object({ actionDate: z.string().nullish(), updateDate: z.string().nullish(), text: z.string().default("") }))
@@ -96,8 +126,10 @@ const actionsSchema = z.object({
 })
 
 const PASSED_CHAMBER_CODES = ["8000", "17000"]
+const ORDERED_REPORTED_CODE = "H19000"
 
 type Listed = z.infer<typeof listedSchema>
+type RosterItem = z.infer<typeof rosterSchema>["members"][number]
 type FoundBill = z.infer<typeof billSchema>["bill"]
 type Summary = z.infer<typeof summariesSchema>["summaries"][number]
 type Get = (route: string, query: Record<string, string>) => Promise<unknown>
@@ -160,7 +192,23 @@ const progressOf = async (get: Get, route: string, bill: FoundBill): Promise<Bil
     (action) => PASSED_CHAMBER_CODES.includes(action.actionCode ?? "") || /^Passed\/agreed to in (House|Senate)/.test(action.text),
   )
   if (passed) return "passed-chamber"
-  return (bill.committeeReports ?? []).length > 0 ? "reported" : "introduced"
+  const votedOut = actions.some((action) => action.actionCode === ORDERED_REPORTED_CODE || /^Ordered to be Reported/.test(action.text))
+  return (bill.committeeReports ?? []).length > 0 || votedOut ? "reported" : "introduced"
+}
+
+export const rosterName = (name: string): string => {
+  const [last, first, ...suffix] = name.split(", ")
+  return [first, last, ...suffix].filter(Boolean).join(" ")
+}
+
+const currentChamber = ({ terms }: RosterItem): string | null | undefined =>
+  (Array.isArray(terms) ? terms : (terms?.item ?? [])).toSorted((a, b) => (b.startYear ?? 0) - (a.startYear ?? 0))[0]?.chamber
+
+const rosterPages = async (get: Get, congress: number, offset = 0): Promise<RosterItem[]> => {
+  const route = `/member/congress/${congress}`
+  const query = { currentMember: "true", limit: String(PAGE_SIZE), offset: String(offset) }
+  const members = parseCongress(rosterSchema, await get(route, query), route)?.members ?? []
+  return members.length < PAGE_SIZE ? members : [...members, ...(await rosterPages(get, congress, offset + PAGE_SIZE))]
 }
 
 const memberList = async (get: Get, scan: ListScan, position: ListPosition): Promise<Listed[]> => {
@@ -213,6 +261,10 @@ export const createBillSources = (cacheDir: string): BillSources => {
       ...(await listed({ bioguideId, relation: "sponsored", congress }, policyAreas)),
       ...(await listed({ bioguideId, relation: "cosponsored", congress }, policyAreas)),
     ],
+    houseRoster: async (congress) =>
+      (await rosterPages(get, congress))
+        .filter((member) => currentChamber(member) === HOUSE && !NON_VOTING_JURISDICTIONS.includes(member.state ?? ""))
+        .map((member) => ({ bioguideId: member.bioguideId, name: rosterName(member.name), party: member.partyName ?? null })),
     billDetails: async (bill) => {
       const route = `/bill/${bill.congress}/${bill.type}/${bill.number}`
       const found = parseCongress(billSchema, await get(route, {}), route)

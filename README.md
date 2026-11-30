@@ -27,6 +27,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run site` | Writes the public pages to `dist/` from the saved runs: an overview and one page per published category. | No |
 | `npm run votes -- preview` | Reads the House and Senate roll calls that events name, and recent passage votes, and prints what it would change. `write [dir]` changes the records and writes `pr.md` and `issue.md` to `dir`. See [Listening for roll calls](#listening-for-roll-calls). | Yes, free key |
 | `npm run bills -- welfare-health` | Lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas. See [Listing members' bills](#listing-members-bills). | Yes, free key |
+| `npm run records -- welfare-health preview` | Builds a record for each member with a researched one, from their votes on events and their bills; `write` saves them, and `all` builds every House member. See [Building members' records](#building-members-records). | Yes, free key |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -42,7 +43,7 @@ To spend less before a full run:
 | Path | Holds |
 |---|---|
 | `categories/<category-id>.json` | The question, the two ends of the scale, the slots every record fills, the anchor records listed from the high end to the low end, and optionally a `weighing` rule that replaces the default in the rater's instructions |
-| `bills/<category-id>.json` | Optional. Each bill a built record may cite, keyed like `119-hr-1234`, worded once and blinded, with its slot, its progress (`introduced`, `reported`, `passed-chamber` or `law`) and its sources. `check` refuses a revealing term or an unknown slot in it |
+| `bills/<category-id>.json` | Optional. Each bill a built record may cite, keyed like `119-hr-1234`, worded once and blinded, with its slot, its progress (`introduced`, `reported`, `passed-chamber` or `law`) and its sources, or marked `{ "skip": "<reason>" }` when it is not about the issue. `check` refuses a revealing term or an unknown slot in a wording |
 | `events/<category-id>.json` | For each legislature, the program changes of the period, each worded once |
 | `key.json` | The name and legislature behind each blinded id, each member's roll call ID and party, and the terms no record may contain |
 | `packets/<category-id>/<subject-id>.json` | The evidence for one subject in one category |
@@ -202,9 +203,20 @@ Rating every pair costs more with each record added, so records beyond a categor
 
 ## Listing members' bills
 
-`npm run bills -- welfare-health` lists, for each House member in `key.json` with a `rollCallId`, the bills they sponsored and cosponsored in the current Congress whose policy area is one of the category's areas in `votes.json`. For each sponsored bill it shows whether it has a summary, how many cost estimates it has, its cosponsors, how far it got (`introduced`, `reported` by a committee, `passed-chamber`, or `law`), and its latest action. It only prints; no record is built from it yet.
+`npm run bills -- welfare-health` lists, for each House member in `key.json` with a `rollCallId`, the bills they sponsored and cosponsored in the current Congress whose policy area is one of the category's areas in `votes.json`. For each sponsored bill it shows whether it has a summary, how many cost estimates it has, its cosponsors, how far it got (`introduced`, `reported` or voted out by a committee, `passed-chamber`, or `law`), and its latest action. It only prints; no record is built from it yet.
 
 It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response in `.cache/congress/`, which git ignores. A second run reads the saved responses and fetches nothing, so delete the folder to fetch fresh lists. Senators aren't listed: their `rollCallId` is an LIS member ID, and the member endpoints take a Bioguide ID.
+
+## Building members' records
+
+`npm run records -- welfare-health preview` builds a record from a member's votes on the category's House events that name a `rollCall`, and from the bills they sponsored and cosponsored in its policy areas. By default it builds only members with a researched record, as `<id>.built.json` calibration copies in `placements/welfare-health/`, which is all the calibration gate needs. `all` builds every House member: members missing from `key.json` are read from the Congress.gov roster and given new ids, in the "House members" group, with no aliases, since a surname alias such as "Case" or "Price" would flag ordinary words in every record.
+
+- **Votes.** Each event's roll call gives "Voted for" or "Voted against". A member who did not vote gets the event under `noPosition`.
+- **Bills, in order.** The member's own bills that became law, passed a chamber or were voted out of committee come first, then bills they cosponsored that did, then their other own bills, then the rest. Within each group, bills go by progress, then those with a cost estimate first, then by number of cosponsors. A record stops at 12 items, votes included. Simple resolutions and spending bills, whose titles name appropriations, are left out.
+- **Wording.** A bill is cited only once `bills/welfare-health.json` words it, as "Sponsored" or "Cosponsored" plus its text. A bill the file marks `{ "skip": "<reason>" }` is passed over for the next one; the policy areas pull in some bills that are not about the issue. A record that would cite an unworded bill is not written. Every run lists the bills still to word, with their titles, summaries and cost estimates, in `.cache/to-word/welfare-health.json`.
+- **Writing.** `write` saves each record whose bills are all worded, and in `all` mode adds the new members to `key.json`. It never touches `packets/`.
+
+The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour. If it stops on an error, run it again: it resumes from `.cache/congress/`.
 
 ## The site
 

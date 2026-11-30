@@ -180,14 +180,16 @@ const panelSchema = z.strictObject({
   ids: z.array(z.string().min(1)).min(1),
 })
 
+const wordedBillSchema = z.strictObject({
+  slot: z.string().min(1),
+  text: z.string().min(1),
+  progress: z.enum(BILL_PROGRESS),
+  sources: sourcesSchema,
+})
+
 const billsSchema = z.record(
   z.string().regex(BILL_KEY_PATTERN),
-  z.strictObject({
-    slot: z.string().min(1),
-    text: z.string().min(1),
-    progress: z.enum(BILL_PROGRESS),
-    sources: sourcesSchema,
-  }),
+  z.union([wordedBillSchema, z.strictObject({ skip: z.string().min(1) })]),
 )
 
 type PacketItem = z.infer<typeof packetSchema>["items"][number]
@@ -205,7 +207,11 @@ export type ChamberConfig = z.infer<typeof chambersSchema>[number]
 export type VotesConfig = z.infer<typeof votesConfigSchema>
 export type Systems = z.infer<typeof systemsSchema>
 export type Bills = z.infer<typeof billsSchema>
+export type WordedBill = z.infer<typeof wordedBillSchema>
 export type BillProgress = (typeof BILL_PROGRESS)[number]
+
+export const wordedBills = (bills: Bills): Record<string, WordedBill> =>
+  Object.fromEntries(Object.entries(bills).flatMap(([key, bill]) => ("skip" in bill ? [] : [[key, bill]])))
 
 export interface Evidence {
   slot: string
