@@ -9,19 +9,18 @@
     },
     {
       "event": "borders-act",
-      "tier": "statement",
-      "stance": "Called on the chamber to reject, and proposed 13 amendments, all defeated, to",
+      "stance": "Its legislators voted for amendments, all defeated, to keep hearings for claims under",
       "sources": [
-        "https://www.ndp.ca/news/ndp-mps-join-womens-organizations-and-migrant-rights-advocates-condemning-bill-c-12",
+        "https://openparliament.ca/votes/45-1/57/",
         "https://openparliament.ca/debates/2025/12/11/jenny-kwan-1/"
       ]
     },
     {
       "event": "levels-plan",
-      "tier": "statement",
-      "stance": "Its new leader pledged to reverse the cuts to temporary residents in",
+      "stance": "Its legislators voted against the budget that carried",
       "sources": [
-        "https://www.visaverge.com/immigration/avi-lewis-pledges-to-reverse-bill-c-12-and-carneys-immigration-cuts/"
+        "https://openparliament.ca/votes/45-1/50/",
+        "https://immigration.ca/canada-pm-mark-carney-avoids-election-as-budget-including-immigration-plan-pass-by-two-votes/"
       ]
     },
     {
@@ -35,7 +34,7 @@
     {
       "slot": "seeks",
       "tier": "statement",
-      "text": "Its new leader pledged to repeal the law barring hearings for late asylum claims and to move to a single-tier system giving permanent residence on arrival.",
+      "text": "Its new leader pledged to reverse the cuts to temporary residents, to repeal the law barring hearings for late asylum claims, and to move to a single-tier system giving permanent residence on arrival.",
       "sources": [
         "https://www.visaverge.com/immigration/avi-lewis-pledges-to-reverse-bill-c-12-and-carneys-immigration-cuts/"
       ]

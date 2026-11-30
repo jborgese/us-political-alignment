@@ -2,10 +2,9 @@
   "items": [
     {
       "event": "consumer-carbon-price-end",
-      "stance": "Pledged in its election platform to make permanent",
-      "tier": "statement",
+      "stance": "Its legislators voted, at second reading, for the bill writing into law",
       "sources": [
-        "https://www.ndp.ca/news/singh-climate-action-protects-you-trumps-trade-war-and-rising-costs"
+        "https://www.parl.ca/LegisInfo/en/bill/45-1/C-4"
       ]
     },
     {
@@ -24,6 +23,15 @@
       ]
     },
     {
+      "slot": "changes-energy",
+      "text": "Voted against a non-binding motion backing at least one new pipeline carrying a million barrels a day of heavy crude to a deep-water port for export, with an exemption from the ban on oil tankers on that coast.",
+      "tier": "official_act",
+      "sources": [
+        "https://openparliament.ca/votes/45-1/55/",
+        "https://www.bnnbloomberg.ca/business/politics/2025/12/09/house-defeats-poilievre-pipeline-motion-after-liberals-call-it-political-stunt/"
+      ]
+    },
+    {
       "slot": "seeks",
       "tier": "statement",
       "text": "Pledged in its election platform to keep the carbon price on industry and the cap on oil and gas emissions, end oil and gas subsidies worth about 0.06 percent of a year's economic output a year, and fund energy retrofits of 3.3 million homes.",
@@ -32,8 +40,5 @@
         "https://budget.canada.ca/2025/report-rapport/anx1-en.html"
       ]
     }
-  ],
-  "emptySlots": [
-    "changes-energy"
   ]
 }

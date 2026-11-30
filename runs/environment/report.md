@@ -77,7 +77,7 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 ## Held back from the site
 
-- New Democratic Party: 1 official act, fewer than 3
+- none
 
 ## Not rated
 
