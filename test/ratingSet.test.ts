@@ -82,6 +82,12 @@ describe("findSetProblems on the bill file", () => {
       "bill 119-hr-8 uses the slot elsewhere, which the category does not have",
     ])
   })
+
+  it("does not check the reason given for a skipped bill, which the rater never sees", () => {
+    const set = buildSet({ bills: { "119-hr-9": { skip: "About abortion law under Medicare, which social and cultural covers" } } })
+
+    expect(findSetProblems(set)).toEqual([])
+  })
 })
 
 describe("slots", () => {

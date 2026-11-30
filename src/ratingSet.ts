@@ -1,4 +1,4 @@
-import { TIERS, eventsFor, subjectIdOf, type Evidence, type Packet, type RatingSet, type Tier } from "./files.ts"
+import { TIERS, eventsFor, subjectIdOf, wordedBills, type Evidence, type Packet, type RatingSet, type Tier } from "./files.ts"
 import { shareOfPairsAgreeingAcrossOrders } from "./scoring.ts"
 
 const FEWEST_OFFICIAL_ACTS = 3
@@ -79,7 +79,7 @@ const leakProblems = (set: RatingSet): string[] => {
 const billProblems = (set: RatingSet): string[] => {
   const terms = forbiddenTerms(set)
   const slotIds = set.category.slots.map((slot) => slot.id)
-  return Object.entries(set.bills).flatMap(([billKey, bill]) => [
+  return Object.entries(wordedBills(set.bills)).flatMap(([billKey, bill]) => [
     ...(slotIds.includes(bill.slot) ? [] : [`bill ${billKey} uses the slot ${bill.slot}, which the category does not have`]),
     ...terms.filter((term) => mentions(bill.text, term)).map((term) => `bill ${billKey} mentions "${term}": ${bill.text}`),
   ])

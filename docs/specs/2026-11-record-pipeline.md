@@ -163,6 +163,7 @@ flowchart LR
 - Official summaries name programs and places, so the text is redrafted under the README's evidence rules.
 - **Wording (decided):** a language model drafts each bill's text from its official summary, and Jared reviews a random sample of each issue's bills before any paid run. Writing every text by hand was rejected for time.
 - Built records share the model's drafting style and researched records don't. The calibration gate compares the two kinds of record for the same members, so a pull from the style shows up there.
+- **Skipped bills (decided):** an issue's policy areas pull in bills that are not about it, such as farm conservation under welfare's Agriculture and Food. Such a bill gets `{ "skip": "<reason>" }` in place of a wording, and the builder takes the next bill. Bills about abortion, contraception or gender care are skipped from welfare and health unless their main effect is on what public programs pay for, since social and cultural covers them. The skips and their reasons are kept as data, to weight this issue or to seed another one later.
 
 **Open questions:**
 - None.
@@ -176,12 +177,13 @@ flowchart LR
 **Access and data:** none beyond the fetched public data.
 
 **Callouts:**
-- **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were reported by a committee; then cosponsored bills that did; then the rest, by the size in the cost estimate, then by the number of cosponsors. It stops at 12 items.
+- **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were reported by a committee; then cosponsored bills that did; then the member's other own bills; then the rest. Within each group, bills go by progress, then whether a cost estimate exists, then the number of cosponsors. It stops at 12 items, and passes over bills the bill file marks skipped.
 - **Seen in the live check:** an issue's policy areas can pull in general spending bills (welfare's include public finance), and simple resolutions, such as awareness-month designations, appear among cosponsored bills. The rule leaves out simple resolutions and spending bills that are not about the issue.
 - A member with no bill and no stance on an issue gets `{ "items": [] }`, which the report lists as having no evidence.
 - The builder never overwrites a researched packet. A member with one keeps it.
 - New roll calls change stances, so the listener's daily PR lists the built records to re-place.
 - **Bill choice (decided):** the most consequential bills come first, as the rule above sets out. Bills that split the member's party get no preference: they would tell members apart better, but choosing them would pick evidence for being different rather than for mattering.
+- **Own bills (decided, after the first live preview):** the spec first ranked bills that had not advanced by cost estimate and cosponsors alone. On the ten pilot members that put one of their own bills in 80 bill slots, and filled the rest with widely cosponsored bills that most of them shared. Ranking a member's own bills ahead of their other cosponsorships put 35 of their own bills in, and roughly halved the bills shared across parties. A bill a member wrote is their own choice of what to change, so it ranks with consequence, not against it.
 
 **Open questions:**
 - None.

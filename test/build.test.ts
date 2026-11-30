@@ -61,7 +61,7 @@ describe("isCitable", () => {
 })
 
 describe("rankBills", () => {
-  it("puts the member's own advanced bills first, then advanced cosponsorships, then the rest by estimate and cosponsors", () => {
+  it("puts the member's own advanced bills first, then advanced cosponsorships, then their own other bills, then the rest by estimate and cosponsors", () => {
     const ranked = rankBills([
       bill("119-hr-1", { cosponsors: 90 }),
       bill("119-hr-2", { relation: "sponsored", progress: "reported" }),
@@ -69,9 +69,10 @@ describe("rankBills", () => {
       bill("119-hr-4", { relation: "sponsored", progress: "law" }),
       bill("119-hr-5", { hasEstimate: true }),
       bill("119-hr-6", { cosponsors: 12 }),
+      bill("119-hr-7", { relation: "sponsored" }),
     ])
 
-    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-3", "119-hr-5", "119-hr-1", "119-hr-6"])
+    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-3", "119-hr-7", "119-hr-5", "119-hr-1", "119-hr-6"])
   })
 })
 
@@ -118,6 +119,18 @@ describe("buildRecord", () => {
     })
     expect(built.chosen.map(({ key }) => key)).toEqual(["119-hr-1", "119-hr-2"])
     expect(built.unworded).toEqual(["119-hr-2"])
+  })
+
+  it("passes over a bill the file marks skipped and takes the next", () => {
+    const built = buildRecord(
+      slots,
+      events,
+      { "coverage-law": "Yea", "income-law": "Nay" },
+      Array.from({ length: 11 }, (_, index) => bill(`119-hr-${index + 2}`, { cosponsors: 20 - index })),
+      { ...wording, "119-hr-2": { skip: "About farm conservation, not coverage or income support" } },
+    )
+
+    expect(built.chosen.map(({ key }) => key)).toEqual(Array.from({ length: 10 }, (_, index) => `119-hr-${index + 3}`))
   })
 
   it("stops at 12 items, stances included", () => {
