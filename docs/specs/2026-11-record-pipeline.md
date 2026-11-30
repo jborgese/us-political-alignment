@@ -177,7 +177,7 @@ flowchart LR
 **Access and data:** none beyond the fetched public data.
 
 **Callouts:**
-- **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were reported by a committee; then cosponsored bills that did; then the member's other own bills; then the rest. Within each group, bills go by progress, then whether a cost estimate exists, then the number of cosponsors. It stops at 12 items, and passes over bills the bill file marks skipped.
+- **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were voted out of committee (a vote to report counts before the written report is filed); then cosponsored bills that did; then the member's other own bills; then the rest. Within each group, bills go by progress, then whether a cost estimate exists, then the number of cosponsors. It stops at 12 items, and passes over bills the bill file marks skipped.
 - **Seen in the live check:** an issue's policy areas can pull in general spending bills (welfare's include public finance), and simple resolutions, such as awareness-month designations, appear among cosponsored bills. The rule leaves out simple resolutions and spending bills that are not about the issue.
 - A member with no bill and no stance on an issue gets `{ "items": [] }`, which the report lists as having no evidence.
 - The builder never overwrites a researched packet. A member with one keeps it.
@@ -277,7 +277,7 @@ As the project owner, I need each bill worded once, blinded, so that records use
 - **Shared types** (`src/files.ts`): the bill file schema.
 - **Order:** the code ships first. Wording is drafted only for the bills the builder picks (Ticket 4), not for every bill a member touched.
 - **Who drafts:** Claude, in a working session, at no API cost. That was Jared's choice on 29 November 2026.
-- **Progress:** "reported" comes from the committee reports listed on the bill itself; "passed-chamber" comes from the bill's actions (Library of Congress codes 8000 and 17000, or a "Passed/agreed to in" action).
+- **Progress:** "reported" comes from the committee reports listed on the bill itself, or from a committee's vote to report it (action code H19000, "Ordered to be Reported"), since the written report can lag by months; "passed-chamber" comes from the bill's actions (Library of Congress codes 8000 and 17000, or a "Passed/agreed to in" action).
 
 **Rollout:**
 **Test plan:** `check`; Jared reviews a sample before any paid run.

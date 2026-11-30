@@ -146,7 +146,7 @@ describe("createBillSources", () => {
     expect(requestedPaths()).toEqual(["/bill/119/hr/7", "/bill/119/hr/7/summaries"])
   })
 
-  it("places a bill by how far it got: passed a chamber, reported by a committee, or only introduced", async () => {
+  it("places a bill by how far it got: passed a chamber, reported or voted out by a committee, or only introduced", async () => {
     const bill = (extra: object) => Response.json({ bill: { title: "A bill", ...extra } })
     const noSummaries = () => Response.json({ summaries: [] })
     const actions = (...list: { actionCode?: string; text: string }[]) => Response.json({ actions: list })
@@ -163,12 +163,15 @@ describe("createBillSources", () => {
       .mockResolvedValueOnce(bill({}))
       .mockResolvedValueOnce(noSummaries())
       .mockResolvedValueOnce(actions({ actionCode: "1000", text: "Introduced in House" }))
+      .mockResolvedValueOnce(bill({}))
+      .mockResolvedValueOnce(noSummaries())
+      .mockResolvedValueOnce(actions({ actionCode: "H19000", text: "Ordered to be Reported by the Yeas and Nays: 46 - 0." }))
     const sources = createBillSources(await newCache())
     const progressOf = async (number: string) => (await sources.billDetails({ congress: 119, type: "hr", number }))?.progress
 
-    const found = [await progressOf("1"), await progressOf("2"), await progressOf("3"), await progressOf("4")]
+    const found = [await progressOf("1"), await progressOf("2"), await progressOf("3"), await progressOf("4"), await progressOf("5")]
 
-    expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced"])
+    expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced", "reported"])
   })
 
   it("lists the House's voting members of a Congress, by their latest term, with names in reading order", async () => {

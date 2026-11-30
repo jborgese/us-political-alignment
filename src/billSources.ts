@@ -126,6 +126,7 @@ const actionsSchema = z.object({
 })
 
 const PASSED_CHAMBER_CODES = ["8000", "17000"]
+const ORDERED_REPORTED_CODE = "H19000"
 
 type Listed = z.infer<typeof listedSchema>
 type RosterItem = z.infer<typeof rosterSchema>["members"][number]
@@ -191,7 +192,8 @@ const progressOf = async (get: Get, route: string, bill: FoundBill): Promise<Bil
     (action) => PASSED_CHAMBER_CODES.includes(action.actionCode ?? "") || /^Passed\/agreed to in (House|Senate)/.test(action.text),
   )
   if (passed) return "passed-chamber"
-  return (bill.committeeReports ?? []).length > 0 ? "reported" : "introduced"
+  const votedOut = actions.some((action) => action.actionCode === ORDERED_REPORTED_CODE || /^Ordered to be Reported/.test(action.text))
+  return (bill.committeeReports ?? []).length > 0 || votedOut ? "reported" : "introduced"
 }
 
 export const rosterName = (name: string): string => {
