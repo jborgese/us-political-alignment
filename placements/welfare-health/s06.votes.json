@@ -19,5 +19,9 @@
   ],
   "emptySlots": [
     "seeks"
+  ],
+  "noPosition": [
+    "food-funding-bill",
+    "soft-drink-amendment"
   ]
 }

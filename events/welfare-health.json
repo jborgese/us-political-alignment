@@ -60,6 +60,36 @@
             "session": 1,
             "number": 190
           }
+        },
+        {
+          "id": "food-funding-bill",
+          "slot": "changes-income",
+          "text": "a funding bill that cut national funding for a food assistance program for low-income pregnant women, new mothers and young children by about 2 percent from the prior year and cut that program's fruit and vegetable benefit by 10 percent",
+          "sources": [
+            "https://clerk.house.gov/Votes/2026205",
+            "https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/evo-media-document/fy27-agriculture-rural-development-food-and-drug-administration-and-related-agencies-floor-summary.pdf",
+            "https://democrats-appropriations.house.gov/news/press-releases/republicans-advance-bill-cut-food-assistance-women-and-children-decimate-rural"
+          ],
+          "rollCall": {
+            "congress": 119,
+            "session": 2,
+            "number": 205
+          }
+        },
+        {
+          "id": "soft-drink-amendment",
+          "slot": "changes-income",
+          "text": "an amendment to bar food assistance for low-income households from paying for soft drinks. By the national agriculture agency's purchase data, not an official estimate, soft drinks make up about 6 percent of grocery spending by the households receiving it",
+          "sources": [
+            "https://clerk.house.gov/Votes/2026151",
+            "https://rules.house.gov/bill/119/hr-7567",
+            "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-food-at-home-purchasesHouseholds-2023.pdf"
+          ],
+          "rollCall": {
+            "congress": 119,
+            "session": 2,
+            "number": 151
+          }
         }
       ]
     },

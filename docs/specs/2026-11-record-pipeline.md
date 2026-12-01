@@ -334,12 +334,20 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - Look for further House votes, chosen by size.
   - Research 6 held-out members, drawn by a seeded rule and used only for the final test.
   - Re-run the gate on all 16.
-- **Further House votes:** none added (Jared, 1 December 2026). Besides the three bills already used as events, the only welfare program change with a House roll call is the health division of H.R. 7148. It is about $4 billion in net outlays over ten years, and its final vote split over immigration enforcement funding.
+- **Further House votes** (size re-run, Jared, 1 December 2026):
+  - **Method:** every House roll call of the 119th Congress that was not procedural was sized before members' votes were read. Size is the change in the program's funding as a share of that funding, from the official estimate (for a funding bill, the Appropriations Committee's comparison with the prior year). Where a change has no cost estimate, the agency's own data stand in.
+  - **Bar:** 1 percent of the program. Every other change with an estimate is under 0.05 percent, so any bar from 0.1 to 1.4 percent picks the same set.
+  - **Added:**
+    - The fiscal 2027 agriculture funding bill (roll call 2026-205): the food program for pregnant women, new mothers and young children 2.4 percent below the prior year, and its fruit and vegetable benefit cut 10 percent.
+    - The amendment to bar soft drinks from food assistance (roll call 2026-151). It has no cost estimate; by the Agriculture Department's purchase data, soft drinks are 5.9 percent of grocery spending by households receiving food assistance.
+  - **Left out, H.R. 2102** (combat-disabled military retirees paid both retired pay and disability compensation, about 1.5 percent of military retired pay). Jared's test was where the measure is most often classed. Its Congress.gov policy area is Armed Forces and National Security, its committees are Armed Services and Veterans' Affairs, and CRS covers it in its defense series. `votes.json` keeps that policy area out of this category. Discharge petition No. 22, on the same bill, comes out of the research too.
+  - **Correction:** this note used to say H.R. 7148's health division was the only other welfare change with a House roll call. That was wrong: the first pass dropped every suspension vote and missed the WIC rider.
+  - **Known before sizing:** member splits on roll calls 2025-70, 2026-151 and 2026-154 (from the scorecards), 2025-285 (used for the held-out draw), and the signers of the H.R. 2102 petition.
 - **Held-out members** (seed 20261201, pilots excluded): Rosa DeLauro, Angie Craig, Don Davis, Andrew Clyde, Jen Kiggans and Jeff Hurd. They were drawn as each party's wing, centrist and rank-breaker. The Democratic rank-breaker comes from the 12 November 2025 vote that ended the shutdown without the premium subsidies, since no Democrat broke ranks on a welfare event.
 
 **Equal-depth research protocol** (approved by Jared, 1 December 2026), for welfare and health House records:
 
-- **Scope:** 3 January 2025 to the research date. An item counts only if it passes the bill file's test: it changes who gets coverage, cash, food or housing aid, what that covers, what enrollees pay, or funding for any of it. The four House events stay as they are.
+- **Scope:** 3 January 2025 to the research date. An item counts only if it passes the bill file's test: it changes who gets coverage, cash, food or housing aid, what that covers, what enrollees pay, or funding for any of it. A bill's item also has to fall in one of the category's policy areas in `votes.json`, by its Congress.gov policy area, as the builder's bills do. This is the test Jared applied to H.R. 2102. The House events are the six in the events file.
 - **Search, the same for every member and logged in the pull request:**
   1. the member's own bills and amendments in the category's policy areas;
   2. bills they cosponsored that became law, passed a chamber or were voted out of committee;
@@ -361,6 +369,9 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
     Ties within a class go to the bill with more cosponsors.
   - The member's own committee votes and filed amendments count with their own bills.
+  - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
+  - A bill already in the bill file keeps its wording, and the file's skips apply.
+  - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
 - **Outside check** (Jared, 1 December 2026): the gate also compares the built placements with two outside scorecards, one from each side. Only their welfare votes count, recomputed from the Clerk's roll calls.
 
   | Scorecard | Welfare roll calls (year-number) | Side it favors |
@@ -370,24 +381,23 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
   - **Left out:** the scorecards' other votes (voter registration, a balanced-budget amendment, earmarks and the like).
   - **Rule:** within each party, where two members' scores on a scorecard differ by 10 points or more, the built placement may not put the member that scorecard rates less favorable to the program more than 5 points above the other.
-  - **Scores for the 16, recomputed 1 December 2026:**
+  - **Only votes independent of the events count** (Jared, 1 December 2026). Built records would agree with a scorecard by construction on a vote that is an event, or on the same change as one. Left out on that ground:
+    - the event votes 2025-190, 2025-349, 2026-11 and 2026-151;
+    - 2025-50 and 2025-100, the budget resolution behind the budget law, and 2025-145, the budget law's first passage;
+    - 2026-4, the motion to discharge the subsidy extension.
+
+    NCPSSM keeps 2025-70 (the March 2025 funding law) and 2026-154 (the farm bill). Heritage keeps none.
+  - **Scores for the 16 on those votes,** recomputed 1 December 2026 from Voteview's copy of the Clerk's roll calls:
 
     | Scorecard | Party | Score | Members |
     |---|---|---|---|
     | NCPSSM | Democrats | 100 | Jayapal, Ocasio-Cortez, Schneider, Aguilar, DeLauro, Craig |
-    | NCPSSM | Democrats | 87.5 | Golden, Gluesenkamp Perez, Davis |
-    | NCPSSM | Republicans | 12.5 | Hurd |
-    | NCPSSM | Republicans | 0 | the rest |
-    | Heritage | Republicans | 100 | all but Hurd |
-    | Heritage | Republicans | 75 | Hurd |
-    | Heritage | Democrats | 25 | Golden, Gluesenkamp Perez |
-    | Heritage | Democrats | 0 | the rest |
+    | NCPSSM | Democrats | 50 | Golden (yea on 2025-70), Gluesenkamp Perez and Davis (yea on 2026-154) |
+    | NCPSSM | Republicans | 0 | all six |
 
+  - **Pairs the rule tests:** Golden, Gluesenkamp Perez and Davis may not be placed more than 5 points above any of the other six Democrats. No Republican pair differs.
   - **Against the first gate's results:** the built copies break the rule (Golden placed 10 above Schneider) and the researched records keep it.
-  - **Where the outside differences come from:** votes that are not events here, namely the March 2025 funding law, the 2026 farm bill, and an amendment to drop soft drinks from food assistance.
-  - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
-  - A bill already in the bill file keeps its wording, and the file's skips apply.
-  - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
+  - **Earlier scores, on all of each scorecard's welfare votes:** NCPSSM gave Democrats 100, or 87.5 for Golden, Gluesenkamp Perez and Davis, and Republicans 0, or 12.5 for Hurd. Heritage gave Republicans 100, or 75 for Hurd, and Democrats 0, or 25 for Golden and Gluesenkamp Perez.
 - **Independence:**
   - A member's built copy is not looked at while that member is researched.
   - The pilots' bill picks were already seen during the triage, so the held-out members are the clean test. They are researched before their built copies are generated.

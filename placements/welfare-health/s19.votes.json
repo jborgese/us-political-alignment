@@ -24,5 +24,9 @@
         "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2763.xml"
       ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill",
+    "soft-drink-amendment"
   ]
 }
