@@ -361,6 +361,8 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   6. statements about their own acts.
 
   The search terms are fixed: the member's name with each of Medicaid, Medicare, premium subsidies, food assistance, Social Security and housing assistance, reading the same number of result pages each time.
+
+  Filed amendments are also read from the Rules Committee's amendment lists for the floor bills that carry a welfare or health change: H.R. 1 (May and July 2025), H.R. 1968, H.R. 5371, H.R. 6703 and H.R. 498, H.R. 7148, H.R. 7567, H.R. 8646, H.R. 8872, H.R. 7726, H.R. 9770 and S. 2. This step was added on 1 December 2026, after the web searches had missed filed amendments, and it was run for all 16 members. The Rules page for the housing law, H.R. 6644, could not be found.
 - **Filling to 12 items:**
   - Official acts come first: own bills and amendments, then cosponsored bills that moved, then other cosponsorships, then petitions. Influence follows, then statements.
   - Cosponsorships are capped at 3 per record, bills that moved first, then the largest by size (Jared, 1 December 2026).
@@ -373,6 +375,9 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
     Ties within a class go to the bill with more cosponsors.
   - The member's own committee votes and filed amendments count with their own bills.
+  - An amendment the member co-sponsored counts as a cosponsorship. One the House adopted counts as one that moved.
+  - A bill and an amendment carrying the same proposal make one item, as Roy's bill and budget-bill amendment already did.
+  - An act on an event's own bill before it passed, such as a committee vote or an amendment to strike, delay or change its provisions, is left out when it points the same way as the member's vote on the event, since the event already carries it. It counts when it points the other way, as Roy's and Clyde's committee votes against advancing a budget law they later voted for. An amendment that adds a different change counts either way.
   - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
   - A bill already in the bill file keeps its wording, and the file's skips apply.
   - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
