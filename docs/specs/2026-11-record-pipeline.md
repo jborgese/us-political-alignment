@@ -351,6 +351,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   The search terms are fixed: the member's name with each of Medicaid, Medicare, premium subsidies, food assistance, Social Security and housing assistance, reading the same number of result pages each time.
 - **Filling to 12 items:**
   - Official acts come first: own bills and amendments, then cosponsored bills that moved, then other cosponsorships, then petitions. Influence follows, then statements.
+  - Cosponsorships of bills that never moved are capped at 3 per record, the largest by size (Jared, 1 December 2026). Every pilot has more of them than the free slots, so without the cap they would crowd out influence and statements. The reference would then hold the same evidence as the built records.
   - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
   - A bill already in the bill file keeps its wording, and the file's skips apply.
   - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
