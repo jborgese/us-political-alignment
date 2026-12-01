@@ -361,7 +361,30 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
     Ties within a class go to the bill with more cosponsors.
   - The member's own committee votes and filed amendments count with their own bills.
-- **Outside check** (Jared, 1 December 2026): the gate also compares the built placements with an outside scorecard of welfare and health votes. Within each party, the built order must roughly follow the scorecard's. The scorecard and the agreement rule are proposed before any run.
+- **Outside check** (Jared, 1 December 2026): the gate also compares the built placements with two outside scorecards, one from each side. Only their welfare votes count, recomputed from the Clerk's roll calls.
+
+  | Scorecard | Welfare roll calls (year-number) | Side it favors |
+  |---|---|---|
+  | National Committee to Preserve Social Security and Medicare, 119th Congress | 2025-50, 2025-70, 2025-100, 2025-145, 2025-190, 2025-349, 2026-11, 2026-154 | for the program |
+  | Heritage Action, 119th Congress | 2025-190, 2026-4, 2026-11, 2026-151 | against it |
+
+  - **Left out:** the scorecards' other votes (voter registration, a balanced-budget amendment, earmarks and the like).
+  - **Rule:** within each party, where two members' scores on a scorecard differ by 10 points or more, the built placement may not put the member that scorecard rates less favorable to the program more than 5 points above the other.
+  - **Scores for the 16, recomputed 1 December 2026:**
+
+    | Scorecard | Party | Score | Members |
+    |---|---|---|---|
+    | NCPSSM | Democrats | 100 | Jayapal, Ocasio-Cortez, Schneider, Aguilar, DeLauro, Craig |
+    | NCPSSM | Democrats | 87.5 | Golden, Gluesenkamp Perez, Davis |
+    | NCPSSM | Republicans | 12.5 | Hurd |
+    | NCPSSM | Republicans | 0 | the rest |
+    | Heritage | Republicans | 100 | all but Hurd |
+    | Heritage | Republicans | 75 | Hurd |
+    | Heritage | Democrats | 25 | Golden, Gluesenkamp Perez |
+    | Heritage | Democrats | 0 | the rest |
+
+  - **Against the first gate's results:** the built copies break the rule (Golden placed 10 above Schneider) and the researched records keep it.
+  - **Where the outside differences come from:** votes that are not events here, namely the March 2025 funding law, the 2026 farm bill, and an amendment to drop soft drinks from food assistance.
   - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
   - A bill already in the bill file keeps its wording, and the file's skips apply.
   - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
