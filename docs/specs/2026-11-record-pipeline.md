@@ -378,6 +378,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - An amendment the member co-sponsored counts as a cosponsorship. One the House adopted counts as one that moved.
   - A bill and an amendment carrying the same proposal make one item, as Roy's bill and budget-bill amendment already did.
   - An act on an event's own bill before it passed, such as a committee vote or an amendment to strike, delay or change its provisions, is left out when it points the same way as the member's vote on the event, since the event already carries it. It counts when it points the other way, as Roy's and Clyde's committee votes against advancing a budget law they later voted for. An amendment that adds a different change counts either way.
+  - In-kind aid other than coverage, cash, food or housing, such as diapers, also passes the test. It ranks after every other official act, petitions included, and its wording gives its size (Jared, 1 December 2026). It changed no record when it was adopted, and the bill file's test for the builder is unchanged.
   - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
   - A bill already in the bill file keeps its wording, and the file's skips apply.
   - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
