@@ -21,16 +21,67 @@
       "stance": "Voted for"
     },
     {
-      "slot": "changes-health",
-      "tier": "statement",
-      "text": "Pledged to keep working on a cross-party extension of the expanded premium subsidies through the following year.",
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar recovering overpaid public benefits from children for payments made to a parent or payee on their behalf, and to bar recovering overpaid low-income disability and old-age benefits after six years.",
       "sources": [
-        "https://golden.house.gov/media/press-releases/golden-votes-to-avoid-harmful-government-shutdown-pledges-continued-work-to-prevent-health-care-price-spikes"
+        "https://www.congress.gov/bill/119th-congress/house-bill/11099",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr11099ih/html/BILLS-119hr11099ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar private health plans from charging deductibles, copayments or coinsurance for care during pregnancy, childbirth and after birth.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3762",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3762ih/html/BILLS-119hr3762ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/930"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend for one year, through 2026, the expanded premium subsidies for individually purchased health insurance, with no other change.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5145",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5145ih/html/BILLS-119hr5145ih.htm",
+        "https://golden.house.gov/media/press-releases/golden-leads-effort-to-extend-aca-marketplace-tax-credits"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households.",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a three-year extension of the expanded premium subsidies for individually purchased health insurance.",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025111210",
+        "https://democrats-waysandmeans.house.gov/media-center/press-releases/neal-statement-jeffries-discharge-petition"
       ]
     }
-  ],
-  "emptySlots": [
-    "seeks"
   ],
   "noPosition": [
     "food-funding-bill"

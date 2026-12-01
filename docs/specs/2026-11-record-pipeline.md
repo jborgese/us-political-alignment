@@ -347,7 +347,11 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
 **Equal-depth research protocol** (approved by Jared, 1 December 2026), for welfare and health House records:
 
-- **Scope:** 3 January 2025 to the research date. An item counts only if it passes the bill file's test: it changes who gets coverage, cash, food or housing aid, what that covers, what enrollees pay, or funding for any of it. A bill's item also has to fall in one of the category's policy areas in `votes.json`, by its Congress.gov policy area, as the builder's bills do. This is the test Jared applied to H.R. 2102. The House events are the six in the events file.
+- **Scope:** 3 January 2025 to the research date. An item counts only if it passes the bill file's test: it changes who gets coverage, cash, food or housing aid, what that covers, what enrollees pay, or funding for any of it. An item also has to fall in one of the category's policy areas in `votes.json`, by the area its change is usually classed in (Jared's test for H.R. 2102, worded 1 December 2026). A bill's Congress.gov policy area is the first evidence. A vehicle bill, or a change whose bills CRS codes differently, goes by the area the change usually gets:
+  - Discharge petitions No. 3 and No. 13 ride on H.R. 185 (coded Government Operations) and No. 10 on H.R. 1834 (Congress); what they carry is Medicaid, food assistance and premium subsidies.
+  - Premium subsidy extensions count as Health, as CRS coded H.R. 6501, although H.R. 6016, which amends the tax code, is coded Taxation.
+
+  The House events are the six in the events file.
 - **Search, the same for every member and logged in the pull request:**
   1. the member's own bills and amendments in the category's policy areas;
   2. bills they cosponsored that became law, passed a chamber or were voted out of committee;

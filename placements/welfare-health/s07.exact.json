@@ -23,17 +23,62 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Introduced, as lead sponsor, a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
+      "text": "Sponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
       "sources": [
-        "https://jayapal.house.gov/2025/04/29/jayapal-sanders-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
       ]
     },
     {
       "slot": "seeks",
-      "tier": "influence",
-      "text": "Co-led a public hearing to press colleagues to join the single public health plan bill, arguing it is the only option that guarantees care for everyone.",
+      "tier": "official_act",
+      "text": "Sponsored a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line.",
       "sources": [
-        "https://progressives.house.gov/2026/7/cpc-jayapal-dingell-host-universal-healthcare-shadow-hearing"
+        "https://www.congress.gov/bill/119th-congress/house-bill/10875",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund homelessness and housing assistance grants for ten years, paid for in part by new taxes on luxury property sales and large landlords.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4457",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4457ih/html/BILLS-119hr4457ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to open public health coverage for low-income residents, public health coverage for older residents and premium subsidies for individual insurance to lawfully present immigrants, and to let regional governments extend coverage to immigrants without legal status.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4104",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4104ih/html/BILLS-119hr4104ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to restore eligibility for food assistance for low-income households, public health coverage and premium subsidies to lawfully present immigrants and to people brought to the country as children, reversing the limits in the period's budget law.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9432",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9432ih/html/BILLS-119hr9432ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund a five-year pilot giving a monthly payment for fresh fruits and vegetables to households receiving food assistance for low-income households and to others with income up to 80 percent of the local median.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9581",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
       ]
     }
   ],

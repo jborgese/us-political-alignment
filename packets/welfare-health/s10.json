@@ -2,10 +2,7 @@
   "items": [
     {
       "event": "budget-law-health",
-      "stance": "Abstained on the first passage, then voted for the final version, of",
-      "sources": [
-        "https://clerk.house.gov/Votes/2025145"
-      ]
+      "stance": "Abstained on the first passage, then voted for the final version, of"
     },
     {
       "event": "subsidy-extension",
@@ -17,18 +14,41 @@
     },
     {
       "event": "budget-law-food",
-      "stance": "Abstained on the first passage, then voted for the final version, of",
-      "sources": [
-        "https://clerk.house.gov/Votes/2025145"
-      ]
+      "stance": "Abstained on the first passage, then voted for the final version, of"
     },
     {
       "event": "food-funding-bill",
-      "stance": "Voted for"
+      "stance": "Sponsored and voted for"
     },
     {
       "event": "soft-drink-amendment",
       "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+      ]
     },
     {
       "slot": "changes-health",
@@ -40,18 +60,18 @@
     },
     {
       "slot": "changes-health",
+      "tier": "influence",
+      "text": "Co-wrote, with two other legislators, an opinion article urging what it called targeted reforms to public health coverage for low-income residents to reduce the national debt, and calling the program a temporary bridge, not a final destination.",
+      "sources": [
+        "https://harris.house.gov/media/press-releases/icymi-chairman-harris-publishes-op-ed-congressmen-chip-roy-and-eric-burlison"
+      ]
+    },
+    {
+      "slot": "changes-health",
       "tier": "statement",
       "text": "After the budget law passed, said its work requirements and its limits on the financing arrangements regional governments use would discourage further expansion of public health coverage for low-income residents.",
       "sources": [
         "https://harris.house.gov/media/press-releases/one-big-beautiful-bill-secures-major-wins-american-people"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share.",
-      "sources": [
-        "https://roy.house.gov/media/press-releases/reps-roy-fitzgerald-introduce-legislation-end-medicaid-discrimination-against"
       ]
     }
   ]
