@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar private health plans from charging deductibles, copayments or coinsurance for care during pregnancy, childbirth and after birth",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3762",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3762ih/html/BILLS-119hr3762ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar recovering overpaid public benefits from children for payments made to a parent or payee on their behalf, and to bar recovering overpaid low-income disability and old-age benefits after six years",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11099",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr11099ih/html/BILLS-119hr11099ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7973",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require public health coverage and the health plans of national employees to cover abortion, and to bar national limits on abortion coverage by regional governments and private insurers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4611",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/930"
+      ]
+    }
+  ]
+}

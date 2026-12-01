@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private health plans that make patients try other drugs first to grant exceptions when those drugs failed or could harm the patient, deciding within 72 hours",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5509",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5509ih/html/BILLS-119hr5509ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to bar national funds, including public health coverage, from paying for surgery, hormones or puberty blockers for gender transition in people under 18",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/742"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to raise the penalties on insurers and providers that break the rules protecting patients from surprise out-of-network bills",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4710",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4710ih/html/BILLS-119hr4710ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let food assistance for low-income households pay for hot rotisserie chicken",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8403"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to bar national funds, including public health coverage and premium subsidies for individual insurance, from paying for gender transition procedures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2202",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2202ih/html/BILLS-119hr2202ih.htm"
+      ]
+    }
+  ]
+}

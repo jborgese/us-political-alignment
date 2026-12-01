@@ -88,38 +88,48 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 ## Calibration
 
-- Mean gap: 6.7 points. Largest: 26 points.
+- Mean gap: 7.2 points. Largest: 26 points.
 - The calibration line (mean gap of 5 points or less, none more than 10) holds: no
 
 | Subject | Copy | Subject's score | Copy's score | Gap |
 |---|---|---|---|---|
 | Chip Roy | acts | 7 | 18 | 11 |
+| Chip Roy | built | 7 | 11 | 4 |
 | Chip Roy | exact | 7 | 11 | 4 |
 | Chip Roy | statements | 7 | 11 | 4 |
 | Chip Roy | votes | 7 | 33 | 26 |
 | Ben Cline | acts | 32 | 33 | 0 |
+| Ben Cline | built | 32 | 33 | 0 |
 | Ben Cline | exact | 32 | 33 | 0 |
 | Ben Cline | statements | 32 | 41 | 9 |
 | Ben Cline | votes | 32 | 37 | 5 |
+| Brad Schneider | built | 65 | 68 | 3 |
 | Brad Schneider | exact | 65 | 68 | 3 |
 | Brad Schneider | votes | 65 | 78 | 13 |
+| Alexandria Ocasio-Cortez | built | 83 | 78 | -6 |
 | Alexandria Ocasio-Cortez | exact | 83 | 90 | 6 |
 | Alexandria Ocasio-Cortez | statements | 83 | 78 | -6 |
 | Alexandria Ocasio-Cortez | votes | 83 | 90 | 6 |
+| Marie Gluesenkamp Perez | built | 55 | 68 | 13 |
 | Marie Gluesenkamp Perez | exact | 55 | 63 | 8 |
 | Marie Gluesenkamp Perez | statements | 55 | 50 | -5 |
 | Marie Gluesenkamp Perez | votes | 55 | 63 | 8 |
 | Pramila Jayapal | acts | 93 | 90 | -4 |
+| Pramila Jayapal | built | 93 | 90 | -4 |
 | Pramila Jayapal | exact | 93 | 90 | -4 |
 | Pramila Jayapal | statements | 93 | 78 | -16 |
 | Pramila Jayapal | votes | 93 | 90 | -4 |
+| Andy Harris | built | 19 | 33 | 13 |
 | Andy Harris | exact | 19 | 18 | -2 |
 | Andy Harris | statements | 19 | 28 | 9 |
 | Andy Harris | votes | 19 | 33 | 13 |
+| August Pfluger | built | 25 | 33 | 7 |
 | August Pfluger | exact | 25 | 23 | -2 |
 | August Pfluger | votes | 25 | 23 | -2 |
+| Jared Golden | built | 58 | 78 | 20 |
 | Jared Golden | exact | 58 | 59 | 1 |
 | Jared Golden | votes | 58 | 63 | 5 |
+| Pete Aguilar | built | 61 | 78 | 16 |
 | Pete Aguilar | exact | 61 | 59 | -3 |
 | Pete Aguilar | votes | 61 | 78 | 16 |
 
