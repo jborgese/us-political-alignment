@@ -1,0 +1,612 @@
+{
+  "119-hjres-98": {
+    "skip": "Commemorative designation"
+  },
+  "119-hr-7": {
+    "slot": "seeks",
+    "text": "a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7"
+    ]
+  },
+  "119-hr-12": {
+    "skip": "Abortion access law; social and cultural covers it"
+  },
+  "119-hr-114": {
+    "slot": "seeks",
+    "text": "a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/114"
+    ]
+  },
+  "119-hr-191": {
+    "slot": "seeks",
+    "text": "a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/191"
+    ]
+  },
+  "119-hr-271": {
+    "skip": "Bars federal funds to an abortion provider; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-272": {
+    "skip": "Bars federal funds to abortion providers; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-416": {
+    "slot": "seeks",
+    "text": "a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/416"
+    ]
+  },
+  "119-hr-539": {
+    "slot": "seeks",
+    "text": "a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/539"
+    ]
+  },
+  "119-hr-649": {
+    "skip": "Sets the milk schools serve, not who gets meals"
+  },
+  "119-hr-685": {
+    "skip": "Drug approval for abortion; social and cultural covers it"
+  },
+  "119-hr-742": {
+    "slot": "seeks",
+    "text": "a bill to bar national funds, including public health coverage, from paying for surgery, hormones or puberty blockers for gender transition in people under 18",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/742"
+    ]
+  },
+  "119-hr-842": {
+    "slot": "seeks",
+    "text": "a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/842"
+    ]
+  },
+  "119-hr-879": {
+    "skip": "Changes what Medicare pays doctors, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-930": {
+    "slot": "seeks",
+    "text": "a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/930"
+    ]
+  },
+  "119-hr-965": {
+    "slot": "seeks",
+    "text": "a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
+    "progress": "passed-chamber",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/965",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
+    ]
+  },
+  "119-hr-999": {
+    "skip": "Contraception access law, not what coverage pays for; social and cultural covers it"
+  },
+  "119-hr-1011": {
+    "skip": "Farm disaster conservation payments"
+  },
+  "119-hr-1180": {
+    "skip": "Budget process: repeals the Impoundment Control Act"
+  },
+  "119-hr-1227": {
+    "slot": "seeks",
+    "text": "a bill to cover non-opioid pain medicines under the public drug benefit for older residents with no deductible, at the lowest cost-sharing level, and without prior approval or a requirement to try other drugs first",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1227"
+    ]
+  },
+  "119-hr-1262": {
+    "skip": "Drug research rules for children's diseases"
+  },
+  "119-hr-1432": {
+    "skip": "Vaccine maker liability"
+  },
+  "119-hr-1492": {
+    "skip": "Changes what Medicare pays drugmakers, through price negotiation, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-1497": {
+    "skip": "Reorganizes research institutes"
+  },
+  "119-hr-1629": {
+    "skip": "Foreign ownership of farmland"
+  },
+  "119-hr-1632": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-1661": {
+    "skip": "Bans horse slaughter"
+  },
+  "119-hr-1735": {
+    "skip": "Lets states use a mental health block grant for prevention; no change to coverage"
+  },
+  "119-hr-2004": {
+    "skip": "Orders a study; no change to coverage"
+  },
+  "119-hr-2048": {
+    "slot": "seeks",
+    "text": "a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+    ]
+  },
+  "119-hr-2075": {
+    "skip": "Research rules on fetal tissue"
+  },
+  "119-hr-2191": {
+    "skip": "Rules on physician-owned hospitals; no change to coverage or cost"
+  },
+  "119-hr-2202": {
+    "slot": "seeks",
+    "text": "a bill to bar national funds, including public health coverage and premium subsidies for individual insurance, from paying for gender transition procedures",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2202",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr2202ih/html/BILLS-119hr2202ih.htm"
+    ]
+  },
+  "119-hr-2220": {
+    "skip": "Grants and training for emergency medical workers"
+  },
+  "119-hr-2402": {
+    "slot": "seeks",
+    "text": "a bill to let a regional government serve free school breakfast and lunch to every student in its territory without household applications, paying from its own funds what national reimbursement does not cover",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2402"
+    ]
+  },
+  "119-hr-2484": {
+    "skip": "Rules on doctors dispensing drugs; no change to coverage or cost"
+  },
+  "119-hr-2517": {
+    "skip": "Forest Service wood product grants"
+  },
+  "119-hr-3069": {
+    "slot": "seeks",
+    "text": "a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+    ]
+  },
+  "119-hr-3164": {
+    "slot": "seeks",
+    "text": "a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+      "https://www.cbo.gov/publication/62827"
+    ]
+  },
+  "119-hr-3205": {
+    "slot": "seeks",
+    "text": "a bill to bar public health coverage for low-income residents, for children and for older residents from paying for gender transition procedures, to drop those procedures from the benefits individual insurance must cover, and to end tax deductions for them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3205",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3205ih/html/BILLS-119hr3205ih.htm"
+    ]
+  },
+  "119-hr-3235": {
+    "skip": "Child support during pregnancy and grants for alternatives to abortion; no change to public coverage or aid"
+  },
+  "119-hr-3277": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3277",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+    ]
+  },
+  "119-hr-3302": {
+    "skip": "Reauthorizes a maternal and infant health grant program; no change to coverage"
+  },
+  "119-hr-3321": {
+    "slot": "seeks",
+    "text": "a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+    ]
+  },
+  "119-hr-3411": {
+    "skip": "Conscience rights on abortion; social and cultural covers it"
+  },
+  "119-hr-3514": {
+    "slot": "seeks",
+    "text": "a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+    ]
+  },
+  "119-hr-3696": {
+    "skip": "Housing anti-discrimination law"
+  },
+  "119-hr-3731": {
+    "skip": "Changes what Medicare pays drugmakers, through price negotiation, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-3747": {
+    "skip": "Provider training grants"
+  },
+  "119-hr-3757": {
+    "skip": "Mental health grants and data for LGBTQ youth; no change to coverage"
+  },
+  "119-hr-3762": {
+    "slot": "seeks",
+    "text": "a bill to bar private health plans from charging deductibles, copayments or coinsurance for care during pregnancy, childbirth and after birth",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3762",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3762ih/html/BILLS-119hr3762ih.htm"
+    ]
+  },
+  "119-hr-3806": {
+    "skip": "Livestock pest preparedness"
+  },
+  "119-hr-3991": {
+    "skip": "Farm soil research"
+  },
+  "119-hr-4093": {
+    "skip": "Medicare reporting only; no change to coverage or cost"
+  },
+  "119-hr-4104": {
+    "slot": "seeks",
+    "text": "a bill to open public health coverage for low-income residents, public health coverage for older residents and premium subsidies for individual insurance to lawfully present immigrants, and to let regional governments extend coverage to immigrants without legal status",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4104",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4104ih/html/BILLS-119hr4104ih.htm"
+    ]
+  },
+  "119-hr-4182": {
+    "skip": "Bars penalizing homelessness on federal land; no change to housing aid"
+  },
+  "119-hr-4206": {
+    "slot": "seeks",
+    "text": "a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4206",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
+    ]
+  },
+  "119-hr-4229": {
+    "skip": "Budget process: Impoundment Control Act suits"
+  },
+  "119-hr-4299": {
+    "skip": "Changes how Medicare pays for negotiated drugs, through manufacturer rebates; no change to who or what is covered"
+  },
+  "119-hr-4317": {
+    "skip": "Changes what Medicare pays drug middlemen, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-4448": {
+    "skip": "Civil rights law: bars disparate-impact claims"
+  },
+  "119-hr-4457": {
+    "slot": "seeks",
+    "text": "a bill to fund homelessness and housing assistance grants for ten years, paid for in part by new taxes on luxury property sales and large landlords",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4457",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4457ih/html/BILLS-119hr4457ih.htm"
+    ]
+  },
+  "119-hr-4575": {
+    "skip": "Forestry jobs"
+  },
+  "119-hr-4582": {
+    "skip": "Unpaid family leave rules"
+  },
+  "119-hr-4583": {
+    "skip": "Life and disability insurance and leave protections for organ donors; no change to health coverage or aid"
+  },
+  "119-hr-4611": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage and the health plans of national employees to cover abortion, and to bar national limits on abortion coverage by regional governments and private insurers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4611",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+    ]
+  },
+  "119-hr-4668": {
+    "skip": "Vaccine injury liability"
+  },
+  "119-hr-4700": {
+    "skip": "Meat inspection rules"
+  },
+  "119-hr-4710": {
+    "slot": "seeks",
+    "text": "a bill to raise the penalties on insurers and providers that break the rules protecting patients from surprise out-of-network bills",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4710",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4710ih/html/BILLS-119hr4710ih.htm"
+    ]
+  },
+  "119-hr-4796": {
+    "skip": "Restores Medicaid payments to abortion providers; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-4874": {
+    "skip": "Grants for services in assisted housing; no change to who gets aid or how much"
+  },
+  "119-hr-4947": {
+    "skip": "Farm programs"
+  },
+  "119-hr-5234": {
+    "skip": "Sets where school meals' produce comes from, not who gets meals"
+  },
+  "119-hr-5284": {
+    "skip": "Renames the ages in Social Security notices; no change to benefits"
+  },
+  "119-hr-5343": {
+    "slot": "seeks",
+    "text": "a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5343",
+      "https://www.cbo.gov/publication/61903"
+    ]
+  },
+  "119-hr-5363": {
+    "skip": "Rural development loans and grants for childcare facilities"
+  },
+  "119-hr-5376": {
+    "skip": "Orders a study of a job-training grant program"
+  },
+  "119-hr-5434": {
+    "skip": "Funds a crisis line service; no change to coverage or aid"
+  },
+  "119-hr-5438": {
+    "skip": "Budget process: unspent agency funds"
+  },
+  "119-hr-5483": {
+    "skip": "Gender care for minors, not what coverage pays for; social and cultural covers it"
+  },
+  "119-hr-5485": {
+    "skip": "Abortion disclosure law; social and cultural covers it"
+  },
+  "119-hr-5509": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans that make patients try other drugs first to grant exceptions when those drugs failed or could harm the patient, deciding within 72 hours",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5509",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr5509ih/html/BILLS-119hr5509ih.htm"
+    ]
+  },
+  "119-hr-5526": {
+    "skip": "Drug approval rules for biosimilars"
+  },
+  "119-hr-5710": {
+    "skip": "Farm price support payments"
+  },
+  "119-hr-5815": {
+    "slot": "seeks",
+    "text": "a bill to lower in steps, from 70 percent to 55 percent by 2029, the national share of funding for public health coverage for low-income residents in the capital district, and then set it by the regular formula",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5815",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
+    ]
+  },
+  "119-hr-5818": {
+    "skip": "Beef origin labeling"
+  },
+  "119-hr-5857": {
+    "skip": "Farm equipment repair rules"
+  },
+  "119-hr-6088": {
+    "slot": "seeks",
+    "text": "a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+      "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
+    ]
+  },
+  "119-hr-6130": {
+    "slot": "seeks",
+    "text": "a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+    ]
+  },
+  "119-hr-6219": {
+    "skip": "Conscience rights for medical residents; social and cultural covers it"
+  },
+  "119-hr-6408": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments extend public health coverage for low-income residents to uninsured adults with income at or below the poverty line who have a serious mental illness or an opioid or stimulant use disorder",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6408",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6408ih/html/BILLS-119hr6408ih.htm"
+    ]
+  },
+  "119-hr-6470": {
+    "skip": "Budget process: CBO baseline updates"
+  },
+  "119-hr-6538": {
+    "slot": "seeks",
+    "text": "a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6538",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
+    ]
+  },
+  "119-hr-6766": {
+    "skip": "Visiting rules in nursing homes; no change to coverage or cost"
+  },
+  "119-hr-7466": {
+    "skip": "Livestock rules"
+  },
+  "119-hr-7853": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans and every public health program to cover HIV prevention drugs and related tests with no cost sharing or prior approval",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7853",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7853ih/html/BILLS-119hr7853ih.htm"
+    ]
+  },
+  "119-hr-7880": {
+    "skip": "Raw milk sales rules"
+  },
+  "119-hr-7973": {
+    "slot": "seeks",
+    "text": "a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7973",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
+    ]
+  },
+  "119-hr-8163": {
+    "skip": "Changes what Medicare pays doctors, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-8205": {
+    "skip": "Research on ALS treatments"
+  },
+  "119-hr-8374": {
+    "skip": "Farm programs"
+  },
+  "119-hr-8403": {
+    "slot": "seeks",
+    "text": "a bill to let food assistance for low-income households pay for hot rotisserie chicken",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8403"
+    ]
+  },
+  "119-hr-8490": {
+    "slot": "seeks",
+    "text": "a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8490",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
+    ]
+  },
+  "119-hr-8569": {
+    "skip": "Budget process: CBO baseline rules"
+  },
+  "119-hr-8570": {
+    "skip": "Budget process: cost estimate rules"
+  },
+  "119-hr-8941": {
+    "slot": "seeks",
+    "text": "a bill to bar housing assistance to a family until every member's immigration status is verified, ending partial aid to families of mixed status, and to withhold housing grants from local governments that limit cooperation with immigration enforcement",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8941",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8941ih/html/BILLS-119hr8941ih.htm"
+    ]
+  },
+  "119-hr-9395": {
+    "skip": "Medicare Advantage reporting only; no change to coverage or cost"
+  },
+  "119-hr-9397": {
+    "skip": "Insurer disclosure only; no change to coverage or cost"
+  },
+  "119-hr-9432": {
+    "slot": "seeks",
+    "text": "a bill to restore eligibility for food assistance for low-income households, public health coverage and premium subsidies to lawfully present immigrants and to people brought to the country as children, reversing the limits in the period's budget law",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9432",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9432ih/html/BILLS-119hr9432ih.htm"
+    ]
+  },
+  "119-hr-9581": {
+    "slot": "seeks",
+    "text": "a bill to fund a five-year pilot giving a monthly payment for fresh fruits and vegetables to households receiving food assistance for low-income households and to others with income up to 80 percent of the local median",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9581",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
+    ]
+  },
+  "119-hr-9642": {
+    "skip": "Changes what Medicare pays rural anesthesiologists, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-9693": {
+    "skip": "Changes what Medicare pays for primary care, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-9744": {
+    "skip": "Meatpacking competition; no change to food aid"
+  },
+  "119-hr-9910": {
+    "skip": "Ownership and licensing rules for health care companies; no change to coverage or cost"
+  },
+  "119-hr-9970": {
+    "skip": "Changes what Medicare pays for ambulance services, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-10063": {
+    "slot": "seeks",
+    "text": "a bill to fund the conversion of all public housing to zero-carbon homes over ten years with no loss of units, and to repeal the cap on the number of public housing units",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10063",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10063ih/html/BILLS-119hr10063ih.htm"
+    ]
+  },
+  "119-hr-10209": {
+    "skip": "Hospital energy and climate grants"
+  },
+  "119-hr-10356": {
+    "skip": "Puts a federal information website for mothers into law; no change to coverage or aid"
+  },
+  "119-hr-10520": {
+    "skip": "Health awareness and research grants"
+  },
+  "119-hr-10633": {
+    "skip": "Requires a named official for payment integrity in low-income public health coverage; no change to coverage or funding"
+  },
+  "119-hr-10694": {
+    "skip": "School nurse workforce grants"
+  },
+  "119-hr-10780": {
+    "skip": "Budget process"
+  },
+  "119-hr-10875": {
+    "slot": "seeks",
+    "text": "a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10875",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
+    ]
+  },
+  "119-hr-11099": {
+    "slot": "seeks",
+    "text": "a bill to bar recovering overpaid public benefits from children for payments made to a parent or payee on their behalf, and to bar recovering overpaid low-income disability and old-age benefits after six years",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11099",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr11099ih/html/BILLS-119hr11099ih.htm"
+    ]
+  }
+}
