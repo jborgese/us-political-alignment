@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans and public health coverage for low-income and for older residents to cover breast cancer screening and diagnostic imaging without cost sharing for people at higher risk or with dense breast tissue",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6182",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6182ih/html/BILLS-119hr6182ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to cover genetic counseling and testing, early detection and risk-reducing care for people whose personal or family history points to hereditary ovarian cancer",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10544",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10544ih/html/BILLS-119hr10544ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add fertility treatment, including in vitro fertilization, to private health plans that cover maternity care, to public health coverage for low-income and for older residents, and to other national health programs, with cost sharing no higher than for other care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4648",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4648ih/html/BILLS-119hr4648ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create, by 2028, a national public health plan covering every resident, including prescription drugs, dental care and home and community-based long-term care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10924",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10924.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+      ]
+    }
+  ]
+}
