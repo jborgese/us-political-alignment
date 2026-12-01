@@ -334,6 +334,30 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - Look for further House votes, chosen by size.
   - Research 6 held-out members, drawn by a seeded rule and used only for the final test.
   - Re-run the gate on all 16.
+- **Further House votes:** none added (Jared, 1 December 2026). Besides the three bills already used as events, the only welfare program change with a House roll call is the health division of H.R. 7148. It is about $4 billion in net outlays over ten years, and its final vote split over immigration enforcement funding.
+- **Held-out members** (seed 20261201, pilots excluded): Rosa DeLauro, Angie Craig, Don Davis, Andrew Clyde, Jen Kiggans and Jeff Hurd. They were drawn as each party's wing, centrist and rank-breaker. The Democratic rank-breaker comes from the 12 November 2025 vote that ended the shutdown without the premium subsidies, since no Democrat broke ranks on a welfare event.
+
+**Equal-depth research protocol** (approved by Jared, 1 December 2026), for welfare and health House records:
+
+- **Scope:** 3 January 2025 to the research date. An item counts only if it passes the bill file's test: it changes who gets coverage, cash, food or housing aid, what that covers, what enrollees pay, or funding for any of it. The four House events stay as they are.
+- **Search, the same for every member and logged in the pull request:**
+  1. the member's own bills and amendments in the category's policy areas;
+  2. bills they cosponsored that became law, passed a chamber or were voted out of committee;
+  3. discharge petitions they signed;
+  4. letters they led;
+  5. public pressure on leaders tied to a vote or a bill;
+  6. statements about their own acts.
+
+  The search terms are fixed: the member's name with each of Medicaid, Medicare, premium subsidies, food assistance, Social Security and housing assistance, reading the same number of result pages each time.
+- **Filling to 12 items:**
+  - Official acts come first: own bills and amendments, then cosponsored bills that moved, then other cosponsorships, then petitions. Influence follows, then statements.
+  - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
+  - A bill already in the bill file keeps its wording, and the file's skips apply.
+  - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
+- **Independence:**
+  - A member's built copy is not looked at while that member is researched.
+  - The pilots' bill picks were already seen during the triage, so the held-out members are the clean test. They are researched before their built copies are generated.
+- **Review:** Jared reviews a sample of the new items before the paid re-run.
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
