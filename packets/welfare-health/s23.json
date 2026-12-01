@@ -49,6 +49,14 @@
       ]
     },
     {
+      "event": "food-funding-bill",
+      "stance": "208 of its legislators voted for, and 5 against,"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "156 of its legislators voted for, and 55 against,"
+    },
+    {
       "slot": "seeks",
       "tier": "influence",
       "text": "Its head of government asked legislators to pay health subsidy money directly to people, possibly into personal health savings accounts, instead of to insurers, and to require hospitals to post all their prices.",

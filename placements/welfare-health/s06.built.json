@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
@@ -66,24 +74,6 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3277",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans and every public health program to cover HIV prevention drugs and related tests with no cost sharing or prior approval",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7853",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7853ih/html/BILLS-119hr7853ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans that make patients try other drugs first to grant exceptions when those drugs failed or could harm the patient, deciding within 72 hours",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5509",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr5509ih/html/BILLS-119hr5509ih.htm"
       ]
     }
   ]

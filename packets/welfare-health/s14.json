@@ -25,6 +25,14 @@
       "stance": "Its members voted unanimously against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Nearly all of its members voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Most of its members voted against"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "Its chair publicly demanded an immediate vote on a three-year extension of the expanded premium subsidies.",

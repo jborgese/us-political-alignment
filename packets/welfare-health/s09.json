@@ -31,6 +31,14 @@
       ]
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Its members who voted all voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Most of its members voted for"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "Its chair warned party leaders that members would withhold their votes from any funding bill carrying an extension of the expanded premium subsidies, and several members publicly vowed to block one.",

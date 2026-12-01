@@ -17,6 +17,14 @@
       "stance": "Voted for"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "changes-health",
       "tier": "statement",
       "text": "Called the employer health plan bill a solid first step toward lower costs.",

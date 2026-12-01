@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Sponsored a bill to fund the conversion of all public housing to zero-carbon homes over ten years with no loss of units, and to repeal the cap on the number of public housing units",
@@ -68,24 +76,6 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/6088",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
         "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require public health coverage and the health plans of national employees to cover abortion, and to bar national limits on abortion coverage by regional governments and private insurers",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4611",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans and every public health program to cover HIV prevention drugs and related tests with no cost sharing or prior approval",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7853",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7853ih/html/BILLS-119hr7853ih.htm"
       ]
     }
   ]

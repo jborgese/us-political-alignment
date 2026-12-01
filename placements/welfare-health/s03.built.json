@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
@@ -65,23 +73,6 @@
       "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/8490",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
       ]
     }
   ]

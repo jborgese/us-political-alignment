@@ -23,6 +23,14 @@
       ]
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Most of its members voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Most of its members voted against"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "Issued a statement opposing the budget law for cutting public health coverage for low-income residents and for adding to public debt.",

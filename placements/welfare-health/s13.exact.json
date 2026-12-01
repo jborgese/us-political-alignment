@@ -17,6 +17,10 @@
       "stance": "Voted against"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "changes-health",
       "tier": "statement",
       "text": "Pledged to keep working on a cross-party extension of the expanded premium subsidies through the following year.",
@@ -27,5 +31,8 @@
   ],
   "emptySlots": [
     "seeks"
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

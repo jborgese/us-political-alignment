@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "At a rally in a district held by the majority party, criticized the local legislator for voting for a budget plan that an official analysis found would require reductions in public health coverage for low-income residents.",

@@ -17,6 +17,10 @@
       "stance": "Voted against"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
@@ -76,14 +80,9 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/4611",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/930"
-      ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

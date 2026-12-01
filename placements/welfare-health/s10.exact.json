@@ -23,6 +23,14 @@
       ]
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "As head of a group of legislators, warned party leaders that the group's members would withhold their votes from any funding bill carrying an extension of the expanded premium subsidies.",

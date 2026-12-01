@@ -17,6 +17,10 @@
       "stance": "Voted against"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
@@ -75,15 +79,9 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/4457",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr4457ih/html/BILLS-119hr4457ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to fund a five-year pilot giving a monthly payment for fresh fruits and vegetables to households receiving food assistance for low-income households and to others with income up to 80 percent of the local median",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/9581",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
-      ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

@@ -17,6 +17,10 @@
       "stance": "Voted for"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "changes-health",
       "tier": "official_act",
       "text": "In committee, voted against advancing an earlier version of that budget law while pressing for its work requirements and spending reductions to take effect sooner, then abstained to let it advance once the work requirements were moved earlier.",
@@ -59,5 +63,8 @@
         "https://www.yahoo.com/news/house-conservatives-call-controversial-medicaid-221128428.html"
       ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

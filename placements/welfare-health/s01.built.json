@@ -17,6 +17,10 @@
       "stance": "Voted for"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Sponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
@@ -76,14 +80,9 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/3205",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr3205ih/html/BILLS-119hr3205ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/114"
-      ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

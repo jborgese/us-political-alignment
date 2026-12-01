@@ -15,6 +15,14 @@
     {
       "event": "budget-law-food",
       "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
     }
   ],
   "emptySlots": [

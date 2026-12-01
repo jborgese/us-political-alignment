@@ -17,6 +17,10 @@
       "stance": "Voted against"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Introduced, as lead sponsor, a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
@@ -32,5 +36,8 @@
         "https://progressives.house.gov/2026/7/cpc-jayapal-dingell-host-universal-healthcare-shadow-hearing"
       ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

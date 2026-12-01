@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "changes-health",
       "tier": "influence",
       "text": "As a party leader in the chamber, publicly demanded that the chamber's leader bring a three-year extension of the expanded premium subsidies to a vote at once.",

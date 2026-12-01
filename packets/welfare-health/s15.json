@@ -17,6 +17,14 @@
       "stance": "Nearly all of its members voted for"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Nearly all of its members voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Most of its members voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "influence",
       "text": "Published a framework urging its party to pass a bill that redirects premium subsidies from insurers into personal health accounts held by patients.",
