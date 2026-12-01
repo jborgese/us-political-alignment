@@ -351,7 +351,17 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   The search terms are fixed: the member's name with each of Medicaid, Medicare, premium subsidies, food assistance, Social Security and housing assistance, reading the same number of result pages each time.
 - **Filling to 12 items:**
   - Official acts come first: own bills and amendments, then cosponsored bills that moved, then other cosponsorships, then petitions. Influence follows, then statements.
-  - Cosponsorships of bills that never moved are capped at 3 per record, the largest by size (Jared, 1 December 2026). Every pilot has more of them than the free slots, so without the cap they would crowd out influence and statements. The reference would then hold the same evidence as the built records.
+  - Cosponsorships are capped at 3 per record, bills that moved first, then the largest by size (Jared, 1 December 2026).
+    - **First cap:** it applied only to bills that never moved, since every pilot has more of those than the free slots.
+    - **Extended:** Schneider's 6 moved cosponsorships would then have filled his record. They are the same broadly bipartisan bills the builder picks, and they pushed out his two influence items. Without the cap the reference would hold the same evidence as the built records, and the gate would pass by construction.
+  - "Size" for a cosponsorship with no official estimate is reach, applied the same way to everyone:
+    1. a bill that changes who is eligible for a program, creates or repeals one, or changes its financing across the board;
+    2. a bill that changes what a whole program covers or what all its enrollees pay;
+    3. a bill for a subgroup, such as a condition, a place or a type of provider.
+
+    Ties within a class go to the bill with more cosponsors.
+  - The member's own committee votes and filed amendments count with their own bills.
+- **Outside check** (Jared, 1 December 2026): the gate also compares the built placements with an outside scorecard of welfare and health votes. Within each party, the built order must roughly follow the scorecard's. The scorecard and the agreement rule are proposed before any run.
   - Within a tier, items go by official size, otherwise by reach; ties go to the latest.
   - A bill already in the bill file keeps its wording, and the file's skips apply.
   - A record may stay shorter than 12, but only after the full search, and the pull request shows what was searched.
