@@ -680,6 +680,151 @@
         "Garbarino"
       ],
       "rollCallId": "G000597"
+    },
+    {
+      "id": "s42",
+      "name": "Adam Gray",
+      "kind": "member",
+      "group": "Blue Dog Coalition",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Gray"
+      ],
+      "rollCallId": "G000605"
+    },
+    {
+      "id": "s43",
+      "name": "Nanette Barragán",
+      "kind": "member",
+      "group": "Congressional Progressive Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Barragán",
+        "Barragan"
+      ],
+      "rollCallId": "B001300"
+    },
+    {
+      "id": "s44",
+      "name": "Salud Carbajal",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Carbajal"
+      ],
+      "rollCallId": "C001112"
+    },
+    {
+      "id": "s45",
+      "name": "Tom Kean Jr.",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Kean"
+      ],
+      "rollCallId": "K000398"
+    },
+    {
+      "id": "s46",
+      "name": "Byron Donalds",
+      "kind": "member",
+      "group": "House Freedom Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Donalds"
+      ],
+      "rollCallId": "D000032"
+    },
+    {
+      "id": "s47",
+      "name": "David Joyce",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Joyce"
+      ],
+      "rollCallId": "J000295"
+    },
+    {
+      "id": "s48",
+      "name": "Tom Suozzi",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Suozzi"
+      ],
+      "rollCallId": "S001201"
+    },
+    {
+      "id": "s49",
+      "name": "Adam Smith",
+      "kind": "member",
+      "group": "Congressional Progressive Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Smith"
+      ],
+      "rollCallId": "S000510"
+    },
+    {
+      "id": "s50",
+      "name": "Scott Peters",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Peters"
+      ],
+      "rollCallId": "P000608"
+    },
+    {
+      "id": "s51",
+      "name": "Brian Fitzpatrick",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Fitzpatrick"
+      ],
+      "rollCallId": "F000466"
+    },
+    {
+      "id": "s52",
+      "name": "Eric Burlison",
+      "kind": "member",
+      "group": "House Freedom Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Burlison"
+      ],
+      "rollCallId": "B001316"
+    },
+    {
+      "id": "s53",
+      "name": "Bryan Steil",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Steil"
+      ],
+      "rollCallId": "S001213"
     }
   ]
 }

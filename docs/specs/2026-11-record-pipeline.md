@@ -542,6 +542,24 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Rebuild of the 22 researched members first** (about $3): their built copies are rebuilt and placed before any new draw. If they miss the line, the mechanics are fixed before a fresh set is spent. Holding it is not a pass.
 - **Frozen before the fourth draw (Jared, 2 December 2026):** the reach classes, the label prompt and the builder's ranking do not change once the 12 are drawn. If the fourth gate fails, a change to them needs a fifth held-out set. The rule was changed three times on 2 December after results on the same 22 members (the settled reach classes, the split of a, the tightening of a1), each for a stated reason; the fresh 12 are the test that this did not fit the rule to those 22.
 - **Fourth held-out set: 12 members,** two from each of the third gate's six pools. Python's `random.Random(20261203)` runs the six pools in the third gate's order twice. All 22 members already researched are excluded, and a member already drawn leaves later pools. Drawn and researched before any of its built copies exist.
+- **Drawn (2 December 2026),** after the rule was frozen. They are s42 to s53 in the key, and the pool size counts the members still eligible at that pick.
+
+  | Round | Pool | Member | Pool size |
+  |---|---|---|---|
+  | 1 | Democratic rank-breaker | Adam Gray | 2 |
+  | 1 | Democratic wing | Nanette Barragán | 88 |
+  | 1 | Democratic centrist | Salud Carbajal | 12 |
+  | 1 | Republican rank-breaker | Tom Kean Jr. | 14 |
+  | 1 | Republican wing | Byron Donalds | 26 |
+  | 1 | Republican centrist | David Joyce | 14 |
+  | 2 | Democratic rank-breaker | Tom Suozzi | 1 |
+  | 2 | Democratic wing | Adam Smith | 87 |
+  | 2 | Democratic centrist | Scott Peters | 10 |
+  | 2 | Republican rank-breaker | Brian Fitzpatrick | 12 |
+  | 2 | Republican wing | Eric Burlison | 25 |
+  | 2 | Republican centrist | Bryan Steil | 12 |
+
+  Each member's group in the key is the caucus pool they were drawn from. For the two rank-breakers in no caucus pool, it comes from their own offices: Gray leads Blue Dog statements, and Kean announced he joined the Problem Solvers Caucus.
 - **Checked before built copies:** the acts that can decide each new record are classed blind and added to the research file, and `npm run picks` reports no difference and no unclassed act before `records` builds any copy of the 12.
 - **The line, fixed now:** a mean gap of 5 or less and none over 10, on all 34 members and on the 12 new members alone. Also, each party's mean signed gap over all 34 is between −3 and +3, since a mean of absolute gaps hides a lean toward one side. At the third gate it was −8.8 for Democrats and +2.2 for Republicans.
 - **Outside check:** the NCPSSM rule, extended to the new members from Voteview before placement.
@@ -564,7 +582,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - DeLauro's stopgap funding bill;
   - the rotisserie chicken proposal, cited as a bill in the research and as the adopted amendment in the builder (Harris, Hurd);
   - the order of tied items.
-- **Withdrawn cosponsorships:** the builder does not check for them. Of the 20 bills that the 22 built copies cite as cosponsorships, only H.R. 3321 has a withdrawn cosponsor (19 cosponsors counting it, 18 without). Harris, Clyde and Perry cite it in both copies; Harris and Perry were original cosponsors, and Clyde joined four days later. Congress.gov's cosponsor page answers automated requests with a bot check, so Jared read it: Harris, Clyde and Perry are all current cosponsors, and Clyde joined on 13 May 2025. The withdrawn cosponsor is not one of the 22. Biggs is named in the bill's text as an original cosponsor but is missing from the current list, so it is probably him; the list of those who withdrew was not opened. Whether Congress.gov's list of a member's cosponsorships includes withdrawn ones is still unchecked, and it matters for the full House.
+- **Withdrawn cosponsorships:** the builder does not check for them. Of the 20 bills that the 22 built copies cite as cosponsorships, only H.R. 3321 has a withdrawn cosponsor (19 cosponsors counting it, 18 without). Harris, Clyde and Perry cite it in both copies; Harris and Perry were original cosponsors, and Clyde joined four days later. Congress.gov's cosponsor page answers automated requests with a bot check, so Jared read it: Harris, Clyde and Perry are all current cosponsors, and Clyde joined on 13 May 2025. The withdrawn cosponsor is Biggs of Arizona, an original cosponsor who withdrew on 14 May 2025, so none of the 22 is affected. Whether Congress.gov's list of a member's cosponsorships includes withdrawn ones is still unchecked, and it matters for the full House.
 - **Bill file:**
   - H.R. 6900 is worded for DeLauro's built copy.
   - H.R. 10692's wording now includes its state option for basic health plans, which is what makes it a2.
