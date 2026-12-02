@@ -872,19 +872,6 @@
       "https://amendments-rules.house.gov/amendments/051925.145250520191859464.pdf"
     ]
   },
-  "119-hr-1-a177": {
-    "bill": "119-hr-1",
-    "events": [
-      "budget-law-health",
-      "budget-law-food"
-    ],
-    "sponsor": "W000822",
-    "summary": "Withdrawn Strikes SEC. 110012. which excludes biking, a sustainable and environmentally friendly commuting method, from being included in a qualified transportation benefit program, eliminating the tax-free treatment of bicycle commuting reimbursements starting in 2026.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
-      "https://amendments-rules.house.gov/amendments/WATSONCOLEMAN.003250520105834948.pdf"
-    ]
-  },
   "119-hr-1-a178": {
     "bill": "119-hr-1",
     "events": [
@@ -2634,19 +2621,6 @@
     "sources": [
       "https://rules.house.gov/bill/119/hr-1-sa",
       "https://amendments-rules.house.gov/amendments/Senate Amendment_ Work Requirements _ Uncompensated Care  250701123403136.pdf"
-    ]
-  },
-  "119-hr-1-sa-a6": {
-    "bill": "119-hr-1",
-    "events": [
-      "budget-law-health",
-      "budget-law-food"
-    ],
-    "sponsor": "W000788",
-    "summary": "Withdrawn Prevents government employees and Special Government Employees from benefitting financially from government funded AI investment.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-1-sa",
-      "https://amendments-rules.house.gov/amendments/AI Conflicts Sec 40012250701123417882.pdf"
     ]
   },
   "119-hr-1-sa-a9": {
@@ -5370,19 +5344,6 @@
       "https://amendments-rules.house.gov/amendments/Amendment SNAP Relief Fund250701153440304.pdf"
     ]
   },
-  "119-hr-1-sa-a448": {
-    "bill": "119-hr-1",
-    "events": [
-      "budget-law-health",
-      "budget-law-food"
-    ],
-    "sponsor": "J000288",
-    "summary": "Withdrawn Strikes Section 71119- the Community Engagement Requirements to determine Medicaid eligibility.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-1-sa",
-      "https://amendments-rules.house.gov/amendments/HR 1 Amend- Striking Section 71119- Community Engagement Requirements250701181045958.pdf"
-    ]
-  },
   "119-hr-1-sa-a449": {
     "bill": "119-hr-1",
     "events": [
@@ -6382,18 +6343,6 @@
       "https://amendments-rules.house.gov/amendments/12.16.25 Amendment to HR 6703_Barragan251216151203550.pdf"
     ]
   },
-  "119-hr-6703-a9": {
-    "bill": "119-hr-6703",
-    "events": [
-      "employer-plan-bill"
-    ],
-    "sponsor": "G000565",
-    "summary": "Withdrawn Requires enforcement of restoring the application of antitrust laws to the business of health insurance.",
-    "sources": [
-      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
-      "https://amendments-rules.house.gov/amendments/Gosar Amendment to HR 6703251216095436688.pdf"
-    ]
-  },
   "119-hr-6703-a11": {
     "bill": "119-hr-6703",
     "events": [
@@ -6566,22 +6515,6 @@
     "sources": [
       "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
       "https://amendments-rules.house.gov/amendments/LALOTA_039_xml251216134434704.pdf"
-    ]
-  },
-  "119-hr-6703-a26": {
-    "bill": "119-hr-6703",
-    "events": [
-      "employer-plan-bill"
-    ],
-    "sponsor": "K000401",
-    "cosponsors": [
-      "K000398",
-      "K000399"
-    ],
-    "summary": "Withdrawn Extends the Enhanced Premium Tax Credit for two years.",
-    "sources": [
-      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
-      "https://amendments-rules.house.gov/amendments/KILEY_035_xml Revised Version 507 pm251216170849125.pdf"
     ]
   },
   "119-hr-7148-a8": {
@@ -7062,15 +6995,6 @@
       "https://amendments-rules.house.gov/amendments/SALINA_085_xml[75]260424135123041.pdf"
     ]
   },
-  "119-hr-7567-a50": {
-    "bill": "119-hr-7567",
-    "sponsor": "O000175",
-    "summary": "Withdrawn Clarifies eligibility for coverage under the Federal Crop Insurance Act.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-7567",
-      "https://amendments-rules.house.gov/amendments/OGLES_197_xml260421162621234.pdf"
-    ]
-  },
   "119-hr-7567-a51": {
     "bill": "119-hr-7567",
     "sponsor": "E000235",
@@ -7377,15 +7301,6 @@
       "https://amendments-rules.house.gov/amendments/Tribal Eligibility - State Ag Mediation - FFNS 2026260422100016705.pdf"
     ]
   },
-  "119-hr-7567-a144": {
-    "bill": "119-hr-7567",
-    "sponsor": "D000629",
-    "summary": "Withdrawn Revises Section 5507 to expand eligibility to Indian Tribes.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-7567",
-      "https://amendments-rules.house.gov/amendments/Tribal Eligibility - State Ag Mediation - FFNS 2026260422100016705.pdf"
-    ]
-  },
   "119-hr-7567-a158": {
     "bill": "119-hr-7567",
     "sponsor": "W000788",
@@ -7402,15 +7317,6 @@
     "sources": [
       "https://rules.house.gov/bill/119/hr-7567",
       "https://amendments-rules.house.gov/amendments/COSTA_TEFAP Amendment-pages-2260422103929208.pdf"
-    ]
-  },
-  "119-hr-7567-a169": {
-    "bill": "119-hr-7567",
-    "sponsor": "C001059",
-    "summary": "Withdrawn Creates a new seasonal wildlife habitat contract option within RCPP so eligible partners can work with producers on covered conservation activities that support wildlife habitat on working lands.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-7567",
-      "https://amendments-rules.house.gov/amendments/COSTA_090_xml RCCP260422104439439.pdf"
     ]
   },
   "119-hr-7567-a173": {
@@ -8485,18 +8391,6 @@
     "sources": [
       "https://rules.house.gov/bill/119/hr-8646",
       "https://amendments-rules.house.gov/amendments/BYNUM_080_xml (002)260602133042199.pdf"
-    ]
-  },
-  "119-hr-8646-a16": {
-    "bill": "119-hr-8646",
-    "events": [
-      "food-funding-bill"
-    ],
-    "sponsor": "S001214",
-    "summary": "Withdrawn Strikes \"Rental Assistance Program\" and associated funding at $1,795,000,000.",
-    "sources": [
-      "https://rules.house.gov/bill/119/hr-8646",
-      "https://amendments-rules.house.gov/amendments/STEUBE_262_xml260527175445813.pdf"
     ]
   },
   "119-hr-8646-a20": {

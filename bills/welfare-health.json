@@ -14,6 +14,142 @@
   "119-hjres-139": {
     "skip": "Budget amendment, not a program change"
   },
+  "119-hr-1-a131": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-a171": {
+    "skip": "Notices to enrollees, not a change to coverage or aid"
+  },
+  "119-hr-1-a173": {
+    "skip": "A website for enrollees, not a change to coverage or aid"
+  },
+  "119-hr-1-a29": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts of $313 billion to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/ag-fcd-amd_077_xml250519141834392.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a319": {
+    "skip": "Staffing rules for nursing homes, a provider rule"
+  },
+  "119-hr-1-a323": {
+    "skip": "Student loan rules, not coverage or income support"
+  },
+  "119-hr-1-a349": {
+    "skip": "An energy tax credit, not coverage or income support"
+  },
+  "119-hr-1-a356": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-a399": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its provision taking food assistance for low-income households away from older adults and families with children who cannot meet new work requirements",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/RCP Aguilar Amendment_Sec 10002250520171551136.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a400": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its shift of food assistance benefit and administrative costs to regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/RCP Aguilar Amendment_Sec 10007 and 10006250520171757064.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a492": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/ROYTX_087_xml250520204615360.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "for"
+    },
+    "sameAs": "119-hr-3321"
+  },
+  "119-hr-1-sa-a119": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt all veterans from its work requirements for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Takano_Exempt Veterans Medicaid WRs250701125413455.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a132": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Jayapal Strike Medicaid Cuts250701125547895.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a335": {
+    "skip": "An energy tax credit, not coverage or income support"
+  },
+  "119-hr-1-sa-a346": {
+    "skip": "An energy tax credit, not coverage or income support"
+  },
+  "119-hr-1-sa-a357": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a405": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its phased-in caps on the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DAVINC_030_xml (1)250701144845213.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-7": {
     "slot": "seeks",
     "text": "a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
@@ -33,12 +169,24 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/114"
     ]
   },
+  "119-hr-137": {
+    "skip": "Income tax rates and deductions; it mentions the premium credit only in passing"
+  },
   "119-hr-191": {
     "slot": "seeks",
     "text": "a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/191"
+    ]
+  },
+  "119-hr-247": {
+    "slot": "seeks",
+    "text": "a bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/247",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
     ]
   },
   "119-hr-271": {
@@ -119,6 +267,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/965",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
     ]
+  },
+  "119-hr-998": {
+    "skip": "Tax notice rules, not coverage or income support"
   },
   "119-hr-999": {
     "skip": "Contraception access law, not what coverage pays for; social and cultural covers it"
@@ -306,6 +457,9 @@
   "119-hr-2715": {
     "skip": "Import safety rules"
   },
+  "119-hr-2725": {
+    "skip": "A housing tax credit for developers, by its usual area Taxation; it cites the premium credit only for a poverty-line definition"
+  },
   "119-hr-2821": {
     "skip": "Drug testing rules"
   },
@@ -352,6 +506,9 @@
   },
   "119-hr-3302": {
     "skip": "Reauthorizes a maternal and infant health grant program; no change to coverage"
+  },
+  "119-hr-3308": {
+    "skip": "A teacher retention tax credit, placed after the premium credit in the tax code"
   },
   "119-hr-3321": {
     "slot": "seeks",
@@ -547,11 +704,29 @@
   "119-hr-4796": {
     "skip": "Restores Medicaid payments to abortion providers; services covered don't change; social and cultural covers it"
   },
+  "119-hr-4849": {
+    "slot": "seeks",
+    "text": "a bill to make the expanded premium subsidies for individually purchased health insurance permanent and to repeal the period's budget law's changes to public health coverage for low-income and older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4849",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4849ih/html/BILLS-119hr4849ih.htm"
+    ]
+  },
   "119-hr-4874": {
     "skip": "Grants for services in assisted housing; no change to who gets aid or how much"
   },
   "119-hr-4947": {
     "skip": "Farm programs"
+  },
+  "119-hr-5145": {
+    "slot": "seeks",
+    "text": "a bill to extend for one year, through 2026, the expanded premium subsidies for individually purchased health insurance, with no other change",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5145",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr5145ih/html/BILLS-119hr5145ih.htm"
+    ]
   },
   "119-hr-5160": {
     "skip": "Research program"
@@ -573,6 +748,9 @@
   },
   "119-hr-5363": {
     "skip": "Rural development loans and grants for childcare facilities"
+  },
+  "119-hr-5371-sa-a69": {
+    "skip": "Veterans disability compensation, in the Armed Forces area"
   },
   "119-hr-5376": {
     "skip": "Orders a study of a job-training grant program"
@@ -642,6 +820,15 @@
   },
   "119-hr-6008": {
     "skip": "Housing cost task force"
+  },
+  "119-hr-6016": {
+    "slot": "seeks",
+    "text": "a bill to extend for four years, through 2029, the expanded premium subsidies for individually purchased health insurance, capping eligibility at ten times the poverty line",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6016",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6016ih/html/BILLS-119hr6016ih.htm"
+    ]
   },
   "119-hr-6088": {
     "slot": "seeks",
@@ -718,6 +905,15 @@
   "119-hr-6572": {
     "skip": "Research program"
   },
+  "119-hr-6575": {
+    "slot": "seeks",
+    "text": "a bill to extend the expanded premium subsidies for individually purchased health insurance through 2026 with eligibility capped at ten times the poverty line, add penalties and checks against enrollment fraud, and lengthen that year's enrollment period",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6575",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6575ih/html/BILLS-119hr6575ih.htm"
+    ]
+  },
   "119-hr-6609": {
     "skip": "Pharmacy benefit manager rules"
   },
@@ -733,6 +929,16 @@
       "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
       "https://www.cbo.gov/publication/62570"
     ]
+  },
+  "119-hr-6703-a17": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to extend the expanded premium subsidies for individually purchased health insurance through 2026, with checks against enrollment fraud",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/KIGGAN_131_xml251216122635892.pdf"
+    ],
+    "sameAs": "119-hr-6575"
   },
   "119-hr-6747": {
     "skip": "Food labeling standards"
@@ -757,6 +963,38 @@
   },
   "119-hr-7466": {
     "skip": "Livestock rules"
+  },
+  "119-hr-7567-a272": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to let food assistance for low-income households pay for hot rotisserie chicken",
+    "progress": "passed-chamber",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
+    ]
+  },
+  "119-hr-7567-a304": {
+    "skip": "Food safety guidance for child care providers, not aid"
+  },
+  "119-hr-7567-a318": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to delay by four years, to 2032, the share of food assistance benefit costs that the period's budget law shifts to regional governments, together with emergency aid to farmers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/RCP_FCD_amd_86_xml260422134648816.pdf"
+    ],
+    "sameAs": "119-hr-7206"
+  },
+  "119-hr-7567-a71": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to end automatic eligibility for food assistance for low-income households through other low-income benefits",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_315_xml260421174649572.pdf"
+    ],
+    "sameAs": "119-hr-416"
   },
   "119-hr-7791": {
     "skip": "Order in which housing grants are awarded"
@@ -815,7 +1053,8 @@
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/8403"
-    ]
+    ],
+    "sameAs": "119-hr-7567-a272"
   },
   "119-hr-8442": {
     "slot": "seeks",
@@ -840,6 +1079,24 @@
   },
   "119-hr-8570": {
     "skip": "Budget process: cost estimate rules"
+  },
+  "119-hr-8646-a88": {
+    "skip": "An immigration enforcement condition on funds, not a change to aid"
+  },
+  "119-hr-8646-a95": {
+    "slot": "seeks",
+    "text": "an amendment to a food funding bill to bar food assistance for low-income households from paying for soda",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-8646",
+      "https://amendments-rules.house.gov/amendments/ROYTX_235_xml260601113748071.pdf"
+    ],
+    "event": {
+      "ids": [
+        "soft-drink-amendment"
+      ],
+      "way": "for"
+    }
   },
   "119-hr-8659": {
     "skip": "Student aid for nursing degrees"
@@ -870,6 +1127,9 @@
   },
   "119-hr-8964": {
     "skip": "Donor milk safety rules"
+  },
+  "119-hr-8995": {
+    "skip": "A tax on remittances, placed after the premium credit in the tax code"
   },
   "119-hr-9217": {
     "skip": "Climate research"
@@ -969,6 +1229,15 @@
   },
   "119-hr-10633": {
     "skip": "Requires a named official for payment integrity in low-income public health coverage; no change to coverage or funding"
+  },
+  "119-hr-10692": {
+    "slot": "seeks",
+    "text": "a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
+    ]
   },
   "119-hr-10694": {
     "skip": "School nurse workforce grants"
@@ -1547,6 +1816,15 @@
       "S001221",
       "V000129",
       "V000133"
+    ]
+  },
+  "119-s-2-a158": {
+    "slot": "seeks",
+    "text": "an amendment to put another bill's funding toward restoring, from 2026, the expanded premium subsidies for individually purchased health insurance, with no income cap and premiums capped at 8.5 percent of income",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/AGUILA_008_xml260608124238443.pdf"
     ]
   }
 }
