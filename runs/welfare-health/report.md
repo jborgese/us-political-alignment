@@ -69,59 +69,59 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 ## Scores when reworded
 
-- Reworded versions scored: 0 of 94
-- Comparisons: 2300
+- Reworded versions scored: 94 of 94
+- Comparisons: 4802
 - Each score is the one the record would have had with that wording in its place.
 
 | Record | Score | Version a | Version b |
 |---|---|---|---|
-| Alexandria Ocasio-Cortez | 93 |  |  |
-| Pramila Jayapal | 93 |  |  |
-| Mark Takano | 93 |  |  |
-| Rosa DeLauro | 86 |  |  |
-| Congressional Progressive Caucus | 85 |  |  |
-| New Democratic Party | 82 |  |  |
-| Adam Smith | 81 |  |  |
-| Angie Craig | 77 |  |  |
-| Democratic Party | 76 |  |  |
-| Pete Aguilar | 75 |  |  |
-| New Democrat Coalition | 71 |  |  |
-| Nanette Barragán | 71 |  |  |
-| Blue Dog Coalition | 69 |  |  |
-| Adam Gray | 68 |  |  |
-| Brad Schneider | 66 |  |  |
-| Jared Golden | 63 |  |  |
-| Tom Suozzi | 62 |  |  |
-| Salud Carbajal | 61 |  |  |
-| Henry Cuellar | 58 |  |  |
-| Josh Harder | 58 |  |  |
-| Scott Peters | 56 |  |  |
-| Don Davis | 54 |  |  |
-| Labour Party | 53 |  |  |
-| Liberal Party of Canada | 50 |  |  |
-| Marie Gluesenkamp Perez | 50 |  |  |
-| Brian Fitzpatrick | 48 |  |  |
-| Rassemblement National | 45 |  |  |
-| Rob Bresnahan | 42 |  |  |
-| CDU/CSU | 41 |  |  |
-| Tom Kean Jr. | 40 |  |  |
-| Andrew Garbarino | 39 |  |  |
-| David Joyce | 37 |  |  |
-| Jeff Hurd | 35 |  |  |
-| Reform UK | 32 |  |  |
-| Jen Kiggans | 32 |  |  |
-| Bryan Steil | 30 |  |  |
-| Ben Cline | 27 |  |  |
-| Republican Party | 27 |  |  |
-| August Pfluger | 24 |  |  |
-| Byron Donalds | 22 |  |  |
-| Republican Study Committee | 20 |  |  |
-| House Freedom Caucus | 17 |  |  |
-| Andy Harris | 17 |  |  |
-| Andrew Clyde | 13 |  |  |
-| Scott Perry | 10 |  |  |
-| Eric Burlison | 7 |  |  |
-| Chip Roy | 4 |  |  |
+| Alexandria Ocasio-Cortez | 93 | 90 | 91 |
+| Pramila Jayapal | 93 | 88 | 88 |
+| Mark Takano | 93 | 93 | 91 |
+| Rosa DeLauro | 86 | 83 | 88 |
+| Congressional Progressive Caucus | 85 | 81 | 81 |
+| New Democratic Party | 82 | 81 | 81 |
+| Adam Smith | 81 | 79 | 79 |
+| Angie Craig | 77 | 76 | 76 |
+| Democratic Party | 76 | 72 | 74 |
+| Pete Aguilar | 75 | 74 | 74 |
+| New Democrat Coalition | 71 | 69 | 69 |
+| Nanette Barragán | 71 | 71 | 71 |
+| Blue Dog Coalition | 69 | 67 | 66 |
+| Adam Gray | 68 | 67 | 66 |
+| Brad Schneider | 66 | 64 | 64 |
+| Jared Golden | 63 | 63 | 61 |
+| Tom Suozzi | 62 | 61 | 61 |
+| Salud Carbajal | 61 | 58 | 60 |
+| Henry Cuellar | 58 | 57 | 57 |
+| Josh Harder | 58 | 58 | 57 |
+| Scott Peters | 56 | 55 | 55 |
+| Don Davis | 54 | 52 | 52 |
+| Labour Party | 53 | 52 | 52 |
+| Liberal Party of Canada | 50 | 49 | 49 |
+| Marie Gluesenkamp Perez | 50 | 52 | 52 |
+| Brian Fitzpatrick | 48 | 48 | 48 |
+| Rassemblement National | 45 | 47 | 45 |
+| Rob Bresnahan | 42 | 42 | 42 |
+| CDU/CSU | 41 | 44 | 44 |
+| Tom Kean Jr. | 40 | 39 | 42 |
+| Andrew Garbarino | 39 | 41 | 39 |
+| David Joyce | 37 | 38 | 38 |
+| Jeff Hurd | 35 | 36 | 36 |
+| Reform UK | 32 | 33 | 35 |
+| Jen Kiggans | 32 | 35 | 33 |
+| Bryan Steil | 30 | 31 | 31 |
+| Ben Cline | 27 | 28 | 28 |
+| Republican Party | 27 | 26 | 28 |
+| August Pfluger | 24 | 30 | 28 |
+| Byron Donalds | 22 | 25 | 25 |
+| Republican Study Committee | 20 | 21 | 23 |
+| House Freedom Caucus | 17 | 21 | 19 |
+| Andy Harris | 17 | 21 | 21 |
+| Andrew Clyde | 13 | 17 | 17 |
+| Scott Perry | 10 | 12 | 14 |
+| Eric Burlison | 7 | 12 | 12 |
+| Chip Roy | 4 | 9 | 9 |
 
 ## Placed on the scale
 
