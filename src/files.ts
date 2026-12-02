@@ -7,7 +7,10 @@ export const TIERS = ["official_act", "influence", "statement"] as const
 export const CATEGORY_ID_PATTERN = /^[a-z0-9-]+$/
 export const MAX_ITEMS_PER_PACKET = 12
 export const BILL_PROGRESS = ["introduced", "reported", "passed-chamber", "law"] as const
-export const BILL_KEY_PATTERN = /^\d+-[a-z]+-\d+$/
+export const BILL_KEY_PATTERN = /^\d+-[a-z]+-\d+(?:(?:-sa)?-a\d+)?$/
+export const REACH = ["a", "b", "c"] as const
+export const EVENT_WAYS = ["for", "against"] as const
+const BIOGUIDE_PATTERN = /^[A-Z]\d{6}$/
 
 const sourcesSchema = z.array(z.url()).min(1)
 const emptySlotsSchema = z.array(z.string().min(1)).default([])
@@ -127,6 +130,9 @@ const chambersSchema = z.array(
 
 const votesConfigSchema = z.strictObject({
   policyAreas: z.record(z.string().regex(CATEGORY_ID_PATTERN), z.array(z.string().min(1)).min(1)),
+  textAreas: z
+    .record(z.string().regex(CATEGORY_ID_PATTERN), z.record(z.string().min(1), z.string().min(1)))
+    .default({}),
 })
 
 const figureValueSchema = z.strictObject({ value: z.number(), year: z.number().int() })
@@ -180,11 +186,39 @@ const panelSchema = z.strictObject({
   ids: z.array(z.string().min(1)).min(1),
 })
 
+const bioguideIdsSchema = z.array(z.string().regex(BIOGUIDE_PATTERN)).min(1)
+
 const wordedBillSchema = z.strictObject({
   slot: z.string().min(1),
   text: z.string().min(1),
   progress: z.enum(BILL_PROGRESS),
   sources: sourcesSchema,
+  reach: z.enum(REACH).optional(),
+  signers: bioguideIdsSchema.optional(),
+  event: z.strictObject({ ids: z.array(z.string().min(1)).min(1), way: z.enum(EVENT_WAYS) }).optional(),
+  sameAs: z.string().regex(BILL_KEY_PATTERN).optional(),
+})
+
+const amendmentsSchema = z.record(
+  z.string().regex(BILL_KEY_PATTERN),
+  z.strictObject({
+    bill: z.string().regex(BILL_KEY_PATTERN),
+    events: z.array(z.string().min(1)).min(1).optional(),
+    sponsor: z.string().regex(BIOGUIDE_PATTERN),
+    cosponsors: bioguideIdsSchema.optional(),
+    adopted: z.literal(true).optional(),
+    summary: z.string().min(1),
+    sources: sourcesSchema,
+  }),
+)
+
+const labelsSchema = z.record(z.string().regex(BILL_KEY_PATTERN), z.enum(REACH))
+
+const pendingLabelsSchema = z.strictObject({
+  batchId: z.string().min(1),
+  model: z.string().min(1),
+  submittedAt: z.iso.datetime(),
+  requests: z.array(z.strictObject({ id: z.string().min(1), key: z.string().regex(BILL_KEY_PATTERN) })),
 })
 
 const billsSchema = z.record(
@@ -207,6 +241,10 @@ export type ChamberConfig = z.infer<typeof chambersSchema>[number]
 export type VotesConfig = z.infer<typeof votesConfigSchema>
 export type Systems = z.infer<typeof systemsSchema>
 export type Bills = z.infer<typeof billsSchema>
+export type Amendments = z.infer<typeof amendmentsSchema>
+export type Labels = z.infer<typeof labelsSchema>
+export type PendingLabels = z.infer<typeof pendingLabelsSchema>
+export type Reach = (typeof REACH)[number]
 export type WordedBill = z.infer<typeof wordedBillSchema>
 export type BillProgress = (typeof BILL_PROGRESS)[number]
 
@@ -271,6 +309,8 @@ export interface CategoryPaths {
   placedBatch: string
   panel: string
   bills: string
+  labels: string
+  labelsBatch: string
   report: string
   spotCheck: string
 }
@@ -297,6 +337,8 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     placedBatch: path.join(runDir, "placements-batch.json"),
     panel: path.join(runDir, "panel.json"),
     bills: path.join(root, "bills", `${categoryId}.json`),
+    labels: path.join(root, "labels", `${categoryId}.json`),
+    labelsBatch: path.join(runDir, "labels-batch.json"),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
   }
@@ -399,6 +441,23 @@ export const loadChambers = async (file: string): Promise<ChamberConfig[]> =>
 export const loadVotesConfig = async (root: string): Promise<VotesConfig> => {
   const file = path.join(root, "votes.json")
   return parseAs(votesConfigSchema, await readJson(file), file)
+}
+
+export const loadAmendments = async (root: string): Promise<Amendments> => {
+  const file = path.join(root, "amendments.json")
+  return readJson(file)
+    .then((value) => parseAs(amendmentsSchema, value, file))
+    .catch(whenMissing<Amendments>({}))
+}
+
+export const loadLabels = (file: string): Promise<Labels> =>
+  readJson(file)
+    .then((value) => parseAs(labelsSchema, value, file))
+    .catch(whenMissing<Labels>({}))
+
+export const loadPendingLabels = async (file: string): Promise<PendingLabels | undefined> => {
+  const [text] = await readLinesIfPresent(file)
+  return text === undefined ? undefined : parseAs(pendingLabelsSchema, JSON.parse(text), file)
 }
 
 export const loadRatingSet = async (root: string, categoryId: string): Promise<RatingSet> => {

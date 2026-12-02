@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { buildRecord, isCitable, rankBills, rosterSubjects, type CandidateBill } from "../src/build.ts"
-import type { Bills } from "../src/files.ts"
+import type { Bills, WordedBill } from "../src/files.ts"
 import { buildSet } from "./fixtures.ts"
 
 const bill = (key: string, extra: Partial<CandidateBill> = {}): CandidateBill => ({
@@ -74,6 +74,19 @@ describe("rankBills", () => {
 
     expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-7", "119-hr-3", "119-hr-5", "119-hr-1", "119-hr-6"])
   })
+
+  it("ranks by reach after progress and before estimate, and puts petitions last", () => {
+    const ranked = rankBills([
+      bill("119-petition-3", { type: "petition", relation: "signed", reach: "a", cosponsors: 200 }),
+      bill("119-hr-1", { reach: "c", hasEstimate: true, cosponsors: 300 }),
+      bill("119-hr-2", { reach: "a", cosponsors: 5 }),
+      bill("119-hr-3", { cosponsors: 400 }),
+      bill("119-hr-4", { reach: "b", progress: "reported" }),
+      bill("119-hr-5-a9", { type: "amendment", relation: "sponsored", reach: "c" }),
+    ])
+
+    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-5-a9", "119-hr-4", "119-hr-2", "119-hr-1", "119-hr-3", "119-petition-3"])
+  })
 })
 
 describe("buildRecord", () => {
@@ -82,14 +95,13 @@ describe("buildRecord", () => {
     { id: "income-law", slot: "changes-income", rollCall: { congress: 119, session: 1, number: 20 } },
   ]
   const slots = ["changes-health", "changes-income", "seeks"]
-  const wording: Bills = {
-    "119-hr-1": {
-      slot: "changes-health",
-      text: "a bill to cap what insurers may charge for insulin",
-      progress: "reported",
-      sources: ["https://www.congress.gov/bill/119th-congress/house-bill/1"],
-    },
+  const insulin: WordedBill = {
+    slot: "changes-health",
+    text: "a bill to cap what insurers may charge for insulin",
+    progress: "reported",
+    sources: ["https://www.congress.gov/bill/119th-congress/house-bill/1"],
   }
+  const wording: Bills = { "119-hr-1": insulin }
 
   it("takes the member's votes on events, then bills by the rule, citing only worded bills and listing the rest to word", () => {
     const built = buildRecord(
@@ -158,5 +170,48 @@ describe("buildRecord", () => {
     )
 
     expect(built.chosen.map(({ key }) => key)).toEqual(["119-hr-24", "119-hr-20", "119-hr-21", "119-hr-22"])
+  })
+
+  it("drops an act on an event's bill that points the way the member voted, and an amendment that repeats a cited bill", () => {
+    const acts: Bills = {
+      "119-petition-10": { ...insulin, text: "a petition to force a vote on an extension", event: { ids: ["coverage-law"], way: "for" } },
+      "119-hr-5-a1": { ...insulin, text: "an amendment to strike the cuts", event: { ids: ["coverage-law"], way: "against" } },
+      "119-hr-5-a2": { ...insulin, text: "an amendment to cap insulin prices", sameAs: "119-hr-1" },
+      "119-hr-5-a3": { ...insulin, text: "an amendment to add dental coverage" },
+    }
+    const candidates = [
+      bill("119-hr-1", { relation: "sponsored", reach: "b" }),
+      bill("119-hr-5-a1", { type: "amendment", relation: "sponsored", reach: "a" }),
+      bill("119-hr-5-a2", { type: "amendment", relation: "sponsored", reach: "a" }),
+      bill("119-hr-5-a3", { type: "amendment", relation: "cosponsored", reach: "b" }),
+      bill("119-petition-10", { type: "petition", relation: "signed", reach: "a" }),
+    ]
+    const keysFor = (vote: string) =>
+      buildRecord(slots, events, { "coverage-law": vote, "income-law": null }, candidates, { ...wording, ...acts }).content.items.flatMap(
+        (item) => ("text" in item ? [item.text] : []),
+      )
+
+    expect(keysFor("Yea")).toEqual([
+      "Filed an amendment to strike the cuts",
+      `Sponsored ${insulin.text}`,
+      "Cosponsored an amendment to add dental coverage",
+    ])
+    expect(keysFor("Nay")).toEqual([
+      `Sponsored ${insulin.text}`,
+      "Cosponsored an amendment to add dental coverage",
+      "Signed a petition to force a vote on an extension",
+    ])
+  })
+
+  it("lists the eligible acts that still need a reach label", () => {
+    const built = buildRecord(
+      slots,
+      events,
+      { "coverage-law": "Yea", "income-law": "Nay" },
+      [bill("119-hr-1", { relation: "sponsored", reach: "a" }), bill("119-hr-2"), bill("119-hr-3", { cosponsors: 9 })],
+      { ...wording, "119-hr-3": { skip: "Not about coverage or income support" } },
+    )
+
+    expect(built.unlabeled).toEqual(["119-hr-2"])
   })
 })
