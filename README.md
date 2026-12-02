@@ -30,6 +30,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run records -- welfare-health preview` | Builds a record for each member with a researched one, from their votes on events and their bills; `write` saves them, and `all` builds every House member. See [Building members' records](#building-members-records). | Yes, free key |
 | `npm run label -- welfare-health` | Submits the acts `records` listed as unlabeled to the Anthropic API as a batch, or collects an earlier batch into `labels/welfare-health.json`. See [Building members' records](#building-members-records). | Yes, paid |
 | `npm run picks -- welfare-health` | Checks the official acts in each researched member's record against the builder's rule, using classes given by hand. See [Checking researched records](#checking-researched-records). | Yes, free key |
+| `npm run rater-check -- welfare-health` | Asks Claude Code on your Claude plan to rate a fixed sample of pairs again, and measures how often it agrees with the API rater. See [Testing a backup rater](#testing-a-backup-rater). | Yes, Claude plan |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -60,6 +61,7 @@ To spend less before a full run:
 | `runs/<category-id>/stability.jsonl` | One saved answer per line for the reworded versions |
 | `runs/<category-id>/panel.json` | The records every placed record is compared with, chosen on the first `place` run |
 | `runs/<category-id>/placements.jsonl` | One saved answer per line for the placed records |
+| `runs/<category-id>/rater-check.jsonl` | One answer per line from Claude Code, for the backup rater test |
 | `runs/<category-id>/report.md` | Scores with names |
 | `runs/<category-id>/spot-check.md` | Ten random pairs with no names or ids, for a human to judge |
 
@@ -195,6 +197,28 @@ Rating every pair costs more with each record added, so records beyond a categor
 - Each placed record is rated against each panel member in both orders, which is 20 comparisons per placed record, with the model that rated the category. Placed records are never compared with each other, and the category's own run is not touched. It refuses to start until the category is fully rated with its anchors in order.
 - A panel member with more items than the placed record is cut to as many: official acts first, then influence, then statements, with its own items before its stances on shared events, in file order. The placed record is still scored against the member's full score. A record with few items drifts toward the middle when it faces fuller ones, so it faces records as thin as itself. In `placements.jsonl` a cut member's id ends in `~` and its item count, such as `s03~3`.
 - The report shows each placed record's score, and each calibration copy's gap from its subject's score.
+
+## Testing a backup rater
+
+The API rater costs money. Claude Code, signed in to a Claude plan, can rate without API credit, but it adds context of its own to every call, so its answers have to be checked against the API rater's before any of them count.
+
+1. Install Claude Code and sign in with your Claude account: run `claude`, then `/login`. Then `env -u ANTHROPIC_API_KEY claude auth status` should say `loggedIn: true` and should not name an API key as its method, because Claude Code signed in with an API key bills that key.
+2. Run `npm run rater-check -- <category-id>`. It takes 100 pairs that the category's run rated in both orders, chosen by a fixed hash so every run takes the same ones, and asks Claude Code for both orders of each: 200 answers. `npm run rater-check -- <category-id> 25` takes 25 pairs.
+3. Each line it prints says whether that answer matches the API rater's and how many input tokens Claude Code used. Stop it if the first lines look wrong.
+
+How it asks:
+
+- It sends the same instructions and records as `rate`, one call at a time, at `medium` effort (the API's default for Claude Opus 5.5), with no tools, no plugins, hooks or MCP servers, and no `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in its environment.
+- Each call runs in a new empty folder. Claude Code tells the model its working folder, and the repo's folder name would tell the rater the records are about US politics.
+- Answers go to `rater-check.jsonl` as they arrive, so a run stopped by a usage limit or by hand resumes where it left off. A record that has changed since its answer is asked again. It refuses a `RATER_MODEL` other than the one that rated the category.
+- Each call used about 16,000 input tokens in the cloud session where this was built, against about 2,100 in an API request. The rest is Claude Code's own context: its instructions, a description of the machine, and the date. It varies by machine, and the printed token counts show it on yours.
+
+The backup holds when, with the lines set before the first run:
+
+- at least 95% of its answers match the API rater's, and
+- it chooses the same record in both orders for at least 95% of the pairs. The API rater did so for 98.6% of welfare-health's pairs (1,208 of 1,225).
+
+With 100 pairs, a rater whose true agreement is 97% and whose order consistency matches the API rater's fails by bad luck about 4% of the time. At 25 pairs it fails about 23% of the time. Pairs drawn at random are mostly far apart on the scale, so the check says less about close pairs, which decide neighbouring scores.
 
 ## Listening for roll calls
 

@@ -11,6 +11,8 @@ import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
+import { createCliRater } from "./rater.ts"
+import { AGREEMENT_NEEDED, checkRater, CONSISTENCY_NEEDED, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
@@ -26,9 +28,11 @@ const USAGE = [
   "       node src/cli.ts records <category-id> <preview|write> [all]",
   "       node src/cli.ts label <category-id> [limit]",
   "       node src/cli.ts picks <category-id>",
+  "       node src/cli.ts rater-check <category-id> [pairs]",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
+const CHECKED_PAIRS = 100
 
 const placementLines = (set: RatingSet, categoryId: string): string[] => {
   if (set.placements.length === 0) return []
@@ -206,6 +210,29 @@ const picks = async (root: string, categoryId: string): Promise<void> => {
   if (unclassed.length > 0 || results.some((result) => result.problems.length > 0)) process.exitCode = 1
 }
 
+const percent = (share: number): string => `${Math.round(share * 100)}%`
+
+const describeCheckedAnswer = ({ answer, agrees, done, total }: CheckProgress): void =>
+  console.log(
+    `${done}/${total} ${answer.first} vs ${answer.second}: ${agrees ? "same as" : "differs from"} the API rater, ${answer.inputTokens} input tokens`,
+  )
+
+const raterCheck = async (root: string, categoryId: string, pairs?: string): Promise<void> => {
+  const run = modelAndLimit(pairs)
+  const rater = createCliRater(run.model)
+  const result = await checkRater(root, categoryId, run.model, run.limit ?? CHECKED_PAIRS, rater, describeCheckedAnswer)
+  console.log(
+    [
+      `Claude Code as the rater of ${categoryId}: ${result.answers} answers over ${result.pairs} pairs, saved in ${path.relative(root, result.file)}`,
+      `  Same answer as the API rater: ${percent(result.agreement)}, needs ${percent(AGREEMENT_NEEDED)}`,
+      `  Same record chosen in both orders: ${percent(result.consistency)}, needs ${percent(CONSISTENCY_NEEDED)} (the API rater: ${percent(result.savedConsistency)} on these pairs)`,
+      `  Input tokens per answer: ${result.meanInputTokens}, against about ${result.estimatedInputTokens} in each API request`,
+      result.holds ? "The backup holds." : "The backup does not hold.",
+    ].join("\n"),
+  )
+  if (!result.holds) process.exitCode = 1
+}
+
 const COMMANDS = [
   { name: "check", run: check },
   { name: "rate", run: rateWith(rateCategory) },
@@ -215,6 +242,7 @@ const COMMANDS = [
   { name: "bills", run: bills },
   { name: "label", run: label },
   { name: "picks", run: picks },
+  { name: "rater-check", run: raterCheck },
 ]
 
 const main = async (args: string[]): Promise<void> => {

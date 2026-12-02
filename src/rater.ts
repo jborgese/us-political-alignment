@@ -1,3 +1,8 @@
+import { spawn } from "node:child_process"
+import { mkdtemp, rm } from "node:fs/promises"
+import os from "node:os"
+import path from "node:path"
+
 import Anthropic from "@anthropic-ai/sdk"
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod"
 import { z } from "zod"
@@ -5,6 +10,9 @@ import { z } from "zod"
 import { REACH } from "./files.ts"
 
 const MAX_TOKENS = 4096
+const CLI_EFFORT = "medium"
+const CLI_TIMEOUT_MS = 300_000
+const CLI_HIDDEN_VARIABLES = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]
 
 const verdictSchema = z.object({
   choice: z.enum(["A", "B"]),
@@ -119,3 +127,85 @@ export const createBatchLabeler = (model: string): BatchLabeler => {
     },
   }
 }
+
+const cliOutputSchema = z.discriminatedUnion("is_error", [
+  z.object({ is_error: z.literal(true), result: z.string().optional() }),
+  z.object({
+    is_error: z.literal(false),
+    structured_output: verdictSchema,
+    usage: z.object({
+      input_tokens: z.number(),
+      cache_creation_input_tokens: z.number().default(0),
+      cache_read_input_tokens: z.number().default(0),
+    }),
+  }),
+])
+
+export interface CliAnswer {
+  verdict: Verdict
+  inputTokens: number
+}
+
+export interface CliRater {
+  rate: (request: Omit<RatingRequest, "id">) => Promise<CliAnswer>
+}
+
+const cliArguments = (model: string, system: string): string[] => [
+  "-p",
+  "--model",
+  model,
+  "--effort",
+  CLI_EFFORT,
+  "--system-prompt",
+  system,
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--safe-mode",
+  "--disable-slash-commands",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--json-schema",
+  JSON.stringify(z.toJSONSchema(verdictSchema, { target: "draft-7" })),
+]
+
+const readCliAnswer = (stdout: string): CliAnswer => {
+  const output = cliOutputSchema.parse(JSON.parse(stdout))
+  if (output.is_error) throw new Error(`Claude Code answered with an error: ${output.result ?? "no message"}`)
+  const { input_tokens, cache_creation_input_tokens, cache_read_input_tokens } = output.usage
+  return {
+    verdict: output.structured_output,
+    inputTokens: input_tokens + cache_creation_input_tokens + cache_read_input_tokens,
+  }
+}
+
+const cliEnvironment = (): NodeJS.ProcessEnv =>
+  Object.fromEntries(Object.entries(process.env).filter(([name]) => !CLI_HIDDEN_VARIABLES.includes(name)))
+
+const runCli = (args: string[], input: string, cwd: string): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const child = spawn("claude", args, { cwd, env: cliEnvironment(), timeout: CLI_TIMEOUT_MS })
+    const stdout: Buffer[] = []
+    const stderr: Buffer[] = []
+    child.stdout.on("data", (chunk: Buffer) => stdout.push(chunk))
+    child.stderr.on("data", (chunk: Buffer) => stderr.push(chunk))
+    child.on("error", reject)
+    child.on("close", (code, signal) => {
+      const text = Buffer.concat(stdout).toString()
+      if (text.trim() !== "") resolve(text)
+      else reject(new Error(`claude stopped (${signal ?? `exit ${code}`}): ${Buffer.concat(stderr).toString().trim()}`))
+    })
+    child.stdin.end(input)
+  })
+
+export const createCliRater = (model: string): CliRater => ({
+  rate: async ({ system, message }) => {
+    const emptyDir = await mkdtemp(path.join(os.tmpdir(), "rater-"))
+    try {
+      return readCliAnswer(await runCli(cliArguments(model, system), message, emptyDir))
+    } finally {
+      await rm(emptyDir, { recursive: true, force: true })
+    }
+  },
+})
