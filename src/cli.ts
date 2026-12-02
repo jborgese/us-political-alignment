@@ -194,8 +194,8 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
 const picks = async (root: string, categoryId: string): Promise<void> => {
   const results = await checkPicks(root, categoryId, new Date())
   console.log(`Researched records of ${categoryId} against the rule, with the hand classes in research/${categoryId}.json:`)
-  results.forEach(({ id, name, problems }) => {
-    console.log(`  ${name} (${id}): ${problems.length === 0 ? "as the rule picks" : `${problems.length} to fix`}`)
+  results.forEach(({ id, name, hasPacket, problems }) => {
+    console.log(`  ${name} (${id}): ${!hasPacket ? "no packet yet" : problems.length === 0 ? "as the rule picks" : `${problems.length} to fix`}`)
     problems.forEach((problem) => console.log(`    ${problem}`))
   })
   const unclassed = [...new Set(results.flatMap((result) => result.unclassed))].toSorted()

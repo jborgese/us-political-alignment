@@ -228,7 +228,7 @@ The first run fetches the details of every bill a member touched, three requests
 
 ## Checking researched records
 
-`npm run picks -- welfare-health` applies the builder's rule to each member with a researched record and lists where the packet's official acts differ from what the rule picks. It gathers acts as `records` does, from the same cache, but ranks them with the classes in `research/welfare-health.json` instead of the labeler's.
+`npm run picks -- welfare-health` applies the builder's rule to each House member in `key.json` and lists where a researched packet's official acts differ from what the rule picks. For a member with no packet yet, it lists only the acts that still need a hand class, counting every act that could fit in 12 items, so research can start from that list. It gathers acts as `records` does, from the same cache, but ranks them with the classes in `research/welfare-health.json` instead of the labeler's.
 
 - **Hand classes.** `classes` gives the reach of each act that can change the picks or their order: the member's own acts, the cosponsorships that moved, the others when fewer than three moved and there is room, and petitions when there is room. They are given from the bill's title, summary or text, without knowing which member cites it. The command lists every such act that has no class.
 - **Acts the builder cannot see.** `acts` lists, for each member, the official acts in their packet that the sources do not hold, such as a committee vote or a spending bill: the source that identifies the item, its group (`sponsored` for the member's own), its progress and its class.

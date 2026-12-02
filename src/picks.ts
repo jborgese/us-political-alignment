@@ -27,6 +27,7 @@ export interface ActSourcesOf {
 export interface MemberPicks {
   id: string
   name: string
+  hasPacket: boolean
   problems: string[]
   unclassed: string[]
 }
@@ -135,22 +136,22 @@ export const checkPicks = async (root: string, categoryId: string, now: Date): P
     wording: set.bills,
   }
   const sameAs = Object.fromEntries(Object.entries(wordedBills(set.bills)).flatMap(([key, entry]) => (entry.sameAs ? [[key, entry.sameAs]] : [])))
-  const researched = set.packets.map((packet) => packet.id)
   const members = set.key.subjects.flatMap((subject) =>
-    subject.kind === "member" && subject.legislature === "us-house" && subject.rollCallId && !subject.provisional && researched.includes(subject.id)
+    subject.kind === "member" && subject.legislature === "us-house" && subject.rollCallId && !subject.provisional
       ? [{ id: subject.id, name: subject.name, rollCallId: subject.rollCallId }]
       : [],
   )
   return inSequence(members, async (member): Promise<MemberPicks> => {
-    const packet = (await readJsonIfPresent(path.join(paths.packets, `${member.id}.json`))) as { items: PacketItem[] }
+    const packet = (await readJsonIfPresent(path.join(paths.packets, `${member.id}.json`))) as { items: PacketItem[] } | undefined
+    const items = packet?.items ?? []
     const exact = await readJsonIfPresent(path.join(paths.placements, `${member.id}.${EXACT_LABEL}.json`))
     const gathered = (await gatherActs(sources, member.rollCallId)).map(withReach(research.classes, set.bills))
     const extra = researchActs(research, member.id)
-    const room = MAX_ITEMS_PER_PACKET - packet.items.filter((item) => item.event !== undefined).length
+    const room = MAX_ITEMS_PER_PACKET - items.filter((item) => item.event !== undefined).length
     const { eligible, chosen } = chooseActs(
       [...gathered.map(({ candidate }) => candidate).filter(isCitable), ...extra],
       set.bills,
-      stanceVotes(packet.items),
+      stanceVotes(items),
       room,
     )
     const identify = identifyingSources([
@@ -161,7 +162,8 @@ export const checkPicks = async (root: string, categoryId: string, now: Date): P
     return {
       id: member.id,
       name: member.name,
-      problems: [...pickProblems(packet.items, chosen, identify, sameAs), ...exactProblems],
+      hasPacket: packet !== undefined,
+      problems: packet === undefined ? [] : [...pickProblems(items, chosen, identify, sameAs), ...exactProblems],
       unclassed: unclassedDeciders(eligible, room),
     }
   })
