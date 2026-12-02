@@ -32,12 +32,15 @@ export interface MemberPicks {
   unclassed: string[]
 }
 
+const finalVote = (stance: string): string | null => {
+  const lastFor = stance.toLowerCase().lastIndexOf("voted for")
+  const lastAgainst = stance.toLowerCase().lastIndexOf("voted against")
+  if (lastFor < 0 && lastAgainst < 0) return null
+  return lastFor > lastAgainst ? "Yea" : "Nay"
+}
+
 export const stanceVotes = (items: PacketItem[]): Record<string, string | null> =>
-  Object.fromEntries(
-    items.flatMap((item) =>
-      item.event === undefined ? [] : [[item.event, /voted for/i.test(item.stance ?? "") ? "Yea" : /voted against/i.test(item.stance ?? "") ? "Nay" : null]],
-    ),
-  )
+  Object.fromEntries(items.flatMap((item) => (item.event === undefined ? [] : [[item.event, finalVote(item.stance ?? "")]])))
 
 export const identifyingSources = (acts: ActSourcesOf[]): Map<string, string> => {
   const owners = acts.flatMap(({ key, sources }) => [...new Set(sources)].map((source) => [source, key] as const))

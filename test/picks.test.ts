@@ -17,15 +17,16 @@ const bill = (key: string, extra: Partial<CandidateBill> = {}): CandidateBill =>
 const page = (number: number): string => `https://www.congress.gov/bill/119th-congress/house-bill/${number}`
 
 describe("stanceVotes", () => {
-  it("reads each event stance as the vote it records, and anything else as no vote", () => {
+  it("reads each event stance as the last vote it records, and anything else as no vote", () => {
     expect(
       stanceVotes([
         { event: "cuts", stance: "Voted against" },
         { event: "extension", stance: "Abstained on the first passage, then voted for the final version, of" },
+        { event: "budget", stance: "Voted for the first passage, then voted against the final version, of" },
         { event: "funding", stance: "Did not vote on" },
         { tier: "official_act", sources: [page(1)] },
       ]),
-    ).toEqual({ cuts: "Nay", extension: "Yea", funding: null })
+    ).toEqual({ cuts: "Nay", extension: "Yea", budget: "Nay", funding: null })
   })
 })
 
