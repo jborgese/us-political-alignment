@@ -27,6 +27,15 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to fund grants for colleges to serve low-income students up to ten free meals a week.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10415",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10415ih/html/BILLS-119hr10415ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Sponsored a bill, and filed an amendment to a health bill, to fund public health coverage for children permanently, to keep the option of enrolling children on the findings of other aid programs, and to let regional governments extend it to children above their income limits.",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/1901",
@@ -55,15 +64,6 @@
       "text": "Sponsored a bill to add dental care, including dentures, to public health coverage for older residents.",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/9832"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to fund grants for colleges to serve low-income students up to ten free meals a week.",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/10415",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr10415ih/html/BILLS-119hr10415ih.htm"
       ]
     },
     {

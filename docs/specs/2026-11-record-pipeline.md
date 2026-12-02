@@ -597,7 +597,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Result:** all 22 researched records match the rule with the hand classes, and no act that can decide a pick lacks one. On the records as they stood before that day's fixes, `picks` flags each error found by hand: Ocasio-Cortez, Takano, Golden and Roy's order.
 
 **Fourth held-out set researched (2 to 3 December 2026):**
-- **Hand classes:** 110 acts, classed blind before any comparison. 38 of them already had labels, and 36 agree. The labeler is broader on H.R. 10415 (free meals for low-income college students: a2, hand c) and H.R. 1827 (an employer child care credit, which the area test drops anyway).
+- **Hand classes:** 110 acts, classed blind before any comparison. 38 of them already had labels, and 36 agree. The labeler is broader on H.R. 10415 (free meals for low-income college students: a2, hand c) and H.R. 1827 (an employer child care credit, which the area test drops anyway). On a second reading, H.R. 10415 is a national program with a narrower purpose, so a2 by the rule; Jared chose to follow the rule, as with H.R. 6900, which puts it first among Barragán's acts. The agreement figure is from the blind classes.
 - **`picks` change:** an act without a class now counts as deciding only when the rule picks it, or would pick it with the top class. Before, every unmoved cosponsorship counted once fewer than three had moved: 46 of Smith's, none of which could outrank H.R. 3069. The 22 records and their classes are unchanged by this.
 - **Bill file:** 75 skips and 31 wordings, following earlier entries:
   - homebuyer tax credits (H.R. 7216, 8677) fail the area test, as H.R. 2725 and 3308 did;
