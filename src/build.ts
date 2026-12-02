@@ -7,6 +7,7 @@ export const ROSTER_GROUP = "House members"
 const CITABLE_TYPES = ["hr", "s", "hjres", "sjres"]
 const SPENDING_BILL = /appropriations/i
 const ADVANCED: BillProgress[] = ["law", "passed-chamber", "reported"]
+const MAX_COSPONSORSHIPS = 3
 
 type Subject = Key["subjects"][number]
 
@@ -56,7 +57,12 @@ export const isCitable = (bill: Pick<CandidateBill, "type" | "title">): boolean 
   CITABLE_TYPES.includes(bill.type) && !SPENDING_BILL.test(bill.title)
 
 const tierOf = (bill: CandidateBill): number =>
-  (ADVANCED.includes(bill.progress) ? 0 : 2) + (bill.relation === "sponsored" ? 0 : 1)
+  (bill.relation === "sponsored" ? 0 : 2) + (ADVANCED.includes(bill.progress) ? 0 : 1)
+
+const capCosponsorships = (ranked: CandidateBill[]): CandidateBill[] => {
+  const kept = ranked.filter((bill) => bill.relation === "cosponsored").slice(0, MAX_COSPONSORSHIPS)
+  return ranked.filter((bill) => bill.relation === "sponsored" || kept.includes(bill))
+}
 
 export const rankBills = (bills: CandidateBill[]): CandidateBill[] =>
   bills.toSorted(
@@ -85,7 +91,7 @@ export const buildRecord = (
   const stances = updateRecord({ items: [], emptySlots: slotIds }, events, votes, MAX_ITEMS_PER_PACKET).content
   const worded = wordedBills(wording)
   const skipped = Object.keys(wording).filter((key) => !(key in worded))
-  const chosen = rankBills(candidates.filter((bill) => isCitable(bill) && !skipped.includes(bill.key))).slice(
+  const chosen = capCosponsorships(rankBills(candidates.filter((bill) => isCitable(bill) && !skipped.includes(bill.key)))).slice(
     0,
     MAX_ITEMS_PER_PACKET - stances.items.length,
   )

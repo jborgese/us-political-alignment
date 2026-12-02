@@ -177,7 +177,8 @@ flowchart LR
 **Access and data:** none beyond the fetched public data.
 
 **Callouts:**
-- **Consequence rule, in order:** every event stance; then the member's own bills that passed a chamber or were voted out of committee (a vote to report counts before the written report is filed); then cosponsored bills that did; then the member's other own bills; then the rest. Within each group, bills go by progress, then whether a cost estimate exists, then the number of cosponsors. It stops at 12 items, and passes over bills the bill file marks skipped.
+- **Consequence rule, in order:** every event stance; then the member's own bills, those that passed a chamber or were voted out of committee first (a vote to report counts before the written report is filed); then at most 3 cosponsored bills, those that moved first. Within each group, bills go by progress, then whether a cost estimate exists, then the number of cosponsors. It stops at 12 items, may stop short of 12 once the cosponsorships are used, and passes over bills the bill file marks skipped.
+  - **Changed 1 December 2026** after the second welfare gate (Jared chose to align the builder with the research protocol). The rule had put cosponsored bills that moved ahead of the member's other own bills and had no cap, so broadly bipartisan cosponsorships filled most records.
 - **Seen in the live check:** an issue's policy areas can pull in general spending bills (welfare's include public finance), and simple resolutions, such as awareness-month designations, appear among cosponsored bills. The rule leaves out simple resolutions and spending bills that are not about the issue.
 - A member with no bill and no stance on an issue gets `{ "items": [] }`, which the report lists as having no evidence.
 - The builder never overwrites a researched packet. A member with one keeps it.

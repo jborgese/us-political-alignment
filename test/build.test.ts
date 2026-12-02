@@ -61,7 +61,7 @@ describe("isCitable", () => {
 })
 
 describe("rankBills", () => {
-  it("puts the member's own advanced bills first, then advanced cosponsorships, then their own other bills, then the rest by estimate and cosponsors", () => {
+  it("puts the member's own bills first, advanced ones leading, then cosponsorships, advanced ones leading, then by estimate and cosponsors", () => {
     const ranked = rankBills([
       bill("119-hr-1", { cosponsors: 90 }),
       bill("119-hr-2", { relation: "sponsored", progress: "reported" }),
@@ -72,7 +72,7 @@ describe("rankBills", () => {
       bill("119-hr-7", { relation: "sponsored" }),
     ])
 
-    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-3", "119-hr-7", "119-hr-5", "119-hr-1", "119-hr-6"])
+    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-7", "119-hr-3", "119-hr-5", "119-hr-1", "119-hr-6"])
   })
 })
 
@@ -126,7 +126,7 @@ describe("buildRecord", () => {
       slots,
       events,
       { "coverage-law": "Yea", "income-law": "Nay" },
-      Array.from({ length: 11 }, (_, index) => bill(`119-hr-${index + 2}`, { cosponsors: 20 - index })),
+      Array.from({ length: 11 }, (_, index) => bill(`119-hr-${index + 2}`, { relation: "sponsored", cosponsors: 20 - index })),
       { ...wording, "119-hr-2": { skip: "About farm conservation, not coverage or income support" } },
     )
 
@@ -134,11 +134,29 @@ describe("buildRecord", () => {
   })
 
   it("stops at 12 items, stances included", () => {
-    const many = Array.from({ length: 15 }, (_, index) => bill(`119-hr-${index + 10}`))
+    const many = Array.from({ length: 15 }, (_, index) => bill(`119-hr-${index + 10}`, { relation: "sponsored" }))
 
     const built = buildRecord(slots, events, { "coverage-law": "Nay", "income-law": "Aye" }, many, {})
 
     expect(built.chosen).toHaveLength(10)
     expect(built.content.items).toHaveLength(2)
+  })
+
+  it("keeps at most three cosponsorships, after all of the member's own bills, even with slots left", () => {
+    const built = buildRecord(
+      slots,
+      events,
+      { "coverage-law": "Nay", "income-law": "Aye" },
+      [
+        bill("119-hr-20", { progress: "law", cosponsors: 300 }),
+        bill("119-hr-21", { progress: "reported", cosponsors: 200 }),
+        bill("119-hr-22", { cosponsors: 100 }),
+        bill("119-hr-23", { cosponsors: 50 }),
+        bill("119-hr-24", { relation: "sponsored", cosponsors: 1 }),
+      ],
+      {},
+    )
+
+    expect(built.chosen.map(({ key }) => key)).toEqual(["119-hr-24", "119-hr-20", "119-hr-21", "119-hr-22"])
   })
 })
