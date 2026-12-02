@@ -375,6 +375,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
     3. a bill for a subgroup, such as a condition, a place or a type of provider.
 
     Ties within a class go to the bill with more cosponsors.
+  - From the fourth held-out set on, reach comes before official size for every bill, as in the builder (Jared, 1 December 2026).
   - The member's own committee votes and filed amendments count with their own bills.
   - An amendment the member co-sponsored counts as a cosponsorship. One the House adopted counts as one that moved.
   - A bill and an amendment carrying the same proposal make one item, as Roy's bill and budget-bill amendment already did.
@@ -508,23 +509,26 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - Neither fix moves Schneider (−7 in every copy), whose own subsidy bill is coded Taxation. Aguilar's `reach` copy still lacks his filed amendment.
 - Placed against a 10-record panel, every copy so far has landed on one of 15 scores, none above 88, so no copy of Takano (95) has come closer than 7. The nearest of those scores is 2.1 points from the 22 researched scores on average, close to the exact copies' 3.0.
 
-**Builder changes for the fourth gate (Jared, 1 December 2026):** petitions and reach, as the rule requires. Jared also added two protocol items neither test copy covered, subsidy bills coded Taxation and filed amendments. A reach label comes from a labeling command, so the gate tests the labeler the full House will use.
+**Builder changes for the fourth gate (Jared, 1 December 2026, revised after an adversarial review the same evening):** petitions and reach, as the rule requires. Jared also added two protocol items neither test copy covered, subsidy bills coded Taxation and filed amendments. A reach label comes from a labeling command, so the gate tests the labeler the full House will use.
 - **Ranking.** Each group goes by moved first, then reach (a before b before c, unlabeled last), then whether it has an official cost estimate, then cosponsors.
   - The groups are, in order: the member's own bills and filed amendments; cosponsored bills and amendments, at most 3; petitions.
-  - The protocol ranks by official size first and by reach only without an estimate. The builder has no size, only whether an estimate exists, so reach comes first for every bill.
+  - The builder has no official size, only whether an estimate exists, so reach comes first for every bill. The research protocol takes the same order from the fourth set on (see the protocol's filling rules).
   - Committee votes stay out: no official list of them covers every member.
 - **Reach labels** live in `labels/<category-id>.json`, one class per bill key.
-  - `records` lists the candidates that have no label in `.cache/to-label/<category-id>.json`, with each bill's title and latest summary.
-  - `npm run label -- <category-id>` submits them to the rater model as a batch, then collects the answers on its next run, like `rate`. Each request holds the protocol's three classes, the title and the summary, and nothing about any member.
+  - `records` lists the candidates that have no label in `.cache/to-label/<category-id>.json`, with each bill's title and latest summary, or the start of its text (about 6,000 characters) when it has no summary. On 1 December 2026, 433 of the 828 cached bills in the welfare areas had no summary.
+  - `npm run label -- <category-id>` submits them to the rater model as a batch, then collects the answers on its next run, like `rate`. Each request holds the protocol's three classes and the bill, and nothing about any member. `src/comparisons.ts` builds these requests too.
   - `records` writes a built copy only when every candidate it ranks has a label.
-  - **Checks:** how often the labels match the classes given by hand during the research, and a random sample of 20 for Jared.
+  - **Checks:** agreement with the classes given by hand during the research, reported apart for summary and text labels. The hand classes were not blind to the member, so Jared settles each disagreement. A random sample of 20 for Jared.
 - **Petitions** are bill file entries with their signers' Bioguide IDs and a reach class given when they are worded. A member who signed one gets it after their cosponsorships.
 - **Filed amendments** to the 13 welfare floor bills are listed in `amendments.json` from the Rules Committee pages, with their sponsors, cosponsors and whether the House adopted them. Like bills, one is worded or skipped in the bill file only when the builder picks it.
   - An adopted amendment counts as having moved.
   - A worded amendment to an event's own bill names that event and which way it pushes. It is dropped for a member whose vote on the event points the same way.
   - A worded amendment that carries the same proposal as a bill names that bill, and is dropped for a member who cites the bill.
-- **Subsidy bills coded Taxation.** A bill the bill file words is a candidate whatever its policy area. The subsidy bills are found by a title search over the cached member lists and worded.
-- **Fourth held-out set:** drawn by the third gate's rule with seed 20261203. All 22 members already researched are excluded. Drawn and researched before any of its built copies exist.
+- **Subsidy bills coded Taxation.** A bill the bill file words is a candidate whatever its policy area. The subsidy bills come from a full-text search for bills that amend the premium tax credit, in both directions, recorded as a fixed list. A title search missed Schneider's H.R. 6016.
+- **Rebuild of the 22 researched members first** (about $3): their built copies are rebuilt and placed before any new draw. If they miss the line, the mechanics are fixed before a fresh set is spent. Holding it is not a pass.
+- **Fourth held-out set: 12 members,** two from each of the third gate's six pools. Python's `random.Random(20261203)` runs the six pools in the third gate's order twice. All 22 members already researched are excluded, and a member already drawn leaves later pools. Drawn and researched before any of its built copies exist.
+- **The line, fixed now:** a mean gap of 5 or less and none over 10, on all 34 members and on the 12 new members alone. Also, each party's mean signed gap over all 34 is between −3 and +3, since a mean of absolute gaps hides a lean toward one side. At the third gate it was −8.8 for Democrats and +2.2 for Republicans.
+- **Outside check:** the NCPSSM rule, extended to the new members from Voteview before placement.
 
 **Rollback / feature flag:** delete the copies and their answers.
 
