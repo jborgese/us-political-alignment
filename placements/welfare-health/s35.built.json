@@ -27,6 +27,15 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Cosponsored an amendment to the farm bill to let food assistance for low-income households pay for hot rotisserie chicken",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/842"
@@ -35,19 +44,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+      "text": "Cosponsored a bill to create a program, funded at $200 million a year, that buys food from local farms and gives it out through nonprofit and other food distribution groups",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar private health plans from limiting benefits or networks for people with kidney failure who also have public health coverage for older residents in ways that differ from other enrollees",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2199",
-        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2199.xml"
+        "https://www.congress.gov/bill/119th-congress/house-bill/4782",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4782ih/html/BILLS-119hr4782ih.htm"
       ]
     }
   ]

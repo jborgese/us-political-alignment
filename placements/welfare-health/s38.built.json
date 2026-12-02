@@ -57,6 +57,15 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
     }
   ]
 }

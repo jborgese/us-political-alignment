@@ -36,27 +36,47 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+      "text": "Sponsored a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+        "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+      "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/247",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent and to repeal the period's budget law's changes to public health coverage for low-income and older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4849",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4849ih/html/BILLS-119hr4849ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
       ]
     }
   ]

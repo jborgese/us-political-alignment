@@ -36,19 +36,19 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to bar private health plans from applying a deductible to insulin and to cap its cost sharing at the lower of $35 a month or a quarter of its net price",
+      "text": "Sponsored a bill to offer, from 2028, a national public health plan alongside private plans in the marketplaces for individually purchased and small-business health insurance, and to make the expanded premium subsidies permanent from 2027 with no income cap and premiums capped at 8.5 percent of income",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6255",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr6255ih/html/BILLS-119hr6255ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/9702",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9702ih/html/BILLS-119hr9702ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to offer, from 2028, a national public health plan alongside private plans in the marketplaces for individually purchased and small-business health insurance, and to make the expanded premium subsidies permanent from 2027 with no income cap and premiums capped at 8.5 percent of income",
+      "text": "Sponsored a bill to bar private health plans from applying a deductible to insulin and to cap its cost sharing at the lower of $35 a month or a quarter of its net price",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/9702",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr9702ih/html/BILLS-119hr9702ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6255",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6255ih/html/BILLS-119hr6255ih.htm"
       ]
     },
     {

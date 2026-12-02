@@ -539,6 +539,11 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **The line, fixed now:** a mean gap of 5 or less and none over 10, on all 34 members and on the 12 new members alone. Also, each party's mean signed gap over all 34 is between −3 and +3, since a mean of absolute gaps hides a lean toward one side. At the third gate it was −8.8 for Democrats and +2.2 for Republicans.
 - **Outside check:** the NCPSSM rule, extended to the new members from Voteview before placement.
 
+**Rebuild of the 22 (2 December 2026), not a pass:** mean gap 3.0, against 7.4 at the third gate; one over 10, Ocasio-Cortez at −13. Pilots 3.7, the second set 2.7, the third set 2.3. Signed means: Democrats −0.9, Republicans +1.6. Exact copies 3.0. Outside check holds: Golden at 61, 4 above Harder at 57.
+- **Ocasio-Cortez:** the builder takes the two bills that make the expanded premium subsidies permanent (H.R. 247, 165 cosponsors; H.R. 4849, 143), coded Taxation, where the research took the single public health plan (H.R. 3069, 118) and free school meals (H.R. 8798, 103). All four are class a, and the protocol breaks ties by cosponsors, so the builder follows the protocol; the research did not rank the Taxation-coded bills for her. Takano's copy takes H.R. 4849 in place of H.R. 8798 the same way.
+- **Moved bills:** the builder orders moved bills by how far they got and then by whether they have a cost estimate, before cosponsors; the research ranked moved bills by reach and cosponsors only. So nine copies take bills such as pharmacist services (H.R. 3164, with an estimate) or a bill that passed the House (H.R. 965) over the three most-cosponsored moved Medicare bills.
+- **DeLauro:** her stopgap funding bill that also changed the subsidies (H.R. 5450) is a spending bill by its title, which the builder leaves out.
+
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time

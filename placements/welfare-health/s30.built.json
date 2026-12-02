@@ -27,6 +27,24 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to create, by 2028, a national public health plan covering every resident, including prescription drugs, dental care and home and community-based long-term care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10924",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10924.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add fertility treatment, including in vitro fertilization, to private health plans that cover maternity care, to public health coverage for low-income and for older residents, and to other national health programs, with cost sharing no higher than for other care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4648",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4648ih/html/BILLS-119hr4648ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Sponsored a bill to require private health plans and public health coverage for low-income and for older residents to cover breast cancer screening and diagnostic imaging without cost sharing for people at higher risk or with dense breast tissue",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/6182",
@@ -45,36 +63,19 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to add fertility treatment, including in vitro fertilization, to private health plans that cover maternity care, to public health coverage for low-income and for older residents, and to other national health programs, with cost sharing no higher than for other care",
+      "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4648",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4648ih/html/BILLS-119hr4648ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to create, by 2028, a national public health plan covering every resident, including prescription drugs, dental care and home and community-based long-term care",
+      "text": "Cosponsored a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/10924",
-        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10924.xml"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/930"
       ]
     }
   ]

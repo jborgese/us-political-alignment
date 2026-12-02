@@ -27,6 +27,15 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Cosponsored an amendment to the farm bill to let food assistance for low-income households pay for hot rotisserie chicken",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
@@ -35,19 +44,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans that make patients try other drugs first to grant exceptions when those drugs failed or could harm the patient, deciding within 72 hours",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5509",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr5509ih/html/BILLS-119hr5509ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
       ]
     }
   ]

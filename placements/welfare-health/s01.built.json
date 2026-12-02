@@ -41,27 +41,25 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/191"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/114"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/7"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar national funds, including public health coverage and premium subsidies for individual insurance, from paying for gender transition procedures",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2202",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr2202ih/html/BILLS-119hr2202ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to lower in steps, from 70 percent to 55 percent by 2029, the national share of funding for public health coverage for low-income residents in the capital district, and then set it by the regular formula",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5815",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
       ]
     }
   ],

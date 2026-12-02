@@ -27,26 +27,28 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar national funds, including public health coverage, from paying for surgery, hormones or puberty blockers for gender transition in people under 18",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/742"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
       "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3321",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6538",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let regional governments waive national rules for individually purchased health insurance and pay residents their premium subsidies into personal health accounts instead, to widen tax-favored health savings accounts, association plans and short-term plans, and to bar national funds from paying for abortion or gender transition procedures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6512",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6512ih/html/BILLS-119hr6512ih.htm"
       ]
     }
   ]

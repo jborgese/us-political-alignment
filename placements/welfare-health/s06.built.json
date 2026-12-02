@@ -49,6 +49,33 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a one-year extension, with an income cap and checks against fraud, of the expanded premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025121013",
+        "https://www.washingtonexaminer.com/news/3915717/obamacare-discharge-petitions-limbo-democratic-leadership/"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a two-year extension, with a minimum premium and tighter eligibility rules, of the expanded premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025121012",
+        "https://fitzpatrick.house.gov/2025/12/fitzpatrick-leads-bipartisan-action-to-prevent-aca-premium-spikes-and-protect-affordable-healthcare"
+      ]
     }
   ]
 }

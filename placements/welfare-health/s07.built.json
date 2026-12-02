@@ -31,6 +31,15 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10875",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Sponsored a bill to restore eligibility for food assistance for low-income households, public health coverage and premium subsidies to lawfully present immigrants and to people brought to the country as children, reversing the limits in the period's budget law",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/9432",
@@ -44,15 +53,6 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/4104",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr4104ih/html/BILLS-119hr4104ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/10875",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
       ]
     },
     {
