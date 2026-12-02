@@ -68,7 +68,7 @@ describe("labelCategory", () => {
     await labelCategory(root, CATEGORY_ID, MODEL)
     collect.mockResolvedValue({
       ended: true,
-      labeled: [{ id: "label-1", label: { reach: "a", reason: "Restores benefits for all recipients." } }],
+      labeled: [{ id: "label-1", label: { reach: "a2", reason: "Restores benefits for all recipients." } }],
       failed: ["label-0"],
     })
 
@@ -76,7 +76,7 @@ describe("labelCategory", () => {
 
     expect(outcome).toEqual({ status: "collected", labeled: 1, failed: 1, remaining: 1 })
     expect(await readFile(path.join(root, "labels", `${CATEGORY_ID}.json`), "utf8")).toBe(
-      `${JSON.stringify({ "119-hr-1": "b", "119-hr-7-a3": "a" }, null, 2)}\n`,
+      `${JSON.stringify({ "119-hr-1": "b", "119-hr-7-a3": "a2" }, null, 2)}\n`,
     )
     await expect(readFile(path.join(root, `runs/${CATEGORY_ID}/labels-batch.json`))).rejects.toThrow()
   })

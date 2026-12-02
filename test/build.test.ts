@@ -11,7 +11,6 @@ const bill = (key: string, extra: Partial<CandidateBill> = {}): CandidateBill =>
   relation: "cosponsored",
   progress: "introduced",
   cosponsors: 0,
-  hasEstimate: false,
   ...extra,
 })
 
@@ -61,31 +60,32 @@ describe("isCitable", () => {
 })
 
 describe("rankBills", () => {
-  it("puts the member's own bills first, advanced ones leading, then cosponsorships, advanced ones leading, then by estimate and cosponsors", () => {
+  it("puts the member's own bills first, moved ones leading, then cosponsorships, moved ones leading, then by cosponsors", () => {
     const ranked = rankBills([
       bill("119-hr-1", { cosponsors: 90 }),
       bill("119-hr-2", { relation: "sponsored", progress: "reported" }),
       bill("119-hr-3", { progress: "passed-chamber" }),
       bill("119-hr-4", { relation: "sponsored", progress: "law" }),
-      bill("119-hr-5", { hasEstimate: true }),
+      bill("119-hr-5"),
       bill("119-hr-6", { cosponsors: 12 }),
       bill("119-hr-7", { relation: "sponsored" }),
     ])
 
-    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-4", "119-hr-2", "119-hr-7", "119-hr-3", "119-hr-5", "119-hr-1", "119-hr-6"])
+    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-2", "119-hr-4", "119-hr-7", "119-hr-3", "119-hr-1", "119-hr-6", "119-hr-5"])
   })
 
-  it("ranks by reach after progress and before estimate, and puts petitions last", () => {
+  it("ranks by reach after progress and before cosponsors, and puts petitions last", () => {
     const ranked = rankBills([
-      bill("119-petition-3", { type: "petition", relation: "signed", reach: "a", cosponsors: 200 }),
-      bill("119-hr-1", { reach: "c", hasEstimate: true, cosponsors: 300 }),
-      bill("119-hr-2", { reach: "a", cosponsors: 5 }),
+      bill("119-petition-3", { type: "petition", relation: "signed", reach: "a2", cosponsors: 200 }),
+      bill("119-hr-1", { reach: "c", cosponsors: 300 }),
+      bill("119-hr-2", { reach: "a2", cosponsors: 5 }),
+      bill("119-hr-8", { reach: "a1", cosponsors: 2 }),
       bill("119-hr-3", { cosponsors: 400 }),
       bill("119-hr-4", { reach: "b", progress: "reported" }),
       bill("119-hr-5-a9", { type: "amendment", relation: "sponsored", reach: "c" }),
     ])
 
-    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-5-a9", "119-hr-4", "119-hr-2", "119-hr-1", "119-hr-3", "119-petition-3"])
+    expect(ranked.map(({ key }) => key)).toEqual(["119-hr-5-a9", "119-hr-4", "119-hr-8", "119-hr-2", "119-hr-1", "119-hr-3", "119-petition-3"])
   })
 })
 
@@ -181,10 +181,10 @@ describe("buildRecord", () => {
     }
     const candidates = [
       bill("119-hr-1", { relation: "sponsored", reach: "b" }),
-      bill("119-hr-5-a1", { type: "amendment", relation: "sponsored", reach: "a" }),
-      bill("119-hr-5-a2", { type: "amendment", relation: "sponsored", reach: "a" }),
+      bill("119-hr-5-a1", { type: "amendment", relation: "sponsored", reach: "a2" }),
+      bill("119-hr-5-a2", { type: "amendment", relation: "sponsored", reach: "a2" }),
       bill("119-hr-5-a3", { type: "amendment", relation: "cosponsored", reach: "b" }),
-      bill("119-petition-10", { type: "petition", relation: "signed", reach: "a" }),
+      bill("119-petition-10", { type: "petition", relation: "signed", reach: "a2" }),
     ]
     const keysFor = (vote: string) =>
       buildRecord(slots, events, { "coverage-law": vote, "income-law": null }, candidates, { ...wording, ...acts }).content.items.flatMap(
@@ -208,7 +208,7 @@ describe("buildRecord", () => {
       slots,
       events,
       { "coverage-law": "Yea", "income-law": "Nay" },
-      [bill("119-hr-1", { relation: "sponsored", reach: "a" }), bill("119-hr-2"), bill("119-hr-3", { cosponsors: 9 })],
+      [bill("119-hr-1", { relation: "sponsored", reach: "a2" }), bill("119-hr-2"), bill("119-hr-3", { cosponsors: 9 })],
       { ...wording, "119-hr-3": { skip: "Not about coverage or income support" } },
     )
 

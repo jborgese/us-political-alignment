@@ -114,7 +114,6 @@ const amendmentsOf = (amendments: Amendments, bioguideId: string): Gathered[] =>
       relation,
       progress: amendment.adopted ? "passed-chamber" : "introduced",
       cosponsors: amendment.cosponsors?.length ?? 0,
-      hasEstimate: false,
     }
     return [{ candidate, word: { title: amendment.summary, summary: amendment.summary, costEstimates: [], sources: amendment.sources, ...(amendment.events ? { events: amendment.events } : {}) } }]
   })
@@ -124,7 +123,7 @@ const petitionsOf = (bills: Bills, bioguideId: string): Gathered[] =>
     entry.signers?.includes(bioguideId)
       ? [
           {
-            candidate: { key, type: "petition", title: entry.text, relation: "signed", progress: entry.progress, cosponsors: entry.signers.length, hasEstimate: false },
+            candidate: { key, type: "petition", title: entry.text, relation: "signed", progress: entry.progress, cosponsors: entry.signers.length },
             word: { title: entry.text, summary: null, costEstimates: [], sources: entry.sources },
           },
         ]
@@ -186,7 +185,6 @@ export const buildRecords = async (
           relation: item.relation,
           progress: details.progress,
           cosponsors: details.cosponsors,
-          hasEstimate: details.costEstimates.length > 0,
         }
         const word = {
           title: item.title,

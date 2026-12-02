@@ -8,7 +8,7 @@ export const CATEGORY_ID_PATTERN = /^[a-z0-9-]+$/
 export const MAX_ITEMS_PER_PACKET = 12
 export const BILL_PROGRESS = ["introduced", "reported", "passed-chamber", "law"] as const
 export const BILL_KEY_PATTERN = /^\d+-[a-z]+-\d+(?:(?:-sa)?-a\d+)?$/
-export const REACH = ["a", "b", "c"] as const
+export const REACH = ["a1", "a2", "b", "c"] as const
 export const EVENT_WAYS = ["for", "against"] as const
 const BIOGUIDE_PATTERN = /^[A-Z]\d{6}$/
 

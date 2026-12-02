@@ -29,7 +29,6 @@ export interface CandidateBill {
   relation: Relation
   progress: BillProgress
   cosponsors: number
-  hasEstimate: boolean
   reach?: Reach
 }
 
@@ -75,9 +74,7 @@ export const rankBills = (bills: CandidateBill[]): CandidateBill[] =>
     (a, b) =>
       GROUPS.indexOf(a.relation) - GROUPS.indexOf(b.relation) ||
       Number(!ADVANCED.includes(a.progress)) - Number(!ADVANCED.includes(b.progress)) ||
-      ADVANCED.indexOf(a.progress) - ADVANCED.indexOf(b.progress) ||
       reachRank(a) - reachRank(b) ||
-      Number(b.hasEstimate) - Number(a.hasEstimate) ||
       b.cosponsors - a.cosponsors ||
       a.key.localeCompare(b.key),
   )

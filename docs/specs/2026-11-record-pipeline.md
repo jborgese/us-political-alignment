@@ -370,13 +370,13 @@ As the project owner, I need the built pilot copies placed so that I know whethe
     - **First cap:** it applied only to bills that never moved, since every pilot has more of those than the free slots.
     - **Extended:** Schneider's 6 moved cosponsorships would then have filled his record. They are the same broadly bipartisan bills the builder picks, and they pushed out his two influence items. Without the cap the reference would hold the same evidence as the built records, and the gate would pass by construction.
   - "Size" for a cosponsorship with no official estimate is reach, applied the same way to everyone:
-    1. a bill that changes who is eligible for a program, creates or repeals one, or changes its financing across the board;
+    1. a bill that changes who is eligible for a program, creates or repeals one, or changes its financing across the board. Split on 2 December 2026 (Jared), after the rebuild of the 22: **a1**, a bill that creates a new permanent program, repeals one outright, or replaces one with another, such as one public health plan for everyone, ranks ahead of **a2**, a bill that changes an existing program's eligibility or financing, including making it universal. Ties within a class go to more cosponsors, which on its own favored bills the whole party shares over a member's distinctive ones;
     2. a bill that changes what a whole program covers or what all its enrollees pay;
     3. a bill for a subgroup, such as a condition, a place or a type of provider.
 
     Ties within a class go to the bill with more cosponsors.
   - **Settled by Jared, 2 December 2026,** after the labeler check: a subgroup includes people defined by one condition, by immigration status or by occupation; one place or community; one type of provider; one service, procedure or drug; and a pilot. A rule on how insurers act that changes no coverage or cost is c. A state option to change eligibility for a whole program is a. So H.R. 2202, H.R. 3205 and H.R. 7, which bar paying for one kind of procedure, are all c, and H.R. 191, a repeal that includes subsidy eligibility, is a. Roy's record takes H.R. 191 in place of H.R. 2202, and Perry's reorders its three cosponsorships; no other researched record changes.
-  - From the fourth held-out set on, reach comes before official size for every bill, as in the builder (Jared, 1 December 2026).
+  - From the fourth held-out set on, reach comes before official size for every bill, as in the builder (Jared, 1 December 2026). Moved acts are not ordered by how far they got (Jared, 2 December 2026).
   - The member's own committee votes and filed amendments count with their own bills.
   - An amendment the member co-sponsored counts as a cosponsorship. One the House adopted counts as one that moved.
   - A bill and an amendment carrying the same proposal make one item, as Roy's bill and budget-bill amendment already did.
@@ -511,9 +511,9 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - Placed against a 10-record panel, every copy so far has landed on one of 15 scores, none above 88, so no copy of Takano (95) has come closer than 7. The nearest of those scores is 2.1 points from the 22 researched scores on average, close to the exact copies' 3.0.
 
 **Builder changes for the fourth gate (Jared, 1 December 2026, revised after an adversarial review the same evening):** petitions and reach, as the rule requires. Jared also added two protocol items neither test copy covered, subsidy bills coded Taxation and filed amendments. A reach label comes from a labeling command, so the gate tests the labeler the full House will use.
-- **Ranking.** Each group goes by moved first, then reach (a before b before c, unlabeled last), then whether it has an official cost estimate, then cosponsors.
+- **Ranking.** Each group goes by moved first, then reach (a1, a2, b, c, unlabeled last), then cosponsors. Changed 2 December 2026 after the rebuild of the 22: the builder had also ordered moved acts by how far they got and by whether they had a cost estimate, which the research never did.
   - The groups are, in order: the member's own bills and filed amendments; cosponsored bills and amendments, at most 3; petitions.
-  - The builder has no official size, only whether an estimate exists, so reach comes first for every bill. The research protocol takes the same order from the fourth set on (see the protocol's filling rules).
+  - The builder has no official size, so reach comes first for every bill. The research protocol takes the same order from the fourth set on (see the protocol's filling rules).
   - Committee votes stay out: no official list of them covers every member.
 - **Reach labels** live in `labels/<category-id>.json`, one class per bill key.
   - `records` lists the candidates that have no label in `.cache/to-label/<category-id>.json`, with each bill's title and latest summary, or the start of its text (about 6,000 characters) when it has no summary. On 1 December 2026, 433 of the 828 cached bills in the welfare areas had no summary.
