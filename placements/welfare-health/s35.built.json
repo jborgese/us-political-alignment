@@ -49,32 +49,6 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/2199",
         "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2199.xml"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to create a program, funded at $200 million a year, that buys food from local farms and gives it out through nonprofit and other food distribution groups",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4782",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4782ih/html/BILLS-119hr4782ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to keep paying food assistance for low-income households during a lapse in the program's yearly funding, and to repay benefits missed in the lapse that began in 2025",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5822",
-        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5822.xml"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to let food assistance for low-income households pay for hot rotisserie chicken",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/8403"
-      ]
     }
   ]
 }

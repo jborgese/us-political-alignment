@@ -27,6 +27,14 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/416"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3164",
@@ -47,30 +55,6 @@
       "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/416"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/539"
       ]
     }
   ]

@@ -27,6 +27,24 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6538",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments extend public health coverage for low-income residents to uninsured adults with income at or below the poverty line who have a serious mental illness or an opioid or stimulant use disorder",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6408",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6408ih/html/BILLS-119hr6408ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3164",
@@ -47,32 +65,6 @@
       "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6538",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to let regional governments extend public health coverage for low-income residents to uninsured adults with income at or below the poverty line who have a serious mental illness or an opioid or stimulant use disorder",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6408",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr6408ih/html/BILLS-119hr6408ih.htm"
       ]
     }
   ]

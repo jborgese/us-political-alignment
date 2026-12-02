@@ -63,23 +63,6 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/5815",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/191"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar public health coverage for low-income residents, for children and for older residents from paying for gender transition procedures, to drop those procedures from the benefits individual insurance must cover, and to end tax deductions for them",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3205",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3205ih/html/BILLS-119hr3205ih.htm"
-      ]
     }
   ],
   "noPosition": [

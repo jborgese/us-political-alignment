@@ -49,32 +49,6 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
-      ]
     }
   ]
 }

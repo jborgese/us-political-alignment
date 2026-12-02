@@ -48,33 +48,6 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/3321",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to lower in steps, from 70 percent to 55 percent by 2029, the national share of funding for public health coverage for low-income residents in the capital district, and then set it by the regular formula",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5815",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar regional governments from using national funds passed through to them under health insurance waivers to subsidize coverage for people not lawfully in the country, and to rescind waivers that do so",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7817",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7817ih/html/BILLS-119hr7817ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar national funds from paying for gender transition treatment for minors, to withhold certain national funds from regional governments that require providers to offer it or allow it without parental consent, and to let people harmed by it sue providers",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2387",
-        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2387.xml"
-      ]
     }
   ]
 }

@@ -27,6 +27,24 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents pay clinical social workers for any service that regional law allows them to provide, not only mental health care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4185",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4185ih/html/BILLS-119hr4185ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments, from 2028, to treat relocated military members and their families as residents for public health coverage for low-income residents, keeping their places on waiting lists for home and community-based care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3399",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3399ih/html/BILLS-119hr3399ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3164",
@@ -48,31 +66,6 @@
       "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/842"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to let public health coverage for older residents pay clinical social workers for any service that regional law allows them to provide, not only mental health care",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4185",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4185ih/html/BILLS-119hr4185ih.htm"
       ]
     }
   ]

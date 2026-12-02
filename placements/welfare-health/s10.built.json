@@ -49,31 +49,6 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/5509",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr5509ih/html/BILLS-119hr5509ih.htm"
       ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar national funds, including public health coverage, from paying for surgery, hormones or puberty blockers for gender transition in people under 18",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/742"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to raise the penalties on insurers and providers that break the rules protecting patients from surprise out-of-network bills",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4710",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4710ih/html/BILLS-119hr4710ih.htm"
-      ]
     }
   ]
 }

@@ -23,22 +23,6 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/842"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
       "text": "Sponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3069"
@@ -78,6 +62,23 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/4457",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr4457ih/html/BILLS-119hr4457ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund a five-year pilot giving a monthly payment for fresh fruits and vegetables to households receiving food assistance for low-income households and to others with income up to 80 percent of the local median",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9581",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
       ]
     }
   ],
