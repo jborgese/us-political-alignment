@@ -524,6 +524,11 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - Amendments are labeled from the Rules Committee's summary, which can be a single vague line; Craig's #318 was put in c for that reason. It changes no record, since #318 repeats her own bill.
   - **Second run (2 December 2026), with the revised prompt:** 88 a, 24 b and 653 c. They match the settled classes on 54 of 62 (87%). Six of the eight left are bills the research classed b and the settled rule puts in c (two screening tests, a prior-approval rule, one drug, one food item, overpayment recovery from children). Against the rule itself, the labeler misses two: H.R. 7213, on noncitizens' eligibility, is still a, and H.R. 4457, ten years of funding for homelessness and housing grants, is c where the rule reads a.
   - **Random sample of 20** (seed 20261202), for Jared: every label reads as the settled rule would have it, by my reading.
+  - **Fourth run (2 December 2026), with a1 tightened and the rule frozen:** 705 acts, 8 a1, 61 a2, 21 b and 615 c, 15 of them moved from the third run. Read against the rule:
+    - Five of the eight a1 are full repeals, single public plans or public options. Two are debatable: H.R. 10498, a one-time payment to every taxpayer, and H.R. 6390, new housing credits.
+    - **H.R. 6900 is a2 by the rule (Jared, 2 December 2026),** not a1. Its monthly child payment makes an existing credit universal, and its renter credit is a national program with a narrower purpose. The labeler had no summary and saw only the start of a 578,000-character text.
+    - **Other misses.** H.R. 7213, citizens-only benefits, is a2 where the rule reads c, as in the second run. H.R. 4479, mortgage insurance for backyard units, and H.R. 608, a local demonstration, are a2 where the rule reads c. Aguilar's S. 2 amendment restoring the expanded premium subsidies is b where the rule reads a2. The misses fall on bills from both parties.
+    - **Labels stand:** the labels file holds only what the labeler said, so the gate measures its misses; the researched records follow the rule as settled. DeLauro's built copy therefore cites H.R. 6900 as well as H.R. 6088, while her reference keeps H.R. 6088 only. Aguilar's miss only reorders her items.
   - Withdrawn amendments (9 of the 649) are dropped from `amendments.json`: a member who withdrew one no longer stands behind it.
 - **Petitions** are bill file entries with their signers' Bioguide IDs and a reach class given when they are worded. A member who signed one gets it after their cosponsorships.
   - Of the 30 petitions of the 119th Congress, No. 3, 10, 12 and 13 pass the area test. No. 10's entry names the subsidy-extension event, so it is dropped for members who voted for the extension, as the protocol now says. No. 14 and No. 24 ride on vehicles whose substitutes come from the minority's leads on House Administration and Judiciary; their text was not found, and they are taken as outside the area.
@@ -544,6 +549,24 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Ocasio-Cortez:** the builder takes the two bills that make the expanded premium subsidies permanent (H.R. 247, 165 cosponsors; H.R. 4849, 143), coded Taxation, where the research took the single public health plan (H.R. 3069, 118) and free school meals (H.R. 8798, 103). All four are class a, and the protocol breaks ties by cosponsors, so the builder follows the protocol; the research did not rank the Taxation-coded bills for her. Takano's copy takes H.R. 4849 in place of H.R. 8798 the same way.
 - **Moved bills:** the builder orders moved bills by how far they got and then by whether they have a cost estimate, before cosponsors; the research ranked moved bills by reach and cosponsors only. So nine copies take bills such as pharmacist services (H.R. 3164, with an estimate) or a bill that passed the House (H.R. 965) over the three most-cosponsored moved Medicare bills.
 - **DeLauro:** her stopgap funding bill that also changed the subsidies (H.R. 5450) is a spending bill by its title, which the builder leaves out.
+
+**Researched records re-picked under the fourth labels (2 December 2026).** I simulated the builder on the cached lists for all 22 researched members and compared each result with the researched record.
+- **Ocasio-Cortez:**
+  - H.R. 247 replaces H.R. 8798 by cosponsors within a2.
+  - Her own H.R. 10692 enters the record. It is coded Taxation and was introduced on 1 October 2026; the research had not applied the Taxation rule to her own bills.
+  - Official acts come before influence, so her letter leaves the record. Her reference now holds the same acts as her built copy, so she no longer tests the builder.
+- **Takano:** H.R. 4849 replaces H.R. 8798 the same way.
+- **Golden, Davis and Bresnahan:** petition No. 13 (42 signers) replaces No. 12 (25). All three signed both. When No. 10 was left out, the research broke the tie the other way, against the rule that ties go to more cosponsors.
+- **Order only:** H.R. 3069 and H.R. 114, both a1, now come before the a2 cosponsorships in the records of Ocasio-Cortez, Takano and Roy.
+- **Unchanged by the labels:** the other 15. The differences left between researched and built records are those already described:
+  - committee votes, influence and statements the builder cannot see (Roy, Clyde);
+  - DeLauro's stopgap funding bill;
+  - the rotisserie chicken proposal, cited as a bill in the research and as the adopted amendment in the builder (Harris, Hurd);
+  - the order of tied items.
+- **Withdrawn cosponsorships:** the builder does not check for them. Of the 20 bills that the 22 built copies cite as cosponsorships, only H.R. 3321 has a withdrawn cosponsor (19 cosponsors counting it, 18 without). Harris, Clyde and Perry cite it in both copies; Harris and Perry were original cosponsors, and Clyde joined four days later. Congress.gov's cosponsor page answers automated requests with a bot check, so who withdrew is not yet known.
+- **Bill file:**
+  - H.R. 6900 is worded for DeLauro's built copy.
+  - H.R. 10692's wording now includes its state option for basic health plans, which is what makes it a2.
 
 **Rollback / feature flag:** delete the copies and their answers.
 

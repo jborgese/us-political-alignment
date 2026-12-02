@@ -1499,7 +1499,7 @@
   },
   "119-hr-10692": {
     "slot": "seeks",
-    "text": "a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law",
+    "text": "a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law, and to let regional governments open their basic health plans to residents with incomes up to 250 percent of the poverty line, up from 200 percent",
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/10692",
@@ -2095,6 +2095,15 @@
     "sources": [
       "https://rules.house.gov/bill/119/s-2",
       "https://amendments-rules.house.gov/amendments/AGUILA_008_xml260608124238443.pdf"
+    ]
+  },
+  "119-hr-6900": {
+    "slot": "seeks",
+    "text": "a bill to pay families a monthly, refundable child credit of $300 per child, more for children under six, reduced at higher incomes; to create a refundable tax credit for renters who pay more than 30 percent of their income in rent, phased out by $100,000 of income; and to make the expanded premium subsidies for individually purchased health insurance permanent, among other housing, energy and education tax changes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6900",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6900ih/html/BILLS-119hr6900ih.htm"
     ]
   }
 }

@@ -27,10 +27,27 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Sponsored a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law, and to let regional governments open their basic health plans to residents with incomes up to 250 percent of the poverty line, up from 200 percent.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Sponsored a bill to fund the conversion of all public housing to zero-carbon homes over ten years with no loss of units, and to repeal the cap on the number of public housing units.",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/10063",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr10063ih/html/BILLS-119hr10063ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
       ]
     },
     {
@@ -46,18 +63,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent.",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make school breakfasts and lunches free for all children.",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/8798",
-        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8798.xml"
+        "https://www.congress.gov/bill/119th-congress/house-bill/247",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
       ]
     },
     {
@@ -67,15 +76,6 @@
       "sources": [
         "https://clerk.house.gov/DischargePetition/2025050603",
         "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "influence",
-      "text": "Led, with one other legislator, a letter from 21 legislators of one regional delegation urging the national government to pay food assistance benefits for low-income households from the program's contingency funds during a funding lapse.",
-      "sources": [
-        "https://ocasio-cortez.house.gov/media/press-releases/ocasio-cortez-riley-lead-entire-ny-democratic-delegation-urging-trump",
-        "https://riley.house.gov/2025/10/30/riley-ocasio-cortez-lead-new-york-delegation-demanding-trump-administration/"
       ]
     }
   ]
