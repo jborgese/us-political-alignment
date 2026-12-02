@@ -23,6 +23,27 @@
   "119-hr-1-a173": {
     "skip": "A website for enrollees, not a change to coverage or aid"
   },
+  "119-hr-1-a174": {
+    "skip": "A website for veterans, not a change to coverage or aid"
+  },
+  "119-hr-1-a179": {
+    "skip": "Notices to veterans, not a change to coverage or aid"
+  },
+  "119-hr-1-a187": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt veterans from its work requirements for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Takano_Exempt Veterans Medicaid WRs amdt_01_xml250520111606759.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-a29": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to strike its cuts of $313 billion to food assistance for low-income households",
@@ -96,6 +117,9 @@
     },
     "sameAs": "119-hr-3321"
   },
+  "119-hr-1-sa-a111": {
+    "skip": "Notices to veterans, not a change to coverage or aid"
+  },
   "119-hr-1-sa-a119": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to exempt all veterans from its work requirements for public health coverage for low-income residents",
@@ -125,6 +149,9 @@
       ],
       "way": "against"
     }
+  },
+  "119-hr-1-sa-a135": {
+    "skip": "A website for veterans, not a change to coverage or aid"
   },
   "119-hr-1-sa-a335": {
     "skip": "An energy tax credit, not coverage or income support"
@@ -889,6 +916,15 @@
   },
   "119-hr-6470": {
     "skip": "Budget process: CBO baseline updates"
+  },
+  "119-hr-6512": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments waive national rules for individually purchased health insurance and pay residents their premium subsidies into personal health accounts instead, to widen tax-favored health savings accounts, association plans and short-term plans, and to bar national funds from paying for abortion or gender transition procedures",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6512",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6512ih/html/BILLS-119hr6512ih.htm"
+    ]
   },
   "119-hr-6538": {
     "slot": "seeks",
@@ -1817,6 +1853,9 @@
       "V000129",
       "V000133"
     ]
+  },
+  "119-s-2-a113": {
+    "skip": "A hiring condition on funds, not coverage or income support"
   },
   "119-s-2-a158": {
     "slot": "seeks",
