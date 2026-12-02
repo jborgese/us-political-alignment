@@ -8,7 +8,7 @@ const CITABLE_TYPES = ["hr", "s", "hjres", "sjres"]
 const OTHER_ACTS = ["amendment", "petition"]
 const SPENDING_BILL = /appropriations/i
 const ADVANCED: BillProgress[] = ["law", "passed-chamber", "reported"]
-export const MAX_COSPONSORSHIPS = 3
+const MAX_COSPONSORSHIPS = 3
 const VOTE_WAYS: Record<string, "for" | "against"> = { Yea: "for", Aye: "for", Nay: "against", No: "against" }
 
 export type Relation = (typeof RELATIONS)[number]
@@ -68,7 +68,7 @@ const capCosponsorships = (ranked: CandidateBill[]): CandidateBill[] => {
   return ranked.filter((bill) => bill.relation !== "cosponsored" || kept.includes(bill))
 }
 
-export const hasMoved = (bill: Pick<CandidateBill, "progress">): boolean => ADVANCED.includes(bill.progress)
+const hasMoved = (bill: Pick<CandidateBill, "progress">): boolean => ADVANCED.includes(bill.progress)
 
 export const rankTier = (bill: CandidateBill): number[] => [RELATIONS.indexOf(bill.relation), Number(!hasMoved(bill)), reachRank(bill)]
 
@@ -76,6 +76,8 @@ export const compareTiers = (a: number[], b: number[]): number => a.reduce((orde
 
 export const rankBills = (bills: CandidateBill[]): CandidateBill[] =>
   bills.toSorted((a, b) => compareTiers(rankTier(a), rankTier(b)) || b.cosponsors - a.cosponsors || a.key.localeCompare(b.key))
+
+export const pickActs = (eligible: CandidateBill[], room: number): CandidateBill[] => capCosponsorships(rankBills(eligible)).slice(0, room)
 
 const verbOf = (bill: CandidateBill): string => {
   if (bill.relation === "signed") return "Signed"
@@ -107,7 +109,7 @@ export const chooseActs = (
   const kept = candidates.filter((bill) => !skipped.includes(bill.key))
   const keys = kept.map((bill) => bill.key)
   const eligible = kept.filter((bill) => !sameWayAsVote(worded[bill.key], votes) && !citesSameProposal(worded[bill.key], keys))
-  return { eligible, chosen: capCosponsorships(rankBills(eligible)).slice(0, room) }
+  return { eligible, chosen: pickActs(eligible, room) }
 }
 
 export const buildRecord = (

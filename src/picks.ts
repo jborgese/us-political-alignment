@@ -3,8 +3,8 @@ import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 
 import { BILL_CACHE_DIR, createBillSources } from "./billSources.ts"
-import { chooseActs, compareTiers, hasMoved, isCitable, MAX_COSPONSORSHIPS, rankTier, type CandidateBill } from "./build.ts"
-import { loadAmendments, loadRatingSet, loadResearch, loadVotesConfig, MAX_ITEMS_PER_PACKET, pathsFor, wordedBills, type Research } from "./files.ts"
+import { chooseActs, compareTiers, isCitable, pickActs, rankTier, type CandidateBill } from "./build.ts"
+import { loadAmendments, loadRatingSet, loadResearch, loadVotesConfig, MAX_ITEMS_PER_PACKET, pathsFor, REACH, wordedBills, type Research } from "./files.ts"
 import { gatherActs, withReach, type ActSources } from "./recordBuilder.ts"
 import { congressOn } from "./votes.ts"
 import { inSequence } from "./voteSources.ts"
@@ -97,19 +97,12 @@ export const pickProblems = (
 }
 
 export const unclassedDeciders = (eligible: CandidateBill[], room: number): string[] => {
-  const own = eligible.filter((bill) => bill.relation === "sponsored")
-  const cosponsored = eligible.filter((bill) => bill.relation === "cosponsored")
-  const cosponsorSlots = Math.max(0, Math.min(MAX_COSPONSORSHIPS, room - own.length))
-  const movedCount = cosponsored.filter(hasMoved).length
-  const petitionSlots = room - own.length - Math.min(cosponsored.length, cosponsorSlots)
-  const deciding = eligible.filter((bill) =>
-    bill.relation === "sponsored"
-      ? true
-      : bill.relation === "cosponsored"
-        ? cosponsorSlots > 0 && (hasMoved(bill) || movedCount < cosponsorSlots)
-        : petitionSlots > 0,
-  )
-  return deciding.filter((bill) => bill.reach === undefined).map((bill) => bill.key)
+  const picked = (bills: CandidateBill[]): string[] => pickActs(bills, room).map((bill) => bill.key)
+  const chosen = picked(eligible)
+  const topClassed = (bill: CandidateBill): CandidateBill[] => eligible.map((other) => (other === bill ? { ...other, reach: REACH[0] } : other))
+  return eligible
+    .filter((bill) => bill.reach === undefined && (chosen.includes(bill.key) || picked(topClassed(bill)).includes(bill.key)))
+    .map((bill) => bill.key)
 }
 
 const readJsonIfPresent = (file: string): Promise<unknown> =>

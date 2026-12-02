@@ -153,4 +153,15 @@ describe("unclassedDeciders", () => {
 
     expect(unclassedDeciders(eligible, 3)).toEqual(["119-hr-2"])
   })
+
+  it("leaves out acts that would not be picked even in the top class", () => {
+    const eligible = [
+      bill("119-hr-1", { progress: "reported" }),
+      bill("119-hr-2", { reach: "a1", cosponsors: 100 }),
+      bill("119-hr-3", { reach: undefined, cosponsors: 50 }),
+      bill("119-hr-4", { reach: undefined, cosponsors: 150 }),
+    ]
+
+    expect(unclassedDeciders(eligible, 2)).toEqual(["119-hr-4"])
+  })
 })
