@@ -626,6 +626,8 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - **What the farm bill does to food assistance.** CRS's comparison with current law (R48918, 27 April 2026) finds no further change to its financing, benefit rules, or work and citizenship eligibility. The bill's food assistance changes are small and mostly widen access: a permanent ban on fees for routing benefits, a path to permanent online purchasing, more foods eligible for incentives, and a state option to contract out eligibility work when backlogged or error-prone. CBO's estimate shows no net change in direct spending. Democrats who voted no, such as McCollum, said it continued the budget law's cuts instead of restoring them, along with objections outside welfare. CRS does not bear out NCPSSM's description of changes needed to carry out the cuts.
   - **Both votes the check keeps were sized at about zero.** The 1 December sizing put H.R. 1968 (extenders offset by a Medicare sequester) and the farm bill at about 0 percent of their programs. The check therefore compares placements with exactly the votes the size rule leaves out. A member who parts from the party on those votes but backs a large change will break it whether the builder is right or not. Gray is that case, and Golden falls just inside the margin in his built copy (4.7) and breaks it in his researched record (7.2).
   - **Evidence:** CRS and CBO are primary and strong on what the bill does, though I read CRS's Title IV for the version as reported, and the House-passed changes were not itemized there. NCPSSM's vote description is an advocacy group's own account, strong on its position and weak on the bill's effect. McCollum's release is a member's own statement of her reasons.
+  - **Across the full House** (Clerk files, 2 December 2026), the two votes score 202 Democrats 100 and 15 at 50, and 218 Republicans 0 and 4 at 50: Fitzpatrick, Garbarino, Massie and Hageman. Massie's 50 comes from voting against the March 2025 funding law, Hageman's from voting against the farm bill. On bills this small a no vote does not show which way a member leans on welfare, so a full-House check would bar every Republican scored 0 from sitting more than 5 points above Massie, right or wrong.
+- **Decision (Jared, 2 December 2026, made after seeing the result):** the no-go stands on record, and the scorecard check stops being a gate. It is replaced by an audit after full placement: every member a scorecard ranks against their placement is listed, with what in their record explains it or the error that caused it. The builder's own tests, built against researched, held on the 12 fresh members, so full House placement goes ahead after the stability run and the merge.
 
 
 **Rollback / feature flag:** delete the copies and their answers.
@@ -637,6 +639,7 @@ As a reader, I need every member placed so that the chamber diagrams are full.
 
 **Acceptance Criteria (checkbox-ready):**
 - [ ] After Jared approves, one `place` run per issue (about $52 each).
+- [ ] After each placement, an audit of every member whom the issue's outside scorecards rank against their placement, with the record evidence that explains it or the error found.
 - [ ] `site/chambers.json` turns a chamber on only with Jared's approval, once it is placed on every published issue.
 
 **Rollout:**
