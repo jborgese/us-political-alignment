@@ -19,6 +19,7 @@
     "bills": "node --env-file-if-exists=.env src/cli.ts bills",
     "records": "node --env-file-if-exists=.env src/cli.ts records",
     "label": "node --env-file-if-exists=.env src/cli.ts label",
+    "picks": "node --env-file-if-exists=.env src/cli.ts picks",
     "test": "vitest --run",
     "typecheck": "tsc --noEmit"
   },

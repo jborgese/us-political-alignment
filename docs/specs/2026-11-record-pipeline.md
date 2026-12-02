@@ -542,6 +542,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Rebuild of the 22 researched members first** (about $3): their built copies are rebuilt and placed before any new draw. If they miss the line, the mechanics are fixed before a fresh set is spent. Holding it is not a pass.
 - **Frozen before the fourth draw (Jared, 2 December 2026):** the reach classes, the label prompt and the builder's ranking do not change once the 12 are drawn. If the fourth gate fails, a change to them needs a fifth held-out set. The rule was changed three times on 2 December after results on the same 22 members (the settled reach classes, the split of a, the tightening of a1), each for a stated reason; the fresh 12 are the test that this did not fit the rule to those 22.
 - **Fourth held-out set: 12 members,** two from each of the third gate's six pools. Python's `random.Random(20261203)` runs the six pools in the third gate's order twice. All 22 members already researched are excluded, and a member already drawn leaves later pools. Drawn and researched before any of its built copies exist.
+- **Checked before built copies:** the acts that can decide each new record are classed blind and added to the research file, and `npm run picks` reports no difference and no unclassed act before `records` builds any copy of the 12.
 - **The line, fixed now:** a mean gap of 5 or less and none over 10, on all 34 members and on the 12 new members alone. Also, each party's mean signed gap over all 34 is between −3 and +3, since a mean of absolute gaps hides a lean toward one side. At the third gate it was −8.8 for Democrats and +2.2 for Republicans.
 - **Outside check:** the NCPSSM rule, extended to the new members from Voteview before placement.
 
@@ -567,6 +568,15 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Bill file:**
   - H.R. 6900 is worded for DeLauro's built copy.
   - H.R. 10692's wording now includes its state option for basic health plans, which is what makes it a2.
+
+**Rebuild of the 22 under the fourth labels (2 December 2026), not a pass:** mean gap 2.8 (was 3.0), largest 7 (Harris −7, Pfluger +7), none over 10. Signed means: Democrats −0.3, Republicans +0.4. Ocasio-Cortez −3, was −13. Exact copies 3.2. Outside check holds: Golden at 61, Harder at 57.
+
+**Reference picker and blind hand classes (Jared, 2 December 2026):**
+- **Why.** The researched records were edited by hand at every rule change, and that week the edits twice missed part of a rule: the tie between petitions No. 12 and No. 13, and the Taxation rule for a member's own bills. The research had also classed only the bills that looked broad, so a shift in any class could reshuffle the picks.
+- **`npm run picks`** applies the builder's ranking to each researched member's acts, using hand classes in `research/<category-id>.json` instead of the labeler's, and reports where a packet differs. It does not edit packets. Acts the builder cannot see (two committee votes, a spending bill, an amendment to a spending bill) are listed in the same file with their group, progress and class.
+- **Hand classes:** 272 acts, every one that can change a researched record's acts or their order. Each was classed from its title, summary or text, without the member, and the classes were saved before they were compared with the labels. The blinding is partial: I had already seen the labels of a few acts, among them H.R. 6900, H.R. 7213 and H.R. 4457. My first list counted petitions as own acts and missed three acts in Aguilar's pool; `picks` found them, and they were classed the same way.
+- **Agreement with the fourth labels:** 243 of 254 labeled acts (96%). The labeler is broader on 8 (H.R. 2512, 3762, 3787, 4206, 479, 6900, 7213, 9544) and narrower on 3 (H.R. 4457, 9877, Aguilar's S. 2 amendment).
+- **Result:** all 22 researched records match the rule with the hand classes, and no act that can decide a pick lacks one. On the records as they stood before that day's fixes, `picks` flags each error found by hand: Ocasio-Cortez, Takano, Golden and Roy's order.
 
 **Rollback / feature flag:** delete the copies and their answers.
 

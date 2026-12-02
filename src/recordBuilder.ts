@@ -13,6 +13,7 @@ import {
   type Amendments,
   type Bills,
   type Key,
+  type Labels,
 } from "./files.ts"
 import { congressOn, type RollCall } from "./votes.ts"
 import { createVoteSources, inSequence } from "./voteSources.ts"
@@ -55,7 +56,7 @@ export interface BuildOutcome {
   written: string[]
 }
 
-interface Gathered {
+export interface Gathered {
   candidate: CandidateBill
   word: Omit<BillToWord, "key">
   bill?: ListedBill["bill"]
@@ -136,6 +137,52 @@ const inArea = async (bills: BillSources, item: ListedBill, policyAreas: string[
   return pattern !== undefined && new RegExp(pattern).test((await bills.billText(item.bill)) ?? "")
 }
 
+export interface ActSources {
+  bills: BillSources
+  congress: number
+  policyAreas: string[]
+  textAreas: Record<string, string>
+  amendments: Amendments
+  wording: Bills
+}
+
+export const gatherActs = async (sources: ActSources, bioguideId: string): Promise<Gathered[]> => {
+  const { bills, congress, policyAreas, textAreas } = sources
+  const listed = (await bills.memberBills(bioguideId, congress, [...policyAreas, ...Object.keys(textAreas)])).filter((item) =>
+    isCitable({ type: item.bill.type, title: item.title }),
+  )
+  const billsGathered = (
+    await inSequence(listed, async (item): Promise<Gathered[]> => {
+      if (!(await inArea(bills, item, policyAreas, textAreas))) return []
+      const details = await bills.billDetails(item.bill)
+      if (details === null) return []
+      const candidate: CandidateBill = {
+        key: billKey(details.bill),
+        type: item.bill.type,
+        title: item.title,
+        relation: item.relation,
+        progress: details.progress,
+        cosponsors: details.cosponsors,
+      }
+      const word = {
+        title: item.title,
+        summary: details.summary,
+        costEstimates: details.costEstimates.map((estimate) => `${estimate.title}: ${estimate.description} (${estimate.url})`),
+        sources: [billPage(details.bill)],
+      }
+      return [{ candidate, word, bill: details.bill }]
+    })
+  ).flat()
+  return [...billsGathered, ...amendmentsOf(sources.amendments, bioguideId), ...petitionsOf(sources.wording, bioguideId)]
+}
+
+export const withReach =
+  (classes: Labels, wording: Bills) =>
+  (found: Gathered): Gathered => {
+    const reach = classes[found.candidate.key] ?? wordedBills(wording)[found.candidate.key]?.reach
+    return reach ? { ...found, candidate: { ...found.candidate, reach } } : found
+  }
+
 export const buildRecords = async (
   root: string,
   categoryId: string,
@@ -146,10 +193,10 @@ export const buildRecords = async (
   if (!policyAreas) throw new Error(`votes.json lists no policy areas for ${categoryId}.`)
   const textAreas = config.textAreas[categoryId] ?? {}
   const [amendments, labels] = await Promise.all([loadAmendments(root), loadLabels(pathsFor(root, categoryId).labels)])
-  const worded = wordedBills(set.bills)
   const paths = pathsFor(root, categoryId)
   const { congress } = congressOn(options.now)
   const bills = createBillSources(path.join(root, BILL_CACHE_DIR))
+  const actSources: ActSources = { bills, congress, policyAreas, textAreas, amendments, wording: set.bills }
   const added = options.all ? rosterSubjects(set.key, await bills.houseRoster(congress)) : []
   const researched = set.packets.map((packet) => packet.id)
   const members = [...set.key.subjects, ...added].flatMap((subject) =>
@@ -170,37 +217,7 @@ export const buildRecords = async (
   ])
   const slotIds = set.category.slots.map((slot) => slot.id)
   const perMember = await inSequence(members, async (member) => {
-    const listed = (await bills.memberBills(member.rollCallId, congress, [...policyAreas, ...Object.keys(textAreas)])).filter((item) =>
-      isCitable({ type: item.bill.type, title: item.title }),
-    )
-    const billsGathered = (
-      await inSequence(listed, async (item): Promise<Gathered[]> => {
-        if (!(await inArea(bills, item, policyAreas, textAreas))) return []
-        const details = await bills.billDetails(item.bill)
-        if (details === null) return []
-        const candidate: CandidateBill = {
-          key: billKey(details.bill),
-          type: item.bill.type,
-          title: item.title,
-          relation: item.relation,
-          progress: details.progress,
-          cosponsors: details.cosponsors,
-        }
-        const word = {
-          title: item.title,
-          summary: details.summary,
-          costEstimates: details.costEstimates.map((estimate) => `${estimate.title}: ${estimate.description} (${estimate.url})`),
-          sources: [billPage(details.bill)],
-        }
-        return [{ candidate, word, bill: details.bill }]
-      })
-    ).flat()
-    const gathered = [...billsGathered, ...amendmentsOf(amendments, member.rollCallId), ...petitionsOf(set.bills, member.rollCallId)].map(
-      (found): Gathered => {
-        const reach = labels[found.candidate.key] ?? worded[found.candidate.key]?.reach
-        return reach ? { ...found, candidate: { ...found.candidate, reach } } : found
-      },
-    )
+    const gathered = (await gatherActs(actSources, member.rollCallId)).map(withReach(labels, set.bills))
     const record = buildRecord(
       slotIds,
       events,

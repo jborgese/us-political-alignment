@@ -29,6 +29,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run bills -- welfare-health` | Lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas. See [Listing members' bills](#listing-members-bills). | Yes, free key |
 | `npm run records -- welfare-health preview` | Builds a record for each member with a researched one, from their votes on events and their bills; `write` saves them, and `all` builds every House member. See [Building members' records](#building-members-records). | Yes, free key |
 | `npm run label -- welfare-health` | Submits the acts `records` listed as unlabeled to the Anthropic API as a batch, or collects an earlier batch into `labels/welfare-health.json`. See [Building members' records](#building-members-records). | Yes, paid |
+| `npm run picks -- welfare-health` | Checks the official acts in each researched member's record against the builder's rule, using classes given by hand. See [Checking researched records](#checking-researched-records). | Yes, free key |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -48,9 +49,10 @@ To spend less before a full run:
 | `bills/<category-id>.json` | Optional. Each bill, amendment or petition (`119-petition-10`) a built record may cite, worded once and blinded, with its slot, its progress (`introduced`, `reported`, `passed-chamber` or `law`) and its sources, or marked `{ "skip": "<reason>" }` when it is not about the issue. A petition adds its `reach` and `signers`; an act on an event's bill adds the `event` and its `way`; an amendment that repeats a bill adds `sameAs`. `check` refuses a revealing term or an unknown slot in a wording |
 | `events/<category-id>.json` | For each legislature, the program changes of the period, each worded once |
 | `key.json` | The name and legislature behind each blinded id, each member's roll call ID and party, and the terms no record may contain |
-| `labels/<category-id>.json` | The reach class, `a`, `b` or `c`, of each act a built record may cite, written by `label` |
+| `labels/<category-id>.json` | The reach class, `a1`, `a2`, `b` or `c`, of each act a built record may cite, written by `label` |
 | `packets/<category-id>/<subject-id>.json` | The evidence for one subject in one category |
 | `placements/<category-id>/<subject-id>.json` | The evidence for one subject placed on the finished scale rather than rated into it |
+| `research/<category-id>.json` | The reach class given by hand to each act that can change a researched record's acts, and each member's official acts the builder cannot see, read by `picks` |
 | `rewordings/<category-id>/<version>.json` | One more wording of each record under test, with the same facts |
 | `votes.json` | The Congress.gov policy areas that file a passage vote under each category in the listener's issue, and that `bills` filters members' bills by; and `textAreas`, further areas whose bills `records` takes when their text matches a pattern |
 | `systems/<category-id>.json` | Optional. The policy figures that place each country's own system on a separate scale on the site; never sent to the rater. See [The site](#the-site) |
@@ -223,6 +225,14 @@ It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response i
 - **Writing.** `write` saves each record whose acts are all labeled and worded, and in `all` mode adds the new members to `key.json`. It never touches `packets/`.
 
 The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour. If it stops on an error, run it again: it resumes from `.cache/congress/`.
+
+## Checking researched records
+
+`npm run picks -- welfare-health` applies the builder's rule to each member with a researched record and lists where the packet's official acts differ from what the rule picks. It gathers acts as `records` does, from the same cache, but ranks them with the classes in `research/welfare-health.json` instead of the labeler's.
+
+- **Hand classes.** `classes` gives the reach of each act that can change the picks or their order: the member's own acts, the cosponsorships that moved, the others when fewer than three moved and there is room, and petitions when there is room. They are given from the bill's title, summary or text, without knowing which member cites it. The command lists every such act that has no class.
+- **Acts the builder cannot see.** `acts` lists, for each member, the official acts in their packet that the sources do not hold, such as a committee vote or a spending bill: the source that identifies the item, its group (`sponsored` for the member's own), its progress and its class.
+- **What it checks.** Each picked act appears in the packet, every official act in the packet is one the rule picks, acts keep the rule's order up to ties, influence and statements come after them in that order, and an exact copy matches its packet. Votes come from the packet's own stances. An item that cites an amendment counts as the bill the amendment repeats.
 
 ## The site
 

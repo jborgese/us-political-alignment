@@ -1,4 +1,4 @@
-import { MAX_ITEMS_PER_PACKET, REACH, wordedBills, type BillProgress, type Bills, type Key, type Reach, type WordedBill } from "./files.ts"
+import { MAX_ITEMS_PER_PACKET, REACH, RELATIONS, wordedBills, type BillProgress, type Bills, type Key, type Reach, type WordedBill } from "./files.ts"
 import { updateRecord, type RecordContent, type RecordItem, type VoteEvent } from "./votes.ts"
 
 export const BUILT_LABEL = "built"
@@ -8,11 +8,10 @@ const CITABLE_TYPES = ["hr", "s", "hjres", "sjres"]
 const OTHER_ACTS = ["amendment", "petition"]
 const SPENDING_BILL = /appropriations/i
 const ADVANCED: BillProgress[] = ["law", "passed-chamber", "reported"]
-const MAX_COSPONSORSHIPS = 3
-const GROUPS: Relation[] = ["sponsored", "cosponsored", "signed"]
+export const MAX_COSPONSORSHIPS = 3
 const VOTE_WAYS: Record<string, "for" | "against"> = { Yea: "for", Aye: "for", Nay: "against", No: "against" }
 
-export type Relation = "sponsored" | "cosponsored" | "signed"
+export type Relation = (typeof RELATIONS)[number]
 
 type Subject = Key["subjects"][number]
 
@@ -69,15 +68,14 @@ const capCosponsorships = (ranked: CandidateBill[]): CandidateBill[] => {
   return ranked.filter((bill) => bill.relation !== "cosponsored" || kept.includes(bill))
 }
 
+export const hasMoved = (bill: Pick<CandidateBill, "progress">): boolean => ADVANCED.includes(bill.progress)
+
+export const rankTier = (bill: CandidateBill): number[] => [RELATIONS.indexOf(bill.relation), Number(!hasMoved(bill)), reachRank(bill)]
+
+export const compareTiers = (a: number[], b: number[]): number => a.reduce((order, value, index) => order || value - (b[index] ?? 0), 0)
+
 export const rankBills = (bills: CandidateBill[]): CandidateBill[] =>
-  bills.toSorted(
-    (a, b) =>
-      GROUPS.indexOf(a.relation) - GROUPS.indexOf(b.relation) ||
-      Number(!ADVANCED.includes(a.progress)) - Number(!ADVANCED.includes(b.progress)) ||
-      reachRank(a) - reachRank(b) ||
-      b.cosponsors - a.cosponsors ||
-      a.key.localeCompare(b.key),
-  )
+  bills.toSorted((a, b) => compareTiers(rankTier(a), rankTier(b)) || b.cosponsors - a.cosponsors || a.key.localeCompare(b.key))
 
 const verbOf = (bill: CandidateBill): string => {
   if (bill.relation === "signed") return "Signed"
@@ -98,6 +96,20 @@ const sameWayAsVote = (wording: WordedBill | undefined, votes: Record<string, st
 const citesSameProposal = (wording: WordedBill | undefined, keys: string[]): boolean =>
   wording?.sameAs !== undefined && keys.includes(wording.sameAs)
 
+export const chooseActs = (
+  candidates: CandidateBill[],
+  wording: Bills,
+  votes: Record<string, string | null>,
+  room: number,
+): { eligible: CandidateBill[]; chosen: CandidateBill[] } => {
+  const worded = wordedBills(wording)
+  const skipped = Object.keys(wording).filter((key) => !(key in worded))
+  const kept = candidates.filter((bill) => !skipped.includes(bill.key))
+  const keys = kept.map((bill) => bill.key)
+  const eligible = kept.filter((bill) => !sameWayAsVote(worded[bill.key], votes) && !citesSameProposal(worded[bill.key], keys))
+  return { eligible, chosen: capCosponsorships(rankBills(eligible)).slice(0, room) }
+}
+
 export const buildRecord = (
   slotIds: string[],
   events: VoteEvent[],
@@ -107,13 +119,7 @@ export const buildRecord = (
 ): BuiltRecord => {
   const stances = updateRecord({ items: [], emptySlots: slotIds }, events, votes, MAX_ITEMS_PER_PACKET).content
   const worded = wordedBills(wording)
-  const skipped = Object.keys(wording).filter((key) => !(key in worded))
-  const citable = candidates.filter((bill) => isCitable(bill) && !skipped.includes(bill.key))
-  const keys = citable.map((bill) => bill.key)
-  const eligible = citable.filter(
-    (bill) => !sameWayAsVote(worded[bill.key], votes) && !citesSameProposal(worded[bill.key], keys),
-  )
-  const chosen = capCosponsorships(rankBills(eligible)).slice(0, MAX_ITEMS_PER_PACKET - stances.items.length)
+  const { eligible, chosen } = chooseActs(candidates.filter(isCitable), wording, votes, MAX_ITEMS_PER_PACKET - stances.items.length)
   const unworded = chosen.filter((bill) => !(bill.key in worded)).map((bill) => bill.key)
   const unlabeled = eligible.filter((bill) => bill.reach === undefined).map((bill) => bill.key)
   const items = [...stances.items, ...chosen.flatMap((bill) => (bill.key in worded ? [billItem(bill, worded[bill.key])] : []))]

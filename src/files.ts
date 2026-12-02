@@ -10,6 +10,7 @@ export const BILL_PROGRESS = ["introduced", "reported", "passed-chamber", "law"]
 export const BILL_KEY_PATTERN = /^\d+-[a-z]+-\d+(?:(?:-sa)?-a\d+)?$/
 export const REACH = ["a1", "a2", "b", "c"] as const
 export const EVENT_WAYS = ["for", "against"] as const
+export const RELATIONS = ["sponsored", "cosponsored", "signed"] as const
 const BIOGUIDE_PATTERN = /^[A-Z]\d{6}$/
 
 const sourcesSchema = z.array(z.url()).min(1)
@@ -214,6 +215,23 @@ const amendmentsSchema = z.record(
 
 const labelsSchema = z.record(z.string().regex(BILL_KEY_PATTERN), z.enum(REACH))
 
+const researchSchema = z.strictObject({
+  classes: z.record(z.string().regex(BILL_KEY_PATTERN), z.enum(REACH)),
+  acts: z
+    .record(
+      z.string().min(1),
+      z.array(
+        z.strictObject({
+          source: z.url(),
+          relation: z.enum(RELATIONS),
+          progress: z.enum(BILL_PROGRESS),
+          reach: z.enum(REACH),
+        }),
+      ),
+    )
+    .default({}),
+})
+
 const pendingLabelsSchema = z.strictObject({
   batchId: z.string().min(1),
   model: z.string().min(1),
@@ -243,6 +261,7 @@ export type Systems = z.infer<typeof systemsSchema>
 export type Bills = z.infer<typeof billsSchema>
 export type Amendments = z.infer<typeof amendmentsSchema>
 export type Labels = z.infer<typeof labelsSchema>
+export type Research = z.infer<typeof researchSchema>
 export type PendingLabels = z.infer<typeof pendingLabelsSchema>
 export type Reach = (typeof REACH)[number]
 export type WordedBill = z.infer<typeof wordedBillSchema>
@@ -311,6 +330,7 @@ export interface CategoryPaths {
   bills: string
   labels: string
   labelsBatch: string
+  research: string
   report: string
   spotCheck: string
 }
@@ -339,6 +359,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     bills: path.join(root, "bills", `${categoryId}.json`),
     labels: path.join(root, "labels", `${categoryId}.json`),
     labelsBatch: path.join(runDir, "labels-batch.json"),
+    research: path.join(root, "research", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
   }
@@ -454,6 +475,8 @@ export const loadLabels = (file: string): Promise<Labels> =>
   readJson(file)
     .then((value) => parseAs(labelsSchema, value, file))
     .catch(whenMissing<Labels>({}))
+
+export const loadResearch = async (file: string): Promise<Research> => parseAs(researchSchema, await readJson(file), file)
 
 export const loadPendingLabels = async (file: string): Promise<PendingLabels | undefined> => {
   const [text] = await readLinesIfPresent(file)

@@ -7,6 +7,7 @@ import { estimateInputTokens, remainingMatchups, supersededComparisons } from ".
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
 import { labelCategory, type LabelOutcome } from "./label.ts"
 import { listenForVotes } from "./listener.ts"
+import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
@@ -24,6 +25,7 @@ const USAGE = [
   "       node src/cli.ts bills <category-id>",
   "       node src/cli.ts records <category-id> <preview|write> [all]",
   "       node src/cli.ts label <category-id> [limit]",
+  "       node src/cli.ts picks <category-id>",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
@@ -189,6 +191,21 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
   outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
 }
 
+const picks = async (root: string, categoryId: string): Promise<void> => {
+  const results = await checkPicks(root, categoryId, new Date())
+  console.log(`Researched records of ${categoryId} against the rule, with the hand classes in research/${categoryId}.json:`)
+  results.forEach(({ id, name, problems }) => {
+    console.log(`  ${name} (${id}): ${problems.length === 0 ? "as the rule picks" : `${problems.length} to fix`}`)
+    problems.forEach((problem) => console.log(`    ${problem}`))
+  })
+  const unclassed = [...new Set(results.flatMap((result) => result.unclassed))].toSorted()
+  console.log(`Acts that can decide a pick but have no hand class: ${unclassed.length}`)
+  unclassed.forEach((key) =>
+    console.log(`  ${key} (${results.flatMap((result) => (result.unclassed.includes(key) ? [result.id] : [])).join(", ")})`),
+  )
+  if (unclassed.length > 0 || results.some((result) => result.problems.length > 0)) process.exitCode = 1
+}
+
 const COMMANDS = [
   { name: "check", run: check },
   { name: "rate", run: rateWith(rateCategory) },
@@ -197,6 +214,7 @@ const COMMANDS = [
   { name: "report", run: report },
   { name: "bills", run: bills },
   { name: "label", run: label },
+  { name: "picks", run: picks },
 ]
 
 const main = async (args: string[]): Promise<void> => {
