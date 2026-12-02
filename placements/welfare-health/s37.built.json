@@ -36,6 +36,14 @@
     {
       "slot": "seeks",
       "tier": "official_act",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
       "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/6088",
@@ -50,14 +58,6 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/4849",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr4849ih/html/BILLS-119hr4849ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
       ]
     },
     {

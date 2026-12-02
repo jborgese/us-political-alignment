@@ -27,10 +27,9 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/965",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
     },
     {
@@ -45,9 +44,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+        "https://www.congress.gov/bill/119th-congress/house-bill/965",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
       ]
     },
     {

@@ -27,19 +27,19 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to delay by four years, to 2032, the share of food assistance benefit costs that the period's budget law shifts to regional governments, and to delay the rise in their share of its administrative costs, together with emergency aid to farmers and an end to certain import tariffs",
+      "text": "Sponsored a bill to offer, from 2028, a national public health plan alongside private plans in the marketplaces for individually purchased and small-business health insurance, and to make the expanded premium subsidies permanent from 2027 with no income cap and premiums capped at 8.5 percent of income",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7206ih/html/BILLS-119hr7206ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/9702",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9702ih/html/BILLS-119hr9702ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to offer, from 2028, a national public health plan alongside private plans in the marketplaces for individually purchased and small-business health insurance, and to make the expanded premium subsidies permanent from 2027 with no income cap and premiums capped at 8.5 percent of income",
+      "text": "Sponsored a bill to delay by four years, to 2032, the share of food assistance benefit costs that the period's budget law shifts to regional governments, and to delay the rise in their share of its administrative costs, together with emergency aid to farmers and an end to certain import tariffs",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/9702",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr9702ih/html/BILLS-119hr9702ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/7206",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7206ih/html/BILLS-119hr7206ih.htm"
       ]
     },
     {
@@ -63,19 +63,17 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-        "https://www.cbo.gov/publication/62827"
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5343",
-        "https://www.cbo.gov/publication/61903"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
     }
   ]

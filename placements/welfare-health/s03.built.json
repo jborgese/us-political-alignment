@@ -45,28 +45,25 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/965",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-        "https://www.cbo.gov/publication/62827"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5343",
-        "https://www.cbo.gov/publication/61903"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
       ]
     },
     {

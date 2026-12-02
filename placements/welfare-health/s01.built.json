@@ -41,17 +41,17 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
+      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/191"
+        "https://www.congress.gov/bill/119th-congress/house-bill/114"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
+      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/114"
+        "https://www.congress.gov/bill/119th-congress/house-bill/191"
       ]
     },
     {

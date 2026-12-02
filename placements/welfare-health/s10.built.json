@@ -27,18 +27,18 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored an amendment to the farm bill to let food assistance for low-income households pay for hot rotisserie chicken",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
       "sources": [
-        "https://rules.house.gov/bill/119/hr-7567",
-        "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "text": "Cosponsored an amendment to the farm bill to let food assistance for low-income households pay for hot rotisserie chicken",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
       ]
     },
     {
