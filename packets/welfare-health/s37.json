@@ -71,11 +71,10 @@
     },
     {
       "slot": "seeks",
-      "tier": "official_act",
-      "text": "Signed a petition to force a vote on a three-year extension of the expanded premium subsidies for individually purchased health insurance.",
+      "tier": "statement",
+      "text": "Joined other legislators at a food bank to urge the national government to stop withholding food assistance benefits for low-income households during a funding lapse, telling it to stop using hunger as a weapon.",
       "sources": [
-        "https://clerk.house.gov/DischargePetition/2025111210",
-        "https://democrats-waysandmeans.house.gov/media-center/press-releases/neal-statement-jeffries-discharge-petition"
+        "https://ruiz.house.gov/es/node/6163"
       ]
     }
   ]

@@ -67,12 +67,11 @@
       ]
     },
     {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Signed a petition to force a vote on a three-year extension of the expanded premium subsidies for individually purchased health insurance.",
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "After the budget bill with its cuts to public health coverage for low-income residents passed, called it cruel, noted a vote against it, and pledged to do everything possible to stop the cuts from taking effect.",
       "sources": [
-        "https://clerk.house.gov/DischargePetition/2025111210",
-        "https://democrats-waysandmeans.house.gov/media-center/press-releases/neal-statement-jeffries-discharge-petition"
+        "https://harder.house.gov/media/press-releases/release-harder-condemns-house-passage-of-devastating-medicaid-cuts"
       ]
     }
   ]

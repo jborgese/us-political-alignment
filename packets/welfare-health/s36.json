@@ -60,19 +60,18 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Signed a petition to force a vote on a three-year extension of the expanded premium subsidies for individually purchased health insurance.",
-      "sources": [
-        "https://clerk.house.gov/DischargePetition/2025111210",
-        "https://democrats-waysandmeans.house.gov/media-center/press-releases/neal-statement-jeffries-discharge-petition"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
       "text": "Signed a petition to force a vote on a one-year extension, with an income cap and checks against fraud, of the expanded premium subsidies for individually purchased health insurance.",
       "sources": [
         "https://clerk.house.gov/DischargePetition/2025121013",
         "https://www.washingtonexaminer.com/news/3915717/obamacare-discharge-petitions-limbo-democratic-leadership/"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Met with a regional hospital's board over the budget bill's cuts to public health coverage for low-income residents, and said the cuts would take health care from about 54,000 people in the district.",
+      "sources": [
+        "https://www.krgv.com/news/congressman-cuellar-meets-with-starr-county-hospital-officials-over-proposed-medicaid-cuts-278313"
       ]
     }
   ]
