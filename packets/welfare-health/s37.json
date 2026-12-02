@@ -70,11 +70,12 @@
       ]
     },
     {
-      "slot": "seeks",
-      "tier": "statement",
-      "text": "Joined other legislators at a food bank to urge the national government to stop withholding food assistance benefits for low-income households during a funding lapse, telling it to stop using hunger as a weapon.",
+      "slot": "changes-income",
+      "tier": "influence",
+      "text": "Signed, with 209 other legislators, a letter telling the chamber's leader to drop any legislation that would cut the public pension or public health coverage for older or low-income residents.",
       "sources": [
-        "https://ruiz.house.gov/es/node/6163"
+        "https://progressives.house.gov/2025/3/progressives-new-democrats-unite-in-call-to-speaker-johnson-hands-off-social-security-medicare-and-medicaid",
+        "https://progressives.house.gov/wp-content/uploads/2026/05/d0618c0-d83b-4f0c-b3c2-8afa2212b89d-e0b7a8c7c96f5cb1139ecf7e55da11b7baf26fee231c01bd9a998b6f18a12d9a-cpc-ndc-letter-to-reject-any-cuts-to-social-security-medicare-and-medicaid.pdf"
       ]
     }
   ]

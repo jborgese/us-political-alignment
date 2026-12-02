@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Said the budget law safeguards critical national programs so that they work for those who need them most.",
+      "sources": [
+        "https://joyce.house.gov/posts/joyce-celebrates-win-for-hardworking-americans-with-passage-of-the-one-big-beautiful-bill-act"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Said the vote for the three-year extension of the expanded premium subsidies was cast so that the effects of their lapse could not be ignored, while calling a clean extension no solution to a flawed system and asking for reforms alongside short-term relief.",
+      "sources": [
+        "https://joyce.house.gov/posts/joyce-releases-statement-on-vote-to-extend-aca-advanced-premium-tax-credits"
+      ]
+    }
+  ]
+}

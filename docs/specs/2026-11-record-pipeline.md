@@ -596,6 +596,20 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Agreement with the fourth labels:** 243 of 254 labeled acts (96%). The labeler is broader on 8 (H.R. 2512, 3762, 3787, 4206, 479, 6900, 7213, 9544) and narrower on 3 (H.R. 4457, 9877, Aguilar's S. 2 amendment).
 - **Result:** all 22 researched records match the rule with the hand classes, and no act that can decide a pick lacks one. On the records as they stood before that day's fixes, `picks` flags each error found by hand: Ocasio-Cortez, Takano, Golden and Roy's order.
 
+**Fourth held-out set researched (2 to 3 December 2026):**
+- **Hand classes:** 110 acts, classed blind before any comparison. 38 of them already had labels, and 36 agree. The labeler is broader on H.R. 10415 (free meals for low-income college students: a2, hand c) and H.R. 1827 (an employer child care credit, which the area test drops anyway).
+- **`picks` change:** an act without a class now counts as deciding only when the rule picks it, or would pick it with the top class. Before, every unmoved cosponsorship counted once fewer than three had moved: 46 of Smith's, none of which could outrank H.R. 3069. The 22 records and their classes are unchanged by this.
+- **Bill file:** 75 skips and 31 wordings, following earlier entries:
+  - homebuyer tax credits (H.R. 7216, 8677) fail the area test, as H.R. 2725 and 3308 did;
+  - fraud enforcement (H.R. 10348, 2309, 10626) and provider payment rates (H.R. 2120, 8081, 5269, 2232) fail the test;
+  - letting nurse practitioners sign off on services already covered (H.R. 1317) fails, while paying clinical social workers for services not covered before (H.R. 3808) passes, as Kiggans's H.R. 4185 did;
+  - Steil's third cosponsorship slot stays empty: all 16 candidates fail.
+- **Event rule:** Barragán's amendment to write the children's coverage protections into the budget bill (which the May version had put on hold), Carbajal's amendment to strike the state cost share, and Peters' two amendments to strike the work requirements point the same way as their votes and drop. Donalds' two amendments easing the cuts for states that had not expanded coverage point the other way and count. Carbajal's other amendment adds a doubling of food bank purchases and counts.
+- **One item for a bill and the amendment that repeats it:** Gray (H.R. 4849), Barragán (H.R. 1901) and Fitzpatrick (H.R. 6501).
+- **Influence and statements** come from the fixed searches of 2 December, plus letters found in any member's search for every member they name (the rule from the third set): Roy's letter (Donalds, Burlison), the CommonGround letter and the 21 October 2025 letter to the Speaker (Kean), and the March 2025 letter of 210 Democrats and the WISeR letter (Smith). Left out: a letter to Senate leaders found only by a later targeted search, Smith's 2022 delegation letter, Joyce's 118th Congress bill, Burlison's 2023 package and Peters' 2024 amendments. Joyce and Steil have statements only, and their records hold 11 items.
+- **Correction to four earlier records:** the same cross-member rule gives Hurd the 21 October letter, and Cuellar, Takano and Harder the 210-member letter. Each replaces a statement, since influence ranks first. They were missed when the petition No. 10 ruling freed those slots. Their 284 saved comparisons are superseded and get rated again with the new packets.
+- **Result:** `picks` finds all 34 researched records as the rule picks, and no deciding act without a class. Rating the 12 new packets and the 4 changed ones is 1,328 comparisons, about 2.7 million input tokens.
+
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time

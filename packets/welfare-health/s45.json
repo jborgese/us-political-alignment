@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to count help from drug makers and charities toward enrollees' deductibles and out-of-pocket limits for specialty drugs and drugs that need prior approval.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6423",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6423ih/html/BILLS-119hr6423ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise, from 2027, the income above which enrollees in public health coverage for older residents pay higher premiums, to $171,000.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9709",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9709ih/html/BILLS-119hr9709ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Joined 34 other legislators from both parties in a framework and letter asking the chamber's leaders for votes, by a set date, on two years of premium savings for individually purchased health insurance, one of them a year of the expanded premium subsidies with targeted changes.",
+      "sources": [
+        "https://kean.house.gov/media/press-releases/kean-joins-bipartisan-group-35-house-members-announcing-new-health-care"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Signed, with 12 other legislators, a letter urging the chamber's leader to act on the expiring expanded premium subsidies once the government reopened.",
+      "sources": [
+        "https://kean.house.gov/media/press-releases/kean-and-republican-lawmakers-urge-speaker-johnson-extend-aca-tax-credits"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Said the budget law safeguards public health coverage for low-income residents for every intended beneficiary by rooting out waste, fraud and abuse.",
+      "sources": [
+        "https://kean.house.gov/media/press-releases/kean-supports-passage-full-reconciliation-bill"
+      ]
+    }
+  ],
+  "noPosition": [
+    "food-funding-bill",
+    "soft-drink-amendment"
+  ]
+}
