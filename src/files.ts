@@ -109,6 +109,11 @@ const comparisonSchema = z.strictObject({
   secondHash: z.string().min(1).optional(),
 })
 
+const checkedAnswerSchema = comparisonSchema.extend({
+  via: z.string().min(1),
+  inputTokens: z.number().int().nonnegative(),
+})
+
 const rewordingSchema = z.strictObject({
   events: z.record(z.string(), z.record(z.string(), z.string().min(1))),
   records: z.record(z.string(), z.array(z.string().min(1)).min(1)),
@@ -253,6 +258,7 @@ export type Legislature = z.infer<typeof eventsSchema>["legislatures"][number]
 export type PolicyEvent = Legislature["events"][number]
 export type Key = z.infer<typeof keySchema>
 export type Comparison = z.infer<typeof comparisonSchema>
+export type CheckedAnswer = z.infer<typeof checkedAnswerSchema>
 export type PendingBatch = z.infer<typeof pendingBatchSchema>
 export type PlannedCategory = z.infer<typeof plannedCategoriesSchema>[number]
 export type ChamberConfig = z.infer<typeof chambersSchema>[number]
@@ -333,6 +339,7 @@ export interface CategoryPaths {
   research: string
   report: string
   spotCheck: string
+  raterCheck: string
 }
 
 export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
@@ -362,6 +369,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     research: path.join(root, "research", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
+    raterCheck: path.join(runDir, "rater-check.jsonl"),
   }
 }
 
@@ -451,6 +459,11 @@ export const loadPendingBatch = async (file: string): Promise<PendingBatch | und
 const loadComparisons = async (file: string): Promise<Comparison[]> =>
   (await readLinesIfPresent(file)).map((line, index) =>
     parseAs(comparisonSchema, JSON.parse(line), `${file} line ${index + 1}`),
+  )
+
+export const loadCheckedAnswers = async (file: string): Promise<CheckedAnswer[]> =>
+  (await readLinesIfPresent(file)).map((line, index) =>
+    parseAs(checkedAnswerSchema, JSON.parse(line), `${file} line ${index + 1}`),
   )
 
 export const loadPlannedCategories = async (file: string): Promise<PlannedCategory[]> =>

@@ -54,6 +54,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run records -- <category-id> <preview|write> [all]`: builds members' records from their votes on events, their bills and amendments, and the petitions they signed, citing only acts worded in `bills/<category-id>.json` and labeled in `labels/<category-id>.json`. `write` saves records to `placements/`, and with `all` adds missing House members to `key.json`, so prefer `preview` unless the user asks. It needs `CONGRESS_API_KEY` (free).
 - `npm run label -- <category-id> [limit]`: submits the acts `records` listed as unlabeled to the Anthropic API as a batch, or collects an earlier batch into `labels/<category-id>.json`. It costs money, so ask the user before running it.
 - `npm run picks -- <category-id>`: checks each researched record's official acts against the builder's rule, ranked by the hand classes in `research/<category-id>.json`. Prints only; it reads Congress.gov through the same cache as `records`.
+- `npm run rater-check -- <category-id> [pairs]`: asks Claude Code, signed in to the user's Claude account, to rate a fixed sample of pairs the category's run rated in both orders (100 by default), and reports how often it agrees with the API rater. It uses no API credit but does use the user's plan limits, so ask the user before running it.
 
 ---
 
@@ -71,11 +72,11 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `placements/<category-id>/`: packets placed on the finished scale against a fixed panel instead of rated into it; `<id>.<label>.json` is a calibration copy of a subject on the scale
 - `research/<category-id>.json`: reach classes given by hand, blind to the member, for the acts that can change a researched record's acts, and the members' official acts the builder cannot see; read by `picks`
 - `rewordings/<category-id>/`: one file per reworded version of the category's records, used only by the stability test
-- `runs/<category-id>/`: saved comparisons, the report, and the spot check
+- `runs/<category-id>/`: saved comparisons, the report, the spot check, and the backup rater's check
 - `votes.json`: the Congress.gov policy areas that sort votes to consider under each category, and `textAreas` whose bills `records` takes when their text matches; read by the vote listener, `bills` and `records`
 - `systems/<category-id>.json`: optional policy figures across OECD countries that place each country's own system on a separate scale on the site; never sent to the rater
 - `site/`: the stylesheet and browser scripts of the public pages, inlined by `src/site.ts`; `categories.json`, the issues the site plans to cover and which of them are published; and `chambers.json`, the chamber diagrams and which are published
-- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, `voteSources.ts` is the only file that fetches roll calls, `billSources.ts` the only one that fetches members' bills and the House roster, and `build.ts` holds the record builder's consequence rule
+- `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK or runs Claude Code, `voteSources.ts` is the only file that fetches roll calls, `billSources.ts` the only one that fetches members' bills and the House roster, and `build.ts` holds the record builder's consequence rule
 - `test/`: Vitest tests, one file per `src/` module
 
 **Domain vocabulary:**
