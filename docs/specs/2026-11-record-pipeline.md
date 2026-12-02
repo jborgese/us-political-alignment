@@ -507,6 +507,25 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - Petitions help where cosponsorships don't change: Davis −7 to +1, Cuellar −9 to −1.
 - Neither fix moves Schneider (−7 in every copy), whose own subsidy bill is coded Taxation. Aguilar's `reach` copy still lacks his filed amendment.
 - Placed against a 10-record panel, every copy so far has landed on one of 15 scores, none above 88, so no copy of Takano (95) has come closer than 7. The nearest of those scores is 2.1 points from the 22 researched scores on average, close to the exact copies' 3.0.
+
+**Builder changes for the fourth gate (Jared, 1 December 2026):** petitions and reach, as the rule requires. Jared also added two protocol items neither test copy covered, subsidy bills coded Taxation and filed amendments. A reach label comes from a labeling command, so the gate tests the labeler the full House will use.
+- **Ranking.** Each group goes by moved first, then reach (a before b before c, unlabeled last), then whether it has an official cost estimate, then cosponsors.
+  - The groups are, in order: the member's own bills and filed amendments; cosponsored bills and amendments, at most 3; petitions.
+  - The protocol ranks by official size first and by reach only without an estimate. The builder has no size, only whether an estimate exists, so reach comes first for every bill.
+  - Committee votes stay out: no official list of them covers every member.
+- **Reach labels** live in `labels/<category-id>.json`, one class per bill key.
+  - `records` lists the candidates that have no label in `.cache/to-label/<category-id>.json`, with each bill's title and latest summary.
+  - `npm run label -- <category-id>` submits them to the rater model as a batch, then collects the answers on its next run, like `rate`. Each request holds the protocol's three classes, the title and the summary, and nothing about any member.
+  - `records` writes a built copy only when every candidate it ranks has a label.
+  - **Checks:** how often the labels match the classes given by hand during the research, and a random sample of 20 for Jared.
+- **Petitions** are bill file entries with their signers' Bioguide IDs and a reach class given when they are worded. A member who signed one gets it after their cosponsorships.
+- **Filed amendments** to the 13 welfare floor bills are listed in `amendments.json` from the Rules Committee pages, with their sponsors, cosponsors and whether the House adopted them. Like bills, one is worded or skipped in the bill file only when the builder picks it.
+  - An adopted amendment counts as having moved.
+  - A worded amendment to an event's own bill names that event and which way it pushes. It is dropped for a member whose vote on the event points the same way.
+  - A worded amendment that carries the same proposal as a bill names that bill, and is dropped for a member who cites the bill.
+- **Subsidy bills coded Taxation.** A bill the bill file words is a candidate whatever its policy area. The subsidy bills are found by a title search over the cached member lists and worded.
+- **Fourth held-out set:** drawn by the third gate's rule with seed 20261203. All 22 members already researched are excluded. Drawn and researched before any of its built copies exist.
+
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
