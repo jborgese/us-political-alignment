@@ -612,6 +612,17 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Correction to four earlier records:** the same cross-member rule gives Hurd the 21 October letter, and Cuellar, Takano and Harder the 210-member letter. Each replaces a statement, since influence ranks first. They were missed when the petition No. 10 ruling freed those slots. Their 284 saved comparisons are superseded and get rated again with the new packets.
 - **Result:** `picks` finds all 34 researched records as the rule picks, and no deciding act without a class. Rating the 12 new packets and the 4 changed ones is 1,328 comparisons, about 2.7 million input tokens.
 
+**Fourth gate (2 December 2026): no-go on the outside check; the line and the signed means hold.**
+- **Runs (Jared):** rating 1,328 comparisons for the 12 new packets and the 4 corrected ones; labels for 214 acts; built copies of the 12, after one more act was worded (H.R. 7152) and one skipped (Barragán's amendment for food bank equipment); placement of the 12 copies.
+- **The line holds:** mean gap 2.9 and largest 9.9 on all 34; 3.3 and 9.9 on the 12 alone. The 22 earlier members: 2.7 and 6.7.
+- **Signed means hold:** Democrats −0.3, Republicans +1.2.
+- **The 12, researched → built:** Gray 68 → 67, Barragán 71 → 77, Carbajal 61 → 58, Kean 40 → 40, Donalds 22 → 21, Joyce 37 → 40, Suozzi 62 → 58, Smith 81 → 77, Peters 56 → 58, Fitzpatrick 48 → 58, Burlison 7 → 10, Steil 31 → 31.
+  - Fitzpatrick's +9.9 comes from his two budget law stances. The research says he voted for the first passage and against the final version; the builder sees only the final vote. The rest of his copy matches the research.
+  - Barragán's +6.9: the labels put her own bills in another order, and her copy holds the same acts.
+- **The outside check fails on 4 pairs, all Gray's:** Gray (NCPSSM 50) is placed 67, 9.5 points above Harder, Carbajal, Suozzi and Peters (100, all placed 58); the rule allows 5.
+  - **The builder is not the cause:** Gray's copy is within 1 point of his researched record, and the two differ only in naming the amendment that repeats his bill. The researched scores break the same rule on 5 pairs (Gray over the same four, Golden over Peters).
+  - **The disagreement:** NCPSSM marks Gray down for voting for the farm bill (2026-154). Its vote description says the bill makes the changes the Agriculture Department needs to carry out the budget law's food assistance cuts. The size rule weighs that bill at about zero (CBO: no net change in nutrition spending), so no record carries it. Gray ranks above the four because he sponsors the bill to make the expanded premium subsidies permanent and repeal the budget law's health changes, a change far larger than their own bills.
+
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time

@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add to public health coverage for older residents certain drugs that health professionals infuse at home with an external pump",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4993"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend for two years, through 2027, the expanded premium subsidies for individually purchased health insurance, with a minimum premium of $5 a month, eligibility capped at seven times the poverty line, and penalties and checks against enrollment fraud, and to change how drug benefit managers are paid",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6501",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6501ih/html/BILLS-119hr6501ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents pay clinical social workers for health behavior assessments and for care of residents of skilled nursing facilities",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3808",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3808ih/html/BILLS-119hr3808ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay $1,000 a month toward assisted living costs for people aged 70 and over with low income and limited savings who need long-term care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3000",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3000ih/html/BILLS-119hr3000ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

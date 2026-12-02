@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a national long-term care insurance benefit for people past retirement age who have needed help with daily activities for one to five years, depending on income",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2082"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend for two years, through 2027, the expanded premium subsidies for individually purchased health insurance, with eligibility capped at 9.35 times the poverty line and penalties and checks against enrollment fraud",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6232",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6232ih/html/BILLS-119hr6232ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund regional revolving loan funds that lend for building and renovating homes, with rent limits, for households with income up to 165 percent of the local median",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4266",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4266ih/html/BILLS-119hr4266ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    }
+  ]
+}
