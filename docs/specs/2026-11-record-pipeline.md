@@ -468,6 +468,23 @@ As the project owner, I need the built pilot copies placed so that I know whethe
     - Golden, Gluesenkamp Perez, Davis and Cuellar may not be placed more than 5 points above any of the other eight Democrats.
     - No other Republican may be placed more than 5 points above Garbarino.
   - **The researched records keep it:** Golden (63) is 3 above Harder (60), and Bresnahan (41) is 3 above Garbarino (38).
+
+**Result of the third gate (1 December 2026): no-go.**
+- **The numbers:** the 22 built copies landed a mean of 7.4 points from the researched scores, 34 at most. Four gaps exceed 10: Ocasio-Cortez −34, Takano −20, Aguilar −15 and Harris +14.
+  - Pilots: mean 10.1.
+  - Seen held-out members: mean 3.5, none over 10.
+  - Clean held-out members: mean 6.7, but Takano's gap is 20.
+- **The placement itself is sound:** the `exact` copies were off by 3.0 points on average, 6 at most.
+- **Outside check: holds.**
+  - Golden, the highest of the four lower-scoring Democrats, is placed at 53, level with Harder, the lowest of the other eight.
+  - Garbarino is placed at 40, and no other Republican is placed above 40.
+- **Cause:** the builder still leaves out two things the protocol uses, both official:
+  - **Discharge petitions.** The 10 members whose researched records hold one all have built copies placed below their researched scores, by 11.3 points on average.
+  - **Reach.** The protocol takes the cosponsorships that moved, then the broadest. The builder has no measure of reach and goes by cost estimate and cosponsors. So it takes narrow bills (the disability wait for one cancer, telehealth, birth defects) over broad ones (a single public health plan, repeal of the budget law's food assistance changes, free school meals).
+  - This run can't tell the two apart: the same Democrats lack both.
+  - The five members whose researched records hold only events and bills (Jayapal, DeLauro, Craig, Kiggans, Garbarino) are off by 2.0 on average, 5 at most.
+  - Harris's record also rests on influence and a statement, which the builder can't see.
+- **The clean held-out set is now seen.**
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time

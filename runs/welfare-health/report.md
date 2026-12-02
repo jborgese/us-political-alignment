@@ -3,89 +3,101 @@
 Question put to the rater: Which record's position, as its evidence shows it, is closer to government-guaranteed health coverage and income support for the general population?
 
 - Rater model: claude-opus-5-5
-- Comparisons: 992
+- Comparisons: 1406
 - Scale: 100 is the anchor-expansive record (government guarantees broad health coverage and income support). 0 is the anchor-retrenching record (government's role in health coverage and income support is cut back). Scores can fall outside 0 to 100.
 
 ## Checks
 
 - Anchors came out in their intended order: yes
-- Pairs where both presentation orders gave the same winner: 98%
-- Comparisons won by the record listed first: 51% (50% means no position bias)
+- Pairs where both presentation orders gave the same winner: 99%
+- Comparisons won by the record listed first: 50% (50% means no position bias)
 
 ## Scores
 
 | Record | Kind | Group | Score |
 |---|---|---|---|
 | anchor-expansive | anchor |  | 100 |
-| Alexandria Ocasio-Cortez | member | Congressional Progressive Caucus | 94 |
-| Pramila Jayapal | member | Congressional Progressive Caucus | 90 |
-| Rosa DeLauro | member | Congressional Progressive Caucus | 84 |
-| Congressional Progressive Caucus | caucus | US House | 82 |
+| Mark Takano | member | Congressional Progressive Caucus | 95 |
+| Alexandria Ocasio-Cortez | member | Congressional Progressive Caucus | 91 |
+| Pramila Jayapal | member | Congressional Progressive Caucus | 87 |
+| Rosa DeLauro | member | Congressional Progressive Caucus | 83 |
+| Congressional Progressive Caucus | caucus | US House | 81 |
 | New Democratic Party | party | Canada | 80 |
 | Angie Craig | member | Problem Solvers Caucus | 74 |
-| Democratic Party | party | United States | 72 |
-| Pete Aguilar | member | New Democrat Coalition | 71 |
-| New Democrat Coalition | caucus | US House | 65 |
-| Blue Dog Coalition | caucus | US House | 64 |
-| Brad Schneider | member | New Democrat Coalition | 62 |
-| Jared Golden | member | Blue Dog Coalition | 60 |
-| Don Davis | member | Problem Solvers Caucus | 56 |
-| Labour Party | party | United Kingdom | 53 |
+| Democratic Party | party | United States | 73 |
+| Pete Aguilar | member | New Democrat Coalition | 72 |
+| New Democrat Coalition | caucus | US House | 67 |
+| Blue Dog Coalition | caucus | US House | 66 |
+| Brad Schneider | member | New Democrat Coalition | 64 |
+| Jared Golden | member | Blue Dog Coalition | 63 |
+| Josh Harder | member | Problem Solvers Caucus | 60 |
+| Henry Cuellar | member | Problem Solvers Caucus | 57 |
+| Don Davis | member | Problem Solvers Caucus | 55 |
+| Labour Party | party | United Kingdom | 52 |
 | Marie Gluesenkamp Perez | member | Blue Dog Coalition | 51 |
 | Liberal Party of Canada | party | Canada | 50 |
-| Rassemblement National | party | France | 45 |
-| anchor-mixed | anchor |  | 45 |
-| CDU/CSU | party | Germany | 41 |
-| Jeff Hurd | member | Problem Solvers Caucus | 39 |
-| Reform UK | party | United Kingdom | 35 |
-| Jen Kiggans | member | Problem Solvers Caucus | 35 |
-| Ben Cline | member | Republican Study Committee | 29 |
-| Republican Party | party | United States | 29 |
-| August Pfluger | member | Republican Study Committee | 25 |
-| Andy Harris | member | House Freedom Caucus | 20 |
-| Republican Study Committee | caucus | US House | 20 |
-| House Freedom Caucus | caucus | US House | 15 |
-| Andrew Clyde | member | House Freedom Caucus | 11 |
-| Chip Roy | member | House Freedom Caucus | 6 |
+| anchor-mixed | anchor |  | 46 |
+| Rassemblement National | party | France | 46 |
+| CDU/CSU | party | Germany | 43 |
+| Rob Bresnahan | member | Problem Solvers Caucus | 41 |
+| Andrew Garbarino | member | Problem Solvers Caucus | 38 |
+| Jeff Hurd | member | Problem Solvers Caucus | 36 |
+| Reform UK | party | United Kingdom | 33 |
+| Jen Kiggans | member | Problem Solvers Caucus | 33 |
+| Republican Party | party | United States | 28 |
+| Ben Cline | member | Republican Study Committee | 28 |
+| August Pfluger | member | Republican Study Committee | 24 |
+| Republican Study Committee | caucus | US House | 22 |
+| House Freedom Caucus | caucus | US House | 18 |
+| Andy Harris | member | House Freedom Caucus | 18 |
+| Andrew Clyde | member | House Freedom Caucus | 13 |
+| Scott Perry | member | House Freedom Caucus | 9 |
+| Chip Roy | member | House Freedom Caucus | 5 |
 | anchor-retrenching | anchor |  | 0 |
 
 ## Scores when reworded
 
-- Reworded versions scored: 0 of 58
+- Reworded versions scored: 0 of 70
 - Comparisons: 2300
 - Each score is the one the record would have had with that wording in its place.
 
 | Record | Score | Version a | Version b |
 |---|---|---|---|
-| Alexandria Ocasio-Cortez | 94 |  |  |
-| Pramila Jayapal | 90 |  |  |
-| Rosa DeLauro | 84 |  |  |
-| Congressional Progressive Caucus | 82 |  |  |
+| Mark Takano | 95 |  |  |
+| Alexandria Ocasio-Cortez | 91 |  |  |
+| Pramila Jayapal | 87 |  |  |
+| Rosa DeLauro | 83 |  |  |
+| Congressional Progressive Caucus | 81 |  |  |
 | New Democratic Party | 80 |  |  |
 | Angie Craig | 74 |  |  |
-| Democratic Party | 72 |  |  |
-| Pete Aguilar | 71 |  |  |
-| New Democrat Coalition | 65 |  |  |
-| Blue Dog Coalition | 64 |  |  |
-| Brad Schneider | 62 |  |  |
-| Jared Golden | 60 |  |  |
-| Don Davis | 56 |  |  |
-| Labour Party | 53 |  |  |
+| Democratic Party | 73 |  |  |
+| Pete Aguilar | 72 |  |  |
+| New Democrat Coalition | 67 |  |  |
+| Blue Dog Coalition | 66 |  |  |
+| Brad Schneider | 64 |  |  |
+| Jared Golden | 63 |  |  |
+| Josh Harder | 60 |  |  |
+| Henry Cuellar | 57 |  |  |
+| Don Davis | 55 |  |  |
+| Labour Party | 52 |  |  |
 | Marie Gluesenkamp Perez | 51 |  |  |
 | Liberal Party of Canada | 50 |  |  |
-| Rassemblement National | 45 |  |  |
-| CDU/CSU | 41 |  |  |
-| Jeff Hurd | 39 |  |  |
-| Reform UK | 35 |  |  |
-| Jen Kiggans | 35 |  |  |
-| Ben Cline | 29 |  |  |
-| Republican Party | 29 |  |  |
-| August Pfluger | 25 |  |  |
-| Andy Harris | 20 |  |  |
-| Republican Study Committee | 20 |  |  |
-| House Freedom Caucus | 15 |  |  |
-| Andrew Clyde | 11 |  |  |
-| Chip Roy | 6 |  |  |
+| Rassemblement National | 46 |  |  |
+| CDU/CSU | 43 |  |  |
+| Rob Bresnahan | 41 |  |  |
+| Andrew Garbarino | 38 |  |  |
+| Jeff Hurd | 36 |  |  |
+| Reform UK | 33 |  |  |
+| Jen Kiggans | 33 |  |  |
+| Republican Party | 28 |  |  |
+| Ben Cline | 28 |  |  |
+| August Pfluger | 24 |  |  |
+| Republican Study Committee | 22 |  |  |
+| House Freedom Caucus | 18 |  |  |
+| Andy Harris | 18 |  |  |
+| Andrew Clyde | 13 |  |  |
+| Scott Perry | 9 |  |  |
+| Chip Roy | 5 |  |  |
 
 ## Placed on the scale
 
@@ -94,62 +106,68 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Record | Score | Held back |
 |---|---|---|
 | Claire Valdez | 88 | no |
-| Janelle Stelson | 56 | no |
+| Janelle Stelson | 57 | no |
 | Houston Gaines | 44 | no |
 | Steve Toth | 40 | no |
 
 ## Calibration
 
-- Mean gap: 7.2 points. Largest: 26 points.
+- Mean gap: 7.1 points. Largest: 34 points.
 - The calibration line (mean gap of 5 points or less, none more than 10) holds: no
 
 | Subject | Copy | Subject's score | Copy's score | Gap |
 |---|---|---|---|---|
-| Chip Roy | acts | 6 | 11 | 6 |
-| Chip Roy | built | 6 | 11 | 6 |
-| Chip Roy | exact | 6 | 11 | 6 |
-| Chip Roy | statements | 6 | 11 | 6 |
-| Chip Roy | votes | 6 | 32 | 26 |
-| Ben Cline | acts | 29 | 23 | -6 |
-| Ben Cline | built | 29 | 32 | 3 |
-| Ben Cline | exact | 29 | 23 | -6 |
-| Ben Cline | statements | 29 | 40 | 11 |
-| Ben Cline | votes | 29 | 36 | 7 |
-| Brad Schneider | built | 62 | 56 | -5 |
-| Brad Schneider | exact | 62 | 60 | -1 |
-| Brad Schneider | votes | 62 | 75 | 13 |
-| Alexandria Ocasio-Cortez | built | 94 | 75 | -19 |
-| Alexandria Ocasio-Cortez | exact | 94 | 88 | -7 |
-| Alexandria Ocasio-Cortez | statements | 94 | 75 | -19 |
-| Alexandria Ocasio-Cortez | votes | 94 | 88 | -7 |
+| Chip Roy | acts | 5 | 10 | 5 |
+| Chip Roy | built | 5 | 10 | 5 |
+| Chip Roy | exact | 5 | 10 | 5 |
+| Chip Roy | statements | 5 | 10 | 5 |
+| Chip Roy | votes | 5 | 31 | 26 |
+| Ben Cline | acts | 28 | 22 | -6 |
+| Ben Cline | built | 28 | 22 | -6 |
+| Ben Cline | exact | 28 | 22 | -6 |
+| Ben Cline | statements | 28 | 40 | 12 |
+| Ben Cline | votes | 28 | 36 | 8 |
+| Brad Schneider | built | 64 | 57 | -7 |
+| Brad Schneider | exact | 64 | 61 | -3 |
+| Brad Schneider | votes | 64 | 75 | 11 |
+| Alexandria Ocasio-Cortez | built | 91 | 57 | -34 |
+| Alexandria Ocasio-Cortez | exact | 91 | 88 | -3 |
+| Alexandria Ocasio-Cortez | statements | 91 | 75 | -16 |
+| Alexandria Ocasio-Cortez | votes | 91 | 88 | -3 |
 | Marie Gluesenkamp Perez | built | 51 | 48 | -3 |
-| Marie Gluesenkamp Perez | exact | 51 | 52 | 1 |
-| Marie Gluesenkamp Perez | statements | 51 | 56 | 5 |
-| Marie Gluesenkamp Perez | votes | 51 | 69 | 18 |
-| Pramila Jayapal | acts | 90 | 88 | -2 |
-| Pramila Jayapal | built | 90 | 88 | -2 |
-| Pramila Jayapal | exact | 90 | 88 | -2 |
-| Pramila Jayapal | statements | 90 | 75 | -15 |
-| Pramila Jayapal | votes | 90 | 88 | -2 |
-| Andy Harris | built | 20 | 32 | 12 |
-| Andy Harris | exact | 20 | 18 | -2 |
-| Andy Harris | statements | 20 | 18 | -2 |
-| Andy Harris | votes | 20 | 32 | 12 |
-| August Pfluger | built | 25 | 32 | 7 |
-| August Pfluger | exact | 25 | 28 | 3 |
-| August Pfluger | votes | 25 | 11 | -13 |
-| Jared Golden | built | 60 | 56 | -4 |
-| Jared Golden | exact | 60 | 56 | -4 |
-| Jared Golden | votes | 60 | 69 | 9 |
-| Pete Aguilar | built | 71 | 56 | -15 |
-| Pete Aguilar | exact | 71 | 75 | 4 |
-| Pete Aguilar | votes | 71 | 75 | 4 |
-| Rosa DeLauro | built | 84 | 88 | 4 |
-| Angie Craig | built | 74 | 56 | -18 |
-| Don Davis | built | 56 | 56 | 0 |
-| Andrew Clyde | built | 11 | 11 | 1 |
-| Jen Kiggans | built | 35 | 32 | -3 |
-| Jeff Hurd | built | 39 | 40 | 2 |
+| Marie Gluesenkamp Perez | exact | 51 | 53 | 1 |
+| Marie Gluesenkamp Perez | statements | 51 | 57 | 6 |
+| Marie Gluesenkamp Perez | votes | 51 | 70 | 19 |
+| Pramila Jayapal | acts | 87 | 88 | 0 |
+| Pramila Jayapal | built | 87 | 88 | 0 |
+| Pramila Jayapal | exact | 87 | 88 | 0 |
+| Pramila Jayapal | statements | 87 | 75 | -12 |
+| Pramila Jayapal | votes | 87 | 88 | 0 |
+| Andy Harris | built | 18 | 31 | 14 |
+| Andy Harris | exact | 18 | 17 | -1 |
+| Andy Harris | statements | 18 | 17 | -1 |
+| Andy Harris | votes | 18 | 31 | 14 |
+| August Pfluger | built | 24 | 31 | 7 |
+| August Pfluger | exact | 24 | 27 | 2 |
+| August Pfluger | votes | 24 | 10 | -14 |
+| Jared Golden | built | 63 | 53 | -10 |
+| Jared Golden | exact | 63 | 57 | -6 |
+| Jared Golden | votes | 63 | 70 | 7 |
+| Pete Aguilar | built | 72 | 57 | -15 |
+| Pete Aguilar | exact | 72 | 75 | 3 |
+| Pete Aguilar | votes | 72 | 75 | 3 |
+| Rosa DeLauro | built | 83 | 88 | 5 |
+| Angie Craig | built | 74 | 75 | 1 |
+| Don Davis | built | 55 | 48 | -7 |
+| Andrew Clyde | built | 13 | 10 | -2 |
+| Jen Kiggans | built | 33 | 31 | -2 |
+| Jeff Hurd | built | 36 | 40 | 4 |
+| Henry Cuellar | built | 57 | 48 | -9 |
+| Mark Takano | built | 95 | 75 | -20 |
+| Josh Harder | built | 60 | 53 | -7 |
+| Rob Bresnahan | built | 41 | 40 | -1 |
+| Scott Perry | built | 9 | 10 | 1 |
+| Andrew Garbarino | built | 38 | 40 | 2 |
 
 ## Held back from the site
 
