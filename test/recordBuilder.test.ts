@@ -73,17 +73,23 @@ const worded = {
   },
 }
 
-const writeProject = async (): Promise<string> => {
+const labels = { "119-hr-1": "b", "119-hr-2": "a" }
+
+const writeProject = async (extra: Record<string, unknown> = {}): Promise<string> => {
   const root = await mkdtemp(path.join(tmpdir(), "record-builder-"))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
-  await Promise.all(["categories", "events", "bills", `packets/${CATEGORY_ID}`].map((dir) => mkdir(path.join(root, dir), { recursive: true })))
+  await Promise.all(
+    ["categories", "events", "bills", "labels", `packets/${CATEGORY_ID}`].map((dir) => mkdir(path.join(root, dir), { recursive: true })),
+  )
   const files: Record<string, unknown> = {
     [`categories/${CATEGORY_ID}.json`]: category,
     [`events/${CATEGORY_ID}.json`]: events,
     [`bills/${CATEGORY_ID}.json`]: worded,
+    [`labels/${CATEGORY_ID}.json`]: labels,
     [`packets/${CATEGORY_ID}/s01.json`]: { items: [keeps] },
     "key.json": key,
     "votes.json": { policyAreas: { [CATEGORY_ID]: ["Health"] } },
+    ...extra,
   }
   await Promise.all(
     Object.entries(files).map(([file, content]) => writeFile(path.join(root, file), `${JSON.stringify(content, null, 2)}\n`)),
@@ -91,11 +97,11 @@ const writeProject = async (): Promise<string> => {
   return root
 }
 
-const listed = (number: string, relation: ListedBill["relation"], type = "hr"): ListedBill => ({
+const listed = (number: string, relation: ListedBill["relation"], type = "hr", policyArea = "Health"): ListedBill => ({
   bill: { congress: 119, type, number },
   relation,
   title: `Care Act ${number}`,
-  policyArea: "Health",
+  policyArea,
   introducedDate: "2025-03-01",
   latestAction: null,
 })
@@ -123,6 +129,7 @@ const memberBills: Record<string, ListedBill[]> = {
 const fakeBills: BillSources = {
   memberBills: async (bioguideId) => memberBills[bioguideId] ?? [],
   billDetails: async (bill) => (bill.number === "9" ? null : details(bill)),
+  billText: async (bill) => (bill.number === "8" ? "Section 36B(b) of the Internal Revenue Code is amended" : `Text of bill ${bill.number}`),
   houseRoster: async () => [
     { bioguideId: "H000001", name: "Pat Sitting", party: "Democratic" },
     { bioguideId: "U000003", name: "Lee Unresearched", party: "Republican" },
@@ -214,5 +221,44 @@ describe("buildRecords", () => {
       ["s05", []],
     ])
     expect(await readJsonAt(root, "key.json")).toEqual({ ...key, subjects: [...key.subjects, newcomer] })
+  })
+
+  it("adds the member's amendments and signed petitions, and a bill outside the areas only when its text matches", async () => {
+    memberBills.N000005 = [listed("1", "cosponsored"), listed("8", "sponsored", "hr", "Taxation"), listed("10", "sponsored", "hr", "Taxation")]
+    onTestFinished(() => {
+      memberBills.N000005 = [listed("1", "cosponsored")]
+    })
+    const petition = { ...worded["119-hr-1"], text: "a petition to force a vote on an extension", progress: "introduced", reach: "a", signers: ["N000005"] }
+    const amendment = { ...worded["119-hr-1"], text: "an amendment to the farm bill to restore food aid" }
+    const root = await writeProject({
+      "votes.json": { policyAreas: { [CATEGORY_ID]: ["Health"] }, textAreas: { [CATEGORY_ID]: { Taxation: "\\b36B\\b" } } },
+      "amendments.json": {
+        "119-hr-7-a3": { bill: "119-hr-7", sponsor: "N000005", summary: "Restores food aid.", sources: [source] },
+        "119-hr-7-a4": { bill: "119-hr-7", sponsor: "H000001", cosponsors: ["N000005"], adopted: true, summary: "Adds dental care.", sources: [source] },
+      },
+      [`bills/${CATEGORY_ID}.json`]: { ...worded, "119-hr-8": worded["119-hr-1"], "119-hr-7-a3": amendment, "119-petition-3": petition },
+      [`labels/${CATEGORY_ID}.json`]: { ...labels, "119-hr-8": "a", "119-hr-7-a3": "b", "119-hr-7-a4": "c" },
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: true, now })
+
+    expect(outcome.builds.find(({ id }) => id === "s05")?.record.chosen.map(({ key, relation }) => [key, relation])).toEqual([
+      ["119-hr-8", "sponsored"],
+      ["119-hr-7-a3", "sponsored"],
+      ["119-hr-7-a4", "cosponsored"],
+      ["119-hr-1", "cosponsored"],
+      ["119-petition-3", "signed"],
+    ])
+    expect(outcome.toWord.map(({ key }) => key)).toEqual(["119-hr-2", "119-hr-7-a4"])
+  })
+
+  it("holds back a record until every candidate has a reach label, and lists them with their summary or text", async () => {
+    const root = await writeProject({ [`labels/${CATEGORY_ID}.json`]: { "119-hr-2": "a" } })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: true, all: true, now })
+
+    expect(outcome.toLabel).toEqual([{ key: "119-hr-1", title: "Care Act 1", text: "Summary of bill 1." }])
+    expect(await readJsonAt(root, `.cache/to-label/${CATEGORY_ID}.json`)).toEqual(outcome.toLabel)
+    expect(outcome.written.map((file) => path.relative(root, file))).toEqual(["key.json"])
   })
 })

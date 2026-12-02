@@ -160,10 +160,11 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
   outcome.builds.forEach(({ id, name, file, record }) => {
     const stances = record.content.items.filter((item) => item.event !== undefined).length
     console.log(
-      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} bills (${record.unworded.length} to word), ${(record.content.noPosition ?? []).length} with no position`,
+      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} acts (${record.unworded.length} to word, ${record.unlabeled.length} to label), ${(record.content.noPosition ?? []).length} with no position`,
     )
   })
-  console.log(`Bills to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
+  console.log(`Acts to label: ${outcome.toLabel.length}, listed in ${relative(outcome.toLabelFile)}`)
+  console.log(`Acts to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
   outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
 }
 
