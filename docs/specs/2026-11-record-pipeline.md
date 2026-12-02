@@ -486,6 +486,15 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - The five members whose researched records hold only events and bills (Jayapal, DeLauro, Craig, Kiggans, Garbarino) are off by 2.0 on average, 5 at most.
   - Influence and statements, which no builder can see, carry part of Harris's record. Its built copy also misses a cosponsored cut to the national funding share for the coverage expansion, by reach.
 - **The clean held-out set is now seen.**
+
+**Test of the two fixes (Jared, 1 December 2026):** before building either fix, place test copies of the 10 members whose built copies are off by 7 or more. The test copies are built from items already worded, with their final periods dropped to match the builder.
+- **`petitions` copies:** the built copy plus the researched record's petitions, for the 8 of them whose records hold one.
+- **`reach` copies:** the built copy with its cosponsorships replaced by the researched record's, for all 10.
+- **Rule, fixed before placement:**
+  1. If the `petitions` copies hold the line (a mean gap of 5 or less, none over 10), the builder gets petitions only.
+  2. Otherwise, if the `reach` copies hold it, the builder gets reach. It also gets petitions if the `petitions` copies cut their members' mean gap by 3 points or more.
+  3. If neither holds the line alone, the builder gets both.
+- **A fourth held-out set** then tests the changed builder, drawn by the third gate's rule with a new seed.
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
