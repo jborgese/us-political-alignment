@@ -1573,6 +1573,15 @@
   "119-hr-7148-sa-a6": {
     "skip": "Immigration enforcement, not coverage or income support"
   },
+  "119-hr-7152": {
+    "slot": "seeks",
+    "text": "a bill to fund challenge grants of $50 million a year for local governments that remove barriers to affordable rental housing on land owned by religious groups and colleges, which the grants may help build or preserve for households with income up to the local median, along with technical help for those owners",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7152",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7152ih/html/BILLS-119hr7152ih.htm"
+    ]
+  },
   "119-hr-7206": {
     "slot": "seeks",
     "text": "a bill to delay by four years, to 2032, the share of food assistance benefit costs that the period's budget law shifts to regional governments, and to delay the rise in their share of its administrative costs, together with emergency aid to farmers and an end to certain import tariffs",
