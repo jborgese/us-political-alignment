@@ -564,7 +564,7 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - DeLauro's stopgap funding bill;
   - the rotisserie chicken proposal, cited as a bill in the research and as the adopted amendment in the builder (Harris, Hurd);
   - the order of tied items.
-- **Withdrawn cosponsorships:** the builder does not check for them. Of the 20 bills that the 22 built copies cite as cosponsorships, only H.R. 3321 has a withdrawn cosponsor (19 cosponsors counting it, 18 without). Harris, Clyde and Perry cite it in both copies; Harris and Perry were original cosponsors, and Clyde joined four days later. Congress.gov's cosponsor page answers automated requests with a bot check, so who withdrew is not yet known.
+- **Withdrawn cosponsorships:** the builder does not check for them. Of the 20 bills that the 22 built copies cite as cosponsorships, only H.R. 3321 has a withdrawn cosponsor (19 cosponsors counting it, 18 without). Harris, Clyde and Perry cite it in both copies; Harris and Perry were original cosponsors, and Clyde joined four days later. Congress.gov's cosponsor page answers automated requests with a bot check, so Jared read it: Harris, Clyde and Perry are all current cosponsors, and Clyde joined on 13 May 2025. The withdrawn cosponsor is not one of the 22. Biggs is named in the bill's text as an original cosponsor but is missing from the current list, so it is probably him; the list of those who withdrew was not opened. Whether Congress.gov's list of a member's cosponsorships includes withdrawn ones is still unchecked, and it matters for the full House.
 - **Bill file:**
   - H.R. 6900 is worded for DeLauro's built copy.
   - H.R. 10692's wording now includes its state option for basic health plans, which is what makes it a2.
