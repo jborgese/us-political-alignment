@@ -69,6 +69,15 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/6512",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr6512ih/html/BILLS-119hr6512ih.htm"
       ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "influence",
+      "text": "Signed, with 19 other legislators, a letter urging colleagues to lower the national funding share for adults added to low-income public health coverage to the regular share, to limit the financing arrangements regional governments use to draw national funds, and to rule out further expansion of that coverage.",
+      "sources": [
+        "https://roy.house.gov/media/press-releases/rep-roys-dear-colleague-letter-medicaid-reform",
+        "https://roy.house.gov/sites/evo-subsites/roy-evo.house.gov/files/evo-media-document/dear-colleagues-medicaid-final-5.1.25.pdf"
+      ]
     }
   ]
 }

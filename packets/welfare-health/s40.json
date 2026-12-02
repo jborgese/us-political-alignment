@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/416"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/191"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "influence",
+      "text": "Signed, with 19 other legislators, a letter urging colleagues to lower the national funding share for adults added to low-income public health coverage to the regular share, to limit the financing arrangements regional governments use to draw national funds, and to rule out further expansion of that coverage.",
+      "sources": [
+        "https://roy.house.gov/media/press-releases/rep-roys-dear-colleague-letter-medicaid-reform",
+        "https://roy.house.gov/sites/evo-subsites/roy-evo.house.gov/files/evo-media-document/dear-colleagues-medicaid-final-5.1.25.pdf"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Defended the budget law's changes to public health coverage for low-income residents, saying regional governments were using the program as a kind of money laundering arrangement.",
+      "sources": [
+        "https://heartlandsignal.com/2025/05/30/scott-perry-calls-medicaid-a-money-laundering-scheme/"
+      ]
+    }
+  ]
+}
