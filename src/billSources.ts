@@ -47,6 +47,7 @@ export interface BillDetails {
 export interface BillSources {
   memberBills: (bioguideId: string, congress: number, policyAreas: string[]) => Promise<ListedBill[]>
   billDetails: (bill: BillRef) => Promise<BillDetails | null>
+  billText: (bill: BillRef) => Promise<string | null>
   houseRoster: (congress: number) => Promise<RosterMember[]>
 }
 
@@ -121,6 +122,15 @@ const summariesSchema = z.object({
     .default([]),
 })
 
+const textVersionsSchema = z.object({
+  textVersions: z
+    .array(z.object({ date: z.string().nullish(), formats: z.array(z.object({ url: z.string() })).default([]) }))
+    .default([]),
+})
+
+const TEXT_PACKAGE = /BILLS-\d+[a-z]+\d+[a-z]+/
+const GOVINFO = "https://www.govinfo.gov/content/pkg"
+
 const actionsSchema = z.object({
   actions: z.array(z.object({ actionCode: z.string().nullish(), text: z.string().default("") })).default([]),
 })
@@ -174,6 +184,21 @@ const cachedGet =
     await writeFile(file, JSON.stringify(fetched))
     return fetched
   }
+
+const cachedText = async (cacheDir: string, name: string, url: string): Promise<string | null> => {
+  const file = path.join(cacheDir, `${name}.txt`)
+  const saved = await readFile(file, "utf8").catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    throw error
+  })
+  if (saved !== undefined) return saved
+  const response = await fetch(url)
+  if (!response.ok) return null
+  const text = plainText(await response.text())
+  await mkdir(cacheDir, { recursive: true })
+  await writeFile(file, text)
+  return text
+}
 
 const plainText = (html: string): string =>
   decodeXml(html.replace(/<[^>]+>/g, " "))
@@ -265,6 +290,15 @@ export const createBillSources = (cacheDir: string): BillSources => {
       (await rosterPages(get, congress))
         .filter((member) => currentChamber(member) === HOUSE && !NON_VOTING_JURISDICTIONS.includes(member.state ?? ""))
         .map((member) => ({ bioguideId: member.bioguideId, name: rosterName(member.name), party: member.partyName ?? null })),
+    billText: async (bill) => {
+      const route = `/bill/${bill.congress}/${bill.type}/${bill.number}/text`
+      const versions = parseCongress(textVersionsSchema, await get(route, {}), route)?.textVersions ?? []
+      const latest = versions
+        .toSorted((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+        .flatMap((version) => version.formats.flatMap((format) => format.url.match(TEXT_PACKAGE) ?? []))
+        .at(0)
+      return latest ? cachedText(cacheDir, latest, `${GOVINFO}/${latest}/html/${latest}.htm`) : null
+    },
     billDetails: async (bill) => {
       const route = `/bill/${bill.congress}/${bill.type}/${bill.number}`
       const found = parseCongress(billSchema, await get(route, {}), route)

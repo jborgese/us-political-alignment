@@ -216,6 +216,27 @@ describe("createBillSources", () => {
     expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
   })
 
+  it("reads a bill's latest text from its public package and caches it", async () => {
+    const cache = await newCache()
+    fetchMock
+      .mockResolvedValueOnce(
+        Response.json({
+          textVersions: [
+            { date: "2025-11-10T05:00:00Z", formats: [{ url: "https://www.congress.gov/119/bills/hr6016/BILLS-119hr6016ih.htm" }] },
+            { date: "2026-02-01T05:00:00Z", formats: [{ url: "https://www.congress.gov/119/bills/hr6016/BILLS-119hr6016rh.htm" }] },
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(new Response("<html><p>Section 36B(b)(3) of the Internal Revenue Code is amended</p></html>"))
+
+    const text = await createBillSources(cache).billText({ congress: 119, type: "hr", number: "6016" })
+    const again = await createBillSources(cache).billText({ congress: 119, type: "hr", number: "6016" })
+
+    expect([text, again]).toEqual(["Section 36B(b)(3) of the Internal Revenue Code is amended", "Section 36B(b)(3) of the Internal Revenue Code is amended"])
+    expect(String(fetchMock.mock.calls[1][0])).toBe("https://www.govinfo.gov/content/pkg/BILLS-119hr6016rh/html/BILLS-119hr6016rh.htm")
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
   it("never writes the API key into the cache", async () => {
     const cache = await newCache()
     fetchMock

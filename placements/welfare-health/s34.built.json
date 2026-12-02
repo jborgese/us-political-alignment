@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend the expanded premium subsidies for individually purchased health insurance through 2026 with eligibility capped at ten times the poverty line, add penalties and checks against enrollment fraud, and lengthen that year's enrollment period",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6575",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6575ih/html/BILLS-119hr6575ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend for one year, through 2026, the expanded premium subsidies for individually purchased health insurance, with no other change",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5145",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5145ih/html/BILLS-119hr5145ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents pay clinical social workers for any service that regional law allows them to provide, not only mental health care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4185",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4185ih/html/BILLS-119hr4185ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments, from 2028, to treat relocated military members and their families as residents for public health coverage for low-income residents, keeping their places on waiting lists for home and community-based care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3399",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3399ih/html/BILLS-119hr3399ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

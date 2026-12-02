@@ -17,6 +17,14 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Sponsored a bill to fund the conversion of all public housing to zero-carbon homes over ten years with no loss of units, and to repeal the cap on the number of public housing units",
@@ -28,36 +36,18 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+      "text": "Sponsored a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law, and to let regional governments open their basic health plans to residents with incomes up to 250 percent of the poverty line, up from 200 percent",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+        "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7973",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
       ]
     },
     {
@@ -73,19 +63,19 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require public health coverage and the health plans of national employees to cover abortion, and to bar national limits on abortion coverage by regional governments and private insurers",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4611",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/247",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to require private health plans and every public health program to cover HIV prevention drugs and related tests with no cost sharing or prior approval",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7853",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7853ih/html/BILLS-119hr7853ih.htm"
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
       ]
     }
   ]

@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill, and an amendment to the farm bill, to let food assistance for low-income households pay for hot rotisserie chicken.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8403",
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to create a program, funded at $200 million a year, that buys food from local farms and gives it out through nonprofit and other food distribution groups.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4782",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4782ih/html/BILLS-119hr4782ih.htm"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Signed, with 11 other legislators, a letter telling the chamber's leaders they would not vote for a final budget bill with any reduction in public health coverage for low-income residents among vulnerable groups, while backing targeted reforms against improper payments.",
+      "sources": [
+        "https://www.ksut.org/news/2025-04-16/colorado-rep-jeff-hurd-signs-on-to-letter-urging-house-leadership-to-preserve-medicaid",
+        "https://www.npr.org/2025/05/02/nx-s1-5383297/medicaid-cuts-republicans-opposition-budget"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Joined 34 other legislators from both parties in a framework and letter asking the chamber's leaders for votes, by a set date, on two years of premium savings for individually purchased health insurance, one of them a year of the expanded premium subsidies with targeted changes.",
+      "sources": [
+        "https://hurd.house.gov/media/press-releases/rep-hurd-and-bipartisan-group-35-house-members-announce-new-health-care"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Signed, with 12 other legislators, a letter urging the chamber's leader to act on the expiring expanded premium subsidies once the government reopened.",
+      "sources": [
+        "https://kean.house.gov/media/press-releases/kean-and-republican-lawmakers-urge-speaker-johnson-extend-aca-tax-credits"
+      ]
+    }
+  ]
+}

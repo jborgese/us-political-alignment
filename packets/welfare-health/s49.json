@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households.",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    },
+    {
+      "slot": "changes-income",
+      "tier": "influence",
+      "text": "Signed, with 209 other legislators, a letter telling the chamber's leader to drop any legislation that would cut the public pension or public health coverage for older or low-income residents.",
+      "sources": [
+        "https://progressives.house.gov/2025/3/progressives-new-democrats-unite-in-call-to-speaker-johnson-hands-off-social-security-medicare-and-medicaid",
+        "https://progressives.house.gov/wp-content/uploads/2026/05/d0618c0-d83b-4f0c-b3c2-8afa2212b89d-e0b7a8c7c96f5cb1139ecf7e55da11b7baf26fee231c01bd9a998b6f18a12d9a-cpc-ndc-letter-to-reject-any-cuts-to-social-security-medicare-and-medicaid.pdf"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "influence",
+      "text": "Signed, with 41 other legislators, a letter urging the national health agency to halt a planned pilot that would have private contractors require prior approval for some services in public health coverage for older residents.",
+      "sources": [
+        "https://ocasio-cortez.house.gov/media/press-releases/ocasio-cortez-doggett-urge-cms-reject-new-model-would-increase-medicare",
+        "https://ocasio-cortez.house.gov/sites/evo-subsites/ocasio-cortez.house.gov/files/evo-media-document/letter-to-cms-on-wiser.pdf"
+      ]
+    }
+  ]
+}

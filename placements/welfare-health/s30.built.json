@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create, by 2028, a national public health plan covering every resident, including prescription drugs, dental care and home and community-based long-term care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10924",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10924.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans and public health coverage for low-income and for older residents to cover breast cancer screening and diagnostic imaging without cost sharing for people at higher risk or with dense breast tissue",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6182",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6182ih/html/BILLS-119hr6182ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to cover genetic counseling and testing, early detection and risk-reducing care for people whose personal or family history points to hereditary ovarian cancer",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10544",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10544ih/html/BILLS-119hr10544ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add fertility treatment, including in vitro fertilization, to private health plans that cover maternity care, to public health coverage for low-income and for older residents, and to other national health programs, with cost sharing no higher than for other care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4648",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4648ih/html/BILLS-119hr4648ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to pay families a monthly, refundable child credit of $300 per child, more for children under six, reduced at higher incomes; to create a refundable tax credit for renters who pay more than 30 percent of their income in rent, phased out by $100,000 of income; and to make the expanded premium subsidies for individually purchased health insurance permanent, among other housing, energy and education tax changes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6900",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6900ih/html/BILLS-119hr6900ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
+      ]
+    }
+  ]
+}

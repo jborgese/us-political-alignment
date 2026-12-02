@@ -25,6 +25,14 @@
       "stance": "Its members voted unanimously against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Its members who voted all voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Most of its members voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "A former chair of the group introduced, with more than 100 cosponsors, a bill to enroll every resident in a single public health plan with no premiums, deductibles, or copayments.",

@@ -17,6 +17,10 @@
       "stance": "Voted for"
     },
     {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
       "text": "Sponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
@@ -37,27 +41,9 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
+      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to bar national funds, including public health coverage and premium subsidies for individual insurance, from paying for gender transition procedures",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2202",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr2202ih/html/BILLS-119hr2202ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to lower in steps, from 70 percent to 55 percent by 2029, the national share of funding for public health coverage for low-income residents in the capital district, and then set it by the regular formula",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5815",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/114"
       ]
     },
     {
@@ -71,19 +57,13 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to bar public health coverage for low-income residents, for children and for older residents from paying for gender transition procedures, to drop those procedures from the benefits individual insurance must cover, and to end tax deductions for them",
+      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3205",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr3205ih/html/BILLS-119hr3205ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/114"
+        "https://www.congress.gov/bill/119th-congress/house-bill/7"
       ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

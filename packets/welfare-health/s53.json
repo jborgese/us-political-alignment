@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Defended the budget bill's work requirements for able-bodied adults without children in public health coverage for low-income residents as a move in the right direction, and its shift of part of the cost of food assistance for low-income households to regional governments as giving them a stake.",
+      "sources": [
+        "https://wpr.org/news/bryan-steil-house-budget-bill-unquestionably-step-right-direction"
+      ]
+    },
+    {
+      "slot": "changes-income",
+      "tier": "statement",
+      "text": "Said the vote to end the funding lapse was for a bill that fully funded food assistance for low-income households.",
+      "sources": [
+        "https://steil.house.gov/media/press-releases/steil-votes-to-end-shutdown-calls-to-reform-process"
+      ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "With five other legislators from the same regional delegation, welcomed a proposed national rule on health care provider taxes that they said would treat their regional government fairly in funding public health coverage for low-income residents, and said they had worked with the national agency to secure it.",
+      "sources": [
+        "https://steil.house.gov/media/press-releases/wisconsin-congressmen-applaud-cms-rule-securing-historic-healthcare-funding-for-wisconsin-families"
+      ]
+    }
+  ]
+}

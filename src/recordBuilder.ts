@@ -1,15 +1,28 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { BILL_CACHE_DIR, createBillSources, type BillDetails } from "./billSources.ts"
+import { BILL_CACHE_DIR, createBillSources, type BillSources, type ListedBill } from "./billSources.ts"
 import { BUILT_LABEL, buildRecord, isCitable, rosterSubjects, type BuiltRecord, type CandidateBill } from "./build.ts"
-import { loadRatingSet, loadVotesConfig, pathsFor, type Key } from "./files.ts"
+import {
+  loadAmendments,
+  loadLabels,
+  loadRatingSet,
+  loadVotesConfig,
+  pathsFor,
+  wordedBills,
+  type Amendments,
+  type Bills,
+  type Key,
+  type Labels,
+} from "./files.ts"
 import { congressOn, type RollCall } from "./votes.ts"
 import { createVoteSources, inSequence } from "./voteSources.ts"
 
 type Subject = Key["subjects"][number]
 
 export const TO_WORD_DIR = path.join(".cache", "to-word")
+export const TO_LABEL_DIR = path.join(".cache", "to-label")
+const LABEL_TEXT_LIMIT = 6000
 
 export interface MemberBuild {
   id: string
@@ -24,6 +37,13 @@ export interface BillToWord {
   summary: string | null
   costEstimates: string[]
   sources: string[]
+  events?: string[]
+}
+
+export interface BillToLabel {
+  key: string
+  title: string
+  text: string | null
 }
 
 export interface BuildOutcome {
@@ -31,17 +51,20 @@ export interface BuildOutcome {
   builds: MemberBuild[]
   toWord: BillToWord[]
   toWordFile: string
+  toLabel: BillToLabel[]
+  toLabelFile: string
   written: string[]
 }
 
-interface Gathered {
+export interface Gathered {
   candidate: CandidateBill
-  details: BillDetails
+  word: Omit<BillToWord, "key">
+  bill?: ListedBill["bill"]
 }
 
 const writeJson = (file: string, value: unknown): Promise<void> => writeFile(file, `${JSON.stringify(value, null, 2)}\n`)
 
-const billKey = ({ bill }: Pick<BillDetails, "bill">): string => `${bill.congress}-${bill.type}-${bill.number}`
+const billKey = (bill: ListedBill["bill"]): string => `${bill.congress}-${bill.type}-${bill.number}`
 
 const BILL_PAGES: Record<string, string> = {
   hr: "house-bill",
@@ -55,7 +78,7 @@ const ordinal = (number: number): string => {
   return `${number}${teen ? "th" : (["th", "st", "nd", "rd"][number % 10] ?? "th")}`
 }
 
-const billPage = ({ bill }: Pick<BillDetails, "bill">): string =>
+const billPage = (bill: ListedBill["bill"]): string =>
   `https://www.congress.gov/bill/${ordinal(bill.congress)}-congress/${BILL_PAGES[bill.type]}/${bill.number}`
 
 const votesOf = (rollCalls: [string, RollCall | null][], bioguideId: string): Record<string, string | null> =>
@@ -65,23 +88,100 @@ const votesOf = (rollCalls: [string, RollCall | null][], bioguideId: string): Re
     ),
   )
 
-const toWordList = (gathered: Gathered[], builds: MemberBuild[]): BillToWord[] => {
-  const keys = [...new Set(builds.flatMap((build) => build.record.unworded))].toSorted()
-  return keys.flatMap((key) => {
-    const found = gathered.find(({ candidate }) => candidate.key === key)
-    return found
+const firstOf = (gathered: Gathered[], key: string): Gathered | undefined => gathered.find(({ candidate }) => candidate.key === key)
+
+const toWordList = (gathered: Gathered[], builds: MemberBuild[]): BillToWord[] =>
+  [...new Set(builds.flatMap((build) => build.record.unworded))].toSorted().flatMap((key) => {
+    const found = firstOf(gathered, key)
+    return found ? [{ key, ...found.word }] : []
+  })
+
+const toLabelList = async (bills: BillSources, gathered: Gathered[], builds: MemberBuild[]): Promise<BillToLabel[]> =>
+  inSequence([...new Set(builds.flatMap((build) => build.record.unlabeled))].toSorted(), async (key): Promise<BillToLabel[]> => {
+    const found = firstOf(gathered, key)
+    if (!found) return []
+    const text = found.word.summary ?? (found.bill ? ((await bills.billText(found.bill))?.slice(0, LABEL_TEXT_LIMIT) ?? null) : null)
+    return [{ key, title: found.word.title, text }]
+  }).then((lists) => lists.flat())
+
+const amendmentsOf = (amendments: Amendments, bioguideId: string): Gathered[] =>
+  Object.entries(amendments).flatMap(([key, amendment]): Gathered[] => {
+    const relation = amendment.sponsor === bioguideId ? "sponsored" : amendment.cosponsors?.includes(bioguideId) ? "cosponsored" : null
+    if (relation === null) return []
+    const candidate: CandidateBill = {
+      key,
+      type: "amendment",
+      title: amendment.summary,
+      relation,
+      progress: amendment.adopted ? "passed-chamber" : "introduced",
+      cosponsors: amendment.cosponsors?.length ?? 0,
+    }
+    return [{ candidate, word: { title: amendment.summary, summary: amendment.summary, costEstimates: [], sources: amendment.sources, ...(amendment.events ? { events: amendment.events } : {}) } }]
+  })
+
+const petitionsOf = (bills: Bills, bioguideId: string): Gathered[] =>
+  Object.entries(wordedBills(bills)).flatMap(([key, entry]): Gathered[] =>
+    entry.signers?.includes(bioguideId)
       ? [
           {
-            key,
-            title: found.candidate.title,
-            summary: found.details.summary,
-            costEstimates: found.details.costEstimates.map((estimate) => `${estimate.title}: ${estimate.description} (${estimate.url})`),
-            sources: [billPage(found.details)],
+            candidate: { key, type: "petition", title: entry.text, relation: "signed", progress: entry.progress, cosponsors: entry.signers.length },
+            word: { title: entry.text, summary: null, costEstimates: [], sources: entry.sources },
           },
         ]
-      : []
-  })
+      : [],
+  )
+
+const inArea = async (bills: BillSources, item: ListedBill, policyAreas: string[], textAreas: Record<string, string>): Promise<boolean> => {
+  if (policyAreas.includes(item.policyArea)) return true
+  const pattern = textAreas[item.policyArea]
+  return pattern !== undefined && new RegExp(pattern).test((await bills.billText(item.bill)) ?? "")
 }
+
+export interface ActSources {
+  bills: BillSources
+  congress: number
+  policyAreas: string[]
+  textAreas: Record<string, string>
+  amendments: Amendments
+  wording: Bills
+}
+
+export const gatherActs = async (sources: ActSources, bioguideId: string): Promise<Gathered[]> => {
+  const { bills, congress, policyAreas, textAreas } = sources
+  const listed = (await bills.memberBills(bioguideId, congress, [...policyAreas, ...Object.keys(textAreas)])).filter((item) =>
+    isCitable({ type: item.bill.type, title: item.title }),
+  )
+  const billsGathered = (
+    await inSequence(listed, async (item): Promise<Gathered[]> => {
+      if (!(await inArea(bills, item, policyAreas, textAreas))) return []
+      const details = await bills.billDetails(item.bill)
+      if (details === null) return []
+      const candidate: CandidateBill = {
+        key: billKey(details.bill),
+        type: item.bill.type,
+        title: item.title,
+        relation: item.relation,
+        progress: details.progress,
+        cosponsors: details.cosponsors,
+      }
+      const word = {
+        title: item.title,
+        summary: details.summary,
+        costEstimates: details.costEstimates.map((estimate) => `${estimate.title}: ${estimate.description} (${estimate.url})`),
+        sources: [billPage(details.bill)],
+      }
+      return [{ candidate, word, bill: details.bill }]
+    })
+  ).flat()
+  return [...billsGathered, ...amendmentsOf(sources.amendments, bioguideId), ...petitionsOf(sources.wording, bioguideId)]
+}
+
+export const withReach =
+  (classes: Labels, wording: Bills) =>
+  (found: Gathered): Gathered => {
+    const reach = classes[found.candidate.key] ?? wordedBills(wording)[found.candidate.key]?.reach
+    return reach ? { ...found, candidate: { ...found.candidate, reach } } : found
+  }
 
 export const buildRecords = async (
   root: string,
@@ -91,9 +191,12 @@ export const buildRecords = async (
   const [set, config] = await Promise.all([loadRatingSet(root, categoryId), loadVotesConfig(root)])
   const policyAreas = config.policyAreas[categoryId]
   if (!policyAreas) throw new Error(`votes.json lists no policy areas for ${categoryId}.`)
+  const textAreas = config.textAreas[categoryId] ?? {}
+  const [amendments, labels] = await Promise.all([loadAmendments(root), loadLabels(pathsFor(root, categoryId).labels)])
   const paths = pathsFor(root, categoryId)
   const { congress } = congressOn(options.now)
   const bills = createBillSources(path.join(root, BILL_CACHE_DIR))
+  const actSources: ActSources = { bills, congress, policyAreas, textAreas, amendments, wording: set.bills }
   const added = options.all ? rosterSubjects(set.key, await bills.houseRoster(congress)) : []
   const researched = set.packets.map((packet) => packet.id)
   const members = [...set.key.subjects, ...added].flatMap((subject) =>
@@ -114,25 +217,7 @@ export const buildRecords = async (
   ])
   const slotIds = set.category.slots.map((slot) => slot.id)
   const perMember = await inSequence(members, async (member) => {
-    const listed = (await bills.memberBills(member.rollCallId, congress, policyAreas)).filter((item) =>
-      isCitable({ type: item.bill.type, title: item.title }),
-    )
-    const gathered = (
-      await inSequence(listed, async (item): Promise<Gathered[]> => {
-        const details = await bills.billDetails(item.bill)
-        if (details === null) return []
-        const candidate: CandidateBill = {
-          key: billKey(details),
-          type: item.bill.type,
-          title: item.title,
-          relation: item.relation,
-          progress: details.progress,
-          cosponsors: details.cosponsors,
-          hasEstimate: details.costEstimates.length > 0,
-        }
-        return [{ candidate, details }]
-      })
-    ).flat()
+    const gathered = (await gatherActs(actSources, member.rollCallId)).map(withReach(labels, set.bills))
     const record = buildRecord(
       slotIds,
       events,
@@ -151,8 +236,16 @@ export const buildRecords = async (
   const toWordFile = path.join(root, TO_WORD_DIR, `${categoryId}.json`)
   await mkdir(path.dirname(toWordFile), { recursive: true })
   await writeJson(toWordFile, toWord)
-  if (!options.write) return { added, builds, toWord, toWordFile, written: [] }
-  const ready = builds.filter((build) => build.record.unworded.length === 0)
+  const toLabel = await toLabelList(
+    bills,
+    perMember.flatMap(({ gathered }) => gathered),
+    builds,
+  )
+  const toLabelFile = path.join(root, TO_LABEL_DIR, `${categoryId}.json`)
+  await mkdir(path.dirname(toLabelFile), { recursive: true })
+  await writeJson(toLabelFile, toLabel)
+  if (!options.write) return { added, builds, toWord, toWordFile, toLabel, toLabelFile, written: [] }
+  const ready = builds.filter((build) => build.record.unworded.length === 0 && build.record.unlabeled.length === 0)
   await mkdir(paths.placements, { recursive: true })
   await inSequence(ready, (build) => writeJson(build.file, build.record.content))
   if (added.length > 0) {
@@ -164,6 +257,8 @@ export const buildRecords = async (
     builds,
     toWord,
     toWordFile,
+    toLabel,
+    toLabelFile,
     written: [...ready.map((build) => build.file), ...(added.length > 0 ? [paths.key] : [])],
   }
 }

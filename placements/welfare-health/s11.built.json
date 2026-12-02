@@ -17,12 +17,29 @@
       "stance": "Voted for"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "text": "Sponsored a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-        "https://www.cbo.gov/publication/62827"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6538",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments extend public health coverage for low-income residents to uninsured adults with income at or below the poverty line who have a serious mental illness or an opioid or stimulant use disorder",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6408",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6408ih/html/BILLS-119hr6408ih.htm"
       ]
     },
     {
@@ -47,40 +64,6 @@
       "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to replace premium subsidies paid to insurers with personal health accounts that people use to buy their own coverage",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6538",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr6538ih/html/BILLS-119hr6538ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Sponsored a bill to let regional governments extend public health coverage for low-income residents to uninsured adults with income at or below the poverty line who have a serious mental illness or an opioid or stimulant use disorder",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6408",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr6408ih/html/BILLS-119hr6408ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/539"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7"
       ]
     }
   ]

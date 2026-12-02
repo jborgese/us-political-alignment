@@ -17,15 +17,62 @@
       "stance": "Voted for"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill, and filed an amendment to the farm bill, to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/416",
+        "https://amendments-rules.house.gov/amendments/nutrition_315_xml260421174649572.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
       "slot": "changes-health",
       "tier": "statement",
       "text": "Said the budget law protects public health coverage for pregnant women, children, older people, and people with disabilities, requires work from able-bodied adults, and discourages regional governments from expanding coverage.",
       "sources": [
         "https://augustafreepress.com/news/ben-cline-tries-to-explain-away-vote-to-slash-medicare-medicaid/"
       ]
+    },
+    {
+      "slot": "changes-health",
+      "tier": "statement",
+      "text": "Said the three-year extension of the expanded premium subsidies would take money out of the pockets of taxpayers and send it to insurance companies.",
+      "sources": [
+        "https://www.wdbj7.com/2026/01/09/rep-ben-cline-reacts-house-vote-affordable-care-act-extension/"
+      ]
     }
-  ],
-  "emptySlots": [
-    "seeks"
   ]
 }

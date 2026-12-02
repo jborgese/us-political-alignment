@@ -1,14 +1,6 @@
 {
   "items": [
     {
-      "slot": "changes-income",
-      "tier": "influence",
-      "text": "Co-led a letter, joined by 208 legislators, telling the chamber's leader to drop any legislation that would cut the public pension or public health coverage for older or low-income residents.",
-      "sources": [
-        "https://progressives.house.gov/2025/3/progressives-new-democrats-unite-in-call-to-speaker-johnson-hands-off-social-security-medicare-and-medicaid"
-      ]
-    },
-    {
       "event": "budget-law-health",
       "stance": "Voted against"
     },
@@ -25,15 +17,63 @@
       "stance": "Voted against"
     },
     {
-      "slot": "changes-health",
-      "tier": "influence",
-      "text": "As head of a group of legislators, publicly demanded an immediate vote on a three-year extension of the expanded premium subsidies.",
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend for four years, through 2029, the expanded premium subsidies for individually purchased health insurance, capping eligibility at ten times the poverty line.",
       "sources": [
-        "https://newdemocratcoalition.house.gov/media-center/press-releases/new-dem-chair-demands-speaker-johnson-hold-a-vote-on-aca-extension-this-week"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6016",
+        "https://schneider.house.gov/media/press-releases/schneider-introduces-keep-healthcare-affordable-act-stop-skyrocketing-0"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8490",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households.",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
       ]
     }
-  ],
-  "emptySlots": [
-    "seeks"
   ]
 }

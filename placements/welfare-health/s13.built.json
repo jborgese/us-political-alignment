@@ -17,12 +17,8 @@
       "stance": "Voted against"
     },
     {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/842"
-      ]
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
     },
     {
       "slot": "seeks",
@@ -45,36 +41,9 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7973",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to require public health coverage and the health plans of national employees to cover abortion, and to bar national limits on abortion coverage by regional governments and private insurers",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/4611",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
       ]
     },
     {
@@ -84,6 +53,36 @@
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/930"
       ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to create a program, funded at $200 million a year, that buys food from local farms and gives it out through nonprofit and other food distribution groups",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4782",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4782ih/html/BILLS-119hr4782ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a one-year extension, with an income cap and checks against fraud, of the expanded premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025121013",
+        "https://www.washingtonexaminer.com/news/3915717/obamacare-discharge-petitions-limbo-democratic-leadership/"
+      ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

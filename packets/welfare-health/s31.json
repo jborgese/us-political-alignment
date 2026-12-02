@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to offer, from 2028, a national public health plan alongside private plans in the marketplaces for individually purchased and small-business health insurance, and to make the expanded premium subsidies permanent from 2027 with no income cap and premiums capped at 8.5 percent of income.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9702",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9702ih/html/BILLS-119hr9702ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill, and filed an amendment to the farm bill, to delay by four years, to 2032, the share of food assistance benefit costs that the period's budget law shifts to regional governments, and to delay the rise in their share of its administrative costs, together with emergency aid to farmers and an end to certain import tariffs.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7206",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7206ih/html/BILLS-119hr7206ih.htm",
+        "https://amendments-rules.house.gov/amendments/RCP_FCD_amd_86_xml260422134648816.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar private health plans from applying a deductible to insulin and to cap its cost sharing at the lower of $35 a month or a quarter of its net price.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6255",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6255ih/html/BILLS-119hr6255ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let the national health agency fine private insurers that deny 25 percent or more of claims, and to pay the fines out to their enrollees.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8442",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8442ih/html/BILLS-119hr8442ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

@@ -17,20 +17,8 @@
       "stance": "Voted against"
     },
     {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/842"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
-      ]
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
     },
     {
       "slot": "seeks",
@@ -38,6 +26,15 @@
       "text": "Sponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10875",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
       ]
     },
     {
@@ -61,15 +58,6 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to open public health coverage for older residents to everyone aged 50 and over, down from 65, and to pay premiums and cost sharing for enrollees with income up to twice the poverty line",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/10875",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr10875ih/html/BILLS-119hr10875ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
       "text": "Sponsored a bill to fund homelessness and housing assistance grants for ten years, paid for in part by new taxes on luxury property sales and large landlords",
       "sources": [
         "https://www.congress.gov/bill/119th-congress/house-bill/4457",
@@ -84,6 +72,17 @@
         "https://www.congress.gov/bill/119th-congress/house-bill/9581",
         "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
       ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
     }
+  ],
+  "noPosition": [
+    "food-funding-bill"
   ]
 }

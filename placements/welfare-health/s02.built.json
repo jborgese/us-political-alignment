@@ -17,12 +17,19 @@
       "stance": "Voted for"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "text": "Sponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-        "https://www.cbo.gov/publication/62827"
+        "https://www.congress.gov/bill/119th-congress/house-bill/416"
       ]
     },
     {
@@ -44,41 +51,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/416"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/539"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/7"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover non-opioid pain medicines under the public drug benefit for older residents with no deductible, at the lowest cost-sharing level, and without prior approval or a requirement to try other drugs first",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/1227"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
       ]
     }
   ]

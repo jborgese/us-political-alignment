@@ -17,11 +17,29 @@
       "stance": "Voted against"
     },
     {
-      "slot": "changes-health",
-      "tier": "influence",
-      "text": "At a rally in a district held by the majority party, criticized the local legislator for voting for a budget plan that an official analysis found would require reductions in public health coverage for low-income residents.",
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law, and to let regional governments open their basic health plans to residents with incomes up to 250 percent of the poverty line, up from 200 percent.",
       "sources": [
-        "https://www.yahoo.com/news/ocasio-cortez-rips-colorado-republican-210531006.html"
+        "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund the conversion of all public housing to zero-carbon homes over ten years with no loss of units, and to repeal the cap on the number of public housing units.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10063",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10063ih/html/BILLS-119hr10063ih.htm"
       ]
     },
     {
@@ -29,7 +47,35 @@
       "tier": "official_act",
       "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments.",
       "sources": [
-        "https://jayapal.house.gov/2025/04/29/jayapal-sanders-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all"
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent.",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/247",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households.",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
       ]
     }
   ]

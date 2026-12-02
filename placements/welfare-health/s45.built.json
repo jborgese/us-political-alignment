@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise, from 2027, the income above which enrollees in public health coverage for older residents pay higher premiums, to $171,000",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9709",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9709ih/html/BILLS-119hr9709ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to count help from drug makers and charities toward enrollees' deductibles and out-of-pocket limits for specialty drugs and drugs that need prior approval",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6423",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6423ih/html/BILLS-119hr6423ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    }
+  ],
+  "noPosition": [
+    "food-funding-bill",
+    "soft-drink-amendment"
+  ]
+}

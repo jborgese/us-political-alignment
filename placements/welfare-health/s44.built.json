@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to strike its limit on the growth of food assistance benefits for low-income households and to double the mandatory funding of a national program that buys food for food banks",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/TEFAP Amendment -Carbajal (2)250520205820115.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let a national homelessness grant program pay for safe overnight parking for people living in vehicles",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5018",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5018ih/html/BILLS-119hr5018ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for national housing assistance",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5936",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5936ih/html/BILLS-119hr5936ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for low-income residents pay for care in mental health institutions for adults under 65, which it generally bars",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4022"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund a pilot of down payment loans, repaid with a share of any gain in the home's value, for first-time or first-generation buyers with income up to 150 percent of the local median",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4023",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4023ih/html/BILLS-119hr4023ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

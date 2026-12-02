@@ -5,7 +5,9 @@ import process from "node:process"
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
+import { labelCategory, type LabelOutcome } from "./label.ts"
 import { listenForVotes } from "./listener.ts"
+import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
@@ -22,6 +24,8 @@ const USAGE = [
   "       node src/cli.ts votes <preview|write> [output-dir]",
   "       node src/cli.ts bills <category-id>",
   "       node src/cli.ts records <category-id> <preview|write> [all]",
+  "       node src/cli.ts label <category-id> [limit]",
+  "       node src/cli.ts picks <category-id>",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
@@ -74,14 +78,33 @@ const describeOutcome = (outcome: RateOutcome): string => {
   return `Collected ${outcome.rated} answers. ${outcome.failed} failed and ${outcome.remaining} comparisons remain; run the same command again to submit them.`
 }
 
+const describeLabels = (outcome: LabelOutcome): string => {
+  if (outcome.status === "complete") return "Every act in the list is already labeled."
+  if (outcome.status === "submitted") {
+    return `Submitted ${outcome.count} acts to label as batch ${outcome.batchId}. ${outcome.remaining} more are not yet submitted. Run the same command again later to collect the labels.`
+  }
+  if (outcome.status === "waiting") return `Batch ${outcome.batchId} is still running: ${outcome.total} acts. Run the same command again later.`
+  return `Collected ${outcome.labeled} labels. ${outcome.failed} failed and ${outcome.remaining} acts remain unlabeled; run the same command again to submit them, then records.`
+}
+
+const modelAndLimit = (limit?: string): { model: string; limit: number | undefined } => {
+  const model = process.env.RATER_MODEL
+  if (!model) throw new Error("Set RATER_MODEL to the model that should rate. See .env.example.")
+  if (limit !== undefined && !/^[1-9]\d*$/.test(limit)) throw new Error(USAGE)
+  return { model, limit: limit === undefined ? undefined : Number(limit) }
+}
+
 const rateWith =
   (rater: typeof rateCategory) =>
   async (root: string, categoryId: string, limit?: string): Promise<void> => {
-    const model = process.env.RATER_MODEL
-    if (!model) throw new Error("Set RATER_MODEL to the model that should rate. See .env.example.")
-    if (limit !== undefined && !/^[1-9]\d*$/.test(limit)) throw new Error(USAGE)
-    console.log(describeOutcome(await rater(root, categoryId, model, limit === undefined ? undefined : Number(limit))))
+    const run = modelAndLimit(limit)
+    console.log(describeOutcome(await rater(root, categoryId, run.model, run.limit)))
   }
+
+const label = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  console.log(describeLabels(await labelCategory(root, categoryId, run.model, run.limit)))
+}
 
 const report = async (root: string, categoryId: string): Promise<void> => {
   const paths = await writeReports(root, categoryId, Math.random)
@@ -160,11 +183,27 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
   outcome.builds.forEach(({ id, name, file, record }) => {
     const stances = record.content.items.filter((item) => item.event !== undefined).length
     console.log(
-      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} bills (${record.unworded.length} to word), ${(record.content.noPosition ?? []).length} with no position`,
+      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} acts (${record.unworded.length} to word, ${record.unlabeled.length} to label), ${(record.content.noPosition ?? []).length} with no position`,
     )
   })
-  console.log(`Bills to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
+  console.log(`Acts to label: ${outcome.toLabel.length}, listed in ${relative(outcome.toLabelFile)}`)
+  console.log(`Acts to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
   outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
+}
+
+const picks = async (root: string, categoryId: string): Promise<void> => {
+  const results = await checkPicks(root, categoryId, new Date())
+  console.log(`Researched records of ${categoryId} against the rule, with the hand classes in research/${categoryId}.json:`)
+  results.forEach(({ id, name, hasPacket, problems }) => {
+    console.log(`  ${name} (${id}): ${!hasPacket ? "no packet yet" : problems.length === 0 ? "as the rule picks" : `${problems.length} to fix`}`)
+    problems.forEach((problem) => console.log(`    ${problem}`))
+  })
+  const unclassed = [...new Set(results.flatMap((result) => result.unclassed))].toSorted()
+  console.log(`Acts that can decide a pick but have no hand class: ${unclassed.length}`)
+  unclassed.forEach((key) =>
+    console.log(`  ${key} (${results.flatMap((result) => (result.unclassed.includes(key) ? [result.id] : [])).join(", ")})`),
+  )
+  if (unclassed.length > 0 || results.some((result) => result.problems.length > 0)) process.exitCode = 1
 }
 
 const COMMANDS = [
@@ -174,6 +213,8 @@ const COMMANDS = [
   { name: "place", run: rateWith(placeRecords) },
   { name: "report", run: report },
   { name: "bills", run: bills },
+  { name: "label", run: label },
+  { name: "picks", run: picks },
 ]
 
 const main = async (args: string[]): Promise<void> => {

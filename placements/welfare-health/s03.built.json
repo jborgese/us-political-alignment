@@ -17,30 +17,29 @@
       "stance": "Voted against"
     },
     {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
+      "text": "Sponsored a bill to extend for four years, through 2029, the expanded premium subsidies for individually purchased health insurance, capping eligibility at ten times the poverty line",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/965",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr965ih/html/BILLS-119hr965ih.htm"
+        "https://www.congress.gov/bill/119th-congress/house-bill/6016",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6016ih/html/BILLS-119hr6016ih.htm"
       ]
     },
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "text": "Sponsored a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-        "https://www.cbo.gov/publication/62827"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/5343",
-        "https://www.cbo.gov/publication/61903"
+        "https://www.congress.gov/bill/119th-congress/house-bill/8490",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
       ]
     },
     {
@@ -70,18 +69,10 @@
     {
       "slot": "seeks",
       "tier": "official_act",
-      "text": "Sponsored a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
       "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/8490",
-        "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
-      ]
-    },
-    {
-      "slot": "seeks",
-      "tier": "official_act",
-      "text": "Cosponsored a bill to end, for people with metastatic breast cancer, the five-month wait for the public disability benefit and the two-year wait before its recipients join public health coverage for older residents",
-      "sources": [
-        "https://www.congress.gov/bill/119th-congress/house-bill/2048"
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
       ]
     }
   ]
