@@ -454,6 +454,20 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
   They are s36 to s41 in the key.
 - The second held-out set (DeLauro, Craig, Davis, Clyde, Kiggans, Hurd) stays rated and placed, reported apart as seen.
+- **The line** applies to all 22 built copies together: a mean gap of 5 points or less and none over 10.
+- **Outside check on all 22** (fixed 1 December 2026, before the built copies were placed): the same two NCPSSM votes, 2025-70 and 2026-154, from Voteview.
+
+  | Party | Score | New members |
+  |---|---|---|
+  | Democrats | 100 | Takano, Harder |
+  | Democrats | 50 | Cuellar (yea on 2026-154) |
+  | Republicans | 0 | Bresnahan, Perry |
+  | Republicans | 50 | Garbarino (nay on 2026-154) |
+
+  - **Pairs the rule tests:**
+    - Golden, Gluesenkamp Perez, Davis and Cuellar may not be placed more than 5 points above any of the other eight Democrats.
+    - No other Republican may be placed more than 5 points above Garbarino.
+  - **The researched records keep it:** Golden (63) is 3 above Harder (60), and Bresnahan (41) is 3 above Garbarino (38).
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
