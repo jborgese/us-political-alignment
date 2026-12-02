@@ -427,6 +427,21 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 
   The protocol's cap and its own-bills-first order fixed this for the researched records, and the builder follows neither.
 - **The held-out members have now been seen.** A builder changed in response to this result needs a new held-out draw for a clean test.
+
+**Third gate (Jared, 1 December 2026):** the builder now follows the protocol's order (see the consequence rule), and 6 new held-out members are drawn and researched before their built copies exist.
+- **Draw rule, fixed before drawing:**
+  - **Six pools.** For each party: rank-breaker, wing and centrist.
+    - The rank-breakers are Democrats who voted for the 12 November 2025 funding law (roll call 2025-285), and Republicans who voted for the three-year subsidy extension (2026-11).
+    - The wing is the Congressional Progressive Caucus for Democrats and the House Freedom Caucus for Republicans.
+    - The centrist pool is the Problem Solvers Caucus.
+    - A member who belongs to both a wing caucus and the Problem Solvers Caucus is in neither of those pools.
+  - **Sources:**
+    - Votes from Voteview.
+    - Progressive Caucus and Problem Solvers rosters from their own sites (1 December 2026).
+    - Freedom Caucus from Wikipedia's current-member table (secondhand).
+  - **Excluded:** the 10 pilots, the first 6 held-out members, non-voting delegates and members-elect.
+  - **Order and seed:** Python's `random.Random(20261202)` picks one member from each pool, sorted by Bioguide ID, in the order Democratic rank-breaker, wing, centrist, then Republican rank-breaker, wing, centrist. A member already drawn leaves the later pools.
+- The second held-out set (DeLauro, Craig, Davis, Clyde, Kiggans, Hurd) stays rated and placed, reported apart as seen.
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
