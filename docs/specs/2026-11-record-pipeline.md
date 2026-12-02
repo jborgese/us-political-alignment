@@ -412,6 +412,20 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   - A member's built copy is not looked at while that member is researched.
   - The pilots' bill picks were already seen during the triage, so the held-out members are the clean test. They are researched before their built copies are generated.
 - **Review:** Jared reviews a sample of the new items before the paid re-run.
+
+**Result of the re-run (1 December 2026): no-go.**
+- **The numbers:** the 16 built copies landed a mean of 6.5 points from the researched scores, 19 at most. Four gaps exceed 10: Ocasio-Cortez −19, Craig −18, Aguilar −15 and Harris +12.
+  - Pilots: mean 7.6, against 8.6 at the first gate.
+  - Held-out members: mean 4.7, but Craig's gap is 18.
+- **The placement itself is sound:** the `exact` copies were off by 3.6 points on average, 7 at most.
+- **Outside check:** the built placements keep the scorecard rule. Golden and Davis are placed at 56 and Gluesenkamp Perez at 48, none above the lowest of the other six Democrats (56).
+- **Cause, unchanged from the first gate:** the builder fills records with the bills that moved and the most-cosponsored ones. These are mostly broadly bipartisan Medicare bills, so built copies within a party look alike:
+  - Five Democrats' built copies, Craig's, Aguilar's and Schneider's among them, all place at 56.
+  - Ocasio-Cortez's built copy holds mild, widely backed bills instead of her own agenda.
+  - Harris's built copy holds patient-protection cosponsorships and none of his influence items.
+
+  The protocol's cap and its own-bills-first order fixed this for the researched records, and the builder follows neither.
+- **The held-out members have now been seen.** A builder changed in response to this result needs a new held-out draw for a clean test.
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
