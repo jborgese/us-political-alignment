@@ -26,5 +26,10 @@
       "Economics and Public Finance",
       "Housing and Community Development"
     ]
+  },
+  "textAreas": {
+    "welfare-health": {
+      "Taxation": "\\b36B\\b"
+    }
   }
 }

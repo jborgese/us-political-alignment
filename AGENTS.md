@@ -51,7 +51,8 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run site`: writes the overview to `dist/index.html` and one page per published category to `dist/<category-id>/index.html` from saved comparisons. No network.
 - `npm run votes -- <preview|write> [dir]`: reads House roll calls from Congress.gov and Senate roll calls from Senate.gov. It fills member stances on events that name a `rollCall`, resolves roll call IDs, and ends provisional status. It needs `CONGRESS_API_KEY` (free). `write` changes records and `key.json`, so prefer `preview` unless the user asks.
 - `npm run bills -- <category-id>`: lists the bills each House member in `key.json` sponsored and cosponsored in the category's policy areas, from Congress.gov. It needs `CONGRESS_API_KEY` (free), prints only, and saves responses in the git-ignored `.cache/congress/`.
-- `npm run records -- <category-id> <preview|write> [all]`: builds members' records from their votes on events and their bills, citing only bills worded in `bills/<category-id>.json`. `write` saves records to `placements/`, and with `all` adds missing House members to `key.json`, so prefer `preview` unless the user asks. It needs `CONGRESS_API_KEY` (free).
+- `npm run records -- <category-id> <preview|write> [all]`: builds members' records from their votes on events, their bills and amendments, and the petitions they signed, citing only acts worded in `bills/<category-id>.json` and labeled in `labels/<category-id>.json`. `write` saves records to `placements/`, and with `all` adds missing House members to `key.json`, so prefer `preview` unless the user asks. It needs `CONGRESS_API_KEY` (free).
+- `npm run label -- <category-id> [limit]`: submits the acts `records` listed as unlabeled to the Anthropic API as a batch, or collects an earlier batch into `labels/<category-id>.json`. It costs money, so ask the user before running it.
 
 ---
 
@@ -59,15 +60,17 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 
 **Key areas:**
 
-- `bills/<category-id>.json`: optional; each bill a built record may cite, worded once and blinded, with its progress; `check` scans it like a record
+- `amendments.json`: amendments filed to the floor bills that carry program changes, from the Rules Committee pages, with their sponsors' and cosponsors' Bioguide IDs; read by `records`
+- `bills/<category-id>.json`: optional; each bill, amendment or petition a built record may cite, worded once and blinded, with its progress; `check` scans it like a record
 - `categories/`: one file per issue category, holding the question put to the rater, the slots every record fills, and the anchor records
 - `events/`: one file per issue category, holding the shared wording of each program change, listed by legislature
 - `key.json`: maps each blinded id to a name, a legislature, and a member's roll call ID, and lists the terms no record may contain
+- `labels/<category-id>.json`: the reach class of each act a built record may cite, written by `label`
 - `packets/<category-id>/`: one evidence packet per subject, named by blinded id
 - `placements/<category-id>/`: packets placed on the finished scale against a fixed panel instead of rated into it; `<id>.<label>.json` is a calibration copy of a subject on the scale
 - `rewordings/<category-id>/`: one file per reworded version of the category's records, used only by the stability test
 - `runs/<category-id>/`: saved comparisons, the report, and the spot check
-- `votes.json`: the Congress.gov policy areas that sort votes to consider under each category; read by the vote listener and `bills`
+- `votes.json`: the Congress.gov policy areas that sort votes to consider under each category, and `textAreas` whose bills `records` takes when their text matches; read by the vote listener, `bills` and `records`
 - `systems/<category-id>.json`: optional policy figures across OECD countries that place each country's own system on a separate scale on the site; never sent to the rater
 - `site/`: the stylesheet and browser scripts of the public pages, inlined by `src/site.ts`; `categories.json`, the issues the site plans to cover and which of them are published; and `chambers.json`, the chamber diagrams and which are published
 - `src/`: the tool; `scoring.ts` is the reference for pure logic, `rater.ts` is the only file that touches the SDK, `voteSources.ts` is the only file that fetches roll calls, `billSources.ts` the only one that fetches members' bills and the House roster, and `build.ts` holds the record builder's consequence rule
@@ -91,7 +94,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 
 - New issue category? Add `categories/<id>.json`, `events/<id>.json`, and `packets/<id>/`, plus its policy areas in `votes.json` so the vote listener sorts votes under it. No code changes. It reaches the site only when `site/categories.json` marks it published; an id that file does not list also needs an entry there and an `issue-<id>` icon in `src/markup.ts`.
 - New check on what a record may contain? `src/ratingSet.ts`. The rules for writing evidence are in `README.md`.
-- Anything that changes what the rater is sent? `src/comparisons.ts`, and nowhere else.
+- Anything that changes what the rater is sent, label requests included? `src/comparisons.ts`, and nowhere else.
 - Anything a reader of the site sees? `src/site.ts` builds each category page's data and markup, `src/chambers.ts` its chamber diagrams, `src/home.ts` the overview, and `src/markup.ts` what they share; `site/` styles them and handles selection.
 
 ---

@@ -5,6 +5,7 @@ import process from "node:process"
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
+import { labelCategory, type LabelOutcome } from "./label.ts"
 import { listenForVotes } from "./listener.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
@@ -22,6 +23,7 @@ const USAGE = [
   "       node src/cli.ts votes <preview|write> [output-dir]",
   "       node src/cli.ts bills <category-id>",
   "       node src/cli.ts records <category-id> <preview|write> [all]",
+  "       node src/cli.ts label <category-id> [limit]",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
@@ -74,14 +76,33 @@ const describeOutcome = (outcome: RateOutcome): string => {
   return `Collected ${outcome.rated} answers. ${outcome.failed} failed and ${outcome.remaining} comparisons remain; run the same command again to submit them.`
 }
 
+const describeLabels = (outcome: LabelOutcome): string => {
+  if (outcome.status === "complete") return "Every act in the list is already labeled."
+  if (outcome.status === "submitted") {
+    return `Submitted ${outcome.count} acts to label as batch ${outcome.batchId}. ${outcome.remaining} more are not yet submitted. Run the same command again later to collect the labels.`
+  }
+  if (outcome.status === "waiting") return `Batch ${outcome.batchId} is still running: ${outcome.total} acts. Run the same command again later.`
+  return `Collected ${outcome.labeled} labels. ${outcome.failed} failed and ${outcome.remaining} acts remain unlabeled; run the same command again to submit them, then records.`
+}
+
+const modelAndLimit = (limit?: string): { model: string; limit: number | undefined } => {
+  const model = process.env.RATER_MODEL
+  if (!model) throw new Error("Set RATER_MODEL to the model that should rate. See .env.example.")
+  if (limit !== undefined && !/^[1-9]\d*$/.test(limit)) throw new Error(USAGE)
+  return { model, limit: limit === undefined ? undefined : Number(limit) }
+}
+
 const rateWith =
   (rater: typeof rateCategory) =>
   async (root: string, categoryId: string, limit?: string): Promise<void> => {
-    const model = process.env.RATER_MODEL
-    if (!model) throw new Error("Set RATER_MODEL to the model that should rate. See .env.example.")
-    if (limit !== undefined && !/^[1-9]\d*$/.test(limit)) throw new Error(USAGE)
-    console.log(describeOutcome(await rater(root, categoryId, model, limit === undefined ? undefined : Number(limit))))
+    const run = modelAndLimit(limit)
+    console.log(describeOutcome(await rater(root, categoryId, run.model, run.limit)))
   }
+
+const label = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  console.log(describeLabels(await labelCategory(root, categoryId, run.model, run.limit)))
+}
 
 const report = async (root: string, categoryId: string): Promise<void> => {
   const paths = await writeReports(root, categoryId, Math.random)
@@ -175,6 +196,7 @@ const COMMANDS = [
   { name: "place", run: rateWith(placeRecords) },
   { name: "report", run: report },
   { name: "bills", run: bills },
+  { name: "label", run: label },
 ]
 
 const main = async (args: string[]): Promise<void> => {
