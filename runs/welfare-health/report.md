@@ -112,7 +112,7 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 ## Calibration
 
-- Mean gap: 7.1 points. Largest: 34 points.
+- Mean gap: 7.4 points. Largest: 34 points.
 - The calibration line (mean gap of 5 points or less, none more than 10) holds: no
 
 | Subject | Copy | Subject's score | Copy's score | Gap |
@@ -129,9 +129,13 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Ben Cline | votes | 28 | 36 | 8 |
 | Brad Schneider | built | 64 | 57 | -7 |
 | Brad Schneider | exact | 64 | 61 | -3 |
+| Brad Schneider | petitions | 64 | 57 | -7 |
+| Brad Schneider | reach | 64 | 57 | -7 |
 | Brad Schneider | votes | 64 | 75 | 11 |
 | Alexandria Ocasio-Cortez | built | 91 | 57 | -34 |
 | Alexandria Ocasio-Cortez | exact | 91 | 88 | -3 |
+| Alexandria Ocasio-Cortez | petitions | 91 | 57 | -34 |
+| Alexandria Ocasio-Cortez | reach | 91 | 88 | -3 |
 | Alexandria Ocasio-Cortez | statements | 91 | 75 | -16 |
 | Alexandria Ocasio-Cortez | votes | 91 | 88 | -3 |
 | Marie Gluesenkamp Perez | built | 51 | 48 | -3 |
@@ -145,26 +149,40 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Pramila Jayapal | votes | 87 | 88 | 0 |
 | Andy Harris | built | 18 | 31 | 14 |
 | Andy Harris | exact | 18 | 17 | -1 |
+| Andy Harris | reach | 18 | 17 | -1 |
 | Andy Harris | statements | 18 | 17 | -1 |
 | Andy Harris | votes | 18 | 31 | 14 |
 | August Pfluger | built | 24 | 31 | 7 |
 | August Pfluger | exact | 24 | 27 | 2 |
+| August Pfluger | reach | 24 | 31 | 7 |
 | August Pfluger | votes | 24 | 10 | -14 |
 | Jared Golden | built | 63 | 53 | -10 |
 | Jared Golden | exact | 63 | 57 | -6 |
+| Jared Golden | petitions | 63 | 57 | -6 |
+| Jared Golden | reach | 63 | 61 | -2 |
 | Jared Golden | votes | 63 | 70 | 7 |
 | Pete Aguilar | built | 72 | 57 | -15 |
 | Pete Aguilar | exact | 72 | 75 | 3 |
+| Pete Aguilar | petitions | 72 | 57 | -15 |
+| Pete Aguilar | reach | 72 | 61 | -11 |
 | Pete Aguilar | votes | 72 | 75 | 3 |
 | Rosa DeLauro | built | 83 | 88 | 5 |
 | Angie Craig | built | 74 | 75 | 1 |
 | Don Davis | built | 55 | 48 | -7 |
+| Don Davis | petitions | 55 | 57 | 1 |
+| Don Davis | reach | 55 | 48 | -7 |
 | Andrew Clyde | built | 13 | 10 | -2 |
 | Jen Kiggans | built | 33 | 31 | -2 |
 | Jeff Hurd | built | 36 | 40 | 4 |
 | Henry Cuellar | built | 57 | 48 | -9 |
+| Henry Cuellar | petitions | 57 | 57 | -1 |
+| Henry Cuellar | reach | 57 | 57 | -1 |
 | Mark Takano | built | 95 | 75 | -20 |
+| Mark Takano | petitions | 95 | 75 | -20 |
+| Mark Takano | reach | 95 | 88 | -7 |
 | Josh Harder | built | 60 | 53 | -7 |
+| Josh Harder | petitions | 60 | 57 | -3 |
+| Josh Harder | reach | 60 | 48 | -11 |
 | Rob Bresnahan | built | 41 | 40 | -1 |
 | Scott Perry | built | 9 | 10 | 1 |
 | Andrew Garbarino | built | 38 | 40 | 2 |

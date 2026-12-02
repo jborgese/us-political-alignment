@@ -495,6 +495,18 @@ As the project owner, I need the built pilot copies placed so that I know whethe
   2. Otherwise, if the `reach` copies hold it, the builder gets reach. It also gets petitions if the `petitions` copies cut their members' mean gap by 3 points or more.
   3. If neither holds the line alone, the builder gets both.
 - **A fourth held-out set** then tests the changed builder, drawn by the third gate's rule with a new seed.
+
+**Result of the test (1 December 2026): rule 3, both.**
+
+| Copies | Members | Mean gap | Largest | Built copies of the same members |
+|---|---|---|---|---|
+| `petitions` | 8 | 10.9 | Ocasio-Cortez −34 | 13.6 |
+| `reach` | 10 | 5.7 | Aguilar −11, Harder −11 | 13.0 |
+
+- Reach does most of the work: Ocasio-Cortez −34 to −3, Takano −20 to −7, Harris +14 to −1.
+- Petitions help where cosponsorships don't change: Davis −7 to +1, Cuellar −9 to −1.
+- Neither fix moves Schneider (−7 in every copy), whose own subsidy bill is coded Taxation. Aguilar's `reach` copy still lacks his filed amendment.
+- Placed against a 10-record panel, every copy so far has landed on one of 15 scores, none above 88, so no copy of Takano (95) has come closer than 7. The nearest of those scores is 2.1 points from the 22 researched scores on average, close to the exact copies' 3.0.
 **Rollback / feature flag:** delete the copies and their answers.
 
 ### Ticket 6 — Full placement, one issue at a time
