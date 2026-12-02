@@ -441,6 +441,18 @@ As the project owner, I need the built pilot copies placed so that I know whethe
     - Freedom Caucus from Wikipedia's current-member table (secondhand).
   - **Excluded:** the 10 pilots, the first 6 held-out members, non-voting delegates and members-elect.
   - **Order and seed:** Python's `random.Random(20261202)` picks one member from each pool, sorted by Bioguide ID, in the order Democratic rank-breaker, wing, centrist, then Republican rank-breaker, wing, centrist. A member already drawn leaves the later pools.
+- **Drawn (1 December 2026):**
+
+  | Pool | Member | Pool size |
+  |---|---|---|
+  | Democratic rank-breaker | Henry Cuellar | 3 |
+  | Democratic wing | Mark Takano | 89 |
+  | Democratic centrist | Josh Harder | 13 |
+  | Republican rank-breaker | Rob Bresnahan | 16 |
+  | Republican wing | Scott Perry | 27 |
+  | Republican centrist | Andrew Garbarino | 16 |
+
+  They are s36 to s41 in the key.
 - The second held-out set (DeLauro, Craig, Davis, Clyde, Kiggans, Hurd) stays rated and placed, reported apart as seen.
 **Rollback / feature flag:** delete the copies and their answers.
 

@@ -608,6 +608,78 @@
         "Hurd"
       ],
       "rollCallId": "H001100"
+    },
+    {
+      "id": "s36",
+      "name": "Henry Cuellar",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Cuellar"
+      ],
+      "rollCallId": "C001063"
+    },
+    {
+      "id": "s37",
+      "name": "Mark Takano",
+      "kind": "member",
+      "group": "Congressional Progressive Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Takano"
+      ],
+      "rollCallId": "T000472"
+    },
+    {
+      "id": "s38",
+      "name": "Josh Harder",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [
+        "Harder"
+      ],
+      "rollCallId": "H001090"
+    },
+    {
+      "id": "s39",
+      "name": "Rob Bresnahan",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Bresnahan"
+      ],
+      "rollCallId": "B001327"
+    },
+    {
+      "id": "s40",
+      "name": "Scott Perry",
+      "kind": "member",
+      "group": "House Freedom Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Perry"
+      ],
+      "rollCallId": "P000605"
+    },
+    {
+      "id": "s41",
+      "name": "Andrew Garbarino",
+      "kind": "member",
+      "group": "Problem Solvers Caucus",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [
+        "Garbarino"
+      ],
+      "rollCallId": "G000597"
     }
   ]
 }
