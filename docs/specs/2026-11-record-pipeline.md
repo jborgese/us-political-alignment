@@ -478,12 +478,13 @@ As the project owner, I need the built pilot copies placed so that I know whethe
 - **Outside check: holds.**
   - Golden, the highest of the four lower-scoring Democrats, is placed at 53, level with Harder, the lowest of the other eight.
   - Garbarino is placed at 40, and no other Republican is placed above 40.
-- **Cause:** the builder still leaves out two things the protocol uses, both official:
-  - **Discharge petitions.** The 10 members whose researched records hold one all have built copies placed below their researched scores, by 11.3 points on average.
-  - **Reach.** The protocol takes the cosponsorships that moved, then the broadest. The builder has no measure of reach and goes by cost estimate and cosponsors. So it takes narrow bills (the disability wait for one cancer, telehealth, birth defects) over broad ones (a single public health plan, repeal of the budget law's food assistance changes, free school meals).
-  - This run can't tell the two apart: the same Democrats lack both.
+- **Cause:** the builder still leaves out official acts the protocol counts. Item by item, against the researched records:
+  - **Reach.** The protocol takes the cosponsorships that moved, then the broadest. The builder has no measure of reach and goes by cost estimate and cosponsors. So it takes narrow bills (the disability wait for one cancer, telehealth, birth defects) over broad ones (a single public health plan, repeal of the budget law's food assistance changes, free school meals). The three largest Democratic gaps are the three records that lose broad bills this way: Ocasio-Cortez, Takano and Aguilar.
+  - **Discharge petitions.** The 10 members whose researched records hold one all have built copies placed below their researched scores, by 11.3 points on average. Petitions alone move less: Gluesenkamp Perez's built copy is her researched record minus its three petitions, and it lands 3 below.
+  - **Premium subsidy bills coded Taxation.** Schneider's and Kiggans's own extension bills are outside the builder's policy areas.
+  - **Filed amendments and committee votes**, in six records.
   - The five members whose researched records hold only events and bills (Jayapal, DeLauro, Craig, Kiggans, Garbarino) are off by 2.0 on average, 5 at most.
-  - Harris's record also rests on influence and a statement, which the builder can't see.
+  - Influence and statements, which no builder can see, carry part of Harris's record. Its built copy also misses a cosponsored cut to the national funding share for the coverage expansion, by reach.
 - **The clean held-out set is now seen.**
 **Rollback / feature flag:** delete the copies and their answers.
 
