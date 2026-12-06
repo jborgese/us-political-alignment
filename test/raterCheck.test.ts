@@ -50,6 +50,13 @@ describe("samplePairs", () => {
     expect(sample[1]).toEqual({ first: sample[0].second, second: sample[0].first })
     expect(samplePairs(saved.toReversed(), 2)).toEqual(sample)
   })
+
+  it("draws only from the pairs the filter keeps", () => {
+    const sample = samplePairs(completeComparisons(RANKING), 10, ({ first, second }) => [first, second].includes("s01"))
+
+    expect(sample).toHaveLength(4)
+    expect(sample.every(({ first, second }) => [first, second].includes("s01"))).toBe(true)
+  })
 })
 
 describe("summarizeCheck", () => {
@@ -63,16 +70,19 @@ describe("summarizeCheck", () => {
       agreement: 0.5,
       consistency: 0.5,
       savedConsistency: 0.5,
+      needed: expect.closeTo(0.45),
       meanInputTokens: 200,
-      holds: false,
+      holds: true,
     })
   })
 
-  it("holds when both rates reach the lines set before the run", () => {
+  it("holds only when both rates come within 5 points of the API rater's own agreement across orders on the same pairs", () => {
     const saved = completeComparisons(RANKING)
-    const answers = saved.map(({ first, second, winner }) => checked(first, second, winner))
+    const same = saved.map(({ first, second, winner }) => checked(first, second, winner))
+    const flipped = same.map((answer, index) => (index === 0 ? { ...answer, winner: answer.second } : answer))
 
-    expect(summarizeCheck(saved, answers)).toMatchObject({ answers: 6, pairs: 3, agreement: 1, consistency: 1, holds: true })
+    expect(summarizeCheck(saved, same)).toMatchObject({ agreement: 1, consistency: 1, needed: expect.closeTo(0.95), holds: true })
+    expect(summarizeCheck(saved, flipped)).toMatchObject({ agreement: 5 / 6, consistency: 2 / 3, holds: false })
   })
 })
 
@@ -82,8 +92,8 @@ describe("checkRater", () => {
     const rater = firstListedRater()
     const onAnswer = vi.fn()
 
-    const result = await checkRater(root, CATEGORY_ID, "model-a", 2, rater, onAnswer)
-    const again = await checkRater(root, CATEGORY_ID, "model-a", 2, rater, onAnswer)
+    const result = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, rater, onAnswer)
+    const again = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, rater, onAnswer)
 
     const lines = (await readFile(result.file, "utf8")).trim().split("\n")
     expect(rater.rate).toHaveBeenCalledTimes(4)
@@ -93,11 +103,22 @@ describe("checkRater", () => {
     expect(again).toEqual(result)
   })
 
+  it("asks only about pairs closer on the scale than the points given", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+
+    const result = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 10, withinPoints: 60 }, rater, vi.fn())
+
+    const asked = (await readFile(result.file, "utf8")).trim().split("\n").map((line) => JSON.parse(line) as CheckedAnswer)
+    expect(asked).toHaveLength(4)
+    expect(asked.every(({ first, second }) => [first, second].includes("s01"))).toBe(true)
+  })
+
   it("refuses before asking anything when the saved answers come from another model", async () => {
     const root = await projectRoot()
     const rater = firstListedRater()
 
-    await expect(checkRater(root, CATEGORY_ID, "model-b", 2, rater, vi.fn())).rejects.toThrow("holds ratings from model-a")
+    await expect(checkRater(root, CATEGORY_ID, "model-b", { pairs: 2 }, rater, vi.fn())).rejects.toThrow("holds ratings from model-a")
     expect(rater.rate).not.toHaveBeenCalled()
   })
 })
