@@ -11,6 +11,7 @@ import {
   type Matchup,
 } from "./comparisons.ts"
 import {
+  loadCheckedAnswers,
   loadPendingBatch,
   loadRatingSet,
   pathsFor,
@@ -20,16 +21,24 @@ import {
   type RatingSet,
 } from "./files.ts"
 import { choosePanel, placementMatchups, placementRun } from "./placement.ts"
-import { createBatchRater, type RatedRequest } from "./rater.ts"
+import { createBatchRater, type CliRater, type RatedRequest } from "./rater.ts"
+import { closeCheckHolds } from "./raterCheck.ts"
 import { findSetProblems } from "./ratingSet.ts"
 import { heldBackReasons, summarizeRun, type RunSummary } from "./report.ts"
 import { plannedStabilityMatchups } from "./stability.ts"
+import { inSequence } from "./voteSources.ts"
 
 export type RateOutcome =
   | { status: "complete" }
   | { status: "submitted"; batchId: string; count: number; remaining: number }
   | { status: "waiting"; batchId: string; total: number; submittedAt: string }
   | { status: "collected"; rated: number; failed: number; remaining: number }
+  | { status: "rated"; rated: number; remaining: number }
+
+export interface Backup {
+  rater: CliRater
+  onRated: (rated: Comparison, done: number, total: number) => void
+}
 
 type RunFiles = Pick<CategoryPaths, "comparisons" | "superseded" | "pendingBatch">
 
@@ -124,6 +133,32 @@ const submit = async (
   return { status: "submitted", batchId, count: matchups.length, remaining: remaining - matchups.length }
 }
 
+const askEach = async (set: RatingSet, files: RunFiles, model: string, matchups: Matchup[], remaining: number, backup: Backup): Promise<RateOutcome> => {
+  const hashes = fingerprintRecords(set)
+  const system = buildSystemPrompt(set.category)
+  const rated = await inSequence(
+    matchups.map((matchup, index) => ({ matchup, index })),
+    async ({ matchup: { first, second }, index }) => {
+      const { verdict } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
+      const comparison: Comparison = {
+        first: first.id,
+        second: second.id,
+        winner: verdict.choice === "A" ? first.id : second.id,
+        reason: verdict.reason,
+        model,
+        ratedAt: new Date().toISOString(),
+        firstHash: hashes[first.id],
+        secondHash: hashes[second.id],
+        via: "claude-code",
+      }
+      await appendFile(files.comparisons, asLines([comparison]))
+      backup.onRated(comparison, index + 1, matchups.length)
+      return comparison
+    },
+  )
+  return { status: "rated", rated: rated.length, remaining: remaining - rated.length }
+}
+
 interface Run {
   categoryId: string
   set: RatingSet
@@ -131,7 +166,7 @@ interface Run {
   plan?: Plan
 }
 
-const rateRun = async (run: Run, model: string, limit: number): Promise<RateOutcome> => {
+const rateRun = async (run: Run, model: string, limit: number, backup?: Backup): Promise<RateOutcome> => {
   const set = await setAsideSuperseded(run.set, run.files)
   assertOneModel(set, run.categoryId, model)
 
@@ -139,7 +174,9 @@ const rateRun = async (run: Run, model: string, limit: number): Promise<RateOutc
   if (pending) return collect(set, run.files, run.plan, pending)
   const unrated = remainingMatchups(set, run.plan?.(set.comparisons))
   if (unrated.length === 0) return { status: "complete" }
-  return submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
+  return backup
+    ? askEach(set, run.files, model, unrated.slice(0, limit), unrated.length, backup)
+    : submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
 }
 
 const loadForRating = async (root: string, categoryId: string): Promise<{ set: RatingSet; paths: CategoryPaths }> => {
@@ -198,6 +235,7 @@ export const placeRecords = async (
   categoryId: string,
   model: string,
   limit = Number.POSITIVE_INFINITY,
+  backup?: Backup,
 ): Promise<RateOutcome> => {
   const { set, paths } = await loadForRating(root, categoryId)
   if (!set.placements.some((placed) => placed.items.length > 0)) {
@@ -205,11 +243,14 @@ export const placeRecords = async (
   }
   assertFullyRated(set, categoryId, "placing records on it")
   assertOneModel(set, categoryId, model)
+  if (backup && !closeCheckHolds(set, await loadCheckedAnswers(paths.raterCheck))) {
+    throw new Error(`Claude Code has not passed the close-pair check on ${categoryId}. Run rater-check ${categoryId} close first.`)
+  }
   const panel = panelFor(set)
   if (!panel) throw new Error(`The anchors of ${categoryId} came out of order, so it has no scale to place records on.`)
   if (!set.panel) {
     await writeFile(paths.panel, `${JSON.stringify({ chosenAt: new Date().toISOString(), ids: panel }, null, 2)}\n`)
   }
   const files = { comparisons: paths.placed, superseded: paths.placedSuperseded, pendingBatch: paths.placedBatch }
-  return rateRun({ categoryId, set: placementRun(set, panel), files, plan: () => placementMatchups(set, panel) }, model, limit)
+  return rateRun({ categoryId, set: placementRun(set, panel), files, plan: () => placementMatchups(set, panel) }, model, limit, backup)
 }

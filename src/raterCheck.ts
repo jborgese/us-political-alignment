@@ -28,6 +28,8 @@ export interface CheckSample {
   withinPoints?: number
 }
 
+export const CLOSE_SAMPLE: CheckSample = { pairs: Number.POSITIVE_INFINITY, withinPoints: CLOSE_POINTS }
+
 export interface CheckSummary {
   answers: number
   pairs: number
@@ -72,6 +74,15 @@ export const samplePairs = (saved: Comparison[], count: number, isWanted: (pair:
 const isWithin = (set: RatingSet, points: number): ((pair: Order) => boolean) => {
   const { scores } = summarizeRun(set)
   return ({ first, second }) => Math.abs(scores[first] - scores[second]) < points
+}
+
+const planFor = (set: RatingSet, saved: Comparison[], sample: CheckSample): Order[] =>
+  samplePairs(saved, sample.pairs, sample.withinPoints === undefined ? undefined : isWithin(set, sample.withinPoints))
+
+const isCurrentFor = (set: RatingSet, plan: Order[]): ((answer: CheckedAnswer) => boolean) => {
+  const planned = new Set(plan.map(orderKey))
+  const hashes = fingerprintRecords(set)
+  return (answer) => planned.has(orderKey(answer)) && answer.firstHash === hashes[answer.first] && answer.secondHash === hashes[answer.second]
 }
 
 const share = (count: number, total: number): number => (total === 0 ? 0 : count / total)
@@ -125,11 +136,8 @@ export const checkRater = async (
   const hashes = fingerprintRecords(set)
   const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
   const file = pathsFor(root, categoryId).raterCheck
-  const plan = samplePairs(saved, sample.pairs, sample.withinPoints === undefined ? undefined : isWithin(set, sample.withinPoints))
-  const planned = new Set(plan.map(orderKey))
-  const isCurrent = (answer: CheckedAnswer): boolean =>
-    planned.has(orderKey(answer)) && answer.firstHash === hashes[answer.first] && answer.secondHash === hashes[answer.second]
-  const earlier = (await loadCheckedAnswers(file)).filter(isCurrent)
+  const plan = planFor(set, saved, sample)
+  const earlier = (await loadCheckedAnswers(file)).filter(isCurrentFor(set, plan))
   const answered = new Set(earlier.map(orderKey))
   const unanswered = plan.filter((order) => !answered.has(orderKey(order)))
   const system = buildSystemPrompt(set.category)
@@ -157,4 +165,11 @@ export const checkRater = async (
     estimatedInputTokens: Math.round(share(estimateInputTokens(set, plan.map(matchup)), plan.length)),
     file,
   }
+}
+
+export const closeCheckHolds = (set: RatingSet, checked: CheckedAnswer[]): boolean => {
+  const saved = currentComparisons(set)
+  const plan = planFor(set, saved, CLOSE_SAMPLE)
+  const answered = checked.filter(isCurrentFor(set, plan))
+  return new Set(answered.map(orderKey)).size === plan.length && summarizeCheck(saved, answered).holds
 }
