@@ -9,6 +9,7 @@ const SENATE_LIS = "https://www.senate.gov/legislative/LIS"
 const USER_AGENT = "us-political-alignment vote listener (https://github.com/jborgese/us-political-alignment)"
 export const PAGE_SIZE = 250
 const REQUEST_TIMEOUT_SECONDS = 60
+const REQUEST_TRIES = 3
 const MOST_RESULTS = 2000
 const HOUSE_BILL_TYPES = ["HR", "S", "HJRES", "SJRES"]
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -65,9 +66,10 @@ export const congressApiKey = (): string => {
   return key
 }
 
-const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}): Promise<Response> => {
+const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
-  console.error(`Fetching ${url.host}${url.pathname}${offset && offset !== "0" ? ` from result ${offset}` : ""}`)
+  const retry = tryNumber > 1 ? `, try ${tryNumber} of ${REQUEST_TRIES}` : ""
+  console.error(`Fetching ${url.host}${url.pathname}${offset && offset !== "0" ? ` from result ${offset}` : ""}${retry}`)
   try {
     return await fetch(url, {
       headers: { ...headers, "User-Agent": USER_AGENT },
@@ -75,7 +77,8 @@ const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}): P
     })
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
-      throw new Error(`${url.host} did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds for ${url.pathname}`)
+      if (tryNumber < REQUEST_TRIES) return fetchWithLimit(url, headers, tryNumber + 1)
+      throw new Error(`${url.host} did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
     }
     throw error
   }
