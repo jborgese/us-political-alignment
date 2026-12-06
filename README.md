@@ -234,6 +234,14 @@ The first run, on welfare-health on 5 December 2026, held. It was judged by the 
 - Both answers that differed were on pairs less than 3 points apart. On one of them, the API rater had itself chosen differently in the two orders.
 - 14 of the sampled pairs were less than 10 points apart, and 26 of their 28 answers matched. That is too few close pairs to measure close-pair agreement on its own.
 
+The close-pair run, on welfare-health on 5 and 6 December 2026, held too:
+
+- 434 of 458 answers matched the API rater's (94.8%). It chose the same record in both orders for 214 of 229 pairs (93.4%). The API rater did so for 92.6% of these pairs, so the line was 87.6%.
+- Agreement fell as pairs got closer: 93 of 110 answers matched on pairs under 3 points apart, 89 of 94 on pairs 3 to 5 points apart, and 252 of 254 on pairs 5 to 10 points apart.
+- It showed no lean:
+  - It chose the first-listed record 52.0% of the time, against the API rater's 51.1% on the same orders.
+  - The scale was refitted with its answers in place of the API rater's on every close pair. Records moved 0.8 points on average and 3.0 at most, and the average signed move was −0.05 points.
+
 ## Listening for roll calls
 
 `npm run votes` reads roll calls: the House's from the Congress.gov API, and the Senate's from Senate.gov. `preview` prints the record changes and the votes to consider. `write` makes the changes and saves the two summaries as `pr.md` and `issue.md`. A daily workflow, `.github/workflows/votes.yml`, runs it with `write`. Record and key changes go into one rolling draft pull request on a `chore/votes-*` branch, and the votes to consider go into one issue. Design and tradeoffs: [the spec](docs/specs/2026-11-vote-listener.md).
