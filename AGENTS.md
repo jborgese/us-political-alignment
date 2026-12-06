@@ -54,7 +54,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run records -- <category-id> <preview|write> [all]`: builds members' records from their votes on events, their bills and amendments, and the petitions they signed, citing only acts worded in `bills/<category-id>.json` and labeled in `labels/<category-id>.json`. `write` saves records to `placements/`, and with `all` adds missing House members to `key.json`, so prefer `preview` unless the user asks. It needs `CONGRESS_API_KEY` (free).
 - `npm run label -- <category-id> [limit]`: submits the acts `records` listed as unlabeled to the Anthropic API as a batch, or collects an earlier batch into `labels/<category-id>.json`. It costs money, so ask the user before running it.
 - `npm run picks -- <category-id>`: checks each researched record's official acts against the builder's rule, ranked by the hand classes in `research/<category-id>.json`. Prints only; it reads Congress.gov through the same cache as `records`.
-- `npm run rater-check -- <category-id> [pairs]`: asks Claude Code, signed in to the user's Claude account, to rate a fixed sample of pairs the category's run rated in both orders (100 by default), and reports how often it agrees with the API rater. It uses no API credit but does use the user's plan limits, so ask the user before running it.
+- `npm run rater-check -- <category-id> [pairs|close]`: asks Claude Code, signed in to the user's Claude account, to rate a fixed sample of pairs the category's run rated in both orders (100 by default, or with `close` every pair less than 10 points apart), and reports how often it agrees with the API rater. It uses no API credit but does use the user's plan limits, so ask the user before running it.
 
 ---
 

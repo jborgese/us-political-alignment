@@ -214,14 +214,21 @@ How it asks:
 - Answers go to `rater-check.jsonl` as they arrive, so a run stopped by a usage limit or by hand resumes where it left off. A record that has changed since its answer is asked again. It refuses a `RATER_MODEL` other than the one that rated the category.
 - Each call adds Claude Code's own context to the request: its instructions, a description of the machine, and the date. From a fresh config folder it was about 1,400 tokens per call (3,405 against 1,966 in an API request). In the cloud session where the check was built, with plugins and other tools installed, it was about 14,000.
 
-The backup holds when, with the lines set before the first run:
+The backup holds when both of these come within 5 points of how often the API rater chose the same record in both orders on the same pairs:
 
-- at least 95% of its answers match the API rater's, and
-- it chooses the same record in both orders for at least 95% of the pairs. The API rater did so for 98.6% of welfare-health's pairs (1,208 of 1,225).
+- how often its answers match the API rater's, and
+- how often it chooses the same record in both orders itself.
 
-With 100 pairs, a rater whose true agreement is 97% and whose order consistency matches the API rater's fails by bad luck about 4% of the time. At 25 pairs it fails about 23% of the time. Pairs drawn at random are mostly far apart on the scale, so the check says less about close pairs, which decide neighbouring scores.
+The line follows the API rater because a rater exactly as steady as the API rater should match it about as often as the API rater matches itself across orders: both compare two separate answers about the same pair. How often the API rater agrees with itself depends on how close the pair is. Across welfare-health's pairs it chose the same record in both orders for 98.6% (1,208 of 1,225). For pairs less than 10 points apart the figure was 92.6% (212 of 229), and for pairs less than 3 points apart 72.7% (40 of 55). A fixed line of 95% would fail even a perfect copy on close pairs.
 
-The first run, on welfare-health on 5 December 2026, held:
+`npm run rater-check -- <category-id> close` checks every pair less than 10 points apart on the category's scale that was rated in both orders. For welfare-health that is 229 pairs and 458 answers, and the 28 answers the first run already gave on those pairs count toward it. Close pairs matter most for placement, because a placed record's score rests mostly on the panel records nearest to it.
+
+How often the check gets it wrong was simulated, treating each answer as a separate draw on the pair. It ignores any lean toward the first-listed record.
+
+- **A rater as good as the API rater:** fails by bad luck about 0.3% of the time on the 229 close pairs, under 0.1% on 100 random pairs, and about 2% on 25 random pairs.
+- **A worse rater on the close pairs:** if it treats twice as many pairs as toss-ups, it fails about 95% of the time. If it reverses 1 pair in 10, it fails about 93% of the time.
+
+The first run, on welfare-health on 5 December 2026, held. It was judged by the earlier fixed line of 95%; by the line above it would have needed 94%.
 
 - 198 of 200 answers matched the API rater's (99%), and 99 of 100 pairs got the same record in both orders. The API rater also managed 99 of 100 on these pairs.
 - Both answers that differed were on pairs less than 3 points apart. On one of them, the API rater had itself chosen differently in the two orders.

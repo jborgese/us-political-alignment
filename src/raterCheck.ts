@@ -9,17 +9,23 @@ import {
   fingerprintRecords,
   type Matchup,
 } from "./comparisons.ts"
-import { loadCheckedAnswers, loadRatingSet, pathsFor, type CheckedAnswer, type Comparison } from "./files.ts"
+import { loadCheckedAnswers, loadRatingSet, pathsFor, type CheckedAnswer, type Comparison, type RatingSet } from "./files.ts"
 import type { CliRater } from "./rater.ts"
 import { findSetProblems, ratedPackets } from "./ratingSet.ts"
+import { summarizeRun } from "./report.ts"
 import { inSequence } from "./voteSources.ts"
 
-export const AGREEMENT_NEEDED = 0.95
-export const CONSISTENCY_NEEDED = 0.95
+export const LINE_MARGIN = 0.05
+export const CLOSE_POINTS = 10
 
 export interface Order {
   first: string
   second: string
+}
+
+export interface CheckSample {
+  pairs: number
+  withinPoints?: number
 }
 
 export interface CheckSummary {
@@ -28,6 +34,7 @@ export interface CheckSummary {
   agreement: number
   consistency: number
   savedConsistency: number
+  needed: number
   meanInputTokens: number
   holds: boolean
 }
@@ -48,10 +55,11 @@ const orderKey = ({ first, second }: Order): string => `${first}|${second}`
 
 const sampleRank = (order: Order): string => createHash("sha256").update(`rater-check|${orderKey(order)}`).digest("hex")
 
-export const samplePairs = (saved: Comparison[], count: number): Order[] => {
+export const samplePairs = (saved: Comparison[], count: number, isWanted: (pair: Order) => boolean = () => true): Order[] => {
   const orders = new Set(saved.map(orderKey))
   return saved
     .filter(({ first, second }) => first < second && orders.has(orderKey({ first: second, second: first })))
+    .filter(isWanted)
     .map(({ first, second }) => ({ first, second, rank: sampleRank({ first, second }) }))
     .toSorted((a, b) => a.rank.localeCompare(b.rank))
     .slice(0, count)
@@ -59,6 +67,11 @@ export const samplePairs = (saved: Comparison[], count: number): Order[] => {
       { first, second },
       { first: second, second: first },
     ])
+}
+
+const isWithin = (set: RatingSet, points: number): ((pair: Order) => boolean) => {
+  const { scores } = summarizeRun(set)
+  return ({ first, second }) => Math.abs(scores[first] - scores[second]) < points
 }
 
 const share = (count: number, total: number): number => (total === 0 ? 0 : count / total)
@@ -80,14 +93,17 @@ export const summarizeCheck = (saved: Comparison[], checked: CheckedAnswer[]): C
   const checkedOrders = new Set(matched.map(orderKey))
   const before = sameInBothOrders(saved.filter((answer) => checkedOrders.has(orderKey(answer))))
   const consistency = share(own.same, own.pairs)
+  const savedConsistency = share(before.same, before.pairs)
+  const needed = savedConsistency - LINE_MARGIN
   return {
     answers: matched.length,
     pairs: own.pairs,
     agreement,
     consistency,
-    savedConsistency: share(before.same, before.pairs),
+    savedConsistency,
+    needed,
     meanInputTokens: Math.round(share(matched.reduce((sum, answer) => sum + answer.inputTokens, 0), matched.length)),
-    holds: matched.length > 0 && agreement >= AGREEMENT_NEEDED && consistency >= CONSISTENCY_NEEDED,
+    holds: matched.length > 0 && agreement >= needed && consistency >= needed,
   }
 }
 
@@ -95,7 +111,7 @@ export const checkRater = async (
   root: string,
   categoryId: string,
   model: string,
-  pairCount: number,
+  sample: CheckSample,
   rater: CliRater,
   onAnswer: (progress: CheckProgress) => void,
 ): Promise<CheckResult> => {
@@ -109,7 +125,7 @@ export const checkRater = async (
   const hashes = fingerprintRecords(set)
   const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
   const file = pathsFor(root, categoryId).raterCheck
-  const plan = samplePairs(saved, pairCount)
+  const plan = samplePairs(saved, sample.pairs, sample.withinPoints === undefined ? undefined : isWithin(set, sample.withinPoints))
   const planned = new Set(plan.map(orderKey))
   const isCurrent = (answer: CheckedAnswer): boolean =>
     planned.has(orderKey(answer)) && answer.firstHash === hashes[answer.first] && answer.secondHash === hashes[answer.second]

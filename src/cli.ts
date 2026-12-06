@@ -12,7 +12,7 @@ import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliRater } from "./rater.ts"
-import { AGREEMENT_NEEDED, checkRater, CONSISTENCY_NEEDED, type CheckProgress } from "./raterCheck.ts"
+import { checkRater, CLOSE_POINTS, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
@@ -28,11 +28,12 @@ const USAGE = [
   "       node src/cli.ts records <category-id> <preview|write> [all]",
   "       node src/cli.ts label <category-id> [limit]",
   "       node src/cli.ts picks <category-id>",
-  "       node src/cli.ts rater-check <category-id> [pairs]",
+  "       node src/cli.ts rater-check <category-id> [pairs|close]",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
 const CHECKED_PAIRS = 100
+const CLOSE_SAMPLE = "close"
 
 const placementLines = (set: RatingSet, categoryId: string): string[] => {
   if (set.placements.length === 0) return []
@@ -210,22 +211,25 @@ const picks = async (root: string, categoryId: string): Promise<void> => {
   if (unclassed.length > 0 || results.some((result) => result.problems.length > 0)) process.exitCode = 1
 }
 
-const percent = (share: number): string => `${Math.round(share * 100)}%`
+const percent = (share: number): string => `${(share * 100).toFixed(1)}%`
 
 const describeCheckedAnswer = ({ answer, agrees, done, total }: CheckProgress): void =>
   console.log(
     `${done}/${total} ${answer.first} vs ${answer.second}: ${agrees ? "same as" : "differs from"} the API rater, ${answer.inputTokens} input tokens`,
   )
 
-const raterCheck = async (root: string, categoryId: string, pairs?: string): Promise<void> => {
-  const run = modelAndLimit(pairs)
+const raterCheck = async (root: string, categoryId: string, sample?: string): Promise<void> => {
+  const close = sample === CLOSE_SAMPLE
+  const run = modelAndLimit(close ? undefined : sample)
   const rater = createCliRater(run.model)
-  const result = await checkRater(root, categoryId, run.model, run.limit ?? CHECKED_PAIRS, rater, describeCheckedAnswer)
+  const checkSample = close ? { pairs: Number.POSITIVE_INFINITY, withinPoints: CLOSE_POINTS } : { pairs: run.limit ?? CHECKED_PAIRS }
+  const result = await checkRater(root, categoryId, run.model, checkSample, rater, describeCheckedAnswer)
   console.log(
     [
-      `Claude Code as the rater of ${categoryId}: ${result.answers} answers over ${result.pairs} pairs, saved in ${path.relative(root, result.file)}`,
-      `  Same answer as the API rater: ${percent(result.agreement)}, needs ${percent(AGREEMENT_NEEDED)}`,
-      `  Same record chosen in both orders: ${percent(result.consistency)}, needs ${percent(CONSISTENCY_NEEDED)} (the API rater: ${percent(result.savedConsistency)} on these pairs)`,
+      `Claude Code as the rater of ${categoryId}: ${result.answers} answers over ${result.pairs} ${close ? `pairs less than ${CLOSE_POINTS} points apart` : "pairs"}, saved in ${path.relative(root, result.file)}`,
+      `  The API rater chose the same record in both orders for ${percent(result.savedConsistency)} of these pairs, so each line is ${percent(result.needed)}`,
+      `  Same answer as the API rater: ${percent(result.agreement)}, needs ${percent(result.needed)}`,
+      `  Same record chosen in both orders: ${percent(result.consistency)}, needs ${percent(result.needed)}`,
       `  Input tokens per answer: ${result.meanInputTokens}, against about ${result.estimatedInputTokens} in each API request`,
       result.holds ? "The backup holds." : "The backup does not hold.",
     ].join("\n"),
