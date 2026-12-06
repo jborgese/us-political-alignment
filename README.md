@@ -202,16 +202,17 @@ Rating every pair costs more with each record added, so records beyond a categor
 
 The API rater costs money. Claude Code, signed in to a Claude plan, can rate without API credit, but it adds context of its own to every call, so its answers have to be checked against the API rater's before any of them count.
 
-1. Install Claude Code and sign in with your Claude account: run `claude`, then `/login`. Then `env -u ANTHROPIC_API_KEY claude auth status` should say `loggedIn: true` and should not name an API key as its method, because Claude Code signed in with an API key bills that key.
-2. Run `npm run rater-check -- <category-id>`. It takes 100 pairs that the category's run rated in both orders, chosen by a fixed hash so every run takes the same ones, and asks Claude Code for both orders of each: 200 answers. `npm run rater-check -- <category-id> 25` takes 25 pairs.
-3. Each line it prints says whether that answer matches the API rater's and how many input tokens Claude Code used. Stop it if the first lines look wrong.
+1. Install Claude Code. Sign in to the plan you want the check to use in a config folder of its own, so no other login on the machine is used by mistake: `CLAUDE_CONFIG_DIR=~/.claude-rater claude auth login`, with the browser signed in to that account.
+2. Start `CLAUDE_CONFIG_DIR=~/.claude-rater claude` and type `/usage`. Its meters should match that account's usage in the Claude app. `claude auth status` is not enough: on the first run it printed one account's email while `/usage` showed another account's meters. If your shell sets `ANTHROPIC_API_KEY`, unset it for this step, or Claude Code uses that key instead of the login. The check itself always removes it.
+3. Run `CLAUDE_CONFIG_DIR=~/.claude-rater npm run rater-check -- <category-id>`. It takes 100 pairs that the category's run rated in both orders, chosen by a fixed hash so every run takes the same ones, and asks Claude Code for both orders of each: 200 answers. A number after the category id, such as `25`, takes that many pairs instead.
+4. Each line it prints says whether that answer matches the API rater's and how many input tokens Claude Code used. Stop it if the first lines look wrong. Answers took about 5 seconds each on the first run.
 
 How it asks:
 
 - It sends the same instructions and records as `rate`, one call at a time, at `medium` effort (the API's default for Claude Opus 5.5), with no tools, no plugins, hooks or MCP servers, and no `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in its environment.
 - Each call runs in a new empty folder. Claude Code tells the model its working folder, and the repo's folder name would tell the rater the records are about US politics.
 - Answers go to `rater-check.jsonl` as they arrive, so a run stopped by a usage limit or by hand resumes where it left off. A record that has changed since its answer is asked again. It refuses a `RATER_MODEL` other than the one that rated the category.
-- Each call used about 16,000 input tokens in the cloud session where this was built, against about 2,100 in an API request. The rest is Claude Code's own context: its instructions, a description of the machine, and the date. It varies by machine, and the printed token counts show it on yours.
+- Each call adds Claude Code's own context to the request: its instructions, a description of the machine, and the date. From a fresh config folder it was about 1,400 tokens per call (3,405 against 1,966 in an API request). In the cloud session where the check was built, with plugins and other tools installed, it was about 14,000.
 
 The backup holds when, with the lines set before the first run:
 
@@ -219,6 +220,12 @@ The backup holds when, with the lines set before the first run:
 - it chooses the same record in both orders for at least 95% of the pairs. The API rater did so for 98.6% of welfare-health's pairs (1,208 of 1,225).
 
 With 100 pairs, a rater whose true agreement is 97% and whose order consistency matches the API rater's fails by bad luck about 4% of the time. At 25 pairs it fails about 23% of the time. Pairs drawn at random are mostly far apart on the scale, so the check says less about close pairs, which decide neighbouring scores.
+
+The first run, on welfare-health on 5 December 2026, held:
+
+- 198 of 200 answers matched the API rater's (99%), and 99 of 100 pairs got the same record in both orders. The API rater also managed 99 of 100 on these pairs.
+- Both answers that differed were on pairs less than 3 points apart. On one of them, the API rater had itself chosen differently in the two orders.
+- 14 of the sampled pairs were less than 10 points apart, and 26 of their 28 answers matched. That is too few close pairs to measure close-pair agreement on its own.
 
 ## Listening for roll calls
 
