@@ -47,6 +47,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run rate -- <category-id> [limit]`: submits the unrated pairs to the Anthropic API as a batch, or collects an earlier batch. It needs `.env` and costs money, so ask the user before running it.
 - `npm run stability -- <category-id> [limit]`: the same for the category's reworded versions. It also costs money, so ask first.
 - `npm run place -- <category-id> [limit]`: the same for the records in `placements/<category-id>/`, each rated against a fixed panel of the scale's records. It also costs money, so ask first.
+- `npm run place-backup -- <category-id> [limit]`: the same as `place` through Claude Code on the user's Claude plan, saving each answer as it arrives. It refuses until `rater-check <category-id> close` holds on the category. It uses no API credit but does use the user's plan limits, so ask first.
 - `npm run report -- <category-id>`: writes the report and the blinded spot check from saved comparisons. No network.
 - `npm run site`: writes the overview to `dist/index.html` and one page per published category to `dist/<category-id>/index.html` from saved comparisons. No network.
 - `npm run votes -- <preview|write> [dir]`: reads House roll calls from Congress.gov and Senate roll calls from Senate.gov. It fills member stances on events that name a `rollCall`, resolves roll call IDs, and ends provisional status. It needs `CONGRESS_API_KEY` (free). `write` changes records and `key.json`, so prefer `preview` unless the user asks.

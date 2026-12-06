@@ -4,7 +4,7 @@ import process from "node:process"
 
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
-import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type RatingSet } from "./files.ts"
+import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type RatingSet } from "./files.ts"
 import { labelCategory, type LabelOutcome } from "./label.ts"
 import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
@@ -12,7 +12,7 @@ import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliRater } from "./rater.ts"
-import { checkRater, CLOSE_POINTS, type CheckProgress } from "./raterCheck.ts"
+import { checkRater, CLOSE_POINTS, CLOSE_SAMPLE, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
@@ -29,11 +29,12 @@ const USAGE = [
   "       node src/cli.ts label <category-id> [limit]",
   "       node src/cli.ts picks <category-id>",
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
+  "       node src/cli.ts place-backup <category-id> [limit]",
 ].join("\n")
 
 const PREVIEWED_COSPONSORSHIPS = 5
 const CHECKED_PAIRS = 100
-const CLOSE_SAMPLE = "close"
+const CLOSE_WORD = "close"
 
 const placementLines = (set: RatingSet, categoryId: string): string[] => {
   if (set.placements.length === 0) return []
@@ -80,6 +81,9 @@ const describeOutcome = (outcome: RateOutcome): string => {
     const minutes = Math.round((Date.now() - Date.parse(outcome.submittedAt)) / 60_000)
     return `Batch ${outcome.batchId} is still running: ${outcome.total} comparisons, submitted ${minutes} ${minutes === 1 ? "minute" : "minutes"} ago. Their answers arrive together when the batch ends, usually within an hour. Run the same command again later.`
   }
+  if (outcome.status === "rated") {
+    return `Claude Code rated ${outcome.rated} comparisons. ${outcome.remaining} remain; run the same command again to rate them.`
+  }
   return `Collected ${outcome.rated} answers. ${outcome.failed} failed and ${outcome.remaining} comparisons remain; run the same command again to submit them.`
 }
 
@@ -105,6 +109,14 @@ const rateWith =
     const run = modelAndLimit(limit)
     console.log(describeOutcome(await rater(root, categoryId, run.model, run.limit)))
   }
+
+const describeRated = ({ first, second }: Comparison, done: number, total: number): void => console.log(`${done}/${total} ${first} vs ${second}`)
+
+const placeBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  const outcome = await placeRecords(root, categoryId, run.model, run.limit, { rater: createCliRater(run.model), onRated: describeRated })
+  console.log(describeOutcome(outcome))
+}
 
 const label = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
@@ -219,10 +231,10 @@ const describeCheckedAnswer = ({ answer, agrees, done, total }: CheckProgress): 
   )
 
 const raterCheck = async (root: string, categoryId: string, sample?: string): Promise<void> => {
-  const close = sample === CLOSE_SAMPLE
+  const close = sample === CLOSE_WORD
   const run = modelAndLimit(close ? undefined : sample)
   const rater = createCliRater(run.model)
-  const checkSample = close ? { pairs: Number.POSITIVE_INFINITY, withinPoints: CLOSE_POINTS } : { pairs: run.limit ?? CHECKED_PAIRS }
+  const checkSample = close ? CLOSE_SAMPLE : { pairs: run.limit ?? CHECKED_PAIRS }
   const result = await checkRater(root, categoryId, run.model, checkSample, rater, describeCheckedAnswer)
   console.log(
     [
@@ -242,6 +254,7 @@ const COMMANDS = [
   { name: "rate", run: rateWith(rateCategory) },
   { name: "stability", run: rateWith(rateStability) },
   { name: "place", run: rateWith(placeRecords) },
+  { name: "place-backup", run: placeBackup },
   { name: "report", run: report },
   { name: "bills", run: bills },
   { name: "label", run: label },

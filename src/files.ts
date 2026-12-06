@@ -107,10 +107,11 @@ const comparisonSchema = z.strictObject({
   ratedAt: z.iso.datetime(),
   firstHash: z.string().min(1).optional(),
   secondHash: z.string().min(1).optional(),
+  via: z.literal("claude-code").optional(),
 })
 
 const checkedAnswerSchema = comparisonSchema.extend({
-  via: z.string().min(1),
+  via: z.literal("claude-code"),
   inputTokens: z.number().int().nonnegative(),
 })
 

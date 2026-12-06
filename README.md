@@ -23,6 +23,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run rate -- welfare-health` | Submits the unrated pairs as one batch, or collects the answers of the batch it submitted earlier. | Yes, paid |
 | `npm run stability -- welfare-health` | Does the same for the reworded versions of the category's records. See [Testing the wording](#testing-the-wording). | Yes, paid |
 | `npm run place -- welfare-health` | Does the same for records placed on the finished scale. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, paid |
+| `npm run place-backup -- welfare-health` | Places records through Claude Code on your Claude plan once it has passed the close-pair check. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, Claude plan |
 | `npm run report -- welfare-health` | Writes `report.md` and `spot-check.md` under `runs/welfare-health/`. | No |
 | `npm run site` | Writes the public pages to `dist/` from the saved runs: an overview and one page per published category. | No |
 | `npm run votes -- preview` | Reads the House and Senate roll calls that events name, and recent passage votes, and prints what it would change. `write [dir]` changes the records and writes `pr.md` and `issue.md` to `dir`. See [Listening for roll calls](#listening-for-roll-calls). | Yes, free key |
@@ -196,6 +197,9 @@ Rating every pair costs more with each record added, so records beyond a categor
 - The first `npm run place -- <category-id>` saves a panel to `panel.json`: 10 of the scale's records, evenly spaced by score from the high anchor to the low one, leaving out records held back from the site. The panel stays fixed after that, so later placements stay comparable.
 - Each placed record is rated against each panel member in both orders, which is 20 comparisons per placed record, with the model that rated the category. Placed records are never compared with each other, and the category's own run is not touched. It refuses to start until the category is fully rated with its anchors in order.
 - A panel member with more items than the placed record is cut to as many: official acts first, then influence, then statements, with its own items before its stances on shared events, in file order. The placed record is still scored against the member's full score. A record with few items drifts toward the middle when it faces fuller ones, so it faces records as thin as itself. In `placements.jsonl` a cut member's id ends in `~` and its item count, such as `s03~3`.
+- `npm run place-backup -- <category-id> [limit]` does the same through Claude Code on your Claude plan instead of the batch API. Run it with the same `CLAUDE_CONFIG_DIR` as [the backup rater check](#testing-a-backup-rater).
+  - It refuses until Claude Code has passed `rater-check <category-id> close` on that category with its current records, and it collects any batch `place` submitted before rating anything.
+  - It asks one comparison at a time and saves each answer as it arrives, marked `"via": "claude-code"` in `placements.jsonl`. A run stopped by a usage limit or by hand picks up where it left off.
 - The report shows each placed record's score, and each calibration copy's gap from its subject's score.
 
 ## Testing a backup rater

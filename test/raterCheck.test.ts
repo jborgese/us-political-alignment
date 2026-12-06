@@ -4,10 +4,11 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
+import { fingerprintRecords } from "../src/comparisons.ts"
 import { loadRatingSet, type CheckedAnswer } from "../src/files.ts"
 import type { CliRater } from "../src/rater.ts"
-import { checkRater, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
-import { buildSet, comparison, completeComparisons } from "./fixtures.ts"
+import { checkRater, closeCheckHolds, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
+import { act, buildSet, comparison, completeComparisons, record } from "./fixtures.ts"
 
 vi.mock("../src/files.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/files.ts")>()),
@@ -120,5 +121,36 @@ describe("checkRater", () => {
 
     await expect(checkRater(root, CATEGORY_ID, "model-b", { pairs: 2 }, rater, vi.fn())).rejects.toThrow("holds ratings from model-a")
     expect(rater.rate).not.toHaveBeenCalled()
+  })
+})
+
+describe("closeCheckHolds", () => {
+  const tiedSet = () => {
+    const comparisons = completeComparisons(["anchor-high", "s01", "s02", "anchor-low"]).map((saved) =>
+      saved.first === "s02" && saved.second === "s01" ? { ...saved, winner: "s02" } : saved,
+    )
+    return buildSet({
+      packets: [record("s01", [act("Voted to hold public coverage at current levels.")]), record("s02", [act("Voted to keep public coverage level.")])],
+      comparisons,
+    })
+  }
+
+  const currentAnswer = (set: ReturnType<typeof tiedSet>, first: string, second: string, winner: string): CheckedAnswer => {
+    const hashes = fingerprintRecords(set)
+    return { ...checked(first, second, winner), firstHash: hashes[first], secondHash: hashes[second] }
+  }
+
+  it("holds once both orders of every close pair have a current answer and the answers pass", () => {
+    const set = tiedSet()
+
+    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01"), currentAnswer(set, "s02", "s01", "s02")])).toBe(true)
+  })
+
+  it("does not hold while an order is unanswered or answered about an older version of a record", () => {
+    const set = tiedSet()
+    const stale = { ...currentAnswer(set, "s02", "s01", "s02"), firstHash: "older" }
+
+    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01")])).toBe(false)
+    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01"), stale])).toBe(false)
   })
 })
