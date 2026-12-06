@@ -197,15 +197,29 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
   const relative = (file: string): string => path.relative(root, file)
   console.log(`Records for ${categoryId}, ${scope === "all" ? "every House member" : "members with a researched record"}:`)
   if (outcome.added.length > 0) console.log(`${write ? "Added" : "Would add"} ${outcome.added.length} members to key.json`)
-  outcome.builds.forEach(({ id, name, file, record }) => {
-    const stances = record.content.items.filter((item) => item.event !== undefined).length
-    console.log(
-      `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} acts (${record.unworded.length} to word, ${record.unlabeled.length} to label), ${(record.content.noPosition ?? []).length} with no position`,
-    )
-  })
-  console.log(`Acts to label: ${outcome.toLabel.length}, listed in ${relative(outcome.toLabelFile)}`)
-  console.log(`Acts to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
-  outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
+  const { rollCalls, members } = outcome.missing
+  if (rollCalls.length > 0) {
+    console.log("Congress.gov gave no answer for these roll calls, so no record is built: each one sets every member's stance on an event.")
+    rollCalls.forEach((line) => console.log(`  ${line}`))
+  } else {
+    outcome.builds.forEach(({ id, name, file, record }) => {
+      const stances = record.content.items.filter((item) => item.event !== undefined).length
+      console.log(
+        `  ${name} (${id}) -> ${relative(file)}: ${stances} stances, ${record.chosen.length} acts (${record.unworded.length} to word, ${record.unlabeled.length} to label), ${(record.content.noPosition ?? []).length} with no position`,
+      )
+    })
+    console.log(`Acts to label: ${outcome.toLabel.length}, listed in ${relative(outcome.toLabelFile)}`)
+    console.log(`Acts to word: ${outcome.toWord.length}, listed in ${relative(outcome.toWordFile)}`)
+    outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
+  }
+  if (members.length > 0) {
+    console.log(`Congress.gov gave no answer for ${members.length} members' bills, so their records are left out:`)
+    members.forEach((line) => console.log(`  ${line}`))
+  }
+  if (rollCalls.length > 0 || members.length > 0) {
+    console.log("Everything that did arrive is saved in .cache/congress. Run the same command again to fetch only what is missing.")
+    process.exitCode = 1
+  }
 }
 
 const picks = async (root: string, categoryId: string): Promise<void> => {

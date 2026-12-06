@@ -274,7 +274,14 @@ It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response i
 - **Wording.** An act is cited only once `bills/welfare-health.json` words it, as "Sponsored", "Filed" for an amendment, "Cosponsored" or "Signed" plus its text. An act the file marks `{ "skip": "<reason>" }` is passed over for the next one; the sources pull in some acts that are not about the issue. Every run lists the acts still to word, with their titles, summaries and cost estimates, in `.cache/to-word/welfare-health.json`.
 - **Writing.** `write` saves each record whose acts are all labeled and worded, and in `all` mode adds the new members to `key.json`. It never touches `packets/`.
 
-The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour. If it stops on an error, run it again: it resumes from `.cache/congress/`.
+The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour. Bill data, and every roll call with more than one page of members, is saved in `.cache/congress/`.
+
+A request with no answer within 60 seconds is sent up to 3 times. After the third timeout the run carries on and lists what is still missing at the end:
+
+- **A member's bills:** that member's record is left out, and so are the acts it would have added to the lists to label and word.
+- **A roll call:** no record is built and nothing is written, because a roll call sets every member's stance on an event. Members' bills are still fetched and saved.
+
+Run the same command again to fetch only what is missing. If it stops on any other error, running it again also resumes from `.cache/congress/`.
 
 ## Checking researched records
 

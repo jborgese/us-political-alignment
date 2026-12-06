@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { createVoteSources, parseSenateIssue, parseSenateMenu, parseSenateVote, toHouseBill } from "../src/voteSources.ts"
+import { createVoteSources, noAnswerError, parseSenateIssue, parseSenateMenu, parseSenateVote, toHouseBill } from "../src/voteSources.ts"
 
 const senateVote = `<?xml version="1.0" encoding="UTF-8"?><roll_call_vote>
   <congress>119</congress>
@@ -196,7 +196,7 @@ describe("createVoteSources", () => {
   it("gives up on a request that takes longer than a minute three times in a row and says which one", async () => {
     fetchMock.mockRejectedValue(new DOMException("The operation was aborted due to timeout", "TimeoutError"))
     await expect(createVoteSources().rollCall("us-house", { congress: 119, session: 1, number: 190 })).rejects.toThrow(
-      new Error("api.congress.gov did not answer within 60 seconds for /v3/house-vote/119/1/190/members, 3 tries in a row"),
+      noAnswerError("api.congress.gov did not answer within 60 seconds for /v3/house-vote/119/1/190/members, 3 tries in a row"),
     )
     expect(fetchMock.mock.calls).toHaveLength(3)
     expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal)

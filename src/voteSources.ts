@@ -10,6 +10,7 @@ const USER_AGENT = "us-political-alignment vote listener (https://github.com/jbo
 export const PAGE_SIZE = 250
 const REQUEST_TIMEOUT_SECONDS = 60
 const REQUEST_TRIES = 3
+const NO_ANSWER = "NoAnswerError"
 const MOST_RESULTS = 2000
 const HOUSE_BILL_TYPES = ["HR", "S", "HJRES", "SJRES"]
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -66,6 +67,10 @@ export const congressApiKey = (): string => {
   return key
 }
 
+export const noAnswerError = (message: string): Error => Object.assign(new Error(message), { name: NO_ANSWER })
+
+export const isNoAnswer = (error: unknown): error is Error => error instanceof Error && error.name === NO_ANSWER
+
 const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
   const retry = tryNumber > 1 ? `, try ${tryNumber} of ${REQUEST_TRIES}` : ""
@@ -78,7 +83,7 @@ const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tr
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       if (tryNumber < REQUEST_TRIES) return fetchWithLimit(url, headers, tryNumber + 1)
-      throw new Error(`${url.host} did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
+      throw noAnswerError(`${url.host} did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
     }
     throw error
   }

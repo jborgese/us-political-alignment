@@ -15,8 +15,8 @@ import {
   type Key,
   type Labels,
 } from "./files.ts"
-import { congressOn, type RollCall } from "./votes.ts"
-import { createVoteSources, inSequence } from "./voteSources.ts"
+import { congressOn, type RollCall, type RollCallRef } from "./votes.ts"
+import { createVoteSources, inSequence, isNoAnswer, PAGE_SIZE, type VoteSources } from "./voteSources.ts"
 
 type Subject = Key["subjects"][number]
 
@@ -54,6 +54,7 @@ export interface BuildOutcome {
   toLabel: BillToLabel[]
   toLabelFile: string
   written: string[]
+  missing: { rollCalls: string[]; members: string[] }
 }
 
 export interface Gathered {
@@ -63,6 +64,34 @@ export interface Gathered {
 }
 
 const writeJson = (file: string, value: unknown): Promise<void> => writeFile(file, `${JSON.stringify(value, null, 2)}\n`)
+
+type Fetched<Value> = { value: Value } | { missing: string }
+
+const unlessNoAnswer = async <Value>(what: string, load: () => Promise<Value>): Promise<Fetched<Value>> => {
+  try {
+    return { value: await load() }
+  } catch (error) {
+    if (isNoAnswer(error)) return { missing: `${what}: ${error.message}` }
+    throw error
+  }
+}
+
+const missingOf = <Value>(fetched: Fetched<Value>[]): string[] => fetched.flatMap((item) => ("missing" in item ? [item.missing] : []))
+
+const savedRollCall = async (cacheDir: string, sources: VoteSources, ref: RollCallRef): Promise<RollCall | null> => {
+  const file = path.join(cacheDir, `roll-call_us-house_${ref.congress}_${ref.session}_${ref.number}.json`)
+  const saved = await readFile(file, "utf8").catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return null
+    throw error
+  })
+  if (saved !== null) return JSON.parse(saved) as RollCall
+  const rollCall = await sources.rollCall("us-house", ref)
+  if (rollCall !== null && rollCall.members.length > PAGE_SIZE) {
+    await mkdir(cacheDir, { recursive: true })
+    await writeJson(file, rollCall)
+  }
+  return rollCall
+}
 
 const billKey = (bill: ListedBill["bill"]): string => `${bill.congress}-${bill.type}-${bill.number}`
 
@@ -195,7 +224,8 @@ export const buildRecords = async (
   const [amendments, labels] = await Promise.all([loadAmendments(root), loadLabels(pathsFor(root, categoryId).labels)])
   const paths = pathsFor(root, categoryId)
   const { congress } = congressOn(options.now)
-  const bills = createBillSources(path.join(root, BILL_CACHE_DIR))
+  const cacheDir = path.join(root, BILL_CACHE_DIR)
+  const bills = createBillSources(cacheDir)
   const actSources: ActSources = { bills, congress, policyAreas, textAreas, amendments, wording: set.bills }
   const added = options.all ? rosterSubjects(set.key, await bills.houseRoster(congress)) : []
   const researched = set.packets.map((packet) => packet.id)
@@ -211,13 +241,27 @@ export const buildRecords = async (
   const events = set.legislatures.find((legislature) => legislature.id === "us-house")?.events ?? []
   const withRollCalls = events.flatMap((event) => (event.rollCall ? [{ ...event, rollCall: event.rollCall }] : []))
   const voteSources = createVoteSources()
-  const rollCalls = await inSequence(withRollCalls, async (event): Promise<[string, RollCall | null]> => [
-    event.id,
-    await voteSources.rollCall("us-house", event.rollCall),
-  ])
+  const fetchedRollCalls = await inSequence(withRollCalls, (event) =>
+    unlessNoAnswer(`roll call ${event.rollCall.congress}-${event.rollCall.session}-${event.rollCall.number}`, () =>
+      savedRollCall(cacheDir, voteSources, event.rollCall),
+    ),
+  )
+  const fetchedActs = await inSequence(members, async (member) => ({
+    member,
+    acts: await unlessNoAnswer(`${member.name} (${member.id})`, () => gatherActs(actSources, member.rollCallId)),
+  }))
+  const missing = { rollCalls: missingOf(fetchedRollCalls), members: missingOf(fetchedActs.map(({ acts }) => acts)) }
+  const toWordFile = path.join(root, TO_WORD_DIR, `${categoryId}.json`)
+  const toLabelFile = path.join(root, TO_LABEL_DIR, `${categoryId}.json`)
+  if (missing.rollCalls.length > 0) return { added, builds: [], toWord: [], toWordFile, toLabel: [], toLabelFile, written: [], missing }
+  const rollCalls = withRollCalls.flatMap((event, index): [string, RollCall | null][] => {
+    const fetched = fetchedRollCalls[index]
+    return "value" in fetched ? [[event.id, fetched.value]] : []
+  })
   const slotIds = set.category.slots.map((slot) => slot.id)
-  const perMember = await inSequence(members, async (member) => {
-    const gathered = (await gatherActs(actSources, member.rollCallId)).map(withReach(labels, set.bills))
+  const perMember = fetchedActs.flatMap(({ member, acts }) => {
+    if (!("value" in acts)) return []
+    const gathered = acts.value.map(withReach(labels, set.bills))
     const record = buildRecord(
       slotIds,
       events,
@@ -226,14 +270,13 @@ export const buildRecords = async (
       set.bills,
     )
     const file = path.join(paths.placements, researched.includes(member.id) ? `${member.id}.${BUILT_LABEL}.json` : `${member.id}.json`)
-    return { build: { id: member.id, name: member.name, file, record }, gathered }
+    return [{ build: { id: member.id, name: member.name, file, record }, gathered }]
   })
   const builds = perMember.map(({ build }) => build)
   const toWord = toWordList(
     perMember.flatMap(({ gathered }) => gathered),
     builds,
   )
-  const toWordFile = path.join(root, TO_WORD_DIR, `${categoryId}.json`)
   await mkdir(path.dirname(toWordFile), { recursive: true })
   await writeJson(toWordFile, toWord)
   const toLabel = await toLabelList(
@@ -241,10 +284,9 @@ export const buildRecords = async (
     perMember.flatMap(({ gathered }) => gathered),
     builds,
   )
-  const toLabelFile = path.join(root, TO_LABEL_DIR, `${categoryId}.json`)
   await mkdir(path.dirname(toLabelFile), { recursive: true })
   await writeJson(toLabelFile, toLabel)
-  if (!options.write) return { added, builds, toWord, toWordFile, toLabel, toLabelFile, written: [] }
+  if (!options.write) return { added, builds, toWord, toWordFile, toLabel, toLabelFile, written: [], missing }
   const ready = builds.filter((build) => build.record.unworded.length === 0 && build.record.unlabeled.length === 0)
   await mkdir(paths.placements, { recursive: true })
   await inSequence(ready, (build) => writeJson(build.file, build.record.content))
@@ -260,5 +302,6 @@ export const buildRecords = async (
     toLabel,
     toLabelFile,
     written: [...ready.map((build) => build.file), ...(added.length > 0 ? [paths.key] : [])],
+    missing,
   }
 }
