@@ -12,6 +12,8 @@ const REQUEST_TIMEOUT_SECONDS = 60
 const REQUEST_TRIES = 3
 const RETRY_WAIT_SECONDS = 10
 const BUSY_STATUSES = [502, 503, 504]
+const NO_BODY_STATUSES = [204, 304]
+const CONNECTION_LOST = ["fetch failed", "terminated"]
 const NO_ANSWER = "NoAnswerError"
 const MOST_RESULTS = 2000
 const HOUSE_BILL_TYPES = ["HR", "S", "HJRES", "SJRES"]
@@ -75,12 +77,19 @@ export const isNoAnswer = (error: unknown): error is Error => error instanceof E
 
 const failureOf = (error: unknown): { failure: string; wait: boolean } => {
   if (error instanceof Error && error.name === "TimeoutError") return { failure: `did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds`, wait: false }
-  if (error instanceof TypeError && error.message === "fetch failed") {
+  if (error instanceof TypeError && CONNECTION_LOST.includes(error.message)) {
     const code = error.cause instanceof Error && "code" in error.cause ? ` (${String(error.cause.code)})` : ""
     return { failure: `could not be reached${code}`, wait: true }
   }
   throw error
 }
+
+const readWhole = async (response: Response): Promise<Response> =>
+  new Response(NO_BODY_STATUSES.includes(response.status) ? null : await response.arrayBuffer(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  })
 
 export const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
@@ -89,9 +98,10 @@ export const fetchWithLimit = async (url: URL, headers: Record<string, string> =
   const outcome = await fetch(url, {
     headers: { ...headers, "User-Agent": USER_AGENT },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_SECONDS * 1000),
-  }).catch(failureOf)
+  })
+    .then(readWhole)
+    .catch(failureOf)
   if (outcome instanceof Response && !BUSY_STATUSES.includes(outcome.status)) return outcome
-  if (outcome instanceof Response) await outcome.body?.cancel()
   const { failure, wait } = outcome instanceof Response ? { failure: `answered ${outcome.status}`, wait: true } : outcome
   if (tryNumber >= REQUEST_TRIES) throw noAnswerError(`${url.host} ${failure} for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
   if (wait) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
