@@ -174,7 +174,7 @@ describe("createBillSources", () => {
     expect(found).toEqual(["passed-chamber", "reported", "passed-chamber", "introduced", "reported"])
   })
 
-  it("lists the House's voting members of a Congress, by their latest term, with names in reading order", async () => {
+  it("lists the House's voting members of a Congress, by their latest term, with names in reading order and suffixes last", async () => {
     const member = (bioguideId: string, name: string, state: string, terms: { chamber: string; startYear: number }[]) => ({
       bioguideId,
       name,
@@ -188,6 +188,7 @@ describe("createBillSources", () => {
           member("A000001", "Adams, Alma S.", "North Carolina", [{ chamber: "House of Representatives", startYear: 2014 }]),
           member("B000002", "Brown, Sherrod", "Ohio", [{ chamber: "Senate", startYear: 2007 }]),
           member("C000003", "Carter, John R., Jr.", "Texas", [{ chamber: "House of Representatives", startYear: 2003 }]),
+          member("W000006", "Weber, Randy K. Sr.", "Texas", [{ chamber: "House of Representatives", startYear: 2013 }]),
           member("D000004", "Delegate, Dee", "Guam", [{ chamber: "House of Representatives", startYear: 2023 }]),
           member("E000005", "Moved, Eve", "Arizona", [
             { chamber: "House of Representatives", startYear: 2015 },
@@ -202,6 +203,7 @@ describe("createBillSources", () => {
     expect(roster).toEqual([
       { bioguideId: "A000001", name: "Alma S. Adams", party: "Democratic" },
       { bioguideId: "C000003", name: "John R. Carter Jr.", party: "Democratic" },
+      { bioguideId: "W000006", name: "Randy K. Weber Sr.", party: "Democratic" },
     ])
     expect(requestedPaths()).toEqual(["/member/congress/119?offset=0"])
   })
