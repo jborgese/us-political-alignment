@@ -284,7 +284,7 @@ What is saved in `.cache/congress/`:
 
 An event that names a roll call Congress.gov does not have stops the run, naming the roll call.
 
-A request to Congress.gov or govinfo is sent up to 3 times when it gets no answer within 60 seconds, or when the server answers that it is too busy (502, 503 or 504). After a busy answer the run waits 10 seconds before trying again. After the third failure the run logs that it is skipping the request, carries on, and lists what is still missing at the end and in `.cache/to-fetch/welfare-health.json`:
+A request to Congress.gov or govinfo is sent up to 3 times when it gets no answer within 60 seconds, when the connection drops, or when the server answers that it is too busy (502, 503 or 504). After a dropped connection or a busy answer the run waits 10 seconds before trying again. After the third failure the run logs that it is skipping the request, carries on, and lists what is still missing at the end and in `.cache/to-fetch/welfare-health.json`:
 
 - **A member's bills:** that member's record is left out, and so are the acts it would have added to the lists to label and word.
 - **An act's text:** the act is left out of the list to label.

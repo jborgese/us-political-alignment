@@ -73,24 +73,28 @@ export const noAnswerError = (message: string): Error => Object.assign(new Error
 
 export const isNoAnswer = (error: unknown): error is Error => error instanceof Error && error.name === NO_ANSWER
 
+const failureOf = (error: unknown): { failure: string; wait: boolean } => {
+  if (error instanceof Error && error.name === "TimeoutError") return { failure: `did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds`, wait: false }
+  if (error instanceof TypeError && error.message === "fetch failed") {
+    const code = error.cause instanceof Error && "code" in error.cause ? ` (${String(error.cause.code)})` : ""
+    return { failure: `could not be reached${code}`, wait: true }
+  }
+  throw error
+}
+
 export const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
   const retry = tryNumber > 1 ? `, try ${tryNumber} of ${REQUEST_TRIES}` : ""
   console.error(`Fetching ${url.host}${url.pathname}${offset && offset !== "0" ? ` from result ${offset}` : ""}${retry}`)
-  const response = await fetch(url, {
+  const outcome = await fetch(url, {
     headers: { ...headers, "User-Agent": USER_AGENT },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_SECONDS * 1000),
-  }).catch((error: unknown) => {
-    if (error instanceof Error && error.name === "TimeoutError") return null
-    throw error
-  })
-  if (response !== null && !BUSY_STATUSES.includes(response.status)) return response
-  const failure = response === null ? `did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds` : `answered ${response.status}`
+  }).catch(failureOf)
+  if (outcome instanceof Response && !BUSY_STATUSES.includes(outcome.status)) return outcome
+  if (outcome instanceof Response) await outcome.body?.cancel()
+  const { failure, wait } = outcome instanceof Response ? { failure: `answered ${outcome.status}`, wait: true } : outcome
   if (tryNumber >= REQUEST_TRIES) throw noAnswerError(`${url.host} ${failure} for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
-  if (response !== null) {
-    await response.body?.cancel()
-    await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
-  }
+  if (wait) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
   return fetchWithLimit(url, headers, tryNumber + 1)
 }
 
