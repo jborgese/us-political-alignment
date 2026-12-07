@@ -211,6 +211,30 @@ describe("createVoteSources", () => {
     )
   })
 
+  it("waits and asks again when the connection drops, and gives up after three dropped connections", async () => {
+    vi.useFakeTimers()
+    onTestFinished(() => {
+      vi.useRealTimers()
+    })
+    const dropped = () => new TypeError("fetch failed", { cause: Object.assign(new Error("read ECONNRESET"), { code: "ECONNRESET" }) })
+    fetchMock
+      .mockRejectedValueOnce(dropped())
+      .mockResolvedValueOnce(Response.json({ bill: { title: "Care Act", policyArea: { name: "Health" } } }))
+      .mockRejectedValue(dropped())
+    const sources = createVoteSources()
+
+    const answered = sources.bill({ congress: 119, type: "hr", number: "1" })
+    await vi.advanceTimersByTimeAsync(10_000)
+    const lost = expect(sources.bill({ congress: 119, type: "hr", number: "2" })).rejects.toThrow(
+      noAnswerError("api.congress.gov could not be reached (ECONNRESET) for /v3/bill/119/hr/2, 3 tries in a row"),
+    )
+    await vi.advanceTimersByTimeAsync(20_000)
+
+    expect(await answered).toEqual({ title: "Care Act", policyArea: "Health" })
+    await lost
+    expect(fetchMock.mock.calls).toHaveLength(5)
+  })
+
   it("waits and asks again when Congress.gov is too busy to answer, and gives up after three busy answers", async () => {
     vi.useFakeTimers()
     onTestFinished(() => {
