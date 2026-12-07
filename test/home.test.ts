@@ -10,15 +10,17 @@ const PLANNED = [
   { id: "immigration", label: "Immigration" },
 ]
 
+const usParty = { party: "Democratic", symbol: "donkey", detail: "US party" }
 const welfare = siteData([
   record("High", "anchor", 100),
-  record("Jane Sample", "member", 70, { party: "Democratic", symbol: "donkey" }),
+  record("Democrats", "party", 70, usParty),
+  record("Jane Sample", "member", 60, { party: "Democratic", symbol: "donkey" }),
   record("Sample Caucus", "caucus", 40, { party: "Republican", symbol: "elephant" }),
   record("Low", "anchor", 0),
 ])
 const economics = siteData([
   record("High", "anchor", 100),
-  record("Jane Sample", "member", 30, { party: "Democratic", symbol: "donkey" }),
+  record("Democrats", "party", 30, usParty),
   record("Low", "anchor", 0),
 ])
 
@@ -36,11 +38,11 @@ describe("buildHomeData", () => {
     ])
   })
 
-  it("carries the subjects of a published issue and leaves its reference records out", () => {
+  it("carries the parties and caucuses of a published issue and leaves its members and reference records out", () => {
     const [published, unpublished] = buildHomeData(PLANNED, { "welfare-health": welfare }).issues
 
     expect(published.records.map(({ name, score }) => ({ name, score }))).toEqual([
-      { name: "Jane Sample", score: 70 },
+      { name: "Democrats", score: 70 },
       { name: "Sample Caucus", score: 40 },
     ])
     expect(unpublished.records).toEqual([])
@@ -53,6 +55,7 @@ describe("buildHomePage", () => {
 
     expect(body).toContain('<a class="column" href="welfare-health/" aria-label="Welfare and health: 2 records. Open its chart.">')
     expect(body.match(/class="marker"/g)).toHaveLength(2)
+    expect(body).not.toContain("</span>Member</li>")
     expect(body.match(/<div class="column unpublished">/g)).toHaveLength(2)
     expect(body).not.toContain('href="economics/"')
   })
@@ -61,7 +64,7 @@ describe("buildHomePage", () => {
     const body = page({ "welfare-health": welfare, economics })
 
     expect(body).toContain('<th class="num">Welfare and health</th><th class="num">Economics</th>')
-    expect(body).toContain('<tr><td>Jane Sample</td><td>Sample Caucus</td><td class="num">70</td><td class="num">30</td></tr>')
+    expect(body).toContain('<tr><td>Democrats</td><td>US party</td><td class="num">70</td><td class="num">30</td></tr>')
     expect(body).toContain('<tr><td>Sample Caucus</td><td>Sample Caucus</td><td class="num">40</td><td class="num"></td></tr>')
   })
 
@@ -77,6 +80,7 @@ describe("buildHomePage", () => {
     const opening = body.slice(body.indexOf('<ul class="hero-who"'), body.indexOf("</ul>", body.indexOf('<ul class="hero-who"')))
 
     expect(opening.match(/#(party|flag)-[a-z]+/g)).toEqual(["#party-donkey", "#party-elephant", "#flag-ca", "#flag-uk"])
+    expect(opening).toContain("US parties and caucuses")
   })
 
   it("still builds when no issue is published", () => {
@@ -87,9 +91,9 @@ describe("buildHomePage", () => {
   })
 
   it("escapes a name in a mark", () => {
-    const body = page({ "welfare-health": siteData([record('Jane "J" <b>', "member", 50)]) })
+    const body = page({ "welfare-health": siteData([record('Caucus "C" <b>', "caucus", 50)]) })
 
-    expect(body).toContain('data-name="Jane &quot;J&quot; &lt;b&gt;"')
-    expect(body).not.toContain('"J" <b>')
+    expect(body).toContain('data-name="Caucus &quot;C&quot; &lt;b&gt;"')
+    expect(body).not.toContain('"C" <b>')
   })
 })

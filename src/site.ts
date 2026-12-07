@@ -27,6 +27,7 @@ import {
   glyph,
   gridLines,
   icon,
+  isOnScale,
   pageHead,
   partyKey,
   tickLabels,
@@ -264,9 +265,9 @@ export const buildSiteData = (set: RatingSet): SiteData => {
     ratedOn: formatDay(set.comparisons[set.comparisons.length - 1].ratedAt),
     agreementAcrossOrders: run.agreementAcrossOrders,
     wonByFirstListed: run.wonByFirstListed,
-    groups: groupsOf(records),
+    groups: groupsOf(records.filter(isOnScale)),
     records,
-    selected: records.findIndex((record) => record.kind !== "anchor"),
+    selected: records.findIndex(isOnScale),
     heldBack: rated
       .filter(({ reasons }) => reasons.length > 0)
       .map(({ subject, reasons }) => ({ name: subject.name, reasons })),
@@ -314,11 +315,6 @@ export const placeLeftRight = (
   )
 }
 
-const inChamber =
-  (chamberIds: string[]) =>
-  (record: SiteRecord): boolean =>
-    record.kind === "member" && record.legislature !== null && chamberIds.includes(record.legislature)
-
 const unplacedNote = (data: SiteData, subject: Subject, record: SiteRecord | null): string | null => {
   if (record) {
     return record.leftRight === null
@@ -346,10 +342,8 @@ const seatOf = (data: SiteData, subject: Subject): SiteSeat => {
 
 export const placeChambers = (data: SiteData, subjects: Subject[], chambers: ChamberConfig[]): SiteData => {
   const published = chambers.filter((chamber) => chamber.published)
-  const offChart = inChamber(published.map((chamber) => chamber.id))
   return {
     ...data,
-    selected: data.records.findIndex((record) => record.kind !== "anchor" && !offChart(record)),
     chambers: published.map((chamber) => {
       const seats = subjects
         .filter((subject) => subject.kind === "member" && subject.legislature === chamber.id)
@@ -551,9 +545,8 @@ const issueNav = (issues: SiteIssue[]): string =>
   issues.length > 0 ? `<nav aria-label="Issues"><ul class="issues">${issues.map(issueLink).join("")}</ul></nav>` : ""
 
 export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIssue[]): SitePage => {
-  const axis = axisFor(data.records.map((record) => record.score))
-  const offChart = inChamber(data.chambers.map((chamber) => chamber.id))
-  const charted = { ...data, records: data.records.filter((record) => !offChart(record)) }
+  const charted = { ...data, records: data.records.filter((record) => record.kind !== "member") }
+  const axis = axisFor(charted.records.map((record) => record.score))
   return {
     head: pageHead(assets.css),
     body: [
@@ -570,7 +563,7 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
       systemStrip(data.systems),
       `<section class="scale" aria-label="Records by strength of support">`,
       ...chartCard(data, [
-        `<ul class="key" aria-label="Marker key">${partyKey(data.records)}${charted.records.some((record) => record.kind === "member") ? `<li><span class="glyph"></span>Member</li>` : ""}<li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(data.records)}<li><span class="glyph anchor"></span>Reference record</li>${isReworded(data.records) ? `<li><span class="range-key"></span>Range when reworded</li>` : ""}</ul>`,
+        `<ul class="key" aria-label="Marker key">${partyKey(charted.records)}<li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(charted.records)}<li><span class="glyph anchor"></span>Reference record</li>${isReworded(charted.records) ? `<li><span class="range-key"></span>Range when reworded</li>` : ""}</ul>`,
         groupButtons(data.groups),
         `<div class="pole">${icon("shield")}${escapeHtml(capitalized(data.highPole))}</div>`,
         `<div class="${plotClasses(charted)}">`,
@@ -579,7 +572,7 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
           data,
           "records",
           axis,
-          (record) => record.kind !== "anchor" && !offChart(record),
+          isOnScale,
           hasLeftRight(charted) ? verticalLines() : "",
         ),
         column(data, "reference", axis, (record) => record.kind === "anchor"),
