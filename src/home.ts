@@ -9,6 +9,7 @@ import {
   glyph,
   gridLines,
   icon,
+  isOnScale,
   pageHead,
   partyKey,
   tickLabels,
@@ -42,7 +43,7 @@ export const buildHomeData = (
     label,
     href: id in published ? `${id}/` : null,
     records: (published[id]?.records ?? [])
-      .filter((record) => record.kind !== "anchor")
+      .filter(isOnScale)
       .map(({ name, kind, party, symbol, flag, glyph: initials, detail, score }) => ({
         name,
         kind,
@@ -73,7 +74,7 @@ const hero = (records: HomeRecord[]): string =>
     `<h1 id="hero-title">How do US House members compare with parties abroad?</h1>`,
     `<p class="hero-lead">Placed by their record, not their party label, on one scale per issue.</p>`,
     `<ul class="hero-who" aria-label="Who is compared">`,
-    `<li>${emblems((symbol) => `data-symbol="${symbol}"`, shownOnce(records.map((record) => record.symbol)).map((symbol) => ({ glyph: "", flag: null, symbol })))}${usPartyKey(records) ? "US parties, House members and caucuses" : "House members and caucuses"}</li>`,
+    `<li>${emblems((symbol) => `data-symbol="${symbol}"`, shownOnce(records.map((record) => record.symbol)).map((symbol) => ({ glyph: "", flag: null, symbol })))}${usPartyKey(records) ? "US parties and caucuses" : "Caucuses"}</li>`,
     `<li>${emblems(() => `data-kind="party"`, shownOnce(records.map((record) => record.flag)).map((flag) => ({ glyph: "", flag, symbol: null })))}Parties abroad</li>`,
     `</ul>`,
     `<ol class="hero-steps">${HERO_STEPS.map(({ icon: name, title, text }) => `<li>${icon(name)}<b>${title}</b><span>${text}</span></li>`).join("")}</ol>`,
@@ -128,7 +129,7 @@ export const buildHomePage = ({ issues }: HomeData, assets: SiteAssets): SitePag
       hero(records),
       `<div class="section-head"><h2>Support by issue</h2><p class="question">One column per issue. Higher is stronger support for the position at the top of that issue's scale.</p></div>`,
       `<section class="scale" aria-label="Scores by issue">`,
-      `<ul class="key" aria-label="Marker key">${partyKey(records)}<li><span class="glyph"></span>Member</li><li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(records)}<li class="unpublished">${icon("none")}${UNPUBLISHED}</li></ul>`,
+      `<ul class="key" aria-label="Marker key">${partyKey(records)}<li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(records)}<li class="unpublished">${icon("none")}${UNPUBLISHED}</li></ul>`,
       `<div class="plot overview" style="--columns:${issues.length}">`,
       `<div class="y-axis">${tickLabels(axis)}</div>`,
       ...issues.map((issue) => column(issue, axis)),

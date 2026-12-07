@@ -74,10 +74,24 @@ describe("buildSiteData", () => {
     expect(data.selected).toBe(1)
   })
 
+  it("selects the first party or caucus when a member scores above them", () => {
+    expect(buildSiteData(rankedSet(MEMBER_ABOVE_PARTY("s01"))).selected).toBe(2)
+  })
+
   it("offers one highlight per group, caucuses before countries, and none for the reference records", () => {
     expect(buildSiteData(rankedSet(IN_ORDER)).groups).toEqual([
       { name: "Sample Caucus", kind: "caucus", flag: null },
       { name: "Canada", kind: "party", flag: "ca" },
+    ])
+  })
+
+  it("offers no highlight for a group with only members in it", () => {
+    const base = rankedSet(IN_ORDER)
+    const subjects = base.key.subjects.map((entry) => (entry.id === "s01" ? { ...entry, group: "Members-elect" } : entry))
+
+    expect(buildSiteData({ ...base, key: { ...base.key, subjects } }).groups.map(({ name }) => name)).toEqual([
+      "Sample Caucus",
+      "Canada",
     ])
   })
 
@@ -184,26 +198,34 @@ describe("buildSiteData", () => {
 })
 
 describe("buildSitePage", () => {
-  const pageWith = (range: { low: number; high: number } | null): string => {
+  const pageWith = (range: { low: number; high: number } | null, name = "Sample Caucus"): string => {
     const data = buildSiteData(rankedSet(IN_ORDER))
-    const records = data.records.map((entry) => (entry.name === "Jane Sample" ? { ...entry, range } : entry))
+    const records = data.records.map((entry) => (entry.name === name ? { ...entry, range } : entry))
     return buildSitePage({ ...data, records }, { css: "", js: "" }, []).body
   }
 
   it("draws a range bar on a marker whose score moved when reworded", () => {
-    const body = pageWith({ low: 44, high: 56 })
+    const body = pageWith({ low: 21, high: 33 })
 
     expect(body.match(/class="range"/g)).toHaveLength(1)
-    expect(body).toContain("Jane Sample, 50, 44 to 56 when reworded")
+    expect(body).toContain("Sample Caucus, 27, 21 to 33 when reworded")
     expect(body).toContain("<strong>6</strong> points was the largest move when reworded")
-    expect(body).toContain('<td class="num">44 to 56</td>')
+    expect(body).toContain('<td class="num">21 to 33</td>')
   })
 
   it("draws no bar when the reworded scores match the record's own", () => {
-    const body = pageWith({ low: 50, high: 50 })
+    const body = pageWith({ low: 27, high: 27 })
 
     expect(body).not.toContain('class="range"')
-    expect(body).toContain('<td class="num">50</td></tr>')
+    expect(body).toContain('<td class="num">27</td></tr>')
+  })
+
+  it("keeps a member's reworded range in the table, with no bar or key entry on the chart", () => {
+    const body = pageWith({ low: 44, high: 56 }, "Jane Sample")
+
+    expect(body).not.toContain('class="range"')
+    expect(body).not.toContain("Range when reworded")
+    expect(body).toContain('<td class="num">44 to 56</td>')
   })
 
   it("shows nothing about rewording before any record has a range", () => {
@@ -228,12 +250,15 @@ describe("buildSitePage", () => {
     expect(body).not.toContain('href="../immigration/"')
   })
 
-  it("draws every record on one scale, tagged with its group, with a button per group", () => {
+  it("draws every party and caucus on one scale with a button per group, leaving members to the table", () => {
     const { body } = buildSitePage(buildSiteData(rankedSet(IN_ORDER)), { css: "", js: "" }, [])
 
     expect(body.match(/<div class="column [a-z]+">/g)).toEqual(['<div class="column records">', '<div class="column reference">'])
     expect(body).toContain('<button type="button" class="group" data-group="Sample Caucus" aria-pressed="false">')
-    expect(body.match(/data-group="Sample Caucus"/g)).toHaveLength(3)
+    expect(body.match(/data-group="Sample Caucus"/g)).toHaveLength(2)
+    expect(body).not.toContain('aria-label="Jane Sample')
+    expect(body).not.toContain("</span>Member</li>")
+    expect(body).toContain("<td>Jane Sample</td>")
   })
 
   it("draws each country's system on its own strip, a button that lights up that country's records", () => {
@@ -259,7 +284,7 @@ describe("buildSitePage", () => {
     expect(body).toContain('<p class="systems-note">Taxes and work rules in place before the period,')
     expect(body).toContain('class="country" data-legislature="sample-house" aria-pressed="false"')
     expect(body).toContain('style="--level:100;--low:100;--high:100"')
-    expect(body.match(/class="marker"[^>]*data-legislature="sample-house"/g)).toHaveLength(3)
+    expect(body.match(/class="marker"[^>]*data-legislature="sample-house"/g)).toHaveLength(2)
   })
 
   it("draws no system strip for a category without one", () => {
@@ -336,12 +361,12 @@ describe("buildSitePage with a left-right axis", () => {
   }
 
   it("places each record across the axis, sets apart one with no position, and names the issues it comes from", () => {
-    const body = page({ "Jane Sample": 70, "Sample Caucus": 40, "Example Party of Canada": null })
+    const body = page({ "Sample Caucus": 70, "Jane Sample": 40, "Example Party of Canada": null })
 
     expect(body).toContain('<div class="plot one-scale left-right has-unplaced">')
     expect(body).toContain("--x:30")
     expect(body.match(/data-unplaced/g)).toHaveLength(1)
-    expect(body).toContain("Jane Sample, 50, 70 on the left-right axis")
+    expect(body).toContain("Sample Caucus, 27, 70 on the left-right axis")
     expect(body).toContain("average score on economics and immigration")
     expect(body).toContain('<th class="num">Left-right</th>')
   })
@@ -408,15 +433,10 @@ describe("placeChambers", () => {
     expect(placeChambers(data, subjects, [{ ...house, published: false }]).chambers).toEqual([])
   })
 
-  it("moves a published chamber's members off the scale into their own tab, keeping them in the table", () => {
-    const placed = placeChambers(data, subjects, [house])
-    const body = buildSitePage(placed, { css: "", js: "" }, []).body
+  it("gives a published chamber its own tab beside the chart", () => {
+    const body = buildSitePage(placeChambers(data, subjects, [house]), { css: "", js: "" }, []).body
 
-    expect(placed.selected).toBe(1)
     expect(body).toContain('<button type="button" role="tab" id="tab-us-house"')
-    expect(body).not.toContain('aria-label="Ann Left, 80')
     expect(body).toContain('aria-label="Sample Caucus, 70')
-    expect(body).not.toContain("</span>Member</li>")
-    expect(body).toContain("<td>Ann Left</td>")
   })
 })
