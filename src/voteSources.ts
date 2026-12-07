@@ -87,7 +87,10 @@ export const fetchWithLimit = async (url: URL, headers: Record<string, string> =
   if (response !== null && !BUSY_STATUSES.includes(response.status)) return response
   const failure = response === null ? `did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds` : `answered ${response.status}`
   if (tryNumber >= REQUEST_TRIES) throw noAnswerError(`${url.host} ${failure} for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
-  if (response !== null) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
+  if (response !== null) {
+    await response.body?.cancel()
+    await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
+  }
   return fetchWithLimit(url, headers, tryNumber + 1)
 }
 
