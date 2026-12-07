@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createVoteSources, noAnswerError, parseSenateIssue, parseSenateMenu, parseSenateVote, toHouseBill } from "../src/voteSources.ts"
 
@@ -203,11 +203,35 @@ describe("createVoteSources", () => {
   })
 
   it("returns null for a roll call that does not exist and names only the path when a source fails", async () => {
-    fetchMock.mockResolvedValueOnce(new Response("", { status: 404 })).mockResolvedValueOnce(new Response("", { status: 503 }))
+    fetchMock.mockResolvedValueOnce(new Response("", { status: 404 })).mockResolvedValueOnce(new Response("", { status: 500 }))
     const sources = createVoteSources()
     await expect(sources.rollCall("us-house", { congress: 120, session: 1, number: 9 })).resolves.toBeNull()
     await expect(sources.bill({ congress: 120, type: "hr", number: "1" })).rejects.toThrow(
-      new Error("Congress.gov answered 503 for /bill/120/hr/1"),
+      new Error("Congress.gov answered 500 for /bill/120/hr/1"),
     )
+  })
+
+  it("waits and asks again when Congress.gov is too busy to answer, and gives up after three busy answers", async () => {
+    vi.useFakeTimers()
+    onTestFinished(() => {
+      vi.useRealTimers()
+    })
+    const bill = { bill: { title: "Care Act", policyArea: { name: "Health" } } }
+    fetchMock
+      .mockResolvedValueOnce(new Response("", { status: 503 }))
+      .mockResolvedValueOnce(Response.json(bill))
+      .mockResolvedValue(new Response("", { status: 504 }))
+    const sources = createVoteSources()
+
+    const answered = sources.bill({ congress: 119, type: "hr", number: "1" })
+    await vi.advanceTimersByTimeAsync(10_000)
+    const busy = expect(sources.bill({ congress: 119, type: "hr", number: "2" })).rejects.toThrow(
+      noAnswerError("api.congress.gov answered 504 for /v3/bill/119/hr/2, 3 tries in a row"),
+    )
+    await vi.advanceTimersByTimeAsync(20_000)
+
+    expect(await answered).toEqual({ title: "Care Act", policyArea: "Health" })
+    await busy
+    expect(fetchMock.mock.calls).toHaveLength(5)
   })
 })

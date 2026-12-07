@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, rm } from "node:fs/promises"
+import { mkdtemp, readdir, rm, utimes, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -213,6 +213,24 @@ describe("createBillSources", () => {
     expect(await createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })).toBeNull()
     expect(await createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })).toBeNull()
     expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
+  })
+
+  it("asks again for an answer saved more than a week ago, or one whose file was cut short", async () => {
+    const cache = await newCache()
+    const file = path.join(cache, "bill_119_hr_404.json")
+    fetchMock.mockImplementation(async () => new Response("", { status: 404 }))
+    const lookUp = () => createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })
+
+    await lookUp()
+    const eightDaysAgo = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000)
+    await utimes(file, eightDaysAgo, eightDaysAgo)
+    await lookUp()
+    await writeFile(file, '{"bill":')
+    await lookUp()
+    await lookUp()
+
+    expect(fetchMock).toHaveBeenCalledTimes(3)
     expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
   })
 

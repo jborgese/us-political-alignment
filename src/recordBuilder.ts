@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { BILL_CACHE_DIR, createBillSources, type BillSources, type ListedBill } from "./billSources.ts"
+import { BILL_CACHE_DIR, createBillSources, readCacheJson, writeCacheFile, type BillSources, type ListedBill } from "./billSources.ts"
 import { BUILT_LABEL, buildRecord, isCitable, rosterSubjects, type BuiltRecord, type CandidateBill } from "./build.ts"
 import {
   loadAmendments,
@@ -90,18 +90,15 @@ const missingOf = <Value>(fetched: Fetched<Value>[]): string[] => fetched.flatMa
 
 const valuesOf = <Value>(fetched: Fetched<Value>[]): Value[] => fetched.flatMap((item) => ("value" in item ? [item.value] : []))
 
-const savedRollCall = async (cacheDir: string, sources: VoteSources, ref: RollCallRef): Promise<RollCall | null> => {
+const savedRollCall = async (cacheDir: string, sources: VoteSources, ref: RollCallRef): Promise<RollCall> => {
+  const name = `${ref.congress}-${ref.session}-${ref.number}`
   const file = path.join(cacheDir, `roll-call_us-house_${ref.congress}_${ref.session}_${ref.number}.json`)
-  const saved = await readFile(file, "utf8").catch((error: unknown) => {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") return null
-    throw error
-  })
-  if (saved !== null) return JSON.parse(saved) as RollCall
+  const saved = await readCacheJson(file)
+  if (saved !== undefined) return saved as RollCall
   const rollCall = await sources.rollCall("us-house", ref)
-  if (rollCall === null) return null
+  if (rollCall === null) throw new Error(`Congress.gov has no House roll call ${name}. Fix the event in events/ that names it.`)
   if (rollCall.members.length < FEWEST_HOUSE_VOTERS) throw noAnswerError(`api.congress.gov sent only ${rollCall.members.length} members`)
-  await mkdir(cacheDir, { recursive: true })
-  await writeJson(file, rollCall)
+  await writeCacheFile(file, JSON.stringify(rollCall))
   return rollCall
 }
 
@@ -280,7 +277,7 @@ export const buildRecords = async (
     const missing = await saveMissing({ ...fetchMissing, texts: [] })
     return { added, builds: [], toWord: [], toWordFile, toLabel: [], toLabelFile, written: [], missing, toFetchFile }
   }
-  const rollCalls = withRollCalls.flatMap((event, index): [string, RollCall | null][] => {
+  const rollCalls = withRollCalls.flatMap((event, index): [string, RollCall][] => {
     const fetched = fetchedRollCalls[index]
     return "value" in fetched ? [[event.id, fetched.value]] : []
   })

@@ -341,6 +341,15 @@ describe("buildRecords", () => {
     await expect(readFile(path.join(root, ".cache/congress/roll-call_us-house_119_1_5.json"))).rejects.toThrow()
   })
 
+  it("stops when an event names a roll call Congress.gov does not have", async () => {
+    const root = await writeProject()
+    vi.mocked(createVoteSources).mockReturnValue({ ...fakeVotes, rollCall: async () => null })
+
+    await expect(buildRecords(root, CATEGORY_ID, { write: false, all: false, now })).rejects.toThrow(
+      "Congress.gov has no House roll call 119-1-5. Fix the event in events/ that names it.",
+    )
+  })
+
   it("saves a whole roll call and reads it back instead of asking again", async () => {
     const root = await writeProject()
     const rollCall = vi.fn(fakeVotes.rollCall)
