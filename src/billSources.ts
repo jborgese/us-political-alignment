@@ -6,7 +6,7 @@ import { z } from "zod"
 import type { RosterMember } from "./build.ts"
 import type { BillProgress } from "./files.ts"
 import type { BillRef } from "./votes.ts"
-import { congressApiKey, decodeXml, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
+import { congressApiKey, decodeXml, fetchWithLimit, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
 
 export const BILL_CACHE_DIR = path.join(".cache", "congress")
 
@@ -192,7 +192,7 @@ const cachedText = async (cacheDir: string, name: string, url: string): Promise<
     throw error
   })
   if (saved !== undefined) return saved
-  const response = await fetch(url)
+  const response = await fetchWithLimit(new URL(url))
   if (!response.ok) return null
   const text = plainText(await response.text())
   await mkdir(cacheDir, { recursive: true })

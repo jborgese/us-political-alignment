@@ -196,10 +196,11 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
   const outcome = await buildRecords(root, categoryId, { write, all: scope === "all", now: new Date() })
   const relative = (file: string): string => path.relative(root, file)
   console.log(`Records for ${categoryId}, ${scope === "all" ? "every House member" : "members with a researched record"}:`)
-  if (outcome.added.length > 0) console.log(`${write ? "Added" : "Would add"} ${outcome.added.length} members to key.json`)
-  const { rollCalls, members } = outcome.missing
+  const keyWritten = outcome.written.some((file) => path.basename(file) === "key.json")
+  if (outcome.added.length > 0) console.log(`${keyWritten ? "Added" : "Would add"} ${outcome.added.length} members to key.json`)
+  const { rollCalls, members, texts } = outcome.missing
   if (rollCalls.length > 0) {
-    console.log("Congress.gov gave no answer for these roll calls, so no record is built: each one sets every member's stance on an event.")
+    console.log("No record is built or written, because these roll calls did not arrive whole and each one sets every member's stance on an event:")
     rollCalls.forEach((line) => console.log(`  ${line}`))
   } else {
     outcome.builds.forEach(({ id, name, file, record }) => {
@@ -213,11 +214,16 @@ const records = async (root: string, categoryId?: string, mode?: string, scope?:
     outcome.written.forEach((file) => console.log(`Wrote ${relative(file)}`))
   }
   if (members.length > 0) {
-    console.log(`Congress.gov gave no answer for ${members.length} members' bills, so their records are left out:`)
+    console.log(`Congress.gov gave no answer for ${members.length} members' bills, so their records and their acts are left out:`)
     members.forEach((line) => console.log(`  ${line}`))
   }
-  if (rollCalls.length > 0 || members.length > 0) {
-    console.log("Everything that did arrive is saved in .cache/congress. Run the same command again to fetch only what is missing.")
+  if (texts.length > 0) {
+    console.log(`Congress.gov gave no answer for the text of ${texts.length} acts, so they are left out of the list to label:`)
+    texts.forEach((line) => console.log(`  ${line}`))
+  }
+  if (rollCalls.length > 0 || members.length > 0 || texts.length > 0) {
+    console.log(`What is missing is listed in ${relative(outcome.toFetchFile)}. Everything that did arrive is saved in .cache/congress, so running the same command again fetches only what is missing.`)
+    console.log("The lists to label and word leave out what is missing: run this until nothing is missing before running label.")
     process.exitCode = 1
   }
 }

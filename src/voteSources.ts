@@ -71,7 +71,7 @@ export const noAnswerError = (message: string): Error => Object.assign(new Error
 
 export const isNoAnswer = (error: unknown): error is Error => error instanceof Error && error.name === NO_ANSWER
 
-const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
+export const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
   const retry = tryNumber > 1 ? `, try ${tryNumber} of ${REQUEST_TRIES}` : ""
   console.error(`Fetching ${url.host}${url.pathname}${offset && offset !== "0" ? ` from result ${offset}` : ""}${retry}`)

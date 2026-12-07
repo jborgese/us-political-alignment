@@ -234,6 +234,7 @@ describe("createBillSources", () => {
 
     expect([text, again]).toEqual(["Section 36B(b)(3) of the Internal Revenue Code is amended", "Section 36B(b)(3) of the Internal Revenue Code is amended"])
     expect(String(fetchMock.mock.calls[1][0])).toBe("https://www.govinfo.gov/content/pkg/BILLS-119hr6016rh/html/BILLS-119hr6016rh.htm")
+    expect(fetchMock.mock.calls[1][1]?.signal).toBeInstanceOf(AbortSignal)
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 

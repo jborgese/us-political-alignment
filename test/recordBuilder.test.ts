@@ -137,6 +137,13 @@ const fakeBills: BillSources = {
   ],
 }
 
+const restOfHouse = Array.from({ length: 428 }, (_, index) => ({
+  id: `X${String(index).padStart(6, "0")}`,
+  firstName: "First",
+  lastName: "Last",
+  vote: "Yea",
+}))
+
 const fakeVotes: VoteSources = {
   rollCall: async (chamber, ref) => ({
     chamber,
@@ -145,6 +152,7 @@ const fakeVotes: VoteSources = {
     members: [
       { id: "H000001", firstName: "Pat", lastName: "Sitting", vote: "Yea" },
       { id: "U000003", firstName: "Lee", lastName: "Unresearched", vote: "Nay" },
+      ...restOfHouse,
     ],
   }),
   latestRollCall: vi.fn(),
@@ -262,7 +270,7 @@ describe("buildRecords", () => {
     expect(outcome.written.map((file) => path.relative(root, file))).toEqual(["key.json"])
   })
 
-  it("keeps going past a member whose bills get no answer, builds the rest, and names who is missing", async () => {
+  it("keeps going past a member whose bills get no answer, builds and writes the rest, and lists who is missing", async () => {
     const root = await writeProject()
     vi.mocked(createBillSources).mockReturnValue({
       ...fakeBills,
@@ -272,10 +280,29 @@ describe("buildRecords", () => {
       },
     })
 
-    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: true, now })
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: true, all: true, now })
 
+    const missing = { rollCalls: [], members: ["Lee Unresearched (s03): api.congress.gov did not answer"], texts: [] }
     expect(outcome.builds.map(({ name }) => name)).toEqual(["Pat Sitting", "Nia Newcomer"])
-    expect(outcome.missing).toEqual({ rollCalls: [], members: ["Lee Unresearched (s03): api.congress.gov did not answer"] })
+    expect(outcome.missing).toEqual(missing)
+    expect(outcome.written.map((file) => path.relative(root, file))).not.toContain(`placements/${CATEGORY_ID}/s03.json`)
+    expect(await readJsonAt(root, `.cache/to-fetch/${CATEGORY_ID}.json`)).toEqual(missing)
+  })
+
+  it("leaves an act out of the list to label when its text gets no answer, and lists it", async () => {
+    const root = await writeProject({ [`labels/${CATEGORY_ID}.json`]: { "119-hr-2": "a2" } })
+    vi.mocked(createBillSources).mockReturnValue({
+      ...fakeBills,
+      billDetails: async (bill) => (bill.number === "1" ? { ...details(bill), summary: null } : fakeBills.billDetails(bill)),
+      billText: async () => {
+        throw noAnswerError("www.govinfo.gov did not answer")
+      },
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(outcome.toLabel).toEqual([])
+    expect(outcome.missing.texts).toEqual(["the text of 119-hr-1: www.govinfo.gov did not answer"])
   })
 
   it("builds and writes nothing while a roll call gets no answer, but still fetches every member's bills", async () => {
@@ -291,21 +318,32 @@ describe("buildRecords", () => {
 
     const outcome = await buildRecords(root, CATEGORY_ID, { write: true, all: true, now })
 
-    expect(outcome).toMatchObject({ builds: [], written: [], missing: { rollCalls: ["roll call 119-1-5: api.congress.gov did not answer"], members: [] } })
+    expect(outcome).toMatchObject({
+      builds: [],
+      written: [],
+      missing: { rollCalls: ["roll call 119-1-5: api.congress.gov did not answer"], members: [], texts: [] },
+    })
     expect(memberBillsSeen.mock.calls.map(([bioguideId]) => bioguideId)).toEqual(["H000001", "U000003", "N000005"])
     expect(await readJsonAt(root, "key.json")).toEqual(key)
     await expect(readFile(path.join(root, `.cache/to-word/${CATEGORY_ID}.json`))).rejects.toThrow()
   })
 
-  it("saves a complete roll call and reads it back instead of asking again, but never saves a partial one", async () => {
+  it("treats a roll call with fewer members than the House holds as not arrived, and never saves it", async () => {
     const root = await writeProject()
-    const everyone = Array.from({ length: 251 }, (_, index) => ({
-      id: index === 0 ? "H000001" : `X${String(index).padStart(6, "0")}`,
-      firstName: "First",
-      lastName: "Last",
-      vote: "Yea",
-    }))
-    const rollCall = vi.fn<VoteSources["rollCall"]>(async (chamber, ref) => ({ chamber, ...ref, measure: "HR 1", members: everyone }))
+    vi.mocked(createVoteSources).mockReturnValue({
+      ...fakeVotes,
+      rollCall: async (chamber, ref) => ({ chamber, ...ref, measure: "HR 1", members: restOfHouse.slice(0, 300) }),
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(outcome.missing.rollCalls).toEqual(["roll call 119-1-5: api.congress.gov sent only 300 members"])
+    await expect(readFile(path.join(root, ".cache/congress/roll-call_us-house_119_1_5.json"))).rejects.toThrow()
+  })
+
+  it("saves a whole roll call and reads it back instead of asking again", async () => {
+    const root = await writeProject()
+    const rollCall = vi.fn(fakeVotes.rollCall)
     vi.mocked(createVoteSources).mockReturnValue({ ...fakeVotes, rollCall })
 
     await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
@@ -313,10 +351,5 @@ describe("buildRecords", () => {
 
     expect(rollCall).toHaveBeenCalledTimes(1)
     expect(again.builds[0].record.content.items[0]).toEqual({ event: "budget", stance: "Voted for" })
-
-    const partialRoot = await writeProject()
-    vi.mocked(createVoteSources).mockReturnValue(fakeVotes)
-    await buildRecords(partialRoot, CATEGORY_ID, { write: false, all: false, now })
-    await expect(readFile(path.join(partialRoot, ".cache/congress/roll-call_us-house_119_1_5.json"))).rejects.toThrow()
   })
 })
