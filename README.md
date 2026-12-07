@@ -274,7 +274,23 @@ It reads the Congress.gov API with `CONGRESS_API_KEY` and saves every response i
 - **Wording.** An act is cited only once `bills/welfare-health.json` words it, as "Sponsored", "Filed" for an amendment, "Cosponsored" or "Signed" plus its text. An act the file marks `{ "skip": "<reason>" }` is passed over for the next one; the sources pull in some acts that are not about the issue. Every run lists the acts still to word, with their titles, summaries and cost estimates, in `.cache/to-word/welfare-health.json`.
 - **Writing.** `write` saves each record whose acts are all labeled and worded, and in `all` mode adds the new members to `key.json`. It never touches `packets/`.
 
-The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour. If it stops on an error, run it again: it resumes from `.cache/congress/`.
+The first run fetches the details of every bill a member touched, three requests a bill, so a whole-House run can pass Congress.gov's limit of 5,000 requests an hour.
+
+What is saved in `.cache/congress/`:
+
+- **Bill data and the House roster:** fetched again once saved answers are more than 7 days old, so new cosponsorships, a bill's progress and roster changes show up. Rebuilding can then change a researched member's built copy, which then needs placing again.
+- **Roll calls:** each one is saved for good once it arrives whole, since a finished roll call does not change. A House roll call lists every sitting member, voting or not, so one with fewer than 400 members came back short. It is never saved and counts as not arrived.
+- **How files are written:** each is written to a temporary file and then renamed, so stopping a run cannot leave a half-written file. A file that cannot be read is fetched again.
+
+An event that names a roll call Congress.gov does not have stops the run, naming the roll call.
+
+A request to Congress.gov or govinfo is sent up to 3 times when it gets no answer within 60 seconds, or when the server answers that it is too busy (502, 503 or 504). After a busy answer the run waits 10 seconds before trying again. After the third failure the run logs that it is skipping the request, carries on, and lists what is still missing at the end and in `.cache/to-fetch/welfare-health.json`:
+
+- **A member's bills:** that member's record is left out, and so are the acts it would have added to the lists to label and word.
+- **An act's text:** the act is left out of the list to label.
+- **A roll call:** no record is built and nothing is written, because a roll call sets every member's stance on an event. Members' bills are still fetched and saved.
+
+Run the same command again to fetch only what is missing, and keep going until nothing is missing before running `label`, since the lists leave out what is missing. If it stops on any other error, running it again also resumes from `.cache/congress/`.
 
 ## Checking researched records
 

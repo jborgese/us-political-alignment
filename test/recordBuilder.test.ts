@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { createBillSources, type BillDetails, type BillSources, type ListedBill } from "../src/billSources.ts"
 import { buildRecords } from "../src/recordBuilder.ts"
 import type { BillRef } from "../src/votes.ts"
-import { createVoteSources, type VoteSources } from "../src/voteSources.ts"
+import { createVoteSources, noAnswerError, type VoteSources } from "../src/voteSources.ts"
 
 vi.mock("../src/voteSources.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/voteSources.ts")>()),
@@ -137,6 +137,13 @@ const fakeBills: BillSources = {
   ],
 }
 
+const restOfHouse = Array.from({ length: 428 }, (_, index) => ({
+  id: `X${String(index).padStart(6, "0")}`,
+  firstName: "First",
+  lastName: "Last",
+  vote: "Yea",
+}))
+
 const fakeVotes: VoteSources = {
   rollCall: async (chamber, ref) => ({
     chamber,
@@ -145,6 +152,7 @@ const fakeVotes: VoteSources = {
     members: [
       { id: "H000001", firstName: "Pat", lastName: "Sitting", vote: "Yea" },
       { id: "U000003", firstName: "Lee", lastName: "Unresearched", vote: "Nay" },
+      ...restOfHouse,
     ],
   }),
   latestRollCall: vi.fn(),
@@ -260,5 +268,97 @@ describe("buildRecords", () => {
     expect(outcome.toLabel).toEqual([{ key: "119-hr-1", title: "Care Act 1", text: "Summary of bill 1." }])
     expect(await readJsonAt(root, `.cache/to-label/${CATEGORY_ID}.json`)).toEqual(outcome.toLabel)
     expect(outcome.written.map((file) => path.relative(root, file))).toEqual(["key.json"])
+  })
+
+  it("keeps going past a member whose bills get no answer, builds and writes the rest, and lists who is missing", async () => {
+    const root = await writeProject()
+    vi.mocked(createBillSources).mockReturnValue({
+      ...fakeBills,
+      memberBills: async (bioguideId, congress, areas) => {
+        if (bioguideId === "U000003") throw noAnswerError("api.congress.gov did not answer")
+        return fakeBills.memberBills(bioguideId, congress, areas)
+      },
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: true, all: true, now })
+
+    const missing = { rollCalls: [], members: ["Lee Unresearched (s03): api.congress.gov did not answer"], texts: [] }
+    expect(outcome.builds.map(({ name }) => name)).toEqual(["Pat Sitting", "Nia Newcomer"])
+    expect(outcome.missing).toEqual(missing)
+    expect(outcome.written.map((file) => path.relative(root, file))).not.toContain(`placements/${CATEGORY_ID}/s03.json`)
+    expect(await readJsonAt(root, `.cache/to-fetch/${CATEGORY_ID}.json`)).toEqual(missing)
+  })
+
+  it("leaves an act out of the list to label when its text gets no answer, and lists it", async () => {
+    const root = await writeProject({ [`labels/${CATEGORY_ID}.json`]: { "119-hr-2": "a2" } })
+    vi.mocked(createBillSources).mockReturnValue({
+      ...fakeBills,
+      billDetails: async (bill) => (bill.number === "1" ? { ...details(bill), summary: null } : fakeBills.billDetails(bill)),
+      billText: async () => {
+        throw noAnswerError("www.govinfo.gov did not answer")
+      },
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(outcome.toLabel).toEqual([])
+    expect(outcome.missing.texts).toEqual(["the text of 119-hr-1: www.govinfo.gov did not answer"])
+  })
+
+  it("builds and writes nothing while a roll call gets no answer, but still fetches every member's bills", async () => {
+    const root = await writeProject()
+    const memberBillsSeen = vi.fn(fakeBills.memberBills)
+    vi.mocked(createBillSources).mockReturnValue({ ...fakeBills, memberBills: memberBillsSeen })
+    vi.mocked(createVoteSources).mockReturnValue({
+      ...fakeVotes,
+      rollCall: async () => {
+        throw noAnswerError("api.congress.gov did not answer")
+      },
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: true, all: true, now })
+
+    expect(outcome).toMatchObject({
+      builds: [],
+      written: [],
+      missing: { rollCalls: ["roll call 119-1-5: api.congress.gov did not answer"], members: [], texts: [] },
+    })
+    expect(memberBillsSeen.mock.calls.map(([bioguideId]) => bioguideId)).toEqual(["H000001", "U000003", "N000005"])
+    expect(await readJsonAt(root, "key.json")).toEqual(key)
+    await expect(readFile(path.join(root, `.cache/to-word/${CATEGORY_ID}.json`))).rejects.toThrow()
+  })
+
+  it("treats a roll call with fewer members than the House holds as not arrived, and never saves it", async () => {
+    const root = await writeProject()
+    vi.mocked(createVoteSources).mockReturnValue({
+      ...fakeVotes,
+      rollCall: async (chamber, ref) => ({ chamber, ...ref, measure: "HR 1", members: restOfHouse.slice(0, 300) }),
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(outcome.missing.rollCalls).toEqual(["roll call 119-1-5: api.congress.gov sent only 300 members"])
+    await expect(readFile(path.join(root, ".cache/congress/roll-call_us-house_119_1_5.json"))).rejects.toThrow()
+  })
+
+  it("stops when an event names a roll call Congress.gov does not have", async () => {
+    const root = await writeProject()
+    vi.mocked(createVoteSources).mockReturnValue({ ...fakeVotes, rollCall: async () => null })
+
+    await expect(buildRecords(root, CATEGORY_ID, { write: false, all: false, now })).rejects.toThrow(
+      "Congress.gov has no House roll call 119-1-5. Fix the event in events/ that names it.",
+    )
+  })
+
+  it("saves a whole roll call and reads it back instead of asking again", async () => {
+    const root = await writeProject()
+    const rollCall = vi.fn(fakeVotes.rollCall)
+    vi.mocked(createVoteSources).mockReturnValue({ ...fakeVotes, rollCall })
+
+    await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+    const again = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(rollCall).toHaveBeenCalledTimes(1)
+    expect(again.builds[0].record.content.items[0]).toEqual({ event: "budget", stance: "Voted for" })
   })
 })

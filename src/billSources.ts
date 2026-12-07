@@ -1,14 +1,17 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
+import process from "node:process"
 
 import { z } from "zod"
 
 import type { RosterMember } from "./build.ts"
 import type { BillProgress } from "./files.ts"
 import type { BillRef } from "./votes.ts"
-import { congressApiKey, decodeXml, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
+import { congressApiKey, decodeXml, fetchWithLimit, getCongressJson, PAGE_SIZE, parseCongress } from "./voteSources.ts"
 
 export const BILL_CACHE_DIR = path.join(".cache", "congress")
+const CACHE_DAYS = 7
+const DAY_MS = 24 * 60 * 60 * 1000
 
 export type BillRelation = "sponsored" | "cosponsored"
 
@@ -164,39 +167,47 @@ const cacheFile = (cacheDir: string, route: string, query: Record<string, string
     `${[route.slice(1).replaceAll("/", "_"), ...Object.entries(query).map(([name, value]) => `${name}-${value}`)].join("_")}.json`,
   )
 
-const readSaved = async (file: string): Promise<unknown> => {
+const isMissingFile = (error: unknown): boolean => error instanceof Error && "code" in error && error.code === "ENOENT"
+
+export const readCacheJson = async (file: string, maxAgeDays?: number): Promise<unknown> => {
   try {
+    if (maxAgeDays !== undefined && Date.now() - (await stat(file)).mtimeMs > maxAgeDays * DAY_MS) return undefined
     return JSON.parse(await readFile(file, "utf8"))
   } catch (error) {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    if (error instanceof SyntaxError || isMissingFile(error)) return undefined
     throw error
   }
+}
+
+export const writeCacheFile = async (file: string, text: string): Promise<void> => {
+  await mkdir(path.dirname(file), { recursive: true })
+  const unfinished = `${file}.${process.pid}.unfinished`
+  await writeFile(unfinished, text)
+  await rename(unfinished, file)
 }
 
 const cachedGet =
   (cacheDir: string, key: string): Get =>
   async (route, query) => {
     const file = cacheFile(cacheDir, route, query)
-    const saved = await readSaved(file)
+    const saved = await readCacheJson(file, CACHE_DAYS)
     if (saved !== undefined) return saved
     const fetched = await getCongressJson(key, route, query)
-    await mkdir(cacheDir, { recursive: true })
-    await writeFile(file, JSON.stringify(fetched))
+    await writeCacheFile(file, JSON.stringify(fetched))
     return fetched
   }
 
 const cachedText = async (cacheDir: string, name: string, url: string): Promise<string | null> => {
   const file = path.join(cacheDir, `${name}.txt`)
   const saved = await readFile(file, "utf8").catch((error: unknown) => {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    if (isMissingFile(error)) return undefined
     throw error
   })
   if (saved !== undefined) return saved
-  const response = await fetch(url)
+  const response = await fetchWithLimit(new URL(url))
   if (!response.ok) return null
   const text = plainText(await response.text())
-  await mkdir(cacheDir, { recursive: true })
-  await writeFile(file, text)
+  await writeCacheFile(file, text)
   return text
 }
 

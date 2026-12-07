@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, rm } from "node:fs/promises"
+import { mkdtemp, readdir, rm, utimes, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
@@ -216,6 +216,24 @@ describe("createBillSources", () => {
     expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
   })
 
+  it("asks again for an answer saved more than a week ago, or one whose file was cut short", async () => {
+    const cache = await newCache()
+    const file = path.join(cache, "bill_119_hr_404.json")
+    fetchMock.mockImplementation(async () => new Response("", { status: 404 }))
+    const lookUp = () => createBillSources(cache).billDetails({ congress: 119, type: "hr", number: "404" })
+
+    await lookUp()
+    const eightDaysAgo = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000)
+    await utimes(file, eightDaysAgo, eightDaysAgo)
+    await lookUp()
+    await writeFile(file, '{"bill":')
+    await lookUp()
+    await lookUp()
+
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    expect(await readdir(cache)).toEqual(["bill_119_hr_404.json"])
+  })
+
   it("reads a bill's latest text from its public package and caches it", async () => {
     const cache = await newCache()
     fetchMock
@@ -234,6 +252,7 @@ describe("createBillSources", () => {
 
     expect([text, again]).toEqual(["Section 36B(b)(3) of the Internal Revenue Code is amended", "Section 36B(b)(3) of the Internal Revenue Code is amended"])
     expect(String(fetchMock.mock.calls[1][0])).toBe("https://www.govinfo.gov/content/pkg/BILLS-119hr6016rh/html/BILLS-119hr6016rh.htm")
+    expect(fetchMock.mock.calls[1][1]?.signal).toBeInstanceOf(AbortSignal)
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 

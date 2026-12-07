@@ -10,6 +10,9 @@ const USER_AGENT = "us-political-alignment vote listener (https://github.com/jbo
 export const PAGE_SIZE = 250
 const REQUEST_TIMEOUT_SECONDS = 60
 const REQUEST_TRIES = 3
+const RETRY_WAIT_SECONDS = 10
+const BUSY_STATUSES = [502, 503, 504]
+const NO_ANSWER = "NoAnswerError"
 const MOST_RESULTS = 2000
 const HOUSE_BILL_TYPES = ["HR", "S", "HJRES", "SJRES"]
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -66,22 +69,29 @@ export const congressApiKey = (): string => {
   return key
 }
 
-const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
+export const noAnswerError = (message: string): Error => Object.assign(new Error(message), { name: NO_ANSWER })
+
+export const isNoAnswer = (error: unknown): error is Error => error instanceof Error && error.name === NO_ANSWER
+
+export const fetchWithLimit = async (url: URL, headers: Record<string, string> = {}, tryNumber = 1): Promise<Response> => {
   const offset = url.searchParams.get("offset")
   const retry = tryNumber > 1 ? `, try ${tryNumber} of ${REQUEST_TRIES}` : ""
   console.error(`Fetching ${url.host}${url.pathname}${offset && offset !== "0" ? ` from result ${offset}` : ""}${retry}`)
-  try {
-    return await fetch(url, {
-      headers: { ...headers, "User-Agent": USER_AGENT },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_SECONDS * 1000),
-    })
-  } catch (error) {
-    if (error instanceof Error && error.name === "TimeoutError") {
-      if (tryNumber < REQUEST_TRIES) return fetchWithLimit(url, headers, tryNumber + 1)
-      throw new Error(`${url.host} did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
-    }
+  const response = await fetch(url, {
+    headers: { ...headers, "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_SECONDS * 1000),
+  }).catch((error: unknown) => {
+    if (error instanceof Error && error.name === "TimeoutError") return null
     throw error
+  })
+  if (response !== null && !BUSY_STATUSES.includes(response.status)) return response
+  const failure = response === null ? `did not answer within ${REQUEST_TIMEOUT_SECONDS} seconds` : `answered ${response.status}`
+  if (tryNumber >= REQUEST_TRIES) throw noAnswerError(`${url.host} ${failure} for ${url.pathname}, ${REQUEST_TRIES} tries in a row`)
+  if (response !== null) {
+    await response.body?.cancel()
+    await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_SECONDS * 1000))
   }
+  return fetchWithLimit(url, headers, tryNumber + 1)
 }
 
 export const getCongressJson = async (key: string, route: string, query: Record<string, string>): Promise<unknown> => {
