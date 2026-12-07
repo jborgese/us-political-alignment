@@ -232,9 +232,12 @@ const progressOf = async (get: Get, route: string, bill: FoundBill): Promise<Bil
   return (bill.committeeReports ?? []).length > 0 || votedOut ? "reported" : "introduced"
 }
 
+const NAME_SUFFIX = /\s+(Jr\.|Sr\.|II|III|IV)$/
+
 export const rosterName = (name: string): string => {
-  const [last, first, ...suffix] = name.split(", ")
-  return [first, last, ...suffix].filter(Boolean).join(" ")
+  const [last, first = "", ...suffix] = name.split(", ")
+  const unseparated = first.match(NAME_SUFFIX)?.[1]
+  return [first.replace(NAME_SUFFIX, ""), last, unseparated, ...suffix].filter(Boolean).join(" ")
 }
 
 const currentChamber = ({ terms }: RosterItem): string | null | undefined =>
