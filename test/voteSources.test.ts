@@ -211,6 +211,21 @@ describe("createVoteSources", () => {
     )
   })
 
+  it("asks again when an answer starts within a minute but its body does not finish arriving in time", async () => {
+    const timedOut = new DOMException("The operation was aborted due to timeout", "TimeoutError")
+    const unfinished = new Response(
+      new ReadableStream({
+        start(controller) {
+          controller.error(timedOut)
+        },
+      }),
+    )
+    fetchMock.mockResolvedValueOnce(unfinished).mockResolvedValueOnce(Response.json({ bill: { title: "Care Act", policyArea: { name: "Health" } } }))
+
+    expect(await createVoteSources().bill({ congress: 119, type: "hr", number: "1" })).toEqual({ title: "Care Act", policyArea: "Health" })
+    expect(fetchMock.mock.calls).toHaveLength(2)
+  })
+
   it("waits and asks again when the connection drops, and gives up after three dropped connections", async () => {
     vi.useFakeTimers()
     onTestFinished(() => {
@@ -244,7 +259,7 @@ describe("createVoteSources", () => {
     fetchMock
       .mockResolvedValueOnce(new Response("", { status: 503 }))
       .mockResolvedValueOnce(Response.json(bill))
-      .mockResolvedValue(new Response("", { status: 504 }))
+      .mockImplementation(async () => new Response("", { status: 504 }))
     const sources = createVoteSources()
 
     const answered = sources.bill({ congress: 119, type: "hr", number: "1" })
