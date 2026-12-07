@@ -1,8 +1,18 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
-import { loadLabels, loadPendingLabels, pathsFor, type Labels, type PendingLabels } from "./files.ts"
+import {
+  isSettled,
+  labelOf,
+  loadLabelDraws,
+  loadLabels,
+  loadPendingLabels,
+  pathsFor,
+  type LabelDraw,
+  type Labels,
+  type PendingLabels,
+} from "./files.ts"
 import { createBatchLabeler } from "./rater.ts"
 import { TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
 
@@ -10,7 +20,7 @@ export type LabelOutcome =
   | { status: "complete" }
   | { status: "submitted"; batchId: string; count: number; remaining: number }
   | { status: "waiting"; batchId: string; total: number; submittedAt: string }
-  | { status: "collected"; labeled: number; failed: number; remaining: number }
+  | { status: "collected"; labeled: number; changed: number; failed: number; remaining: number }
 
 const readToLabel = async (file: string): Promise<BillToLabel[]> => {
   try {
@@ -30,11 +40,15 @@ const writeLabels = async (file: string, labels: Labels): Promise<void> => {
   await writeFile(file, `${JSON.stringify(sortedByKey(labels), null, 2)}\n`)
 }
 
-const unlabeled = (toLabel: BillToLabel[], labels: Labels): BillToLabel[] => toLabel.filter(({ key }) => !(key in labels))
+const drawsOf = (draws: LabelDraw[], key: string): LabelDraw[] => draws.filter((draw) => draw.key === key)
+
+const needsDraw = (toLabel: BillToLabel[], labels: Labels, draws: LabelDraw[]): BillToLabel[] =>
+  toLabel.filter(({ key }) => !(key in labels) || (drawsOf(draws, key).length > 0 && !isSettled(drawsOf(draws, key))))
 
 const collect = async (
-  files: { labels: string; labelsBatch: string },
+  files: { labels: string; labelsBatch: string; labelDraws: string },
   labels: Labels,
+  draws: LabelDraw[],
   toLabel: BillToLabel[],
   pending: PendingLabels,
 ): Promise<LabelOutcome> => {
@@ -42,24 +56,47 @@ const collect = async (
   if (!progress.ended) {
     return { status: "waiting", batchId: pending.batchId, total: pending.requests.length, submittedAt: pending.submittedAt }
   }
-  const found = progress.labeled.flatMap(({ id, label }) =>
-    pending.requests.filter((request) => request.id === id).map((request): [string, Labels[string]] => [request.key, label.reach]),
+  const fresh = progress.labeled.flatMap(({ id, label, deliberated }) =>
+    pending.requests
+      .filter((request) => request.id === id)
+      .map(
+        (request): LabelDraw => ({
+          key: request.key,
+          reach: label.reach,
+          deliberated,
+          reason: label.reason,
+          model: pending.model,
+          batchId: pending.batchId,
+          drawnAt: pending.submittedAt,
+        }),
+      ),
   )
-  const merged = { ...labels, ...Object.fromEntries(found) }
+  const allDraws = [...draws, ...fresh]
+  const drawn = [...new Set(fresh.map((draw) => draw.key))]
+  const merged = { ...labels, ...Object.fromEntries(drawn.map((key) => [key, labelOf(drawsOf(allDraws, key))])) }
+  await mkdir(path.dirname(files.labelDraws), { recursive: true })
+  await appendFile(files.labelDraws, fresh.map((draw) => `${JSON.stringify(draw)}\n`).join(""))
   await writeLabels(files.labels, merged)
   await rm(files.labelsBatch)
-  return { status: "collected", labeled: found.length, failed: progress.failed.length, remaining: unlabeled(toLabel, merged).length }
+  return {
+    status: "collected",
+    labeled: fresh.length,
+    changed: drawn.filter((key) => key in labels && labels[key] !== merged[key]).length,
+    failed: progress.failed.length,
+    remaining: needsDraw(toLabel, merged, allDraws).length,
+  }
 }
 
 export const labelCategory = async (root: string, categoryId: string, model: string, limit?: number): Promise<LabelOutcome> => {
   const paths = pathsFor(root, categoryId)
-  const [labels, pending, toLabel] = await Promise.all([
+  const [labels, draws, pending, toLabel] = await Promise.all([
     loadLabels(paths.labels),
+    loadLabelDraws(paths.labelDraws),
     loadPendingLabels(paths.labelsBatch),
     readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
   ])
-  if (pending) return collect(paths, labels, toLabel, pending)
-  const remaining = unlabeled(toLabel, labels)
+  if (pending) return collect(paths, labels, draws, toLabel, pending)
+  const remaining = needsDraw(toLabel, labels, draws)
   const batch = remaining.slice(0, limit ?? remaining.length)
   if (batch.length === 0) return { status: "complete" }
   const requests = batch.map(({ key }, index) => ({ id: `label-${index}`, key }))

@@ -93,7 +93,7 @@ const describeLabels = (outcome: LabelOutcome): string => {
     return `Submitted ${outcome.count} acts to label as batch ${outcome.batchId}. ${outcome.remaining} more are not yet submitted. Run the same command again later to collect the labels.`
   }
   if (outcome.status === "waiting") return `Batch ${outcome.batchId} is still running: ${outcome.total} acts. Run the same command again later.`
-  return `Collected ${outcome.labeled} labels. ${outcome.failed} failed and ${outcome.remaining} acts remain unlabeled; run the same command again to submit them, then records.`
+  return `Collected ${outcome.labeled} labels, which changed the label of ${outcome.changed} acts. ${outcome.failed} failed and ${outcome.remaining} acts still need a label; run the same command again to submit them, then records.`
 }
 
 const modelAndLimit = (limit?: string): { model: string; limit: number | undefined } => {

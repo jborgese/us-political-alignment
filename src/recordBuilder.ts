@@ -5,10 +5,12 @@ import { BILL_CACHE_DIR, createBillSources, readCacheJson, writeCacheFile, type 
 import { BUILT_LABEL, buildRecord, isCitable, rosterSubjects, type BuiltRecord, type CandidateBill } from "./build.ts"
 import {
   loadAmendments,
+  loadLabelDraws,
   loadLabels,
   loadRatingSet,
   loadVotesConfig,
   pathsFor,
+  unsettledKeys,
   wordedBills,
   type Amendments,
   type Bills,
@@ -220,10 +222,15 @@ export const gatherActs = async (sources: ActSources, bioguideId: string): Promi
 }
 
 export const withReach =
-  (classes: Labels, wording: Bills) =>
+  (classes: Labels, wording: Bills, unsettled: string[] = []) =>
   (found: Gathered): Gathered => {
     const reach = classes[found.candidate.key] ?? wordedBills(wording)[found.candidate.key]?.reach
-    return reach ? { ...found, candidate: { ...found.candidate, reach } } : found
+    const candidate = {
+      ...found.candidate,
+      ...(reach ? { reach } : {}),
+      ...(unsettled.includes(found.candidate.key) ? { unsettled: true as const } : {}),
+    }
+    return { ...found, candidate }
   }
 
 export const buildRecords = async (
@@ -235,8 +242,9 @@ export const buildRecords = async (
   const policyAreas = config.policyAreas[categoryId]
   if (!policyAreas) throw new Error(`votes.json lists no policy areas for ${categoryId}.`)
   const textAreas = config.textAreas[categoryId] ?? {}
-  const [amendments, labels] = await Promise.all([loadAmendments(root), loadLabels(pathsFor(root, categoryId).labels)])
   const paths = pathsFor(root, categoryId)
+  const [amendments, labels, draws] = await Promise.all([loadAmendments(root), loadLabels(paths.labels), loadLabelDraws(paths.labelDraws)])
+  const unsettled = unsettledKeys(draws)
   const { congress } = congressOn(options.now)
   const cacheDir = path.join(root, BILL_CACHE_DIR)
   const bills = createBillSources(cacheDir)
@@ -284,7 +292,7 @@ export const buildRecords = async (
   const slotIds = set.category.slots.map((slot) => slot.id)
   const perMember = fetchedActs.flatMap(({ member, acts }) => {
     if (!("value" in acts)) return []
-    const gathered = acts.value.map(withReach(labels, set.bills))
+    const gathered = acts.value.map(withReach(labels, set.bills, unsettled))
     const record = buildRecord(
       slotIds,
       events,

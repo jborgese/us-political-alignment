@@ -238,6 +238,16 @@ const researchSchema = z.strictObject({
     .default({}),
 })
 
+const labelDrawSchema = z.strictObject({
+  key: z.string().regex(BILL_KEY_PATTERN),
+  reach: z.enum(REACH),
+  deliberated: z.boolean(),
+  reason: z.string(),
+  model: z.string().min(1),
+  batchId: z.string().min(1),
+  drawnAt: z.iso.datetime({ offset: true }),
+})
+
 const pendingLabelsSchema = z.strictObject({
   batchId: z.string().min(1),
   model: z.string().min(1),
@@ -270,6 +280,7 @@ export type Amendments = z.infer<typeof amendmentsSchema>
 export type Labels = z.infer<typeof labelsSchema>
 export type Research = z.infer<typeof researchSchema>
 export type PendingLabels = z.infer<typeof pendingLabelsSchema>
+export type LabelDraw = z.infer<typeof labelDrawSchema>
 export type Reach = (typeof REACH)[number]
 export type WordedBill = z.infer<typeof wordedBillSchema>
 export type BillProgress = (typeof BILL_PROGRESS)[number]
@@ -337,6 +348,7 @@ export interface CategoryPaths {
   bills: string
   labels: string
   labelsBatch: string
+  labelDraws: string
   research: string
   report: string
   spotCheck: string
@@ -367,6 +379,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     bills: path.join(root, "bills", `${categoryId}.json`),
     labels: path.join(root, "labels", `${categoryId}.json`),
     labelsBatch: path.join(runDir, "labels-batch.json"),
+    labelDraws: path.join(runDir, "label-draws.jsonl"),
     research: path.join(root, "research", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
@@ -489,6 +502,21 @@ export const loadLabels = (file: string): Promise<Labels> =>
   readJson(file)
     .then((value) => parseAs(labelsSchema, value, file))
     .catch(whenMissing<Labels>({}))
+
+export const loadLabelDraws = async (file: string): Promise<LabelDraw[]> =>
+  (await readLinesIfPresent(file)).map((line, index) => parseAs(labelDrawSchema, JSON.parse(line), `${file} line ${index + 1}`))
+
+const VOTES_TO_SETTLE = 2
+
+const votesFor = (draws: LabelDraw[], reach: Reach): number => draws.filter((draw) => draw.reach === reach).length
+
+export const labelOf = (draws: LabelDraw[]): Reach => REACH.find((reach) => votesFor(draws, reach) >= VOTES_TO_SETTLE) ?? draws[0].reach
+
+export const isSettled = (draws: LabelDraw[]): boolean =>
+  (draws.length === 1 && !draws[0].deliberated) || REACH.some((reach) => votesFor(draws, reach) >= VOTES_TO_SETTLE)
+
+export const unsettledKeys = (draws: LabelDraw[]): string[] =>
+  [...new Set(draws.map((draw) => draw.key))].filter((key) => !isSettled(draws.filter((draw) => draw.key === key)))
 
 export const loadResearch = async (file: string): Promise<Research> => parseAs(researchSchema, await readJson(file), file)
 

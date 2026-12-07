@@ -44,7 +44,7 @@ export type BatchProgress =
 
 export type LabelProgress =
   | { ended: false; processing: number }
-  | { ended: true; labeled: { id: string; label: Label }[]; failed: string[] }
+  | { ended: true; labeled: { id: string; label: Label; deliberated: boolean }[]; failed: string[] }
 
 export interface BatchRater {
   submit: (requests: RatingRequest[]) => Promise<string>
@@ -58,7 +58,12 @@ export interface BatchLabeler {
 
 type BatchLine = Anthropic.Messages.Batches.MessageBatchIndividualResponse
 
-type Answers<Answer> = { ended: false; processing: number } | { ended: true; answered: { id: string; answer: Answer }[]; failed: string[] }
+type Answers<Answer> =
+  | { ended: false; processing: number }
+  | { ended: true; answered: { id: string; answer: Answer; deliberated: boolean }[]; failed: string[] }
+
+const deliberatedOn = (line: BatchLine): boolean =>
+  line.result.type === "succeeded" && line.result.message.content.some((block) => block.type === "thinking")
 
 const createBatch = <Schema extends z.ZodType>(model: string, schema: Schema) => {
   const client = new Anthropic()
@@ -94,10 +99,10 @@ const createBatch = <Schema extends z.ZodType>(model: string, schema: Schema) =>
       if (batch.processing_status !== "ended") return { ended: false, processing: batch.request_counts.processing }
       const lines: BatchLine[] = []
       for await (const line of await client.messages.batches.results(batchId)) lines.push(line)
-      const read = lines.map((line) => ({ id: line.custom_id, answer: answerOf(line) }))
+      const read = lines.map((line) => ({ id: line.custom_id, answer: answerOf(line), deliberated: deliberatedOn(line) }))
       return {
         ended: true,
-        answered: read.flatMap(({ id, answer }) => (answer === undefined ? [] : [{ id, answer }])),
+        answered: read.flatMap(({ id, answer, deliberated }) => (answer === undefined ? [] : [{ id, answer, deliberated }])),
         failed: read.filter(({ answer }) => answer === undefined).map(({ id }) => id),
       }
     },
@@ -123,7 +128,11 @@ export const createBatchLabeler = (model: string): BatchLabeler => {
     collect: async (batchId) => {
       const progress = await batch.collect(batchId)
       if (!progress.ended) return progress
-      return { ended: true, labeled: progress.answered.map(({ id, answer }) => ({ id, label: answer })), failed: progress.failed }
+      return {
+        ended: true,
+        labeled: progress.answered.map(({ id, answer, deliberated }) => ({ id, label: answer, deliberated })),
+        failed: progress.failed,
+      }
     },
   }
 }

@@ -5,9 +5,22 @@ import { PassThrough } from "node:stream"
 
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { createCliRater } from "../src/rater.ts"
+import { createBatchLabeler, createCliRater } from "../src/rater.ts"
 
 vi.mock("node:child_process", () => ({ spawn: vi.fn() }))
+
+const batchLines = vi.hoisted(() => ({ lines: [] as unknown[] }))
+
+vi.mock("@anthropic-ai/sdk", () => ({
+  default: class {
+    messages = {
+      batches: {
+        retrieve: async () => ({ processing_status: "ended", request_counts: { processing: 0 } }),
+        results: async () => batchLines.lines,
+      },
+    }
+  },
+}))
 
 const cliOutput = (overrides: Record<string, unknown> = {}): string =>
   JSON.stringify({
@@ -73,5 +86,32 @@ describe("createCliRater", () => {
     answerWith("", 1)
 
     await expect(rate()).rejects.toThrow("claude stopped (exit 1): logged in")
+  })
+})
+
+describe("createBatchLabeler", () => {
+  const answered = (customId: string, content: unknown[]) => ({
+    custom_id: customId,
+    result: { type: "succeeded", message: { content } },
+  })
+  const answer = { type: "text", text: JSON.stringify({ reach: "a2", reason: "Changes eligibility for the whole program." }) }
+
+  it("reads each label and whether the labeler deliberated before answering", async () => {
+    batchLines.lines = [
+      answered("label-0", [{ type: "thinking", thinking: "" }, answer]),
+      answered("label-1", [answer]),
+      answered("label-2", [{ type: "text", text: "not json" }]),
+    ]
+
+    const progress = await createBatchLabeler("model-a").collect("batch-1")
+
+    expect(progress).toEqual({
+      ended: true,
+      labeled: [
+        { id: "label-0", label: { reach: "a2", reason: "Changes eligibility for the whole program." }, deliberated: true },
+        { id: "label-1", label: { reach: "a2", reason: "Changes eligibility for the whole program." }, deliberated: false },
+      ],
+      failed: ["label-2"],
+    })
   })
 })
