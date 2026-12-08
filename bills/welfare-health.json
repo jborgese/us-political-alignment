@@ -9538,5 +9538,321 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/9455"
     ]
+  },
+  "119-hr-9459": {
+    "skip": "Mortgage rules, not housing aid"
+  },
+  "119-hr-9460": {
+    "skip": "Mortgage finance rules, not housing aid"
+  },
+  "119-hr-9470": {
+    "skip": "Privacy of abortion records; social and cultural covers it"
+  },
+  "119-hr-9474": {
+    "skip": "Local purchasing for schools, not a change to meal aid"
+  },
+  "119-hr-9509": {
+    "slot": "seeks",
+    "text": "a bill to widen coverage of kidney disease education and screening in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9509"
+    ]
+  },
+  "119-hr-9513": {
+    "skip": "School grants"
+  },
+  "119-hr-9519": {
+    "slot": "seeks",
+    "text": "a bill to raise public pension benefits across the board and for long-time recipients, to base yearly increases on a price index weighted to older people's spending, to raise the minimum benefit, to add caregiver credits, to end the waiting period for the public disability benefit and to apply the payroll tax to earnings above the current cap",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9519"
+    ]
+  },
+  "119-hr-9540": {
+    "slot": "seeks",
+    "text": "a broad housing bill to fund national housing trust funds and affordable housing production, to let public housing grow by repealing its cap on new units, and to add help for renters and first-time buyers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9540"
+    ]
+  },
+  "119-hr-9542": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's changes to public health coverage for low-income residents, including its work requirements, its limits on coverage of immigrants and its limits on provider taxes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9542"
+    ]
+  },
+  "119-hr-9544": {
+    "skip": "Private plan payment rules, not coverage or cost"
+  },
+  "119-hr-9557": {
+    "skip": "Disaster mitigation grants"
+  },
+  "119-hr-9559": {
+    "skip": "Drug research"
+  },
+  "119-hr-9561": {
+    "skip": "A study"
+  },
+  "119-hr-9587": {
+    "slot": "seeks",
+    "text": "a bill to make every child eligible for free summer meals, wherever they are served, and to allow take-home meals everywhere",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9587"
+    ]
+  },
+  "119-hr-9623": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's changes to public health coverage for low-income residents, including its work requirements, its limits on coverage of immigrants and its limits on provider taxes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9623"
+    ],
+    "sameAs": "119-hr-9542"
+  },
+  "119-hr-9632": {
+    "skip": "Research"
+  },
+  "119-hr-9635": {
+    "skip": "Drug reviews during funding lapses"
+  },
+  "119-hr-9644": {
+    "skip": "Disclosure by private plans, not coverage or cost"
+  },
+  "119-hr-9645": {
+    "skip": "Price disclosure, not coverage or cost"
+  },
+  "119-hr-9667": {
+    "slot": "seeks",
+    "text": "a bill to limit national welfare programs to citizens, ending eligibility for lawfully present immigrants",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9667"
+    ]
+  },
+  "119-hr-9675": {
+    "skip": "Recovery grants, not coverage or aid"
+  },
+  "119-hr-9676": {
+    "skip": "A study"
+  },
+  "119-hr-9677": {
+    "slot": "seeks",
+    "text": "a bill to create rental vouchers for low-income graduate students",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9677"
+    ]
+  },
+  "119-hr-9696": {
+    "skip": "Diagnosis research"
+  },
+  "119-hr-9699": {
+    "skip": "Disclosure of drug pricing agreements"
+  },
+  "119-hr-9733": {
+    "skip": "A coordinating council"
+  },
+  "119-hr-9734": {
+    "slot": "seeks",
+    "text": "a bill to require a physician to review and approve any prior approval denial based on artificial intelligence by private plans in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9734"
+    ]
+  },
+  "119-hr-9735": {
+    "skip": "Law school clinics"
+  },
+  "119-hr-9743": {
+    "slot": "seeks",
+    "text": "a bill to require health plans that cover gender transition procedures to also cover care to treat their harms or reverse them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9743"
+    ]
+  },
+  "119-hr-9747": {
+    "skip": "Workforce programs"
+  },
+  "119-hr-9751": {
+    "skip": "Enforcement of appeal rules, not coverage or cost"
+  },
+  "119-hr-9754": {
+    "skip": "Denial disclosure, not coverage or cost"
+  },
+  "119-hr-9756": {
+    "skip": "Prison treatment programs"
+  },
+  "119-hr-9763": {
+    "slot": "seeks",
+    "text": "a bill to pay full survivor benefits from the public pension to disabled widows and widowers at any age, instead of reduced benefits from age 50",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9763"
+    ]
+  },
+  "119-hr-9774": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-9781": {
+    "skip": "Farm aid"
+  },
+  "119-hr-9788": {
+    "skip": "Formula regulation"
+  },
+  "119-hr-9790": {
+    "skip": "Addiction drug rules"
+  },
+  "119-hr-9798": {
+    "slot": "seeks",
+    "text": "a bill to exempt employer health plans from the national list of benefits that small-business plans must cover",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9798"
+    ]
+  },
+  "119-hr-9811": {
+    "skip": "Fraud control funding"
+  },
+  "119-hr-9814": {
+    "skip": "Crisis line routing"
+  },
+  "119-hr-9823": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans and public health coverage for low-income residents to cover Alzheimer's biomarker testing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9823"
+    ]
+  },
+  "119-hr-9824": {
+    "slot": "seeks",
+    "text": "a bill to cancel $70 billion of immigration enforcement funds and give it to national child care programs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9824"
+    ]
+  },
+  "119-hr-9829": {
+    "skip": "Teledentistry rules"
+  },
+  "119-hr-9830": {
+    "skip": "Hemp regulation"
+  },
+  "119-hr-9842": {
+    "skip": "Women's health office grants"
+  },
+  "119-hr-9844": {
+    "skip": "Health records grants"
+  },
+  "119-hr-9847": {
+    "slot": "seeks",
+    "text": "a bill to bar public health coverage for low-income residents from refusing to pay for primary care, mental health and addiction care given on the same day at the same place",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9847"
+    ]
+  },
+  "119-hr-9877": {
+    "slot": "seeks",
+    "text": "a broad health equity bill that, among other changes, pays for language services in public health coverage, expands data on health disparities and funds a more diverse health workforce",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9877"
+    ]
+  },
+  "119-hr-9879": {
+    "skip": "Budget process: pay-as-you-go rules"
+  },
+  "119-hr-9891": {
+    "skip": "Kidney care demonstration"
+  },
+  "119-hr-9934": {
+    "slot": "seeks",
+    "text": "a bill to expand the low-income housing tax credit and fund construction loans and block grants for middle-income and workforce housing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9934"
+    ]
+  },
+  "119-hr-9941": {
+    "slot": "seeks",
+    "text": "a bill to protect a right to fertility treatment such as IVF and to widen its coverage, including for service members and veterans and in national employee and private health plans",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9941"
+    ]
+  },
+  "119-hr-9951": {
+    "skip": "School menu disclosure"
+  },
+  "119-hr-9954": {
+    "skip": "Manufacturing fund"
+  },
+  "119-hr-9962": {
+    "skip": "Climate and health programs"
+  },
+  "119-hr-9968": {
+    "skip": "A study"
+  },
+  "119-hr-9972": {
+    "skip": "Payment rules for wound care products, not coverage or cost"
+  },
+  "119-hr-9980": {
+    "skip": "School food purchasing rules"
+  },
+  "119-hr-9988": {
+    "skip": "Food allergen labeling"
+  },
+  "119-hr-9990": {
+    "skip": "Provider bonus payments, not coverage or cost"
+  },
+  "119-hr-9992": {
+    "skip": "Disaster data sharing"
+  },
+  "119-hr-9996": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover a parent's newborn for its first 30 days and to let parents enroll the newborn after birth",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9996"
+    ]
+  },
+  "119-hr-10007": {
+    "skip": "Workforce programs"
+  },
+  "119-hr-10010": {
+    "slot": "seeks",
+    "text": "a bill to fund grants that create housing and services for homeless people and people at risk of homelessness",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10010"
+    ]
+  },
+  "119-hr-10012": {
+    "skip": "Benefit notices"
+  },
+  "119-hr-10020": {
+    "slot": "seeks",
+    "text": "a bill to add long-term personal care at home as a benefit of public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10020"
+    ]
+  },
+  "119-hr-10058": {
+    "skip": "Summer reading grants"
+  },
+  "119-hr-10088": {
+    "skip": "A study"
+  },
+  "119-hr-10094": {
+    "skip": "Pricing terms for drugs from public research"
   }
 }
