@@ -19,6 +19,27 @@ const toLabel = [
   { key: "119-hr-7-a3", title: "Restores food aid.", text: "Restores food aid." },
 ]
 
+const draw = (key: string, reach: string, deliberated: boolean) => ({
+  key,
+  reach,
+  deliberated,
+  reason: "An earlier reason.",
+  model: MODEL,
+  batchId: "batch-0",
+  drawnAt: "2026-12-07T21:25:44.973667+00:00",
+})
+
+const writeDraws = async (root: string, draws: ReturnType<typeof draw>[]): Promise<void> => {
+  await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
+  await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), draws.map((line) => `${JSON.stringify(line)}\n`).join(""))
+}
+
+const readDraws = async (root: string): Promise<unknown[]> =>
+  (await readFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), "utf8"))
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line))
+
 const writeProject = async (labels?: Record<string, string>): Promise<string> => {
   const root = await mkdtemp(path.join(tmpdir(), "label-"))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
@@ -63,22 +84,60 @@ describe("labelCategory", () => {
     })
   })
 
-  it("collects the labels into the labels file in key order and says how many remain", async () => {
+  it("collects the labels into the labels file in key order, saves each draw, and says how many remain", async () => {
     const root = await writeProject({ "119-hr-1": "b" })
     await labelCategory(root, CATEGORY_ID, MODEL)
     collect.mockResolvedValue({
       ended: true,
-      labeled: [{ id: "label-1", label: { reach: "a2", reason: "Restores benefits for all recipients." } }],
+      labeled: [{ id: "label-1", label: { reach: "a2", reason: "Restores benefits for all recipients." }, deliberated: true }],
       failed: ["label-0"],
     })
 
     const outcome = await labelCategory(root, CATEGORY_ID, MODEL)
 
-    expect(outcome).toEqual({ status: "collected", labeled: 1, failed: 1, remaining: 1 })
+    expect(outcome).toEqual({ status: "collected", labeled: 1, changed: 0, failed: 1, remaining: 2 })
     expect(await readFile(path.join(root, "labels", `${CATEGORY_ID}.json`), "utf8")).toBe(
       `${JSON.stringify({ "119-hr-1": "b", "119-hr-7-a3": "a2" }, null, 2)}\n`,
     )
+    expect(await readDraws(root)).toEqual([
+      {
+        key: "119-hr-7-a3",
+        reach: "a2",
+        deliberated: true,
+        reason: "Restores benefits for all recipients.",
+        model: MODEL,
+        batchId: "batch-1",
+        drawnAt: expect.any(String),
+      },
+    ])
     await expect(readFile(path.join(root, `runs/${CATEGORY_ID}/labels-batch.json`))).rejects.toThrow()
+  })
+
+  it("asks again about an act the labeler deliberated on, and not about one it answered without deliberating", async () => {
+    const root = await writeProject({ "119-hr-1": "b", "119-hr-2": "c", "119-hr-7-a3": "a2" })
+    await writeDraws(root, [draw("119-hr-1", "b", true), draw("119-hr-2", "c", false), draw("119-hr-7-a3", "a2", true), draw("119-hr-7-a3", "a2", false)])
+
+    const outcome = await labelCategory(root, CATEGORY_ID, MODEL)
+
+    expect(outcome).toEqual({ status: "submitted", batchId: "batch-1", count: 1, remaining: 0 })
+    expect(await readJsonAt(root, `runs/${CATEGORY_ID}/labels-batch.json`)).toMatchObject({ requests: [{ id: "label-0", key: "119-hr-1" }] })
+  })
+
+  it("gives an act the class two draws agree on and counts it as changed", async () => {
+    const root = await writeProject({ "119-hr-1": "b", "119-hr-2": "c", "119-hr-7-a3": "c" })
+    await writeDraws(root, [draw("119-hr-1", "b", true), draw("119-hr-1", "a2", true), draw("119-hr-2", "c", false), draw("119-hr-7-a3", "c", false)])
+    await labelCategory(root, CATEGORY_ID, MODEL)
+    collect.mockResolvedValue({
+      ended: true,
+      labeled: [{ id: "label-0", label: { reach: "a2", reason: "Changes eligibility." }, deliberated: false }],
+      failed: [],
+    })
+
+    const outcome = await labelCategory(root, CATEGORY_ID, MODEL)
+
+    expect(outcome).toEqual({ status: "collected", labeled: 1, changed: 1, failed: 0, remaining: 0 })
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "c", "119-hr-7-a3": "c" })
+    expect(await readDraws(root)).toHaveLength(5)
   })
 
   it("asks for records to run first when there is no list of acts to label", async () => {

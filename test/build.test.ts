@@ -214,4 +214,17 @@ describe("buildRecord", () => {
 
     expect(built.unlabeled).toEqual(["119-hr-2"])
   })
+
+  it("lists a labeled act whose label is unsettled, and still ranks it by its label", () => {
+    const built = buildRecord(
+      slots,
+      events,
+      { "coverage-law": "Yea", "income-law": "Nay" },
+      [bill("119-hr-2", { relation: "sponsored", reach: "c" }), bill("119-hr-1", { relation: "sponsored", reach: "a2", unsettled: true })],
+      { ...wording, "119-hr-2": { ...insulin, text: "a bill to fund one clinic" } },
+    )
+
+    expect(built.unlabeled).toEqual(["119-hr-1"])
+    expect(built.chosen.map((chosen) => chosen.key)).toEqual(["119-hr-1", "119-hr-2"])
+  })
 })

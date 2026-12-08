@@ -29,6 +29,7 @@ export interface CandidateBill {
   progress: BillProgress
   cosponsors: number
   reach?: Reach
+  unsettled?: true
 }
 
 export interface BuiltRecord {
@@ -123,7 +124,7 @@ export const buildRecord = (
   const worded = wordedBills(wording)
   const { eligible, chosen } = chooseActs(candidates.filter(isCitable), wording, votes, MAX_ITEMS_PER_PACKET - stances.items.length)
   const unworded = chosen.filter((bill) => !(bill.key in worded)).map((bill) => bill.key)
-  const unlabeled = eligible.filter((bill) => bill.reach === undefined).map((bill) => bill.key)
+  const unlabeled = eligible.filter((bill) => bill.reach === undefined || bill.unsettled).map((bill) => bill.key)
   const items = [...stances.items, ...chosen.flatMap((bill) => (bill.key in worded ? [billItem(bill, worded[bill.key])] : []))]
   const filled = items.map((item) => item.slot ?? events.find((event) => event.id === item.event)?.slot)
   const emptySlots = slotIds.filter((slot) => !filled.includes(slot))
