@@ -9268,5 +9268,275 @@
   },
   "119-hr-8865": {
     "skip": "Fraud exclusions for providers, not coverage or cost"
+  },
+  "119-hr-8871": {
+    "skip": "Fraud rules for medical equipment billing, not coverage or cost"
+  },
+  "119-hr-8872": {
+    "slot": "seeks",
+    "text": "a bill to limit all aid paid from the block grant for cash assistance for low-income families with children to families with income under twice the poverty line, to require regional governments to spend the grant within two years, and to tighten checks on improper payments",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8872"
+    ]
+  },
+  "119-hr-8875": {
+    "slot": "seeks",
+    "text": "a bill to cover staff-assisted home dialysis for respite and kidney-related mental health care at home in public health coverage for older residents",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8875"
+    ]
+  },
+  "119-hr-8877": {
+    "skip": "A study"
+  },
+  "119-hr-8878": {
+    "skip": "Spending caps in a homelessness grant, not housing aid"
+  },
+  "119-hr-8883": {
+    "skip": "Oversight of hospice and home health agencies, not coverage or cost"
+  },
+  "119-hr-8884": {
+    "skip": "Demonstration authority, not a change to benefits"
+  },
+  "119-hr-8891": {
+    "skip": "Hospital bed counting rules"
+  },
+  "119-hr-8907": {
+    "skip": "A payment model, not coverage or cost"
+  },
+  "119-hr-8908": {
+    "skip": "Drug approval petitions"
+  },
+  "119-hr-8944": {
+    "skip": "Fair housing rules, not housing aid"
+  },
+  "119-hr-8967": {
+    "skip": "Hospital demonstration"
+  },
+  "119-hr-8983": {
+    "skip": "Prescription monitoring"
+  },
+  "119-hr-8985": {
+    "slot": "seeks",
+    "text": "a bill to create rental vouchers for low-income veteran families, starting with the poorest in 2027 and widening to all low-income veteran families by 2031",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8985"
+    ]
+  },
+  "119-hr-8986": {
+    "skip": "Rural hospital designation rules"
+  },
+  "119-hr-9000": {
+    "skip": "Screening education"
+  },
+  "119-hr-9002": {
+    "skip": "Technical assistance for practices"
+  },
+  "119-hr-9007": {
+    "skip": "Pilot program, not a change to aid"
+  },
+  "119-hr-9014": {
+    "slot": "seeks",
+    "text": "a bill to renew through 2035 the community development block grant and other national affordable housing programs, and to study other ways to set income limits",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9014"
+    ]
+  },
+  "119-hr-9040": {
+    "slot": "seeks",
+    "text": "a bill to create a national commission that sets fair prices for all prescription drugs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9040"
+    ]
+  },
+  "119-hr-9048": {
+    "skip": "Food allergen labeling"
+  },
+  "119-hr-9054": {
+    "skip": "Demonstration of coverage abroad, not a change to coverage"
+  },
+  "119-hr-9065": {
+    "skip": "Research"
+  },
+  "119-hr-9072": {
+    "slot": "seeks",
+    "text": "a bill to widen rental vouchers for young people leaving foster care, letting them apply 180 days before leaving and dropping the requirement that they be homeless or at risk of it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9072"
+    ]
+  },
+  "119-hr-9090": {
+    "skip": "Research"
+  },
+  "119-hr-9101": {
+    "skip": "Grant transparency"
+  },
+  "119-hr-9108": {
+    "skip": "Rural hospital designation rules"
+  },
+  "119-hr-9126": {
+    "skip": "Fraud reporting, not coverage or cost"
+  },
+  "119-hr-9139": {
+    "skip": "Financing rules for public health coverage, not who or what it covers"
+  },
+  "119-hr-9144": {
+    "slot": "seeks",
+    "text": "a bill to count home internet costs in the utility allowance of public housing for households with children who get free or reduced-price school meals",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9144"
+    ]
+  },
+  "119-hr-9149": {
+    "skip": "Diabetes research"
+  },
+  "119-hr-9163": {
+    "skip": "Rural hospital designation rules"
+  },
+  "119-hr-9167": {
+    "skip": "Budget process: reconciliation rules"
+  },
+  "119-hr-9169": {
+    "skip": "Research"
+  },
+  "119-hr-9187": {
+    "skip": "A commission"
+  },
+  "119-hr-9192": {
+    "slot": "seeks",
+    "text": "a bill to require employer health plans to cover all drugs for autoimmune diseases and certain blood disorders, and to limit prior approval for them to once a year",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9192"
+    ]
+  },
+  "119-hr-9194": {
+    "skip": "Purchasing rules"
+  },
+  "119-hr-9228": {
+    "skip": "Health data access, not coverage or cost"
+  },
+  "119-hr-9263": {
+    "slot": "seeks",
+    "text": "a bill to create a competitive grant fund, run through community development lenders, for affordable housing for low-income renters and moderate-income homeowners",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9263"
+    ]
+  },
+  "119-hr-9265": {
+    "slot": "seeks",
+    "text": "a bill to require every regional government that runs school lunch to also run summer grocery benefits for low-income children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9265"
+    ]
+  },
+  "119-hr-9274": {
+    "skip": "A database"
+  },
+  "119-hr-9281": {
+    "slot": "seeks",
+    "text": "a broad housing bill to give rental vouchers to homeless people, to fund land purchase and construction of affordable housing, and to add other housing aid",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9281"
+    ]
+  },
+  "119-hr-9296": {
+    "slot": "seeks",
+    "text": "a bill to phase in the public pension payroll tax on earnings above the current cap from 2028",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9296"
+    ]
+  },
+  "119-hr-9303": {
+    "slot": "seeks",
+    "text": "a bill to fund extra emergency shelter grants for homeless people during severe weather",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9303"
+    ]
+  },
+  "119-hr-9304": {
+    "slot": "seeks",
+    "text": "a bill to make juice the default in some packages of the national food program for low-income pregnant women, new mothers and young children, with a $3 fruit and vegetable voucher as an option",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9304"
+    ]
+  },
+  "119-hr-9305": {
+    "slot": "seeks",
+    "text": "a bill to set the monthly juice amounts in some packages of the national food program for low-income pregnant women, new mothers and young children at 128 ounces",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9305"
+    ]
+  },
+  "119-hr-9336": {
+    "skip": "Managed care assignment rules, not coverage or cost"
+  },
+  "119-hr-9345": {
+    "slot": "seeks",
+    "text": "a bill to require an asset test, $10,000 or $20,000 for couples from 2029, for adults covered by public health coverage for low-income residents through its expansion",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9345"
+    ]
+  },
+  "119-hr-9364": {
+    "slot": "seeks",
+    "text": "a bill to bar private plans in public health coverage for older residents from requiring prior approval to repair complex wheelchairs and similar equipment",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9364"
+    ]
+  },
+  "119-hr-9365": {
+    "skip": "Mental health office for immigrant communities, not coverage or aid"
+  },
+  "119-hr-9377": {
+    "skip": "Livestock pest grants"
+  },
+  "119-hr-9390": {
+    "skip": "Price posting, not coverage or cost"
+  },
+  "119-hr-9393": {
+    "skip": "Price transparency, not coverage or cost"
+  },
+  "119-hr-9396": {
+    "skip": "Denial rate disclosure, not coverage or cost"
+  },
+  "119-hr-9420": {
+    "skip": "Abortion training grants; social and cultural covers it"
+  },
+  "119-hr-9421": {
+    "skip": "Abortion drug rules; social and cultural covers it"
+  },
+  "119-hr-9422": {
+    "skip": "Payment audits, not coverage or cost"
+  },
+  "119-hr-9441": {
+    "skip": "Medical training programs"
+  },
+  "119-hr-9452": {
+    "skip": "Budget process: two-year budgets"
+  },
+  "119-hr-9455": {
+    "slot": "seeks",
+    "text": "a bill to require insurers selling subsidized individually purchased health insurance to offer a plan that lets enrollees pay their cost sharing in capped monthly amounts instead of at the time of care",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9455"
+    ]
   }
 }
