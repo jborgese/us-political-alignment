@@ -80,8 +80,8 @@ describe("buildSiteData", () => {
 
   it("offers one highlight per group, caucuses before countries, and none for the reference records", () => {
     expect(buildSiteData(rankedSet(IN_ORDER)).groups).toEqual([
-      { name: "Sample Caucus", kind: "caucus", flag: null },
-      { name: "Canada", kind: "party", flag: "ca" },
+      { name: "Sample Caucus", kind: "caucus", flag: null, legislature: "sample-house" },
+      { name: "Canada", kind: "party", flag: "ca", legislature: "sample-house" },
     ])
   })
 
@@ -254,16 +254,16 @@ describe("buildSitePage", () => {
     const { body } = buildSitePage(buildSiteData(rankedSet(IN_ORDER)), { css: "", js: "" }, [])
 
     expect(body.match(/<div class="column [a-z]+">/g)).toEqual(['<div class="column records">', '<div class="column reference">'])
-    expect(body).toContain('<button type="button" class="group" data-group="Sample Caucus" aria-pressed="false">')
+    expect(body).toContain('<button type="button" class="group" data-group="Sample Caucus" data-legislature="sample-house" aria-pressed="false">')
     expect(body.match(/data-group="Sample Caucus"/g)).toHaveLength(2)
     expect(body).not.toContain('aria-label="Jane Sample')
     expect(body).not.toContain("</span>Member</li>")
     expect(body).toContain("<td>Jane Sample</td>")
   })
 
-  it("draws each country's system on its own strip, a button that lights up that country's records", () => {
+  const stripSystems = (code: string) => {
     const value = (amount: number) => ({ value: amount, year: 2024 })
-    const systems = {
+    return {
       title: "How firm each system is",
       scope: "Taxes and work rules",
       halves: [
@@ -275,22 +275,157 @@ describe("buildSitePage", () => {
         { id: "wage", half: "rules", label: "Wage", source: "https://example.org/wage", values: { AAA: value(0), BBB: value(100) } },
       ],
       exclusion: [],
-      countries: [{ legislature: "sample-house", code: "BBB", name: "Sampleland", flag: "us", overrides: [] }],
+      countries: [{ legislature: "sample-house", code, name: "Sampleland", flag: "us", overrides: [] }],
     }
+  }
 
-    const { body } = buildSitePage(buildSiteData({ ...rankedSet(IN_ORDER), systems }), { css: "", js: "" }, [])
+  const partiesOnly = (ids: string[], code = "BBB") => {
+    const base = rankedSet(IN_ORDER)
+    const subjects = base.key.subjects.map((entry) => (ids.includes(entry.id) ? { ...entry, kind: "party" as const, group: "Sampleland" } : entry))
+    return { ...base, key: { ...base.key, subjects }, systems: stripSystems(code) }
+  }
+
+  it("draws each country's system on its own strip, a button that opens that country's chart", () => {
+    const { body } = buildSitePage(buildSiteData({ ...rankedSet(IN_ORDER), systems: stripSystems("BBB") }), { css: "", js: "" }, [])
 
     expect(body).toContain('<section class="systems" aria-label="How firm each system is">')
     expect(body).toContain('<p class="systems-note">Taxes and work rules in place before the period,')
+    expect(body).toContain("Arrows show which way each party pushes.")
+    expect(body).toContain("Select a country to open its chart.</p>")
     expect(body).toContain('class="country" data-legislature="sample-house" aria-pressed="false"')
     expect(body).toContain('style="--level:100;--low:100;--high:100"')
     expect(body.match(/class="marker"[^>]*data-legislature="sample-house"/g)).toHaveLength(2)
+  })
+
+  it("points a party's arrow left when it scores above the middle of the anchors, clamped at the track's end", () => {
+    const [country] = buildSiteData(partiesOnly(["s03"])).systems?.countries ?? []
+
+    expect(country.pushes).toEqual([
+      { label: "Example Party", score: 73, symbol: null, direction: "left", from: 0, to: 0 },
+    ])
+  })
+
+  it("points a party's arrow right when it scores below the middle, clamped at 100", () => {
+    const [country] = buildSiteData(partiesOnly(["s02"], "AAA")).systems?.countries ?? []
+
+    expect(country.pushes.slice(-1)).toEqual([
+      { label: "Sample Caucus", score: 27, symbol: "donkey", direction: "right", from: 100, to: 100 },
+    ])
+  })
+
+  it("holds a party that scores the middle of the anchors in place, and lists parties highest first", () => {
+    const [country] = buildSiteData(partiesOnly(["s02", "s01", "s03"], "AAA")).systems?.countries ?? []
+
+    expect(country.pushes.map(({ score, direction, from, to }) => ({ score, direction, from, to }))).toEqual([
+      { score: 73, direction: "left", from: 90.8, to: 100 },
+      { score: 50, direction: "none", from: 100, to: 100 },
+      { score: 27, direction: "right", from: 100, to: 100 },
+    ])
+  })
+
+  it("places an unclamped push from the country's level toward the pole, and says a held party holds the middle", () => {
+    const base = partiesOnly(["s01", "s03"])
+    const value = (amount: number) => ({ value: amount, year: 2024 })
+    const midway = {
+      ...base,
+      systems: {
+        ...base.systems,
+        figures: base.systems.figures.map((figure) => ({ ...figure, values: { AAA: value(0), BBB: value(50), CCC: value(100) } })),
+      },
+    }
+    const data = buildSiteData(midway)
+    const [country] = data.systems?.countries ?? []
+
+    expect(country.pushes.map(({ score, direction, from, to }) => ({ score, direction, from, to }))).toEqual([
+      { score: 73, direction: "left", from: 40.8, to: 50 },
+      { score: 50, direction: "none", from: 50, to: 50 },
+    ])
+    expect(buildSitePage(data, { css: "", js: "" }, []).body).toContain(" 50 holds the middle")
+  })
+
+  const threeAnchorStrip = (ranking: string[]) => {
+    const base = buildSet()
+    const value = (amount: number) => ({ value: amount, year: 2024 })
+    const ids = ["s01", "s02", "s03", "s04"]
+    const items = [sourced, ...moreActs]
+    return buildSet({
+      category: {
+        ...base.category,
+        anchors: [record("anchor-high", items), record("anchor-mid", items), record("anchor-low", items)],
+      },
+      packets: ids.map((id) => record(id, items)),
+      key: {
+        revealingTerms: [],
+        subjects: ids.map((id) => ({
+          ...subject(id, id, "party", "Sampleland"),
+          legislature: id === "s04" ? "other-house" : "sample-house",
+        })),
+      },
+      comparisons: completeComparisons(ranking),
+      systems: {
+        ...stripSystems("BBB"),
+        figures: stripSystems("BBB").figures.map((figure) => ({
+          ...figure,
+          values: { AAA: value(0), BBB: value(50), CCC: value(100) },
+        })),
+        countries: [
+          { legislature: "sample-house", code: "BBB", name: "Sampleland", flag: "us", overrides: [] },
+          { legislature: "other-house", code: "CCC", name: "Otherland", flag: "us", overrides: [] },
+        ],
+      },
+    })
+  }
+
+  const pushesOf = (data: ReturnType<typeof buildSiteData>, name: string) =>
+    (data.systems?.countries.find((country) => country.name === name)?.pushes ?? []).map(
+      ({ score, direction, from, to }) => ({ score, direction, from, to }),
+    )
+
+  it("measures each push from the median of the anchors, over the longer side of that pivot", () => {
+    const data = buildSiteData(threeAnchorStrip(["anchor-high", "s03", "anchor-mid", "s01", "s04", "s02", "anchor-low"]))
+
+    expect(data.records.filter((entry) => entry.kind === "anchor").map((entry) => entry.score)).toEqual([100, 65, 0])
+    expect(pushesOf(data, "Sampleland")).toEqual([
+      { score: 80, direction: "left", from: 45.4, to: 50 },
+      { score: 50, direction: "right", from: 50, to: 54.6 },
+      { score: 20, direction: "right", from: 50, to: 63.8 },
+    ])
+    expect(pushesOf(data, "Otherland")).toEqual([{ score: 35, direction: "right", from: 0, to: 9.2 }])
+  })
+
+  it("divides by the distance to the far pole when the pivot is below the middle", () => {
+    const data = buildSiteData(threeAnchorStrip(["anchor-high", "s03", "s01", "s04", "anchor-mid", "s02", "anchor-low"]))
+
+    expect(data.records.filter((entry) => entry.kind === "anchor").map((entry) => entry.score)).toEqual([100, 35, 0])
+    expect(pushesOf(data, "Sampleland")).toEqual([
+      { score: 80, direction: "left", from: 36.2, to: 50 },
+      { score: 65, direction: "left", from: 40.8, to: 50 },
+      { score: 20, direction: "right", from: 50, to: 54.6 },
+    ])
+    expect(pushesOf(data, "Otherland")).toEqual([{ score: 50, direction: "left", from: 0, to: 0 }])
+  })
+
+  it("writes each push into its country button, and the left and right ends under the strip", () => {
+    const { body } = buildSitePage(buildSiteData(partiesOnly(["s03"])), { css: "", js: "" }, [])
+
+    expect(body).toContain('<span class="push" data-direction="left" style="--from:0;--to:0">')
+    expect(body).toContain('<span class="shaft"></span><span class="push-name">Example Party <b>73</b></span>')
+    expect(body).toContain("; Example Party 73 pushes left")
+    expect(body).toContain('<div class="strip-axis strip-poles" aria-hidden="true">')
+  })
+
+  it("leaves a country with a strip out of the group buttons and keeps each button's legislature", () => {
+    const { body } = buildSitePage(buildSiteData({ ...rankedSet(IN_ORDER), systems: stripSystems("BBB") }), { css: "", js: "" }, [])
+
+    expect(body).not.toContain('class="group" data-group="Canada"')
+    expect(body).toContain('class="group" data-group="Sample Caucus" data-legislature="sample-house"')
   })
 
   it("draws no system strip for a category without one", () => {
     const { body } = buildSitePage(buildSiteData(rankedSet(IN_ORDER)), { css: "", js: "" }, [])
 
     expect(body).not.toContain('class="systems"')
+    expect(body).toContain('class="group" data-group="Canada"')
   })
 
   it("shows no issue list when it is given none", () => {

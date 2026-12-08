@@ -140,15 +140,18 @@ const roomAround = (box) => ({
 
 const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
+const shownMarkers = () => recordMarkers.filter((marker) => !marker.hidden)
+
 const layoutLeftRight = () => {
-  dodge(recordMarkers)
+  const shown = shownMarkers()
+  dodge(shown)
   const field = document.querySelector(".records").getBoundingClientRect()
-  const glyphs = recordMarkers.map((marker) => marker.querySelector(".glyph").getBoundingClientRect())
+  const glyphs = shown.map((marker) => marker.querySelector(".glyph").getBoundingClientRect())
   const fits = (box, taken, ownGlyph) =>
     box.left >= field.left &&
     box.right <= field.right &&
     ![...taken, ...glyphs.filter((other) => other !== ownGlyph)].some((other) => overlaps(roomAround(box), other))
-  recordMarkers
+  shown
     .map((marker, index) => ({ marker, glyph: glyphs[index], name: marker.querySelector(".name") }))
     .sort((a, b) => a.glyph.top - b.glyph.top)
     .reduce((taken, { glyph, name }) => {
@@ -171,7 +174,7 @@ const layoutScale = () => {
   const scalePlot = document.querySelector(".plot")
   if (scalePlot.offsetParent === null) return
   if (scalePlot.classList.contains("left-right")) return layoutLeftRight()
-  const placed = dodge(recordMarkers)
+  const placed = dodge(shownMarkers())
   const reach = Math.max(...placed.map(({ nudge, size }) => nudge + size / 2))
   const entries = placed.map((item) => {
     const height = item.marker.querySelector(".name").offsetHeight
@@ -194,24 +197,64 @@ const plot = document.querySelector(".plot")
 const groupButtons = [...document.querySelectorAll(".group")]
 const countryButtons = [...document.querySelectorAll(".country")]
 
-const highlight = (key, value) => {
-  groupButtons.forEach((button) =>
-    button.setAttribute("aria-pressed", String(key === "group" && button.dataset.group === value)),
-  )
-  countryButtons.forEach((button) =>
-    button.setAttribute("aria-pressed", String(key === "legislature" && button.dataset.legislature === value)),
-  )
-  plot.toggleAttribute("data-highlight", value !== null)
-  recordMarkers.forEach((marker) => marker.classList.toggle("lit", value !== null && marker.dataset[key] === value))
+const groupList = document.querySelector(".groups")
+const scaleSection = document.querySelector(".scale")
+const evidenceSection = document.querySelector(".evidence")
+
+const highlight = (group) => {
+  groupButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.group === group)))
+  plot.toggleAttribute("data-highlight", group !== null)
+  recordMarkers.forEach((marker) => marker.classList.toggle("lit", group !== null && marker.dataset.group === group))
 }
 
-const toggleOn = (key) => (button) =>
-  button.addEventListener("click", () =>
-    highlight(key, button.getAttribute("aria-pressed") === "true" ? null : button.dataset[key]),
-  )
+groupButtons.forEach((button) =>
+  button.addEventListener("click", () => highlight(button.getAttribute("aria-pressed") === "true" ? null : button.dataset.group)),
+)
 
-groupButtons.forEach(toggleOn("group"))
-countryButtons.forEach(toggleOn("legislature"))
+const showOnly = (legislature) => {
+  recordMarkers.forEach((marker) => {
+    marker.hidden = marker.dataset.legislature !== legislature
+  })
+  groupButtons.forEach((button) => {
+    button.parentElement.hidden = button.dataset.legislature !== legislature
+  })
+  showKeyFor(shownMarkers())
+  groupList.hidden = groupButtons.every((button) => button.parentElement.hidden)
+}
+
+const keyEntries = [...document.querySelectorAll("ul.key > li")]
+
+const keyEntryShown = (entry, shown) => {
+  const mark = entry.firstElementChild
+  if (mark === null || !mark.classList.contains("glyph")) return true
+  if (mark.dataset.symbol !== undefined) return shown.some((marker) => marker.dataset.symbol === mark.dataset.symbol)
+  if (mark.classList.contains("caucus")) return shown.some((marker) => marker.dataset.kind === "caucus")
+  if (mark.classList.contains("us-party"))
+    return shown.some((marker) => marker.dataset.kind === "party" && marker.dataset.symbol !== undefined)
+  return true
+}
+
+const showKeyFor = (shown) => keyEntries.forEach((entry) => (entry.hidden = !keyEntryShown(entry, shown)))
+
+const toggleCountry = (legislature) => {
+  const closing = countryButtons.some(
+    (button) => button.dataset.legislature === legislature && button.getAttribute("aria-pressed") === "true",
+  )
+  countryButtons.forEach((button) =>
+    button.setAttribute("aria-pressed", String(!closing && button.dataset.legislature === legislature)),
+  )
+  scaleSection.hidden = closing
+  evidenceSection.hidden = closing
+  if (closing) return hideTooltip()
+  showOnly(legislature)
+  highlight(null)
+  layoutScale()
+  const [first] = shownMarkers()
+  evidenceSection.hidden = first === undefined
+  if (first !== undefined) select(Number(first.dataset.index))
+}
+
+countryButtons.forEach((button) => button.addEventListener("click", () => toggleCountry(button.dataset.legislature)))
 
 const tooltip = document.getElementById("tooltip")
 
@@ -320,4 +363,9 @@ tabs.forEach((tab, position) => {
 
 new ResizeObserver(layoutScale).observe(document.querySelector(".scale"))
 document.fonts?.ready.then(layoutScale)
-select(data.selected)
+if (countryButtons.length > 0) {
+  scaleSection.hidden = true
+  evidenceSection.hidden = true
+} else {
+  select(data.selected)
+}
