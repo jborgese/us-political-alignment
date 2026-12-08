@@ -10179,5 +10179,234 @@
   },
   "119-hr-10735": {
     "skip": "Livestock insurance"
+  },
+  "119-hr-10739": {
+    "skip": "Medical examiner programs"
+  },
+  "119-hr-10744": {
+    "skip": "Meat inspection exemptions"
+  },
+  "119-hr-10763": {
+    "skip": "Risk assessment reports and grant conditions, not coverage or cost"
+  },
+  "119-hr-10787": {
+    "skip": "Supply purchasing rules, not coverage or cost"
+  },
+  "119-hr-10794": {
+    "skip": "Outreach grants, not a change to food aid"
+  },
+  "119-hr-10798": {
+    "skip": "Clinic grants"
+  },
+  "119-hr-10824": {
+    "skip": "Emergency care programs"
+  },
+  "119-hr-10830": {
+    "skip": "A study"
+  },
+  "119-hr-10857": {
+    "skip": "Clinical trial rules"
+  },
+  "119-hr-10876": {
+    "skip": "Regulatory relief for behavioral health providers, not coverage or cost"
+  },
+  "119-hr-10887": {
+    "skip": "Drug competition rules"
+  },
+  "119-hr-10889": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit for what individuals spend on fuel or charging for their personal vehicles",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10889"
+    ]
+  },
+  "119-hr-10901": {
+    "skip": "Permitting grants, not housing aid"
+  },
+  "119-hr-10911": {
+    "skip": "Livestock health"
+  },
+  "119-hr-10914": {
+    "skip": "Farm outreach grants"
+  },
+  "119-hr-10919": {
+    "skip": "Drug discount rules for clinics, not coverage or cost"
+  },
+  "119-hr-10954": {
+    "skip": "Abortion drug labeling; social and cultural covers it"
+  },
+  "119-hr-10983": {
+    "slot": "seeks",
+    "text": "a bill to stop gambling winnings from counting as income that meets the work requirement in public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10983"
+    ]
+  },
+  "119-hr-10991": {
+    "skip": "Student suicide prevention grants"
+  },
+  "119-hr-10994": {
+    "skip": "Rural business grants"
+  },
+  "119-hr-11013": {
+    "skip": "Task force appointments, not coverage or cost"
+  },
+  "119-hr-11018": {
+    "skip": "Tax credit for pet adoption"
+  },
+  "119-hr-11024": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover allergy and asthma testing and allergy shots, from 2028",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11024"
+    ]
+  },
+  "119-hr-11030": {
+    "skip": "Crop insurance study"
+  },
+  "119-hr-11035": {
+    "skip": "Harm reduction grants, not coverage or aid"
+  },
+  "119-hr-11039": {
+    "skip": "Research"
+  },
+  "119-hr-11041": {
+    "slot": "seeks",
+    "text": "a bill to cap yearly out-of-pocket costs in traditional public health coverage for older residents at $5,000 from 2028",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11041"
+    ]
+  },
+  "119-hr-11082": {
+    "skip": "Mortgage relief rules, not housing aid"
+  },
+  "119-hr-11096": {
+    "skip": "Wastewater testing"
+  },
+  "119-hr-11117": {
+    "skip": "Crisis response grants, not coverage or aid"
+  },
+  "119-hr-11163": {
+    "slot": "seeks",
+    "text": "a bill to make everyone under 26 eligible for public health coverage for low-income residents regardless of income, and to enroll every newborn automatically",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11163"
+    ]
+  },
+  "119-hr-11176": {
+    "skip": "Formula safety"
+  },
+  "119-hr-11184": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents to cover addiction medication for opioid use without prior approval or dose limits",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11184"
+    ]
+  },
+  "119-hr-11186": {
+    "skip": "Overdose data"
+  },
+  "119-hr-11188": {
+    "skip": "Drug rebate rules, not coverage or cost"
+  },
+  "119-hr-11190": {
+    "skip": "Timing of drug price negotiation"
+  },
+  "119-hr-11194": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's work requirement for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/11194"
+    ]
+  },
+  "119-s-2-a43": {
+    "skip": "Immigration enforcement, not coverage or income support"
+  },
+  "119-s-2-a45": {
+    "skip": "Settlement funds, not coverage or income support"
+  },
+  "119-s-2-a50": {
+    "slot": "seeks",
+    "text": "an amendment to put another bill's funding toward extending the expanded premium subsidies for individually purchased health insurance for two years and delaying for two years the period's budget law's shift of food assistance costs to regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/SALINA_096_xml - Fund Families not ICE Act260605205103252.pdf"
+    ]
+  },
+  "119-s-2-a97": {
+    "skip": "Education funding, not coverage or income support"
+  },
+  "119-s-2-a98": {
+    "slot": "seeks",
+    "text": "an amendment to put another bill's funding toward cancelling immigration enforcement funds in the period's budget law and using them to extend the expanded premium subsidies for individually purchased health insurance for as long as they last",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/MOULTO_093_xml260608110147442.pdf"
+    ],
+    "sameAs": "119-hr-7071"
+  },
+  "119-s-2-a103": {
+    "slot": "seeks",
+    "text": "an amendment to put $70 billion of another bill's immigration enforcement funding toward undoing the period's budget law's cuts to public health coverage for low-income residents and to premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/JEFFNY_014_xml260608112237994.pdf"
+    ]
+  },
+  "119-s-2-a107": {
+    "slot": "seeks",
+    "text": "an amendment to put $70 billion of another bill's immigration enforcement funding toward undoing part of the period's budget law's cuts to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/Clark Amendment to S2260608112817536.pdf"
+    ]
+  },
+  "119-s-2-a110": {
+    "skip": "Pay for airport screeners during funding lapses, not coverage or aid"
+  },
+  "119-s-2-a111": {
+    "slot": "seeks",
+    "text": "an amendment to move another bill's immigration enforcement funding to a national child care block grant",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/CISNER_078_xml260608113056388.pdf"
+    ]
+  },
+  "119-s-2-a117": {
+    "skip": "Detention access, not coverage or income support"
+  },
+  "119-s-2-a127": {
+    "slot": "seeks",
+    "text": "an amendment to put another bill's funding toward making the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/UNDELA_081_xml260608115003511.pdf"
+    ],
+    "sameAs": "119-hr-247"
+  },
+  "119-s-2-a140": {
+    "skip": "Immigration enforcement, not coverage or income support"
+  },
+  "119-s-2-a159": {
+    "slot": "seeks",
+    "text": "an amendment to move all of another bill's funding to a national program that helps low-income households pay energy bills",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/AMO_079_xml260608124258641.pdf"
+    ]
   }
 }
