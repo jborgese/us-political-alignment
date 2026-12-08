@@ -97,7 +97,14 @@
     }
   },
   "119-hr-1-a265": {
-    "skip": "The child tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to replace its child tax credit changes with a fully refundable child tax credit paid each month and larger for young children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/LEGER_048_xml250520133753567.pdf"
+    ],
+    "sameAs": "119-hr-2763"
   },
   "119-hr-1-a29": {
     "slot": "seeks",
@@ -390,7 +397,13 @@
     }
   },
   "119-hr-1-sa-a59": {
-    "skip": "The child tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the child tax credit fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/RCP_template_new_section_DelBene CTC250701124309114.pdf"
+    ]
   },
   "119-hr-1-sa-a95": {
     "slot": "seeks",
@@ -2698,16 +2711,41 @@
     "skip": "A fuel tax credit, not coverage or income support"
   },
   "119-hr-1-a6": {
-    "skip": "The child tax credit and earned income credit, by their usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the child tax credit fully refundable and paid in advance each month, and to raise the earned income credit",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SYKES_033_xml250519105127142.pdf"
+    ]
   },
   "119-hr-1-a8": {
-    "skip": "A renter tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to create a refundable tax credit for renters with income up to $100,000 that covers part of the gap between their rent and their income",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/DAVIIL_019_xml250519113133079.pdf"
+    ]
   },
   "119-hr-1-a11": {
-    "skip": "The child care tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make permanent a larger, refundable child care tax credit, raising the most working parents can receive from $1,050 to $4,000 for one child and from $2,100 to $8,000 for two or more",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/DAVIIL_018_xml_cdctc250519114411453.pdf"
+    ],
+    "sameAs": "119-hr-2994"
   },
   "119-hr-1-a20": {
-    "skip": "The child tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the child tax credit fully refundable, so that families whose income is too low to owe tax receive all of it",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/CTC Full Refundability Amendment to Rules Committee Print 119-3250519132526768.pdf"
+    ]
   },
   "119-hr-1-a24": {
     "slot": "seeks",
@@ -3180,7 +3218,13 @@
     "skip": "Strikes a title mostly about student aid, not coverage or income support"
   },
   "119-hr-1-a267": {
-    "skip": "The child tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the child tax credit fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/F051325.070_DelBene CTC250520134522691.pdf"
+    ]
   },
   "119-hr-1-a280": {
     "skip": "A condition on another part of the bill, not a change to coverage or aid"
@@ -3255,7 +3299,14 @@
     ]
   },
   "119-hr-1-a320": {
-    "skip": "The earned income credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make permanent the larger earned income credit for workers without children, and to extend it to younger and older workers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/DavisIL_AMDT_TaxCutsforWorkers250520145906268.pdf"
+    ],
+    "sameAs": "119-hr-2764"
   },
   "119-hr-1-a332": {
     "skip": "A definition, not a change to coverage or aid"
@@ -3838,7 +3889,14 @@
     "skip": "Military child care, in the Armed Forces area"
   },
   "119-hr-1-sa-a208": {
-    "skip": "The earned income credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make permanent the larger earned income credit for workers without children, and to extend it to younger and older workers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DAVIS_IL_SenAmdtHR1_EITC250701131019806.pdf"
+    ],
+    "sameAs": "119-hr-2764"
   },
   "119-hr-1-sa-a211": {
     "slot": "seeks",
@@ -3904,7 +3962,13 @@
     ]
   },
   "119-hr-1-sa-a227": {
-    "skip": "A renter tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to create a refundable tax credit for renters with income up to $100,000 that covers part of the gap between their rent and their income",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DAVIS_IL_SenAmdtHR1_RENTERScredit250701131411050.pdf"
+    ]
   },
   "119-hr-1-sa-a229": {
     "slot": "seeks",
@@ -4467,7 +4531,12 @@
     "skip": "Drug and tissue product rules"
   },
   "119-hr-353": {
-    "skip": "The child tax credit and earned income credit, by their usual area Taxation"
+    "slot": "seeks",
+    "text": "a bill to raise the child tax credit to as much as $4,200 per child, fully refundable and limited to six children, to add a refundable credit of up to $2,800 for pregnant women from 20 weeks, and to end the child care tax credit, the head of household filing status and the higher earned income credit rates for families with more children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/353"
+    ]
   },
   "119-hr-372": {
     "slot": "seeks",
@@ -4567,7 +4636,12 @@
     "skip": "Security grants for health care providers"
   },
   "119-hr-615": {
-    "skip": "An energy cost tax credit, by its usual area Taxation"
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit of up to $350 for what people pay for gas and electricity at home",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/615"
+    ]
   },
   "119-hr-622": {
     "skip": "Farm conservation programs"
@@ -4699,7 +4773,7 @@
     "skip": "Timing of drug price negotiation"
   },
   "119-hr-948": {
-    "skip": "A home fire-proofing tax credit, by its usual area Taxation"
+    "skip": "A home improvement tax credit, not income support"
   },
   "119-hr-957": {
     "skip": "Penalties to enforce existing mental health parity rules; no change to what plans cover"
