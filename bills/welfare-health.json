@@ -5790,5 +5790,270 @@
   },
   "119-hr-2840": {
     "skip": "Housing supply planning; no change to housing aid"
+  },
+  "119-hr-2855": {
+    "skip": "Research funding rules"
+  },
+  "119-hr-2858": {
+    "skip": "Farm crop study"
+  },
+  "119-hr-2859": {
+    "slot": "seeks",
+    "text": "a bill to raise payments for meals and snacks served in child and adult day care under a national meal program, paying all home day care providers the higher rate",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2859"
+    ]
+  },
+  "119-hr-2868": {
+    "skip": "Farm disease research"
+  },
+  "119-hr-2883": {
+    "skip": "Food waste programs"
+  },
+  "119-hr-2884": {
+    "skip": "Public health programs, not coverage or aid"
+  },
+  "119-hr-2900": {
+    "slot": "seeks",
+    "text": "a bill to make the child and dependent care tax credit refundable and larger, and to raise the tax-free limit on child care benefits from employers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2900"
+    ]
+  },
+  "119-hr-2902": {
+    "skip": "Changes how public health coverage for older residents pays oxygen suppliers, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-2904": {
+    "skip": "Grants for behavioral health care, not coverage or aid"
+  },
+  "119-hr-2930": {
+    "skip": "Firearms in assisted housing; no change to who gets housing aid or how much"
+  },
+  "119-hr-2936": {
+    "skip": "Hospital capacity data"
+  },
+  "119-hr-2945": {
+    "slot": "seeks",
+    "text": "a bill to expand rental vouchers and rental assistance, fund building and keeping affordable housing and supportive housing for older and disabled people, and fund homelessness grants, including turning hotels into permanent housing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2945"
+    ]
+  },
+  "119-hr-2949": {
+    "skip": "A task force, not a change to coverage or aid"
+  },
+  "119-hr-2950": {
+    "skip": "A report, not a change to aid"
+  },
+  "119-hr-2974": {
+    "slot": "seeks",
+    "text": "a bill to stop counting payments from job training programs as income for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2974"
+    ]
+  },
+  "119-hr-2983": {
+    "slot": "seeks",
+    "text": "a bill to fund again the replacement of food assistance for low-income households that was stolen from recipients' benefit cards",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2983"
+    ]
+  },
+  "119-hr-2999": {
+    "slot": "seeks",
+    "text": "a bill to limit what may be withheld from a monthly public pension payment to recover an overpayment to 10 percent of it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2999"
+    ]
+  },
+  "119-hr-3006": {
+    "slot": "seeks",
+    "text": "a bill to cap what enrollees in public health coverage for older residents pay as coinsurance for outpatient surgery centers at the hospital deductible",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3006"
+    ]
+  },
+  "119-hr-3007": {
+    "slot": "seeks",
+    "text": "a bill to stop counting the sale of a person's home as income when setting their premiums in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3007"
+    ]
+  },
+  "119-hr-3017": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-3020": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-3021": {
+    "skip": "Which hospital services public health coverage for older residents pays for as outpatient care; no change to what enrollees pay"
+  },
+  "119-hr-3022": {
+    "skip": "Rules on physician-owned hospitals; no change to coverage or cost"
+  },
+  "119-hr-3023": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-3032": {
+    "slot": "seeks",
+    "text": "a bill to widen coverage of remote patient monitoring under public health coverage for older residents for two years",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3032"
+    ]
+  },
+  "119-hr-3043": {
+    "skip": "Research rules"
+  },
+  "119-hr-3049": {
+    "skip": "Tenant organizing rights; no change to who gets housing aid or how much"
+  },
+  "119-hr-3063": {
+    "skip": "Grants for rural hospitals, not coverage or aid"
+  },
+  "119-hr-3075": {
+    "slot": "seeks",
+    "text": "a bill to raise public pension benefits by the local pay adjustment given to national government employees where the recipient lives",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3075"
+    ]
+  },
+  "119-hr-3076": {
+    "skip": "Meat processing grants"
+  },
+  "119-hr-3077": {
+    "skip": "Farm climate programs"
+  },
+  "119-hr-3079": {
+    "skip": "Lets regional governments renew home care waivers for ten years instead of five; no change to who is covered"
+  },
+  "119-hr-3080": {
+    "slot": "seeks",
+    "text": "a bill to repeal the national requirements on individuals and employers to have or offer health insurance, limit national insurance rules to basic consumer protections, widen short-term plans and health savings accounts, and let regional governments keep current coverage rules",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3080"
+    ]
+  },
+  "119-hr-3092": {
+    "skip": "Payment conditions for nerve tests, not coverage or cost"
+  },
+  "119-hr-3102": {
+    "skip": "A rural health office, not coverage or aid"
+  },
+  "119-hr-3103": {
+    "skip": "Disclosure rules for health cost-sharing groups, not coverage or cost"
+  },
+  "119-hr-3117": {
+    "slot": "seeks",
+    "text": "a bill to replace in full food assistance for low-income households stolen from recipients' benefit cards",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3117"
+    ]
+  },
+  "119-hr-3131": {
+    "skip": "Anti-poverty services grants, not coverage, cash, food or housing aid"
+  },
+  "119-hr-3133": {
+    "slot": "seeks",
+    "text": "a bill to cut the rent that tenants in public housing and with rental vouchers pay from 30 to 20 percent of their income",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3133"
+    ]
+  },
+  "119-hr-3134": {
+    "skip": "Payment rules for freestanding emergency rooms, not coverage or cost"
+  },
+  "119-hr-3156": {
+    "slot": "seeks",
+    "text": "a bill to renew cash assistance for low-income families with children through 2030, replacing its work participation rates with employment outcome measures and requiring a plan for each recipient",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3156"
+    ]
+  },
+  "119-hr-3214": {
+    "skip": "Rent price rules during a housing crisis; no change to housing aid"
+  },
+  "119-hr-3217": {
+    "slot": "seeks",
+    "text": "a bill to extend summer grocery benefits for low-income children to periods when schools close",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3217"
+    ]
+  },
+  "119-hr-3257": {
+    "slot": "seeks",
+    "text": "a bill to extend reduced cost sharing in individually purchased health insurance to people with income up to 400 percent of the poverty line for three years, and to give people below 138 percent of it the largest reductions",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3257"
+    ]
+  },
+  "119-hr-3266": {
+    "skip": "Loans for mental health facilities, not coverage or aid"
+  },
+  "119-hr-3272": {
+    "skip": "Farm conservation practices"
+  },
+  "119-hr-3281": {
+    "skip": "College funding"
+  },
+  "119-hr-3283": {
+    "skip": "Farm crop insurance"
+  },
+  "119-hr-3287": {
+    "skip": "A pregnancy information website; social and cultural covers it"
+  },
+  "119-hr-3295": {
+    "skip": "Research data rules"
+  },
+  "119-hr-3316": {
+    "skip": "Mental health outreach, not coverage or aid"
+  },
+  "119-hr-3319": {
+    "slot": "seeks",
+    "text": "a bill to widen who counts as homeless for national homelessness assistance",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3319"
+    ]
+  },
+  "119-hr-3324": {
+    "skip": "Import safety rules"
+  },
+  "119-hr-3349": {
+    "skip": "Animal import rules"
+  },
+  "119-hr-3358": {
+    "skip": "Farm product programs"
+  },
+  "119-hr-3367": {
+    "skip": "School food worker training"
+  },
+  "119-hr-3375": {
+    "skip": "Drug price rules; no change to who is covered or what is covered"
+  },
+  "119-hr-3391": {
+    "skip": "Drug price rules; no change to who is covered or what is covered"
+  },
+  "119-hr-3409": {
+    "skip": "Health center priorities, not coverage or aid"
+  },
+  "119-hr-3415": {
+    "skip": "Hospital staffing rules"
   }
 }
