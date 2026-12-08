@@ -6305,5 +6305,240 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/4055"
     ]
+  },
+  "119-hr-4074": {
+    "skip": "Guidance on coverage, not a change to coverage or cost"
+  },
+  "119-hr-4084": {
+    "skip": "Pharmacy access to contraception, not coverage; social and cultural covers it"
+  },
+  "119-hr-4086": {
+    "skip": "Caregiver training pilot, not coverage or aid"
+  },
+  "119-hr-4100": {
+    "skip": "Rental fee rules; no change to housing aid"
+  },
+  "119-hr-4101": {
+    "slot": "seeks",
+    "text": "a bill to bar employer and private health plans from charging more for cancer drugs taken at home than for those given by a provider",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4101"
+    ]
+  },
+  "119-hr-4110": {
+    "skip": "Farm data collection"
+  },
+  "119-hr-4131": {
+    "skip": "Abortion procedure rules; social and cultural covers it"
+  },
+  "119-hr-4132": {
+    "skip": "Drug labeling"
+  },
+  "119-hr-4139": {
+    "slot": "seeks",
+    "text": "a bill to end copayments for generic drugs for the lowest-income enrollees in the drug benefit of public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4139"
+    ]
+  },
+  "119-hr-4155": {
+    "skip": "Farm research centers"
+  },
+  "119-hr-4157": {
+    "skip": "Tax rules for married couples, not income support"
+  },
+  "119-hr-4163": {
+    "skip": "Tax refund rules for married couples, not income support"
+  },
+  "119-hr-4178": {
+    "skip": "Budget process: discretionary spending caps"
+  },
+  "119-hr-4204": {
+    "skip": "Private contracts with therapists; no change to coverage or cost"
+  },
+  "119-hr-4212": {
+    "skip": "Tree planting grants"
+  },
+  "119-hr-4231": {
+    "slot": "seeks",
+    "text": "a bill to widen coverage of obesity treatment, including by more providers and with weight-loss drugs, under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4231"
+    ]
+  },
+  "119-hr-4244": {
+    "skip": "Bars coverage of conversion therapy; social and cultural covers it"
+  },
+  "119-hr-4250": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-4265": {
+    "skip": "Travel funding for abortion; social and cultural covers it"
+  },
+  "119-hr-4273": {
+    "skip": "Drug user fees"
+  },
+  "119-hr-4306": {
+    "skip": "Food chemical safety"
+  },
+  "119-hr-4313": {
+    "skip": "Extends a hospital-at-home payment waiver; no change to coverage or cost"
+  },
+  "119-hr-4314": {
+    "slot": "seeks",
+    "text": "a bill to require food bought with food assistance for low-income households to be grown and processed in the country",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4314"
+    ]
+  },
+  "119-hr-4342": {
+    "skip": "Addiction grant oversight, not coverage or aid"
+  },
+  "119-hr-4345": {
+    "skip": "Hospital payment designation"
+  },
+  "119-hr-4354": {
+    "skip": "Farm disaster aid"
+  },
+  "119-hr-4362": {
+    "skip": "Foreign ownership of farmland"
+  },
+  "119-hr-4385": {
+    "slot": "seeks",
+    "text": "a bill to test letting more families in public housing or with rental vouchers save part of their rising earnings in an escrow account",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4385"
+    ]
+  },
+  "119-hr-4388": {
+    "skip": "Vaccine maker liability"
+  },
+  "119-hr-4392": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-4395": {
+    "skip": "Research and education, not coverage or aid"
+  },
+  "119-hr-4396": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-4400": {
+    "skip": "Farm stress assistance grants"
+  },
+  "119-hr-4406": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments waive national health insurance rules and receive national funds to provide universal health coverage to all their residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4406"
+    ]
+  },
+  "119-hr-4407": {
+    "skip": "Nursing workforce centers"
+  },
+  "119-hr-4409": {
+    "skip": "Pharmacy rules in national employees' health plans"
+  },
+  "119-hr-4424": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments pay unemployment benefits to workers who are on strike or locked out",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4424"
+    ]
+  },
+  "119-hr-4441": {
+    "skip": "Hospital payments for new devices, not coverage or cost"
+  },
+  "119-hr-4445": {
+    "skip": "Public health workforce loan repayment"
+  },
+  "119-hr-4470": {
+    "skip": "Organ donation procedures"
+  },
+  "119-hr-4473": {
+    "skip": "International research partnership"
+  },
+  "119-hr-4475": {
+    "skip": "Supplier rules for orthotics and prosthetics, not coverage or cost"
+  },
+  "119-hr-4479": {
+    "skip": "Mortgage insurance for backyard units; no change to housing aid"
+  },
+  "119-hr-4484": {
+    "skip": "Services by psychology trainees; no change to what is covered or what enrollees pay"
+  },
+  "119-hr-4486": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-4493": {
+    "skip": "Public health emergency declarations"
+  },
+  "119-hr-4510": {
+    "skip": "Grants for survivor services, not coverage or aid"
+  },
+  "119-hr-4515": {
+    "skip": "Climate health programs"
+  },
+  "119-hr-4525": {
+    "skip": "Drug access rights; social and cultural covers it"
+  },
+  "119-hr-4568": {
+    "skip": "Mortgage insurance for backyard units; no change to housing aid"
+  },
+  "119-hr-4569": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents, children's coverage and private plans to cover human milk fortifier for premature infants at no cost",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4569"
+    ]
+  },
+  "119-hr-4605": {
+    "skip": "Drug advertising ban, not coverage or cost"
+  },
+  "119-hr-4606": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover implanted hearing devices and related care",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4606"
+    ]
+  },
+  "119-hr-4619": {
+    "slot": "seeks",
+    "text": "a bill to end the 190-day lifetime limit on inpatient psychiatric hospital care in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4619"
+    ]
+  },
+  "119-hr-4641": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents and for children to keep children enrolled continuously from birth to age six and then for longer periods until 19, and former foster youth too",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4641"
+    ]
+  },
+  "119-hr-4646": {
+    "skip": "Whistleblower protections, not a change to aid"
+  },
+  "119-hr-4659": {
+    "skip": "Land use rules; no change to housing aid"
+  },
+  "119-hr-4673": {
+    "skip": "Livestock production rules"
+  },
+  "119-hr-4698": {
+    "skip": "Research rules"
+  },
+  "119-hr-4706": {
+    "skip": "Foreign ownership of farmland and homes"
   }
 }
