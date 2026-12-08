@@ -7441,5 +7441,335 @@
   },
   "119-hr-6101": {
     "skip": "Budget process: budget office testimony"
+  },
+  "119-hr-6108": {
+    "skip": "Fraud exclusions for providers, not coverage or cost"
+  },
+  "119-hr-6109": {
+    "slot": "seeks",
+    "text": "a bill to end the contracts of private plans in public health coverage for older residents whose prior approval denials are reversed on appeal too often",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6109"
+    ]
+  },
+  "119-hr-6110": {
+    "slot": "seeks",
+    "text": "a bill to require private plans in public health coverage for older residents to reconsider every coverage denial automatically, without the enrollee asking",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6110"
+    ]
+  },
+  "119-hr-6111": {
+    "skip": "Advertising disclosure, not coverage or cost"
+  },
+  "119-hr-6121": {
+    "skip": "Exercise guidelines"
+  },
+  "119-hr-6135": {
+    "slot": "seeks",
+    "text": "a bill to let food assistance for low-income households pay grocery delivery fees",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6135"
+    ]
+  },
+  "119-hr-6140": {
+    "skip": "Budget process: budget office schedules"
+  },
+  "119-hr-6143": {
+    "skip": "Farm technology programs"
+  },
+  "119-hr-6148": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's requirement that adults covered by public health coverage for low-income residents through its expansion re-prove their eligibility every six months",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6148"
+    ]
+  },
+  "119-hr-6157": {
+    "slot": "seeks",
+    "text": "a bill to let first responders aged 57 to 64 enroll in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6157"
+    ]
+  },
+  "119-hr-6166": {
+    "slot": "seeks",
+    "text": "a bill to raise the number of drugs whose prices public health coverage for older residents negotiates each year from 20 to 50, and to extend the negotiated prices to private plans that agree to them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6166"
+    ]
+  },
+  "119-hr-6171": {
+    "slot": "seeks",
+    "text": "a bill to cap what enrollees pay for prescription drugs in private health plans at $2,000 a year",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6171"
+    ]
+  },
+  "119-hr-6174": {
+    "slot": "seeks",
+    "text": "a bill to promote involuntary psychiatric commitment of homeless people, to make national housing and homelessness aid conditional on drug or mental health treatment for some recipients, and to favor grants to places that ban encampments",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6174"
+    ]
+  },
+  "119-hr-6178": {
+    "slot": "seeks",
+    "text": "a bill to cover yearly lung cancer screening without prior approval in public and private health coverage for people for whom it is recommended, and to extend tobacco cessation coverage in public health coverage for low-income residents to all enrollees, not only pregnant women",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6178"
+    ]
+  },
+  "119-hr-6192": {
+    "skip": "Farm input reports"
+  },
+  "119-hr-6193": {
+    "slot": "seeks",
+    "text": "a bill to pay recipients of the public pension, the low-income cash benefit for older and disabled people, railroad retirement and veterans' disability benefits an extra $200 a month for the first half of 2026",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6193"
+    ]
+  },
+  "119-hr-6199": {
+    "slot": "seeks",
+    "text": "a bill to cover nutrition therapy from dietitians in public health coverage for older residents for more conditions, including obesity, cancer and eating disorders, beyond diabetes and kidney disease",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6199"
+    ]
+  },
+  "119-hr-6209": {
+    "skip": "Hemp regulation"
+  },
+  "119-hr-6212": {
+    "skip": "Liability rules for donated products, not aid"
+  },
+  "119-hr-6214": {
+    "skip": "Dialysis payment rules, not coverage or cost"
+  },
+  "119-hr-6217": {
+    "skip": "Blight removal grants, not housing aid"
+  },
+  "119-hr-6218": {
+    "slot": "seeks",
+    "text": "a bill to cover hearing aids and hearing rehabilitation in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6218"
+    ]
+  },
+  "119-hr-6220": {
+    "skip": "A study, not coverage or aid"
+  },
+  "119-hr-6234": {
+    "slot": "seeks",
+    "text": "a bill to pay parents $2,000 for each child born, rising with inflation",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6234"
+    ]
+  },
+  "119-hr-6242": {
+    "slot": "seeks",
+    "text": "a bill to let pregnant women enroll in private health coverage during pregnancy, outside the usual enrollment periods",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6242"
+    ]
+  },
+  "119-hr-6246": {
+    "slot": "seeks",
+    "text": "a bill to extend the expanded premium subsidies for individually purchased health insurance for as long as revenue from new tariffs can pay for them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6246"
+    ]
+  },
+  "119-hr-6252": {
+    "skip": "Food security measurement"
+  },
+  "119-hr-6269": {
+    "skip": "Reviews of building finance rules, not housing aid"
+  },
+  "119-hr-6271": {
+    "slot": "seeks",
+    "text": "a bill to give a national program that buys food for food banks $462.5 million, available when its regular funds run short",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6271"
+    ]
+  },
+  "119-hr-6280": {
+    "slot": "seeks",
+    "text": "a bill to cover genetic counseling from genetic counselors in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6280"
+    ]
+  },
+  "119-hr-6293": {
+    "skip": "Building standards for factory-built homes, not housing aid"
+  },
+  "119-hr-6294": {
+    "skip": "Food labeling and advertising rules"
+  },
+  "119-hr-6299": {
+    "slot": "seeks",
+    "text": "a bill to let short-term health plans, which need not cover existing conditions, last up to a year and be renewed for up to three years, undoing a four-month limit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6299"
+    ]
+  },
+  "119-hr-6307": {
+    "skip": "Hunger information clearinghouse, not a change to food aid"
+  },
+  "119-hr-6316": {
+    "slot": "seeks",
+    "text": "a bill to extend the expanded premium subsidies for individually purchased health insurance for two years with eligibility ending at seven times the poverty line, to let enrollees take the subsidies directly or into health savings accounts, to require a minimum premium, and to fund the payments that lower deductibles for low-income enrollees",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6316"
+    ]
+  },
+  "119-hr-6337": {
+    "slot": "seeks",
+    "text": "a broad housing bill that, among other changes, renews a national affordable housing grant program, changes rural housing aid and homelessness grants, and adds grants for local governments that build more housing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6337"
+    ]
+  },
+  "119-hr-6344": {
+    "skip": "Contracting disclosure, not housing aid"
+  },
+  "119-hr-6345": {
+    "skip": "Building code guidelines, not housing aid"
+  },
+  "119-hr-6363": {
+    "skip": "How community grants are divided among localities"
+  },
+  "119-hr-6364": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents and for children to cover speech therapy for stuttering, and to add stuttering screening to children's care measures",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6364"
+    ]
+  },
+  "119-hr-6390": {
+    "slot": "seeks",
+    "text": "a bill to cancel about $176 billion of immigration enforcement funds and to add housing tax credits, including a credit paid monthly to renters whose rent exceeds 30 percent of income, a first-time homebuyer credit of up to $25,000, and credits for building starter homes and converting buildings into affordable housing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6390"
+    ]
+  },
+  "119-hr-6396": {
+    "skip": "Treatment grants, not coverage or aid"
+  },
+  "119-hr-6403": {
+    "slot": "seeks",
+    "text": "a bill to count children and youth who stay with others or in motels because they have nowhere else to go as homeless, making them eligible for national homelessness aid",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6403"
+    ]
+  },
+  "119-hr-6420": {
+    "slot": "seeks",
+    "text": "a bill to let short-term health plans, which need not cover existing conditions, last up to a year and be renewed for up to three years, undoing a four-month limit, and to make insurers renew them on request",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6420"
+    ]
+  },
+  "119-hr-6421": {
+    "slot": "seeks",
+    "text": "a bill to let people whose income is too high for premium subsidies buy catastrophic health plans, which have lower premiums and high deductibles",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6421"
+    ]
+  },
+  "119-hr-6424": {
+    "slot": "seeks",
+    "text": "a bill to raise the public pension's one-time payment on a worker's death from $255 to $2,900, rising with inflation",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6424"
+    ]
+  },
+  "119-hr-6434": {
+    "skip": "Experimental drug access rules"
+  },
+  "119-hr-6436": {
+    "skip": "Farm disaster aid"
+  },
+  "119-hr-6445": {
+    "skip": "Training programs"
+  },
+  "119-hr-6455": {
+    "slot": "seeks",
+    "text": "a bill to raise premium subsidies for individually purchased health insurance by counting the premiums a household pays for members' public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6455"
+    ]
+  },
+  "119-hr-6457": {
+    "slot": "seeks",
+    "text": "a bill to require a photo on every card used for food assistance for low-income households and to require stores to check the buyer's identity",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6457"
+    ]
+  },
+  "119-hr-6468": {
+    "skip": "Medical training programs"
+  },
+  "119-hr-6473": {
+    "skip": "Tax credits for home improvements"
+  },
+  "119-hr-6476": {
+    "skip": "Farm aid"
+  },
+  "119-hr-6479": {
+    "slot": "seeks",
+    "text": "a bill to set up a marketplace for individually purchased health insurance, with premium subsidies and national insurance rules, in an island territory",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6479"
+    ]
+  },
+  "119-hr-6496": {
+    "skip": "Farm aid"
+  },
+  "119-hr-6509": {
+    "skip": "Drug compounding rules"
+  },
+  "119-hr-6515": {
+    "slot": "seeks",
+    "text": "a bill to stop paying premium subsidies twice for anyone enrolled more than once in individually purchased health insurance, using identity number checks",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6515"
+    ]
+  },
+  "119-hr-6520": {
+    "skip": "Data sharing, not a change to food aid"
+  },
+  "119-hr-6561": {
+    "skip": "Awareness campaign, not coverage or aid"
   }
 }
