@@ -1,0 +1,820 @@
+{
+  "title": "How much each country's system already guarantees",
+  "scope": "Public health coverage and income support",
+  "halves": [
+    {
+      "id": "health",
+      "label": "Health coverage"
+    },
+    {
+      "id": "income",
+      "label": "Income support"
+    }
+  ],
+  "figures": [
+    {
+      "id": "public-coverage",
+      "half": "health",
+      "label": "Share of people covered by government or compulsory health insurance",
+      "source": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_PROT%40DF_HEALTH_PROT&df[ag]=OECD.ELS.HD",
+      "values": {
+        "AUS": {
+          "value": 100,
+          "year": 2025
+        },
+        "AUT": {
+          "value": 99.9,
+          "year": 2024
+        },
+        "BEL": {
+          "value": 98.9,
+          "year": 2024
+        },
+        "CAN": {
+          "value": 100,
+          "year": 2025
+        },
+        "CHE": {
+          "value": 100,
+          "year": 2024
+        },
+        "CHL": {
+          "value": 85.5,
+          "year": 2025
+        },
+        "COL": {
+          "value": 98.4,
+          "year": 2025
+        },
+        "CRI": {
+          "value": 93.9,
+          "year": 2025
+        },
+        "CZE": {
+          "value": 100,
+          "year": 2025
+        },
+        "DEU": {
+          "value": 99.9,
+          "year": 2024
+        },
+        "DNK": {
+          "value": 100,
+          "year": 2024
+        },
+        "ESP": {
+          "value": 100,
+          "year": 2025
+        },
+        "EST": {
+          "value": 93.6,
+          "year": 2025
+        },
+        "FIN": {
+          "value": 100,
+          "year": 2025
+        },
+        "FRA": {
+          "value": 99.9,
+          "year": 2025
+        },
+        "GBR": {
+          "value": 100,
+          "year": 2024
+        },
+        "GRC": {
+          "value": 100,
+          "year": 2025
+        },
+        "HUN": {
+          "value": 95.8,
+          "year": 2024
+        },
+        "IRL": {
+          "value": 100,
+          "year": 2025
+        },
+        "ISL": {
+          "value": 99.5,
+          "year": 2025
+        },
+        "ISR": {
+          "value": 100,
+          "year": 2025
+        },
+        "ITA": {
+          "value": 100,
+          "year": 2025
+        },
+        "JPN": {
+          "value": 100,
+          "year": 2023
+        },
+        "KOR": {
+          "value": 100,
+          "year": 2024
+        },
+        "LTU": {
+          "value": 98.9,
+          "year": 2025
+        },
+        "LUX": {
+          "value": 100,
+          "year": 2025
+        },
+        "LVA": {
+          "value": 100,
+          "year": 2025
+        },
+        "MEX": {
+          "value": 80.2,
+          "year": 2024
+        },
+        "NLD": {
+          "value": 99.8,
+          "year": 2024
+        },
+        "NOR": {
+          "value": 100,
+          "year": 2025
+        },
+        "NZL": {
+          "value": 100,
+          "year": 2025
+        },
+        "POL": {
+          "value": 92.1,
+          "year": 2025
+        },
+        "PRT": {
+          "value": 100,
+          "year": 2024
+        },
+        "SVK": {
+          "value": 95.5,
+          "year": 2024
+        },
+        "SVN": {
+          "value": 99.6,
+          "year": 2024
+        },
+        "SWE": {
+          "value": 100,
+          "year": 2024
+        },
+        "TUR": {
+          "value": 99.1,
+          "year": 2024
+        },
+        "USA": {
+          "value": 39.2,
+          "year": 2024
+        }
+      }
+    },
+    {
+      "id": "public-spending",
+      "half": "health",
+      "label": "Share of health spending paid by government programs and social health insurance, leaving out compulsory private insurance",
+      "source": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_SHA%40DF_SHA&df[ag]=OECD.ELS.HD",
+      "values": {
+        "AUS": {
+          "value": 71.339,
+          "year": 2023
+        },
+        "AUT": {
+          "value": 76.164,
+          "year": 2023
+        },
+        "BEL": {
+          "value": 73.018,
+          "year": 2023
+        },
+        "CAN": {
+          "value": 70.296,
+          "year": 2023
+        },
+        "CHE": {
+          "value": 26.234,
+          "year": 2023
+        },
+        "CHL": {
+          "value": 50.971,
+          "year": 2023
+        },
+        "COL": {
+          "value": 70.345,
+          "year": 2023
+        },
+        "CRI": {
+          "value": 69.169,
+          "year": 2023
+        },
+        "CZE": {
+          "value": 84.528,
+          "year": 2023
+        },
+        "DEU": {
+          "value": 78.667,
+          "year": 2023
+        },
+        "DNK": {
+          "value": 82.819,
+          "year": 2023
+        },
+        "ESP": {
+          "value": 73.184,
+          "year": 2023
+        },
+        "EST": {
+          "value": 75.837,
+          "year": 2023
+        },
+        "FIN": {
+          "value": 80.554,
+          "year": 2023
+        },
+        "FRA": {
+          "value": 76.886,
+          "year": 2023
+        },
+        "GBR": {
+          "value": 80.971,
+          "year": 2023
+        },
+        "GRC": {
+          "value": 61.143,
+          "year": 2023
+        },
+        "HUN": {
+          "value": 73.666,
+          "year": 2023
+        },
+        "IRL": {
+          "value": 77.446,
+          "year": 2023
+        },
+        "ISL": {
+          "value": 83.618,
+          "year": 2023
+        },
+        "ISR": {
+          "value": 62.691,
+          "year": 2023
+        },
+        "ITA": {
+          "value": 73.02,
+          "year": 2023
+        },
+        "JPN": {
+          "value": 85.167,
+          "year": 2023
+        },
+        "KOR": {
+          "value": 59.036,
+          "year": 2023
+        },
+        "LTU": {
+          "value": 67.311,
+          "year": 2023
+        },
+        "LUX": {
+          "value": 85.576,
+          "year": 2023
+        },
+        "LVA": {
+          "value": 59.282,
+          "year": 2023
+        },
+        "MEX": {
+          "value": 50.977,
+          "year": 2023
+        },
+        "NLD": {
+          "value": 31.907,
+          "year": 2023
+        },
+        "NOR": {
+          "value": 86.235,
+          "year": 2023
+        },
+        "NZL": {
+          "value": 80.553,
+          "year": 2023
+        },
+        "POL": {
+          "value": 77.29,
+          "year": 2023
+        },
+        "PRT": {
+          "value": 61.49,
+          "year": 2023
+        },
+        "SVK": {
+          "value": 78.945,
+          "year": 2023
+        },
+        "SVN": {
+          "value": 73.326,
+          "year": 2023
+        },
+        "SWE": {
+          "value": 86.233,
+          "year": 2023
+        },
+        "TUR": {
+          "value": 75.923,
+          "year": 2023
+        },
+        "USA": {
+          "value": 51.097,
+          "year": 2023
+        }
+      }
+    },
+    {
+      "id": "pension-replacement",
+      "half": "income",
+      "label": "Net pension from mandatory schemes as a share of an average earner's net pay",
+      "source": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PAG%40DF_PRR&df[ag]=OECD.ELS.SPD",
+      "values": {
+        "AUS": {
+          "value": 53,
+          "year": 2024
+        },
+        "AUT": {
+          "value": 86.8,
+          "year": 2024
+        },
+        "BEL": {
+          "value": 61.1,
+          "year": 2024
+        },
+        "CAN": {
+          "value": 45.1,
+          "year": 2024
+        },
+        "CHE": {
+          "value": 47.5,
+          "year": 2024
+        },
+        "CHL": {
+          "value": 61.3,
+          "year": 2024
+        },
+        "COL": {
+          "value": 73.1,
+          "year": 2024
+        },
+        "CRI": {
+          "value": 69.5,
+          "year": 2024
+        },
+        "CZE": {
+          "value": 55.9,
+          "year": 2024
+        },
+        "DEU": {
+          "value": 53.3,
+          "year": 2024
+        },
+        "DNK": {
+          "value": 77.1,
+          "year": 2024
+        },
+        "ESP": {
+          "value": 86.3,
+          "year": 2024
+        },
+        "EST": {
+          "value": 37.8,
+          "year": 2024
+        },
+        "FIN": {
+          "value": 65.7,
+          "year": 2024
+        },
+        "FRA": {
+          "value": 70,
+          "year": 2024
+        },
+        "GBR": {
+          "value": 54.2,
+          "year": 2024
+        },
+        "GRC": {
+          "value": 88.5,
+          "year": 2024
+        },
+        "HUN": {
+          "value": 78,
+          "year": 2024
+        },
+        "IRL": {
+          "value": 33.7,
+          "year": 2024
+        },
+        "ISL": {
+          "value": 53.3,
+          "year": 2024
+        },
+        "ISR": {
+          "value": 54.4,
+          "year": 2024
+        },
+        "ITA": {
+          "value": 79,
+          "year": 2024
+        },
+        "JPN": {
+          "value": 42.4,
+          "year": 2024
+        },
+        "KOR": {
+          "value": 38.9,
+          "year": 2024
+        },
+        "LTU": {
+          "value": 28.2,
+          "year": 2024
+        },
+        "LUX": {
+          "value": 87.7,
+          "year": 2024
+        },
+        "LVA": {
+          "value": 52.2,
+          "year": 2024
+        },
+        "MEX": {
+          "value": 79.6,
+          "year": 2024
+        },
+        "NLD": {
+          "value": 96,
+          "year": 2024
+        },
+        "NOR": {
+          "value": 54.9,
+          "year": 2024
+        },
+        "NZL": {
+          "value": 43.8,
+          "year": 2024
+        },
+        "POL": {
+          "value": 40.6,
+          "year": 2024
+        },
+        "PRT": {
+          "value": 92.7,
+          "year": 2024
+        },
+        "SVK": {
+          "value": 76.3,
+          "year": 2024
+        },
+        "SVN": {
+          "value": 71.3,
+          "year": 2024
+        },
+        "SWE": {
+          "value": 66.3,
+          "year": 2024
+        },
+        "TUR": {
+          "value": 96.4,
+          "year": 2024
+        },
+        "USA": {
+          "value": 51.3,
+          "year": 2024
+        }
+      }
+    },
+    {
+      "id": "unemployment-replacement",
+      "half": "income",
+      "label": "Net income from unemployment benefits in the second month out of work, as a share of an average earner's net income before",
+      "source": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAXBEN_NRR%40DF_NRR&df[ag]=OECD.ELS.JAI",
+      "values": {
+        "AUS": {
+          "value": 25,
+          "year": 2025
+        },
+        "AUT": {
+          "value": 55,
+          "year": 2025
+        },
+        "BEL": {
+          "value": 61,
+          "year": 2025
+        },
+        "CAN": {
+          "value": 46,
+          "year": 2025
+        },
+        "CHE": {
+          "value": 72,
+          "year": 2025
+        },
+        "CZE": {
+          "value": 65,
+          "year": 2025
+        },
+        "DEU": {
+          "value": 60,
+          "year": 2025
+        },
+        "DNK": {
+          "value": 59,
+          "year": 2024
+        },
+        "ESP": {
+          "value": 52,
+          "year": 2025
+        },
+        "EST": {
+          "value": 69,
+          "year": 2025
+        },
+        "FIN": {
+          "value": 43,
+          "year": 2025
+        },
+        "FRA": {
+          "value": 68,
+          "year": 2025
+        },
+        "GBR": {
+          "value": 11,
+          "year": 2025
+        },
+        "GRC": {
+          "value": 35,
+          "year": 2025
+        },
+        "HUN": {
+          "value": 46,
+          "year": 2025
+        },
+        "IRL": {
+          "value": 28,
+          "year": 2025
+        },
+        "ISL": {
+          "value": 62,
+          "year": 2025
+        },
+        "ISR": {
+          "value": 59,
+          "year": 2025
+        },
+        "ITA": {
+          "value": 61,
+          "year": 2025
+        },
+        "JPN": {
+          "value": 59,
+          "year": 2024
+        },
+        "KOR": {
+          "value": 50,
+          "year": 2025
+        },
+        "LTU": {
+          "value": 80,
+          "year": 2025
+        },
+        "LUX": {
+          "value": 86,
+          "year": 2025
+        },
+        "LVA": {
+          "value": 81,
+          "year": 2025
+        },
+        "NLD": {
+          "value": 74,
+          "year": 2024
+        },
+        "NOR": {
+          "value": 63,
+          "year": 2025
+        },
+        "NZL": {
+          "value": 29,
+          "year": 2025
+        },
+        "POL": {
+          "value": 29,
+          "year": 2025
+        },
+        "PRT": {
+          "value": 87,
+          "year": 2025
+        },
+        "SVK": {
+          "value": 66,
+          "year": 2025
+        },
+        "SVN": {
+          "value": 42,
+          "year": 2025
+        },
+        "SWE": {
+          "value": 52,
+          "year": 2025
+        },
+        "TUR": {
+          "value": 42,
+          "year": 2025
+        },
+        "USA": {
+          "value": 38,
+          "year": 2025
+        }
+      }
+    },
+    {
+      "id": "minimum-income",
+      "half": "income",
+      "label": "Minimum-income benefits for a jobless single adult, housing help included, as a share of median household income",
+      "source": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAXBEN_IA%40DF_IA&df[ag]=OECD.ELS.JAI",
+      "values": {
+        "AUS": {
+          "value": 38,
+          "year": 2025
+        },
+        "AUT": {
+          "value": 39,
+          "year": 2025
+        },
+        "BEL": {
+          "value": 44,
+          "year": 2025
+        },
+        "CAN": {
+          "value": 17,
+          "year": 2025
+        },
+        "CHE": {
+          "value": 53,
+          "year": 2025
+        },
+        "CZE": {
+          "value": 39,
+          "year": 2025
+        },
+        "DEU": {
+          "value": 37,
+          "year": 2025
+        },
+        "DNK": {
+          "value": 48,
+          "year": 2024
+        },
+        "ESP": {
+          "value": 50,
+          "year": 2025
+        },
+        "EST": {
+          "value": 27,
+          "year": 2025
+        },
+        "FIN": {
+          "value": 50,
+          "year": 2025
+        },
+        "FRA": {
+          "value": 37,
+          "year": 2025
+        },
+        "GBR": {
+          "value": 63,
+          "year": 2025
+        },
+        "GRC": {
+          "value": 28,
+          "year": 2025
+        },
+        "HUN": {
+          "value": 7,
+          "year": 2025
+        },
+        "IRL": {
+          "value": 50,
+          "year": 2025
+        },
+        "ISL": {
+          "value": 48,
+          "year": 2025
+        },
+        "ISR": {
+          "value": 21,
+          "year": 2025
+        },
+        "ITA": {
+          "value": 0,
+          "year": 2025
+        },
+        "JPN": {
+          "value": 63,
+          "year": 2024
+        },
+        "KOR": {
+          "value": 36,
+          "year": 2025
+        },
+        "LTU": {
+          "value": 46,
+          "year": 2025
+        },
+        "LUX": {
+          "value": 47,
+          "year": 2025
+        },
+        "LVA": {
+          "value": 43,
+          "year": 2025
+        },
+        "NLD": {
+          "value": 59,
+          "year": 2024
+        },
+        "NOR": {
+          "value": 37,
+          "year": 2025
+        },
+        "NZL": {
+          "value": 39,
+          "year": 2025
+        },
+        "POL": {
+          "value": 24,
+          "year": 2025
+        },
+        "PRT": {
+          "value": 35,
+          "year": 2025
+        },
+        "SVK": {
+          "value": 16,
+          "year": 2025
+        },
+        "SVN": {
+          "value": 30,
+          "year": 2025
+        },
+        "SWE": {
+          "value": 46,
+          "year": 2025
+        },
+        "TUR": {
+          "value": 0,
+          "year": 2025
+        },
+        "USA": {
+          "value": 7,
+          "year": 2025
+        }
+      }
+    }
+  ],
+  "exclusion": [
+    "CHE",
+    "NLD"
+  ],
+  "countries": [
+    {
+      "legislature": "fr-assemblee",
+      "code": "FRA",
+      "name": "France",
+      "flag": "fr"
+    },
+    {
+      "legislature": "de-bundestag",
+      "code": "DEU",
+      "name": "Germany",
+      "flag": "de"
+    },
+    {
+      "legislature": "uk-commons",
+      "code": "GBR",
+      "name": "United Kingdom",
+      "flag": "uk"
+    },
+    {
+      "legislature": "ca-commons",
+      "code": "CAN",
+      "name": "Canada",
+      "flag": "ca"
+    },
+    {
+      "legislature": "us-house",
+      "code": "USA",
+      "name": "United States",
+      "flag": "us"
+    }
+  ]
+}
