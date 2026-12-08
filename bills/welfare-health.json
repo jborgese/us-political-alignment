@@ -9854,5 +9854,330 @@
   },
   "119-hr-10094": {
     "skip": "Pricing terms for drugs from public research"
+  },
+  "119-hr-10103": {
+    "skip": "Pilot program, not a change to aid"
+  },
+  "119-hr-10150": {
+    "skip": "Drug development"
+  },
+  "119-hr-10164": {
+    "skip": "Manufacturing programs"
+  },
+  "119-hr-10168": {
+    "skip": "Pilot program, not a change to aid"
+  },
+  "119-hr-10177": {
+    "skip": "A study"
+  },
+  "119-hr-10185": {
+    "slot": "seeks",
+    "text": "a bill to give enrollees in stand-alone drug plans of public health coverage for older residents a premium credit in 2027 equal to the average cut under a premium stabilization test",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10185"
+    ]
+  },
+  "119-hr-10193": {
+    "slot": "seeks",
+    "text": "a bill to let people under early retirement age choose to receive the public disability benefit during its five-month waiting period",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10193"
+    ]
+  },
+  "119-hr-10219": {
+    "skip": "Fraud enforcement, not a change to food aid"
+  },
+  "119-hr-10227": {
+    "slot": "seeks",
+    "text": "a bill to cap what private health plans charge enrollees for some insulin at $35 a month with no deductible, from 2028",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10227"
+    ]
+  },
+  "119-hr-10228": {
+    "skip": "Food allergy training"
+  },
+  "119-hr-10231": {
+    "skip": "Bars penalizing homelessness by recipients of housing funds; no change to housing aid"
+  },
+  "119-hr-10233": {
+    "skip": "Mosquito control"
+  },
+  "119-hr-10235": {
+    "slot": "seeks",
+    "text": "a bill to raise survivor benefits from the public pension for widows and widowers in two-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10235"
+    ]
+  },
+  "119-hr-10240": {
+    "slot": "seeks",
+    "text": "a bill to cover mental health crisis response services in public health coverage for older residents and other health coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10240"
+    ]
+  },
+  "119-hr-10243": {
+    "slot": "seeks",
+    "text": "a bill to bar the public pension from recovering overpayments caused by its own error more than six months before it finds them, and to limit how much it withholds to recover others",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10243"
+    ]
+  },
+  "119-hr-10254": {
+    "slot": "seeks",
+    "text": "a bill to test free opioid treatment in public health coverage for older residents and to widen coverage of recovery support in public health coverage for low-income residents and private plans",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10254"
+    ]
+  },
+  "119-hr-10268": {
+    "slot": "seeks",
+    "text": "a bill to end the program that lets some recipients of food assistance for low-income households buy restaurant meals",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10268"
+    ]
+  },
+  "119-hr-10270": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for low-income residents pay for care in mental health crisis centers and certified behavioral health clinics, which its ban on paying mental health institutions now excludes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10270"
+    ]
+  },
+  "119-hr-10280": {
+    "skip": "Crisis line and workforce grants, not coverage or aid"
+  },
+  "119-hr-10295": {
+    "skip": "Crisis line grants"
+  },
+  "119-hr-10311": {
+    "skip": "Hospital penalties, not coverage or cost"
+  },
+  "119-hr-10316": {
+    "skip": "A sense of Congress"
+  },
+  "119-hr-10324": {
+    "skip": "Food labeling"
+  },
+  "119-hr-10327": {
+    "skip": "Budget process: cost estimates"
+  },
+  "119-hr-10342": {
+    "skip": "Fishing business loans"
+  },
+  "119-hr-10349": {
+    "skip": "Training fellowships"
+  },
+  "119-hr-10359": {
+    "skip": "Drug review vouchers"
+  },
+  "119-hr-10367": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit of $4,200 a year ($8,400 for couples) for citizens, phasing out up to $100,000 of income ($200,000 for couples), paid for by taxing the unrealized gains of the very wealthy",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10367"
+    ]
+  },
+  "119-hr-10369": {
+    "skip": "Rules for drug benefit managers, not coverage or cost"
+  },
+  "119-hr-10370": {
+    "skip": "Research"
+  },
+  "119-hr-10374": {
+    "slot": "seeks",
+    "text": "a bill to continue through 2029 a test that holds down premiums for stand-alone drug plans in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10374"
+    ]
+  },
+  "119-hr-10376": {
+    "skip": "Telehealth reporting"
+  },
+  "119-hr-10393": {
+    "slot": "seeks",
+    "text": "a bill to widen automatic eligibility for the national food program for low-income pregnant women, new mothers and young children to households on public health coverage, food assistance, early education programs and other aid, and to lengthen certification periods",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10393"
+    ]
+  },
+  "119-hr-10398": {
+    "skip": "Clinic payment rules, not coverage or cost"
+  },
+  "119-hr-10403": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit of up to $250 per child for school supplies",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10403"
+    ]
+  },
+  "119-hr-10440": {
+    "skip": "Tax credits for health care providers"
+  },
+  "119-hr-10444": {
+    "skip": "Corporate ownership of medical practices"
+  },
+  "119-hr-10462": {
+    "skip": "Injury compensation for firefighters"
+  },
+  "119-hr-10476": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover yearly glaucoma screening without cost sharing for people at higher risk",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10476"
+    ]
+  },
+  "119-hr-10491": {
+    "skip": "A study"
+  },
+  "119-hr-10496": {
+    "skip": "Demonstration authority, not a change to benefits"
+  },
+  "119-hr-10498": {
+    "skip": "Rebates tied to war costs, not income support"
+  },
+  "119-hr-10542": {
+    "skip": "Livestock pest programs"
+  },
+  "119-hr-10571": {
+    "skip": "Newborn screening"
+  },
+  "119-hr-10580": {
+    "skip": "Food labeling"
+  },
+  "119-hr-10587": {
+    "slot": "seeks",
+    "text": "a bill to move $1 billion from foreign affairs funds to a national program that helps low-income households pay energy bills",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10587"
+    ]
+  },
+  "119-hr-10597": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover over-the-counter birth control with no cost sharing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10597"
+    ]
+  },
+  "119-hr-10599": {
+    "slot": "seeks",
+    "text": "a bill to let the health department treat some losses of drug coverage in public health coverage for older residents for unpaid premiums as involuntary, sparing enrollees penalties when they return",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10599"
+    ]
+  },
+  "119-hr-10605": {
+    "skip": "Farm energy"
+  },
+  "119-hr-10613": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit for renters of a share of their rent, up to $4,000 a year, for people below an income limit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10613"
+    ]
+  },
+  "119-hr-10615": {
+    "skip": "Fraud audits, not coverage or cost"
+  },
+  "119-hr-10616": {
+    "skip": "Data access"
+  },
+  "119-hr-10618": {
+    "skip": "Fraud verification, not coverage or cost"
+  },
+  "119-hr-10619": {
+    "skip": "Budget process: spending limits"
+  },
+  "119-hr-10621": {
+    "skip": "Fraud recoveries, not coverage or cost"
+  },
+  "119-hr-10628": {
+    "skip": "Timing of drug price negotiation"
+  },
+  "119-hr-10636": {
+    "skip": "Fraud assessments, not coverage or cost"
+  },
+  "119-hr-10645": {
+    "skip": "Fraud analytics, not coverage or cost"
+  },
+  "119-hr-10647": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for low-income residents pay for care of adults with serious mental illness in mental health institutions",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10647"
+    ]
+  },
+  "119-hr-10659": {
+    "slot": "seeks",
+    "text": "a bill to stop counting campaign work by people with disabilities running for office as work that can end their public disability benefit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10659"
+    ]
+  },
+  "119-hr-10666": {
+    "skip": "Health demonstration"
+  },
+  "119-hr-10676": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents to cover dental and other screening and treatment for current and former foster youth under 26, at higher payment rates",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10676"
+    ]
+  },
+  "119-hr-10677": {
+    "slot": "seeks",
+    "text": "a bill to widen which former foster youth get public health coverage for low-income residents until age 26, including those placed in guardianship with relatives",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10677"
+    ]
+  },
+  "119-hr-10680": {
+    "skip": "Food access grants for clinics, not a change to aid"
+  },
+  "119-hr-10712": {
+    "skip": "Behavioral health grants"
+  },
+  "119-hr-10716": {
+    "skip": "Fraud exclusions for providers, not coverage or cost"
+  },
+  "119-hr-10722": {
+    "skip": "Workforce training"
+  },
+  "119-hr-10729": {
+    "skip": "Financing rules for public health coverage, not who or what it covers"
+  },
+  "119-hr-10730": {
+    "slot": "seeks",
+    "text": "a bill to make premium subsidies for individually purchased health insurance more generous with no income cap, and to extend them to low-income adults left without public coverage where regional governments did not expand it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10730"
+    ]
+  },
+  "119-hr-10735": {
+    "skip": "Livestock insurance"
   }
 }
