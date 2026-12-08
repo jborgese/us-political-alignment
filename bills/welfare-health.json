@@ -7771,5 +7771,318 @@
   },
   "119-hr-6561": {
     "skip": "Awareness campaign, not coverage or aid"
+  },
+  "119-hr-6569": {
+    "skip": "Budget process: baseline rules"
+  },
+  "119-hr-6592": {
+    "skip": "Renames and sets standards for a nursing benefit, not coverage or cost"
+  },
+  "119-hr-6596": {
+    "skip": "Rural hospital designation rules"
+  },
+  "119-hr-6601": {
+    "skip": "Counseling grants for first responders, not coverage or aid"
+  },
+  "119-hr-6623": {
+    "skip": "How community grants are divided among localities"
+  },
+  "119-hr-6657": {
+    "slot": "seeks",
+    "text": "a bill to let recipients of food assistance for low-income households who may use it for prepared meals, such as older, disabled and homeless people, buy those meals from grocery hot bars and delis, if the meals include a fruit or vegetable and a protein",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6657"
+    ]
+  },
+  "119-hr-6678": {
+    "skip": "Legal hotlines, not coverage or aid"
+  },
+  "119-hr-6682": {
+    "skip": "Research and awareness"
+  },
+  "119-hr-6697": {
+    "slot": "seeks",
+    "text": "a bill to fund regional governments to buy fruit, vegetables, meat and grain from small farms and give them to people in need through food banks and other emergency food providers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6697"
+    ]
+  },
+  "119-hr-6703": {
+    "slot": "seeks",
+    "text": "a health bill that loosened rules for employer and association health plans and funded payments that reduce cost sharing in individual insurance",
+    "progress": "passed-chamber",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6703"
+    ],
+    "event": {
+      "ids": [
+        "employer-plan-bill"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-6703-a2": {
+    "skip": "A study committee, not coverage or cost"
+  },
+  "119-hr-6703-a3": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to strike its funding of payments that reduce cost sharing in individual insurance, which came with a bar on those plans covering abortion",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/SYKES_089_xml251215172450793.pdf"
+    ],
+    "event": {
+      "ids": [
+        "employer-plan-bill"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-6703-a4": {
+    "skip": "Oversight of drug benefit managers, not coverage or cost"
+  },
+  "119-hr-6703-a15": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to let anyone buy catastrophic health plans, which have lower premiums and high deductibles",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/Catastrophic Plan Amendment251216110921375.pdf"
+    ]
+  },
+  "119-hr-6703-a16": {
+    "skip": "Antitrust enforcement, not coverage or cost"
+  },
+  "119-hr-6703-a21": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to strike its funding of payments that reduce cost sharing in individual insurance, which came with a bar on those plans covering abortion",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/COHEN_067_xml251216130109715.pdf"
+    ],
+    "event": {
+      "ids": [
+        "employer-plan-bill"
+      ],
+      "way": "against"
+    },
+    "sameAs": "119-hr-6703-a3"
+  },
+  "119-hr-6703-a23": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to let buyers of individually purchased health insurance deduct their premiums from taxable income for 2025 and 2026, worth $25 billion to $30 billion in all, along with checks against enrollment fraud, a longer 2026 enrollment period, wider health savings accounts and rules for drug benefit managers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/LALOTA_041_xml251216134245647.pdf"
+    ]
+  },
+  "119-hr-6703-a24": {
+    "slot": "seeks",
+    "text": "an amendment to a health bill to let buyers of individually purchased health insurance deduct their premiums from taxable income for 2025 and 2026, worth $25 billion to $30 billion in all, along with checks against enrollment fraud, a longer 2026 enrollment period, rules for drug benefit managers and a fast-track vote on changes to premium subsidies",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+      "https://amendments-rules.house.gov/amendments/LALOTA_039_xml251216134434704.pdf"
+    ]
+  },
+  "119-hr-6720": {
+    "skip": "Lending rules for farm credit, not housing aid"
+  },
+  "119-hr-6721": {
+    "skip": "Advance directive certification, not coverage or cost"
+  },
+  "119-hr-6724": {
+    "slot": "seeks",
+    "text": "a bill to stop counting personal injury settlement payments as income for the low-income cash benefit for older and disabled people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6724"
+    ]
+  },
+  "119-hr-6735": {
+    "skip": "Outreach, not coverage or cost"
+  },
+  "119-hr-6768": {
+    "skip": "Housing planning grants, not housing aid"
+  },
+  "119-hr-6771": {
+    "slot": "seeks",
+    "text": "a bill to fund a large expansion of housing aid, including public housing repairs, new affordable housing, more rental vouchers, and housing for older and disabled people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6771"
+    ]
+  },
+  "119-hr-6772": {
+    "skip": "Building code study"
+  },
+  "119-hr-6779": {
+    "skip": "Farm loans"
+  },
+  "119-hr-6780": {
+    "skip": "Food technology programs"
+  },
+  "119-hr-6785": {
+    "skip": "Resilience grants, not housing aid"
+  },
+  "119-hr-6799": {
+    "slot": "seeks",
+    "text": "a bill to end the waiting periods for the public disability benefit and for public health coverage for older residents for people with early-onset Alzheimer's disease",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6799"
+    ]
+  },
+  "119-hr-6801": {
+    "skip": "Citizenship questions for patients, not coverage or cost"
+  },
+  "119-hr-6825": {
+    "skip": "Oversight testimony"
+  },
+  "119-hr-6844": {
+    "skip": "Tobacco tracking"
+  },
+  "119-hr-6852": {
+    "skip": "Payment rules for wound care products, not coverage or cost"
+  },
+  "119-hr-6895": {
+    "skip": "Budget process: debt reports"
+  },
+  "119-hr-6897": {
+    "skip": "Research and awareness"
+  },
+  "119-hr-6940": {
+    "skip": "Mental health awareness, not coverage or aid"
+  },
+  "119-hr-6951": {
+    "slot": "seeks",
+    "text": "a bill to bar public health coverage for low-income residents from recovering the cost of care from enrollees' estates after they die, and to lift its existing liens on their homes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6951"
+    ]
+  },
+  "119-hr-6962": {
+    "skip": "Sale rules for government-held homes, not housing aid"
+  },
+  "119-hr-6969": {
+    "skip": "Farm programs"
+  },
+  "119-hr-6986": {
+    "slot": "seeks",
+    "text": "a bill to stop counting yearly cost-of-living increases in the public pension, railroad retirement and veterans' benefits, and regional supplements to the low-income cash benefit for older and disabled people, as income for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6986"
+    ]
+  },
+  "119-hr-6989": {
+    "skip": "Nursing workforce grants"
+  },
+  "119-hr-7023": {
+    "slot": "seeks",
+    "text": "a bill to offer a public health insurance plan run by the national government alongside private plans in the marketplace for individually purchased health insurance, from 2027",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7023"
+    ]
+  },
+  "119-hr-7024": {
+    "skip": "Hemp regulation"
+  },
+  "119-hr-7026": {
+    "skip": "Budget process: fiscal hearings"
+  },
+  "119-hr-7044": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit for 75 percent of home heating and cooling costs above 3 percent of income, up to $1,500 ($3,000 for couples), for people with income up to $75,000 ($150,000 for couples)",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7044"
+    ]
+  },
+  "119-hr-7050": {
+    "skip": "Drug safety rules"
+  },
+  "119-hr-7069": {
+    "slot": "seeks",
+    "text": "a bill to restore the higher utility allowance in food assistance for low-income households, which raises benefits, to every household that receives help with energy bills, which the period's budget law had limited to households with older or disabled members",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7069"
+    ]
+  },
+  "119-hr-7071": {
+    "slot": "seeks",
+    "text": "a bill to cancel immigration enforcement funds in the period's budget law and use them to extend the expanded premium subsidies for individually purchased health insurance for as long as they last",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7071"
+    ]
+  },
+  "119-hr-7096": {
+    "skip": "Nurse aide training approvals"
+  },
+  "119-hr-7116": {
+    "skip": "Sepsis programs"
+  },
+  "119-hr-7120": {
+    "slot": "seeks",
+    "text": "a bill to keep paying the public disability benefit to veterans wounded in combat who return to work, reducing it by $1 for every $4 they earn above a limit, and to raise their earnings limit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7120"
+    ]
+  },
+  "119-hr-7139": {
+    "skip": "Billing between housing agencies, not a change to aid"
+  },
+  "119-hr-7142": {
+    "skip": "Farm research"
+  },
+  "119-hr-7144": {
+    "skip": "Food recovery coordination, not a change to food aid"
+  },
+  "119-hr-7145": {
+    "skip": "Hospital classification for payments, not coverage or cost"
+  },
+  "119-hr-7148-a48": {
+    "skip": "A condition on an official's pay, not a change to benefits"
+  },
+  "119-hr-7148-a49": {
+    "skip": "A condition on an official's pay, not a change to benefits"
+  },
+  "119-hr-7148-a58": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to move $70 million from health department administration to a national program that helps low-income households pay energy bills",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
+      "https://amendments-rules.house.gov/amendments/SCANPA_059_xml (003)260121113949700.pdf"
+    ]
+  },
+  "119-hr-7148-a64": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
+      "https://amendments-rules.house.gov/amendments/LHHS Approps - ACA Tax Credits AMEND260121115216887.pdf"
+    ],
+    "sameAs": "119-hr-247"
+  },
+  "119-hr-7148-a83": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to bar any test of prior approval requirements in traditional public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
+      "https://amendments-rules.house.gov/amendments/FY26 LHHS Medicare PA Floor Amendment260121162536658.pdf"
+    ]
   }
 }
