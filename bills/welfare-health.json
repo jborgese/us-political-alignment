@@ -98,7 +98,7 @@
   },
   "119-hr-1-a265": {
     "slot": "seeks",
-    "text": "an amendment to the budget bill to replace its child tax credit changes with a fully refundable child tax credit paid each month and larger for young children",
+    "text": "an amendment to the budget bill to replace its changes to the tax credit for children with a fully refundable tax credit for children paid each month and larger for young children",
     "progress": "introduced",
     "sources": [
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
@@ -398,7 +398,7 @@
   },
   "119-hr-1-sa-a59": {
     "slot": "seeks",
-    "text": "an amendment to the budget bill to make the child tax credit fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
+    "text": "an amendment to the budget bill to make the tax credit for children fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
     "progress": "introduced",
     "sources": [
       "https://rules.house.gov/bill/119/hr-1-sa",
@@ -2712,7 +2712,7 @@
   },
   "119-hr-1-a6": {
     "slot": "seeks",
-    "text": "an amendment to the budget bill to make the child tax credit fully refundable and paid in advance each month, and to raise the earned income credit",
+    "text": "an amendment to the budget bill to make the tax credit for children fully refundable and paid in advance each month, and to raise the earned income credit",
     "progress": "introduced",
     "sources": [
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
@@ -2740,7 +2740,7 @@
   },
   "119-hr-1-a20": {
     "slot": "seeks",
-    "text": "an amendment to the budget bill to make the child tax credit fully refundable, so that families whose income is too low to owe tax receive all of it",
+    "text": "an amendment to the budget bill to make the tax credit for children fully refundable, so that families whose income is too low to owe tax receive all of it",
     "progress": "introduced",
     "sources": [
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
@@ -3219,7 +3219,7 @@
   },
   "119-hr-1-a267": {
     "slot": "seeks",
-    "text": "an amendment to the budget bill to make the child tax credit fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
+    "text": "an amendment to the budget bill to make the tax credit for children fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
     "progress": "introduced",
     "sources": [
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
@@ -4532,7 +4532,7 @@
   },
   "119-hr-353": {
     "slot": "seeks",
-    "text": "a bill to raise the child tax credit to as much as $4,200 per child, fully refundable and limited to six children, to add a refundable credit of up to $2,800 for pregnant women from 20 weeks, and to end the child care tax credit, the head of household filing status and the higher earned income credit rates for families with more children",
+    "text": "a bill to raise the tax credit for children to as much as $4,200 per child, fully refundable and limited to six children, to add a refundable credit of up to $2,800 for pregnant women from 20 weeks, and to end the child care tax credit, the head of household filing status and the higher earned income credit rates for families with more children",
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/353"
@@ -5690,7 +5690,7 @@
   },
   "119-hr-2639": {
     "slot": "seeks",
-    "text": "a bill to cover audio-only telehealth at home from the national health service for tribal communities under public health coverage for older residents",
+    "text": "a bill to cover audio-only telehealth at home from the national health program for tribal communities under public health coverage for older residents",
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/2639"
@@ -7134,5 +7134,312 @@
   },
   "119-hr-5575": {
     "skip": "Emergency response programs, not coverage or aid"
+  },
+  "119-hr-5582": {
+    "skip": "Hospital price disclosure, not coverage or cost"
+  },
+  "119-hr-5592": {
+    "skip": "Criminal ban on a treatment; social and cultural covers it"
+  },
+  "119-hr-5595": {
+    "skip": "A tax on money sent abroad, not coverage or income support"
+  },
+  "119-hr-5605": {
+    "skip": "Medical device accessibility standards"
+  },
+  "119-hr-5609": {
+    "skip": "Research grants"
+  },
+  "119-hr-5613": {
+    "skip": "Budget process: fiscal year dates"
+  },
+  "119-hr-5614": {
+    "skip": "Pest awareness campaign"
+  },
+  "119-hr-5618": {
+    "slot": "seeks",
+    "text": "a bill to bar the housing department from denying homelessness grants to programs that require residents to take part in services or meet conditions such as sobriety",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5618"
+    ]
+  },
+  "119-hr-5619": {
+    "skip": "Pay for firefighters during funding lapses, not coverage or aid"
+  },
+  "119-hr-5621": {
+    "slot": "seeks",
+    "text": "a bill to cover physical therapy at community health centers and rural clinics under public health coverage for older residents, and to add physical therapists to a national program that repays loans for providers in short-supply areas",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5621"
+    ]
+  },
+  "119-hr-5633": {
+    "skip": "Crop insurance"
+  },
+  "119-hr-5644": {
+    "skip": "Hospital payment rules, not coverage or cost"
+  },
+  "119-hr-5646": {
+    "skip": "Drug safety rules for an abortion drug; social and cultural covers it"
+  },
+  "119-hr-5651": {
+    "slot": "seeks",
+    "text": "a bill to let counties work out the income limits for national housing aid by ZIP code or across neighboring counties instead of by the usual area",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5651"
+    ]
+  },
+  "119-hr-5655": {
+    "slot": "seeks",
+    "text": "a bill to require schools to enroll children in free meals using records that already show they qualify, to back-date that enrollment to the start of the school year, and to bar singling out children whose families owe meal fees",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5655"
+    ]
+  },
+  "119-hr-5659": {
+    "skip": "Food labeling"
+  },
+  "119-hr-5680": {
+    "skip": "Pay for shipyard workers during funding lapses, not coverage or aid"
+  },
+  "119-hr-5684": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for older residents, for low-income residents and for children, and the health plan for national employees, to cover medically necessary formulas and foods for digestive and metabolic disorders",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5684"
+    ]
+  },
+  "119-hr-5703": {
+    "skip": "Farm research"
+  },
+  "119-hr-5705": {
+    "slot": "seeks",
+    "text": "a bill to repay regional governments that use their own funds to keep the national food program for low-income pregnant women, new mothers and young children running during a funding lapse",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5705"
+    ]
+  },
+  "119-hr-5706": {
+    "skip": "Crisis response grants, not coverage or aid"
+  },
+  "119-hr-5731": {
+    "skip": "School kitchen equipment loans, not a change to meal aid"
+  },
+  "119-hr-5733": {
+    "skip": "Training grants, not coverage or aid"
+  },
+  "119-hr-5736": {
+    "slot": "seeks",
+    "text": "a bill to add a penicillin allergy check to the free preventive visits in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5736"
+    ]
+  },
+  "119-hr-5740": {
+    "slot": "seeks",
+    "text": "a bill to make the national food program for low-income pregnant women, new mothers and young children an entitlement, funded automatically for everyone eligible",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5740"
+    ]
+  },
+  "119-hr-5753": {
+    "slot": "seeks",
+    "text": "a bill to raise national payments for school meals permanently, by 45 cents per lunch and 28 cents per breakfast, with yearly increases for inflation",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5753"
+    ]
+  },
+  "119-hr-5759": {
+    "skip": "Formula contracting rules for a food program, not a change to benefits"
+  },
+  "119-hr-5760": {
+    "skip": "Farm security rules"
+  },
+  "119-hr-5791": {
+    "skip": "Blood center approvals"
+  },
+  "119-hr-5798": {
+    "slot": "seeks",
+    "text": "a bill to open a national affordable housing grant program to households with income up to the local median, from 80 percent of it now, and to let local governments use it for more kinds of building and for infrastructure",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5798"
+    ]
+  },
+  "119-hr-5804": {
+    "skip": "Urban farming office"
+  },
+  "119-hr-5813": {
+    "slot": "seeks",
+    "text": "a bill to require private and employer health plans that cover breast cancer treatment to cover every type of breast reconstruction",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5813"
+    ]
+  },
+  "119-hr-5839": {
+    "slot": "seeks",
+    "text": "a bill to exempt from national insurance rules supplemental plans sold alongside individually purchased health insurance, as they already are alongside employer plans",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5839"
+    ]
+  },
+  "119-hr-5841": {
+    "slot": "seeks",
+    "text": "a bill to raise the public pension's yearly cost-of-living increase by basing it on whichever of two price indexes, one weighted to older people's spending, rises faster",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5841"
+    ]
+  },
+  "119-hr-5844": {
+    "skip": "Addiction treatment clinic registration rules"
+  },
+  "119-hr-5858": {
+    "skip": "Rural health facility building grants, not coverage or aid"
+  },
+  "119-hr-5860": {
+    "slot": "seeks",
+    "text": "a bill to fund food assistance for low-income households and the national food program for low-income pregnant women, new mothers and young children automatically during any lapse in funding, every year",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5860"
+    ]
+  },
+  "119-hr-5867": {
+    "skip": "School menu pilots, not a change to meal aid"
+  },
+  "119-hr-5870": {
+    "skip": "Budget process: automatic stopgap funding, not a program change"
+  },
+  "119-hr-5871": {
+    "skip": "Fraud reports, not a change to coverage"
+  },
+  "119-hr-5872": {
+    "skip": "Provider license checks"
+  },
+  "119-hr-5873": {
+    "skip": "Explanations of payment decisions, not coverage or cost"
+  },
+  "119-hr-5878": {
+    "slot": "seeks",
+    "text": "a bill to open a national affordable housing grant program to households with income up to the local median, from 80 percent of it now, and to let local governments use it for more kinds of building and for infrastructure",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5878"
+    ],
+    "sameAs": "119-hr-5798"
+  },
+  "119-hr-5882": {
+    "skip": "Food additive rules"
+  },
+  "119-hr-5889": {
+    "skip": "Eviction information line, not a change to housing aid"
+  },
+  "119-hr-5895": {
+    "skip": "Patient consent rules, not coverage or cost"
+  },
+  "119-hr-5902": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-5916": {
+    "slot": "seeks",
+    "text": "a bill to create grants to owners of housing built for grandparents and other relatives raising children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5916"
+    ]
+  },
+  "119-hr-5938": {
+    "slot": "seeks",
+    "text": "a bill to create competitive grants for local governments that have increased their housing supply, to build housing for low- and middle-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5938"
+    ]
+  },
+  "119-hr-5940": {
+    "slot": "seeks",
+    "text": "a bill to bar a test of prior approval requirements for selected services in traditional public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5940"
+    ]
+  },
+  "119-hr-5950": {
+    "slot": "seeks",
+    "text": "a bill to keep food assistance for low-income households, the national food program for low-income pregnant women, new mothers and young children, and a related block grant funded during a lapse in this year's funding",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5950"
+    ]
+  },
+  "119-hr-6010": {
+    "slot": "seeks",
+    "text": "a bill to extend the expanded premium subsidies for individually purchased health insurance for two years, ending eligibility at six times the poverty line, to tighten how private plans in public health coverage for older residents are paid for their enrollees' diagnoses, and to curb fraudulent enrollment in subsidized plans",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6010"
+    ]
+  },
+  "119-hr-6018": {
+    "skip": "Farm agency staffing during funding lapses, not coverage or aid"
+  },
+  "119-hr-6050": {
+    "slot": "seeks",
+    "text": "a bill to extend the expanded premium subsidies for individually purchased health insurance for as long as savings from cancelling unspent aid to a foreign country can pay for them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6050"
+    ]
+  },
+  "119-hr-6074": {
+    "slot": "seeks",
+    "text": "a bill to extend for three years the expanded premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6074"
+    ],
+    "event": {
+      "ids": [
+        "subsidy-extension"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-6079": {
+    "slot": "seeks",
+    "text": "a bill to guarantee recipients of the public pension their full scheduled benefits and yearly cost-of-living increases, with added national funds to pay for them when its trust fund runs short",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6079"
+    ]
+  },
+  "119-hr-6093": {
+    "skip": "Farm energy programs"
+  },
+  "119-hr-6096": {
+    "slot": "seeks",
+    "text": "a bill to let a national maternal and child health grant pay for supply kits for families of newborns",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6096"
+    ]
+  },
+  "119-hr-6100": {
+    "skip": "Rules on payments between providers, not coverage or cost"
+  },
+  "119-hr-6101": {
+    "skip": "Budget process: budget office testimony"
   }
 }
