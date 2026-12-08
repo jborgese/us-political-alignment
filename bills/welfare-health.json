@@ -2652,5 +2652,651 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/6900",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6900ih/html/BILLS-119hr6900ih.htm"
     ]
+  },
+  "119-hjres-2": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hjres-8": {
+    "skip": "Budget process, not a program change"
+  },
+  "119-hjres-9": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hjres-10": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hjres-17": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hjres-110": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hjres-197": {
+    "slot": "seeks",
+    "text": "a resolution to overturn a national rule that, from 2027, ended premium subsidies for individually purchased health insurance for many lawfully present immigrants and for those with income below the poverty line, tightened checks of applicants' income and enrollment, and let plans drop adult dental care from the benefits they must cover",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-joint-resolution/197"
+    ]
+  },
+  "119-hr-1": {
+    "slot": "seeks",
+    "text": "the budget bill that became the period's budget law, which reduced national funding for public health coverage for low-income residents and for food assistance for low-income households",
+    "progress": "law",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health",
+        "budget-law-food"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-1-a4": {
+    "skip": "A fuel tax credit, not coverage or income support"
+  },
+  "119-hr-1-a6": {
+    "skip": "The child tax credit and earned income credit, by their usual area Taxation"
+  },
+  "119-hr-1-a8": {
+    "skip": "A renter tax credit, by its usual area Taxation"
+  },
+  "119-hr-1-a11": {
+    "skip": "The child care tax credit, by its usual area Taxation"
+  },
+  "119-hr-1-a20": {
+    "skip": "The child tax credit, by its usual area Taxation"
+  },
+  "119-hr-1-a24": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar any cut in enrollment in a national food program for low-income pregnant women, new mothers and young children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/BONAMI_026_xml250519135113409.pdf"
+    ]
+  },
+  "119-hr-1-a25": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to food assistance for low-income households until it is certified that they cut no benefits for households with children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/ag-fcd-amd_091_xml250519140143279.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a30": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to replace food assistance for low-income households that was stolen from recipients' benefit cards",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/RCP119-3amd_005_xml250519142223421.pdf"
+    ]
+  },
+  "119-hr-1-a31": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt adults aged 55 to 64 from its new work requirements for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/ag-fcd-amd_097_xml250519142945803.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a32": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its cuts to food assistance for low-income households until it is certified that they reduce no one's benefits",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/5.19.2025 SNAP Reconciliation Amendment (Rules)250519143731927.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a41": {
+    "skip": "Student aid, not coverage or income support"
+  },
+  "119-hr-1-a44": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to enroll everyone in public health coverage for older residents, from 2028, in its lowest-premium private plan unless they decline, to bar those who join a private plan from leaving it for three years except in hardship, to cut what the program pays its private plans to 75 percent of the benchmark, and to require those plans to cover hospice care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SCHWEI_052_xml250519162617631.pdf"
+    ],
+    "sameAs": "119-hr-3467"
+  },
+  "119-hr-1-a47": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SYKES_037_xml250519163901914.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a53": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its limits on which lawfully present immigrants may get premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Amendment Reconciliation bill_250519172510118.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a55": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cut in the national funding share for regional governments that use their own funds to cover immigrants without legal status",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/State FMAP Reduction Amdt250519174355769.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a66": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_221_xml250519183400285.pdf"
+    ]
+  },
+  "119-hr-1-a72": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-a74": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
+  },
+  "119-hr-1-a79": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
+  },
+  "119-hr-1-a84": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to require public health coverage for low-income residents and for children to cover women with full benefits for 12 months after giving birth",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_094_xml250519193033007.pdf"
+    ]
+  },
+  "119-hr-1-a85": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its health changes unless the budget office certifies that they neither reduce care nor raise costs for older residents who also have public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_089_xml250519200600518.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a86": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-a89": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to halt its work requirements for public health coverage for low-income residents in any region where low-income adults' access to addiction treatment falls",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_055_xml250519220931833.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a132": {
+    "skip": "Student loan rules, not coverage or income support"
+  },
+  "119-hr-1-a133": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its expansion of work requirements for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/WATSONCOLEMAN.001250520133614416.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a135": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its increase in the share of food assistance costs for low-income households that regional governments pay",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/RCP119-3amd_009_xml250520102523722.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a151": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to require the national government to find jobs for people who must meet its work requirements but cannot find work",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/RCP119-3amd_006_xml250520101531109.pdf"
+    ]
+  },
+  "119-hr-1-a164": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until an audit report on officials' conflicts of interest is published",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Auchincloss_Health Care Accountability_Reconciliation Amendment_UPDATED250520102550328.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a168": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block any of its provisions that would raise death rates by reducing access to health care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_222_xml250520103817753.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a169": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its end of premium subsidies for individually purchased health insurance for low-income lawfully present immigrants whom public health coverage for low-income residents bars because of their immigration status",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Amendment two reconciliation bill250520104805650.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a172": {
+    "skip": "An energy tax credit, not coverage or income support"
+  },
+  "119-hr-1-a178": {
+    "skip": "Immigration enforcement, not coverage or income support"
+  },
+  "119-hr-1-a182": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to raise public pension benefits across the board, end income tax on them, set a higher minimum benefit for long-time workers, end the five-month wait for the public disability benefit and ease the loss of that benefit as earnings rise, paid for by applying the payroll tax to earnings above $400,000 and taxing more investment income",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/LARSON_012_xml-forRules250520111156265.pdf"
+    ]
+  },
+  "119-hr-1-a184": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block it unless its cuts to public health coverage for low-income residents and to food assistance for low-income households would leave no fewer families eligible for free school meals",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SCOTVA_026_xml250520111211377.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health",
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a186": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its health changes until the budget office certifies that their national spending cuts are fully offset by more funding for public health coverage for low-income residents or for children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_008_xml250520111532753.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a189": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cut in the national funding share for some regional governments that expanded public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Kennedy Amendment 1250520111652062.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a199": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cap on home equity of $1 million for eligibility for long-term care under public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_228_xml250520113414619.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a201": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its changes to eligibility, enrollment and required benefits in individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_123_xml250520113608430.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a203": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until the national health agency certifies that no benefits will be cut",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_007_xml[100]250520114207844.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a209": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to enlarge premium subsidies for individually purchased health insurance for people with income below 130 percent of the poverty line",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SEWELL_012_xml250520115255856.pdf"
+    ]
+  },
+  "119-hr-1-a224": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents unless the budget office certifies that they reduce no child's or disabled veteran's coverage or eligibility",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/McGarvey amendment250520121212988.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a228": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar using its funds to reduce enrollment in or benefits of public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/BBB Amendment250520122307501.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a229": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar regional governments from narrowing eligibility for public health coverage for low-income residents for pregnant women, children, people with disabilities, and parents or caretakers of children or of people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_219_xml250520122329462.pdf"
+    ]
+  },
+  "119-hr-1-a231": {
+    "skip": "Transport grants, not coverage or income support"
+  },
+  "119-hr-1-a236": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
+  },
+  "119-hr-1-a238": {
+    "skip": "Strikes a funding bar on an abortion provider; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-1-a240": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its health changes until an advisory commission finds that they will close no hospitals or hospital services, including obstetric care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_036_xml250520124123870.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a241": {
+    "skip": "A sense of the legislature, not a change to coverage or aid"
+  },
+  "119-hr-1-a245": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/APTC Extension_xml250520125605456.pdf"
+    ]
+  },
+  "119-hr-1-a248": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to keep the expanded premium subsidies for individually purchased health insurance, and to offer subsidized individual insurance to people who would lose coverage under the bill and to low-income adults in regions that did not expand public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/APTC incr and cov gap_xml250520130011069.pdf"
+    ]
+  },
+  "119-hr-1-a261": {
+    "skip": "Strikes a title mostly about student aid, not coverage or income support"
+  },
+  "119-hr-1-a267": {
+    "skip": "The child tax credit, by its usual area Taxation"
+  },
+  "119-hr-1-a280": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
+  },
+  "119-hr-1-a291": {
+    "skip": "School vouchers, not coverage or income support"
+  },
+  "119-hr-1-a296": {
+    "skip": "Immigration enforcement hiring, not coverage or income support"
+  },
+  "119-hr-1-a308": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements for public health coverage for low-income residents until the budget office certifies that they reduce no one's eligibility among people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Reconciliation Amendment_ Work Requirements _ Disability250520145242734.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a311": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements for public health coverage for low-income residents until the budget office certifies that they add no administrative cost for regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Reconciliation Amendment_ Work Requirements _ State Financial Burden 250520145521386.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a312": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to use revenue from oil, gas and coal leases to pay the health care costs of people who lose public health coverage for low-income residents under the bill",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Amendment 42 Rivas250520145529835.pdf"
+    ]
+  },
+  "119-hr-1-a315": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements for public health coverage for low-income residents until the budget office certifies that they reduce no one's eligibility among people with addictions",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Reconciliation Amendment_ Work Requirements _ SUD 250520145724491.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a316": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/DAVIKS_022_xml250520145831733.pdf"
+    ]
+  },
+  "119-hr-1-a320": {
+    "skip": "The earned income credit, by its usual area Taxation"
+  },
+  "119-hr-1-a332": {
+    "skip": "A definition, not a change to coverage or aid"
+  },
+  "119-hr-1-a333": {
+    "skip": "Pensions for national government employees, not coverage or income support"
+  },
+  "119-hr-1-a338": {
+    "skip": "Pensions for national government employees, not coverage or income support"
+  },
+  "119-hr-1-a357": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to require regional governments to spend all their savings from lower enrollment on public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_008_xml250520164839790.pdf"
+    ]
+  },
+  "119-hr-1-a359": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to extend the expanded premium subsidies for individually purchased health insurance through 2030",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Premium Tax Credit 2030_xml250520160213397.pdf"
+    ]
+  },
+  "119-hr-1-a392": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to keep coverage of care before and after birth in public health coverage for low-income residents, and to suspend its changes to that coverage in any year infant deaths rise",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/TLAIB_049_xml250520170606353.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   }
 }
