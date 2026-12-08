@@ -39,7 +39,7 @@ import {
 import { itemsInSlot, ratedPackets } from "./ratingSet.ts"
 import { heldBackReasons, previousScores, summarizeRun } from "./report.ts"
 import { wordingRange, type WordingRange } from "./stability.ts"
-import { quantile, systemLevels, type SystemLevel } from "./systems.ts"
+import { systemLevels, type SystemLevel } from "./systems.ts"
 
 const HOME_HREF = "../"
 const US_PARTIES = "US parties"
@@ -79,23 +79,10 @@ export interface SiteRecord {
   sections: SiteSection[]
 }
 
-export interface SitePush {
-  label: string
-  score: number
-  symbol: string | null
-  direction: "left" | "right" | "none"
-  from: number
-  to: number
-}
-
-export interface SiteCountry extends SystemLevel {
-  pushes: SitePush[]
-}
-
 export interface SiteSystems {
   title: string
   scope: string
-  countries: SiteCountry[]
+  countries: SystemLevel[]
 }
 
 export interface SiteData {
@@ -204,52 +191,20 @@ const groupsOf = (records: SiteRecord[]): SiteGroup[] =>
         a.name.localeCompare(b.name),
     )
 
-const PUSH_REACH = 20
-
-const oneDecimal = (value: number): number => Math.round(value * 10) / 10
-
-const pushOf =
-  (pivot: number, level: number) =>
-  (party: SiteRecord): SitePush => {
-    const at = 100 - level
-    const length = (Math.abs(party.score - pivot) / Math.max(pivot, 100 - pivot)) * PUSH_REACH
-    const direction = party.score > pivot ? "left" : party.score < pivot ? "right" : "none"
-    const from = oneDecimal(direction === "left" ? Math.max(0, at - length) : at)
-    const to = oneDecimal(direction === "right" ? Math.min(100, at + length) : at)
-    return {
-      label: party.label,
-      score: party.score,
-      symbol: party.symbol,
-      direction,
-      from,
-      to,
-    }
-  }
-
-const roundedSystems = (systems: RatingSet["systems"], records: SiteRecord[]): SiteSystems | null => {
-  if (systems === null) return null
-  const pivot = quantile(
-    records.filter((record) => record.kind === "anchor").map((record) => record.score).toSorted((a, b) => a - b),
-    0.5,
-  )
-  return {
-    title: systems.title,
-    scope: systems.scope,
-    countries: systemLevels(systems).map((country) => {
-      const level = Math.round(country.level)
-      return {
-        ...country,
-        level,
-        low: Math.round(country.low),
-        high: Math.round(country.high),
-        halves: country.halves.map((half) => ({ ...half, level: Math.round(half.level) })),
-        pushes: records
-          .filter((record) => record.kind === "party" && record.legislature === country.legislature)
-          .map(pushOf(pivot, level)),
+const roundedSystems = (systems: RatingSet["systems"]): SiteSystems | null =>
+  systems === null
+    ? null
+    : {
+        title: systems.title,
+        scope: systems.scope,
+        countries: systemLevels(systems).map((country) => ({
+          ...country,
+          level: Math.round(country.level),
+          low: Math.round(country.low),
+          high: Math.round(country.high),
+          halves: country.halves.map((half) => ({ ...half, level: Math.round(half.level) })),
+        })),
       }
-    }),
-  }
-}
 
 const formatDay = (isoTime: string): string =>
   new Date(isoTime).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
@@ -318,7 +273,7 @@ export const buildSiteData = (set: RatingSet): SiteData => {
     heldBack: rated
       .filter(({ reasons }) => reasons.length > 0)
       .map(({ subject, reasons }) => ({ name: subject.name, reasons })),
-    systems: roundedSystems(set.systems, records),
+    systems: roundedSystems(set.systems),
     leftRightFrom: [],
     chambers: [],
   }
@@ -502,16 +457,10 @@ const groupButtons = (groups: SiteGroup[]): string =>
 
 const SYSTEM_TICKS = [0, 25, 50, 75, 100]
 
-const pushSpoken = (push: SitePush): string =>
-  `; ${push.label} ${push.score} ${push.direction === "none" ? "holds the middle" : `pushes ${push.direction}`}`
-
-const pushRow = (push: SitePush): string =>
-  `<span class="push" data-direction="${push.direction}"${push.symbol === null ? "" : ` data-symbol="${escapeHtml(push.symbol)}"`} style="--from:${push.from};--to:${push.to}"><span class="shaft"></span><span class="push-name">${escapeHtml(push.label)} <b>${push.score}</b></span></span>`
-
-const countryRow = (country: SiteCountry): string => {
+const countryRow = (country: SystemLevel): string => {
   const halves = country.halves.map((half) => `${half.label} ${half.level}`).join(", ")
-  const spokenRow = `${country.name}, ${country.level}, ${country.low} to ${country.high} under other choices; ${halves}${country.pushes.map(pushSpoken).join("")}`
-  return `<li><button type="button" class="country" data-legislature="${escapeHtml(country.legislature)}" aria-pressed="false" aria-label="${escapeHtml(spokenRow)}" style="--level:${country.level};--low:${country.low};--high:${country.high}"><span class="country-name">${escapeHtml(country.name)} <b class="name-level">${country.level}</b></span><span class="track"><span class="spread"></span>${glyph({ glyph: "", flag: country.flag, symbol: null })}<b class="level">${country.level}</b></span><span class="halves">${country.halves.map((half) => `<span>${escapeHtml(half.label)} <b>${half.level}</b></span>`).join("")}</span><span class="pushes">${country.pushes.map(pushRow).join("")}</span></button></li>`
+  const spokenRow = `${country.name}, ${country.level}, ${country.low} to ${country.high} under other choices; ${halves}`
+  return `<li><button type="button" class="country" data-legislature="${escapeHtml(country.legislature)}" aria-pressed="false" aria-label="${escapeHtml(spokenRow)}" style="--level:${country.level};--low:${country.low};--high:${country.high}"><span class="country-name">${escapeHtml(country.name)} <b class="name-level">${country.level}</b></span><span class="track"><span class="spread"></span>${glyph({ glyph: "", flag: country.flag, symbol: null })}<b class="level">${country.level}</b></span><span class="halves">${country.halves.map((half) => `<span>${escapeHtml(half.label)} <b>${half.level}</b></span>`).join("")}</span></button></li>`
 }
 
 const systemStrip = (systems: SiteSystems | null): string =>
@@ -520,7 +469,7 @@ const systemStrip = (systems: SiteSystems | null): string =>
     : [
         `<section class="systems" aria-label="${escapeHtml(systems.title)}">`,
         `<h2>${icon("scale")}${escapeHtml(systems.title)}</h2>`,
-        `<p class="systems-note">${escapeHtml(systems.scope)} in place before the period, from 0 at the lowest value among OECD countries to 100 at the highest. Arrows show which way each party pushes. Bars show the range under other reasonable choices. Select a country to open its chart.</p>`,
+        `<p class="systems-note">${escapeHtml(systems.scope)} in place before the period, from 0 at the lowest value among OECD countries to 100 at the highest. Its own scale, not the scale of the records. Bars show the range under other reasonable choices. Select a country to open its chart.</p>`,
         `<div class="strip-axis" aria-hidden="true"><span class="track">${SYSTEM_TICKS.map((tick) => `<span class="strip-tick" style="--level:${tick}">${tick}</span>`).join("")}</span></div>`,
         `<ul class="countries">${systems.countries.map(countryRow).join("")}</ul>`,
         `<div class="strip-axis strip-poles" aria-hidden="true"><span class="track"><span>${icon("arrow-left")}Left</span><span>Right${icon("arrow-right")}</span></span></div>`,
