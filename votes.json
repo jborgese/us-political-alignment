@@ -29,7 +29,7 @@
   },
   "textAreas": {
     "welfare-health": {
-      "Taxation": "\\b36B\\b"
+      "Taxation": "\\b36B\\b|\\b[Ss]ection (24|32)\\b|\\b[Ss]ubpart C of part IV of subchapter A of chapter 1\\b"
     }
   }
 }
