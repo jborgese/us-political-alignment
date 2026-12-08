@@ -6055,5 +6055,255 @@
   },
   "119-hr-3415": {
     "skip": "Hospital staffing rules"
+  },
+  "119-hr-3419": {
+    "skip": "Telehealth network grants, not coverage or aid"
+  },
+  "119-hr-3432": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-3443": {
+    "skip": "A payment model test, not a change to coverage or cost"
+  },
+  "119-hr-3448": {
+    "skip": "Livestock disaster aid"
+  },
+  "119-hr-3454": {
+    "skip": "Budget process: impoundment rules"
+  },
+  "119-hr-3457": {
+    "skip": "Feral swine control"
+  },
+  "119-hr-3467": {
+    "slot": "seeks",
+    "text": "a bill to enroll everyone in public health coverage for older residents, from 2028, in its lowest-premium private plan unless they decline, to bar those who join a private plan from leaving it for three years except in hardship, to cut what the program pays its private plans to 75 percent of the benchmark, and to require those plans to cover hospice care",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3467"
+    ]
+  },
+  "119-hr-3470": {
+    "skip": "Farm tourism office"
+  },
+  "119-hr-3493": {
+    "skip": "Drug price rules; no change to who is covered or what is covered"
+  },
+  "119-hr-3498": {
+    "skip": "Commemorative designation"
+  },
+  "119-hr-3501": {
+    "slot": "seeks",
+    "text": "a bill to add checks for memory loss and dementia to the yearly wellness visit in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3501"
+    ]
+  },
+  "119-hr-3506": {
+    "skip": "Financing for grocery stores; no change to food aid"
+  },
+  "119-hr-3516": {
+    "skip": "Farm promotion programs"
+  },
+  "119-hr-3517": {
+    "slot": "seeks",
+    "text": "a bill to apply the payroll tax to all earnings by 2035 and raise its rate from 6.2 to 6.5 percent, and to raise public pension benefits for lifetime low earners and long-time recipients",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3517"
+    ]
+  },
+  "119-hr-3521": {
+    "skip": "Clinical trial grants, not coverage or aid"
+  },
+  "119-hr-3580": {
+    "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-3595": {
+    "skip": "Prescription monitoring rules"
+  },
+  "119-hr-3644": {
+    "skip": "In-kind menstrual products, not coverage, cash, food or housing aid"
+  },
+  "119-hr-3665": {
+    "slot": "seeks",
+    "text": "a bill to change the late enrollment penalty in public health coverage for older residents to 15 percent of the premium for twice the months missed, instead of 10 percent a year for life, and to let people with other health coverage enroll later without penalty",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3665"
+    ]
+  },
+  "119-hr-3674": {
+    "skip": "International research initiative"
+  },
+  "119-hr-3676": {
+    "skip": "Drug production rules"
+  },
+  "119-hr-3684": {
+    "skip": "Rural hospital payments and grants, not coverage or aid"
+  },
+  "119-hr-3685": {
+    "skip": "Farm agency civil rights enforcement"
+  },
+  "119-hr-3689": {
+    "skip": "Youth overdose programs, not coverage or aid"
+  },
+  "119-hr-3694": {
+    "skip": "Mortgage disclosure rules"
+  },
+  "119-hr-3695": {
+    "skip": "Agency service channels, not a change to benefits"
+  },
+  "119-hr-3698": {
+    "skip": "A tax credit for organ donors, not income support"
+  },
+  "119-hr-3701": {
+    "skip": "Vaccine advisory committee rules"
+  },
+  "119-hr-3703": {
+    "skip": "Heat mitigation grants"
+  },
+  "119-hr-3704": {
+    "skip": "Heat response planning"
+  },
+  "119-hr-3722": {
+    "skip": "Food additive rules"
+  },
+  "119-hr-3732": {
+    "skip": "Pet food donation liability"
+  },
+  "119-hr-3743": {
+    "skip": "Nutrition education and outreach, not food aid"
+  },
+  "119-hr-3758": {
+    "skip": "Rules for employer disability insurance, not public income support"
+  },
+  "119-hr-3769": {
+    "slot": "seeks",
+    "text": "a bill to stop counting dependents' earnings as household income for premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3769"
+    ]
+  },
+  "119-hr-3774": {
+    "skip": "Agency testimony, not a change to aid"
+  },
+  "119-hr-3784": {
+    "slot": "seeks",
+    "text": "a bill to renew and raise funding for a national program that buys food for food banks",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3784"
+    ]
+  },
+  "119-hr-3787": {
+    "skip": "Budget process: offsets for emergency spending"
+  },
+  "119-hr-3789": {
+    "skip": "Drug advertising disclosure, not coverage or cost"
+  },
+  "119-hr-3821": {
+    "skip": "Drug labeling"
+  },
+  "119-hr-3841": {
+    "skip": "Health sector cybersecurity"
+  },
+  "119-hr-3866": {
+    "skip": "Disease prevention grants, not coverage or aid"
+  },
+  "119-hr-3878": {
+    "skip": "Payment for nurse wellness visits at rural clinics, not a change to coverage or cost"
+  },
+  "119-hr-3884": {
+    "slot": "seeks",
+    "text": "a bill to end the in-person visit requirement for mental health care by telehealth under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3884"
+    ]
+  },
+  "119-hr-3885": {
+    "skip": "Medical student training grants"
+  },
+  "119-hr-3912": {
+    "skip": "Budget process: baseline rules"
+  },
+  "119-hr-3915": {
+    "skip": "Animal disease programs"
+  },
+  "119-hr-3947": {
+    "slot": "seeks",
+    "text": "a bill to let people enroll in public health coverage for low-income residents, children's health coverage or subsidized individual insurance through their tax returns",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3947"
+    ]
+  },
+  "119-hr-3952": {
+    "slot": "seeks",
+    "text": "a bill to fund grants to redevelop distressed public and assisted housing and replace every low-income unit removed",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3952"
+    ]
+  },
+  "119-hr-3954": {
+    "slot": "seeks",
+    "text": "a bill to count hospital stays under observation toward the three-day hospital stay that public health coverage for older residents requires before it covers nursing facility care",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3954"
+    ]
+  },
+  "119-hr-3980": {
+    "skip": "Emergency department grants, not coverage or aid"
+  },
+  "119-hr-3988": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-3995": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments open public health coverage for low-income residents to any resident who buys in, from 2026",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3995"
+    ]
+  },
+  "119-hr-4002": {
+    "skip": "Rules on physician-owned hospitals; no change to coverage or cost"
+  },
+  "119-hr-4007": {
+    "skip": "Research funding"
+  },
+  "119-hr-4011": {
+    "skip": "Paramedicine grants, not coverage or aid"
+  },
+  "119-hr-4028": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents and for children to keep adults, not only children, enrolled for 12 months at a time",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4028"
+    ]
+  },
+  "119-hr-4029": {
+    "slot": "seeks",
+    "text": "a bill to raise the national funding share for home and community-based care under public health coverage for low-income residents in 2026 and 2027",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4029"
+    ]
+  },
+  "119-hr-4037": {
+    "skip": "Outreach, not a change to coverage or aid"
+  },
+  "119-hr-4055": {
+    "slot": "seeks",
+    "text": "a bill to cover treatments for a complication of long-term dialysis under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4055"
+    ]
   }
 }
