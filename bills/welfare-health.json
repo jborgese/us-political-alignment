@@ -9008,5 +9008,265 @@
   },
   "119-hr-8358": {
     "skip": "Research stamp"
+  },
+  "119-hr-8375": {
+    "slot": "seeks",
+    "text": "a bill to shorten the time private plans in public health coverage for older residents have to decide prior approval requests",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8375"
+    ]
+  },
+  "119-hr-8378": {
+    "skip": "Pet rules in public housing, not housing aid"
+  },
+  "119-hr-8380": {
+    "skip": "Budget process: funding bill procedures"
+  },
+  "119-hr-8385": {
+    "skip": "Food labeling"
+  },
+  "119-hr-8386": {
+    "skip": "Therapy payment rules, not coverage or cost"
+  },
+  "119-hr-8389": {
+    "skip": "Rural area definitions"
+  },
+  "119-hr-8391": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for older residents and for low-income residents to cover food and nutrition services",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8391"
+    ],
+    "sameAs": "119-hr-7567-a15"
+  },
+  "119-hr-8412": {
+    "skip": "Labeling rules for children's drinks"
+  },
+  "119-hr-8424": {
+    "skip": "How farmers accept food benefits, not a change to food aid"
+  },
+  "119-hr-8425": {
+    "slot": "seeks",
+    "text": "a bill to widen a national program that gives free vaccines to uninsured, underinsured and low-income children, and to expand vaccine coverage in public health coverage for low-income residents and for children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8425"
+    ]
+  },
+  "119-hr-8429": {
+    "skip": "Food safety rules"
+  },
+  "119-hr-8430": {
+    "skip": "Food safety information sharing"
+  },
+  "119-hr-8447": {
+    "skip": "Influenza preparedness"
+  },
+  "119-hr-8457": {
+    "skip": "Fertilizer production"
+  },
+  "119-hr-8478": {
+    "slot": "seeks",
+    "text": "a bill to drop the reconsideration step from appeals of denied claims for the public disability benefit and the low-income cash benefit for older and disabled people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8478"
+    ]
+  },
+  "119-hr-8484": {
+    "skip": "Hazard pay grants, not coverage or aid"
+  },
+  "119-hr-8489": {
+    "skip": "Payment integrity rules, not a change to housing aid"
+  },
+  "119-hr-8493": {
+    "skip": "Peer support programs"
+  },
+  "119-hr-8503": {
+    "slot": "seeks",
+    "text": "a bill to have the national government pay the full cost of food assistance for low-income households wherever a regional government cannot pay the share the period's budget law shifts to it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8503"
+    ]
+  },
+  "119-hr-8504": {
+    "skip": "Rural health facility aid, not coverage or cost"
+  },
+  "119-hr-8520": {
+    "skip": "Emergency logistics for human services, not a change to aid"
+  },
+  "119-hr-8527": {
+    "skip": "Animal shelter loans"
+  },
+  "119-hr-8528": {
+    "skip": "Payment rules for nursing facilities, not coverage or cost"
+  },
+  "119-hr-8540": {
+    "slot": "seeks",
+    "text": "a bill to make home and community-based long-term care a required benefit of public health coverage for low-income residents, to widen eligibility for it, to end recovery of care costs from enrollees' estates and to support the direct care workforce",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8540"
+    ]
+  },
+  "119-hr-8545": {
+    "skip": "Donor milk programs"
+  },
+  "119-hr-8585": {
+    "skip": "Pilot grants, not a change to coverage"
+  },
+  "119-hr-8592": {
+    "skip": "Budget process: reconciliation rules"
+  },
+  "119-hr-8596": {
+    "skip": "Food labeling"
+  },
+  "119-hr-8630": {
+    "skip": "Drug regulation"
+  },
+  "119-hr-8646-a13": {
+    "slot": "seeks",
+    "text": "an amendment to a food funding bill to bar its funds from carrying out the period's budget law's limits on who can get food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-8646",
+      "https://amendments-rules.house.gov/amendments/BYNUM_080_xml (002)260602133042199.pdf"
+    ]
+  },
+  "119-hr-8646-a20": {
+    "skip": "International food aid, not domestic aid"
+  },
+  "119-hr-8646-a21": {
+    "skip": "Food security measurement"
+  },
+  "119-hr-8646-a36": {
+    "skip": "A condition on agency funds, not a change to aid"
+  },
+  "119-hr-8646-a42": {
+    "slot": "seeks",
+    "text": "an amendment to a food funding bill to add $25 million to a national program that buys food for food banks",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-8646",
+      "https://amendments-rules.house.gov/amendments/2_8646_AMD_TEFAP260528114044276.pdf"
+    ]
+  },
+  "119-hr-8646-a44": {
+    "skip": "International food aid, not domestic aid"
+  },
+  "119-hr-8646-a56": {
+    "skip": "How error rates are counted for cost sharing, not a change to aid"
+  },
+  "119-hr-8646-a60": {
+    "skip": "How error rates are counted for cost sharing, not a change to aid"
+  },
+  "119-hr-8646-a71": {
+    "slot": "seeks",
+    "text": "an amendment to a food funding bill to let local governments run summer grocery benefits for low-income children where their regional government has not joined the program",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-8646",
+      "https://amendments-rules.house.gov/amendments/CARSIN_070_xml260528132107211.pdf"
+    ]
+  },
+  "119-hr-8646-a86": {
+    "skip": "Agency reorganization"
+  },
+  "119-hr-8646-a89": {
+    "slot": "seeks",
+    "text": "an amendment to a food funding bill to release funds for food assistance for low-income households and for the national food program for low-income pregnant women, new mothers and young children at once during any lapse in funding",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-8646",
+      "https://amendments-rules.house.gov/amendments/STANSB_081_xml260529154315463.pdf"
+    ]
+  },
+  "119-hr-8657": {
+    "skip": "Campus mental health grants"
+  },
+  "119-hr-8662": {
+    "slot": "seeks",
+    "text": "a bill to cover services in assisted living under public health coverage for low-income residents and to favor low-income housing tax credit projects that provide long-term care for older people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8662"
+    ]
+  },
+  "119-hr-8684": {
+    "skip": "Billing transparency, not coverage or cost"
+  },
+  "119-hr-8700": {
+    "skip": "Foreign land ownership"
+  },
+  "119-hr-8726": {
+    "skip": "Who enforces plan rules, not coverage or cost"
+  },
+  "119-hr-8728": {
+    "slot": "seeks",
+    "text": "a bill to make school breakfast and lunch free for every child in participating schools, with higher national payments per meal, and to widen free meals in summer, child care and after-school programs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8728"
+    ]
+  },
+  "119-hr-8734": {
+    "skip": "Abortion drug rules; social and cultural covers it"
+  },
+  "119-hr-8743": {
+    "skip": "Screen time guidance"
+  },
+  "119-hr-8765": {
+    "skip": "Reports and a working group"
+  },
+  "119-hr-8784": {
+    "skip": "Hospital notice rules; social and cultural covers it"
+  },
+  "119-hr-8794": {
+    "skip": "Bleeding disorder programs"
+  },
+  "119-hr-8798": {
+    "slot": "seeks",
+    "text": "a bill to make school breakfast and lunch free for every child in participating schools, with higher national payments per meal, and to widen free meals and summer grocery benefits for children, and meals in child care and after-school programs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8798"
+    ]
+  },
+  "119-hr-8806": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit of $2,000 for each child born, phasing out at higher incomes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8806"
+    ]
+  },
+  "119-hr-8811": {
+    "skip": "Maternal mental health grants, not coverage or aid"
+  },
+  "119-hr-8814": {
+    "skip": "Data sharing with immigration enforcement, not coverage or aid"
+  },
+  "119-hr-8839": {
+    "skip": "Cancer survivorship programs"
+  },
+  "119-hr-8840": {
+    "slot": "seeks",
+    "text": "a broad health insurance bill that keeps protections for existing conditions while widening health savings accounts and short-term plans, repealing the employer coverage requirement, letting insurers vary premiums more by age, adjusting premium subsidies for age, adding cheaper plans with less coverage and limiting the tax exclusion for employer coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8840"
+    ]
+  },
+  "119-hr-8854": {
+    "skip": "Loan insurance pilot, not housing aid"
+  },
+  "119-hr-8857": {
+    "skip": "Timing of drug price negotiation"
+  },
+  "119-hr-8865": {
+    "skip": "Fraud exclusions for providers, not coverage or cost"
   }
 }
