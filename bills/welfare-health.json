@@ -5500,5 +5500,295 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/2397"
     ]
+  },
+  "119-hr-2404": {
+    "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-2407": {
+    "slot": "seeks",
+    "text": "a bill to extend the general and the stricter work requirements for food assistance for low-income households to adults up to age 64, and to count national benefits as income in an alternative poverty measure",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2407"
+    ]
+  },
+  "119-hr-2437": {
+    "skip": "Hospital discharge information, not coverage or aid"
+  },
+  "119-hr-2438": {
+    "slot": "seeks",
+    "text": "a bill to create a refundable tax credit for foster parents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2438"
+    ]
+  },
+  "119-hr-2445": {
+    "slot": "seeks",
+    "text": "a bill to require regional governments to check the immigration status of enrollees in public health coverage for low-income residents more strictly, to bar national funds for some temporarily admitted immigrants, and to block a rule that eased applying for and renewing that coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2445"
+    ]
+  },
+  "119-hr-2450": {
+    "skip": "Pharmacy benefit manager rules"
+  },
+  "119-hr-2469": {
+    "skip": "Abortion support services; social and cultural covers it"
+  },
+  "119-hr-2477": {
+    "slot": "seeks",
+    "text": "a bill to cover ultrasound tests done at home under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2477"
+    ]
+  },
+  "119-hr-2483": {
+    "skip": "Addiction and mental health programs, not coverage or aid"
+  },
+  "119-hr-2487": {
+    "skip": "Gender care training and grants, not coverage; social and cultural covers it"
+  },
+  "119-hr-2489": {
+    "slot": "seeks",
+    "text": "a bill to bar any update to the food budget that sets food assistance benefits for low-income households if it would raise food insecurity",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2489"
+    ]
+  },
+  "119-hr-2491": {
+    "skip": "Simplifies application processes for caregivers; no change to who gets coverage or benefits"
+  },
+  "119-hr-2493": {
+    "skip": "Grants for rural health providers, not coverage or aid"
+  },
+  "119-hr-2495": {
+    "slot": "seeks",
+    "text": "a bill to cover nutrition therapy for eating disorders under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2495"
+    ]
+  },
+  "119-hr-2496": {
+    "skip": "A pilot to test dairy purchase incentives in food aid; no change to who gets food aid or how much"
+  },
+  "119-hr-2497": {
+    "skip": "Abortion awareness campaign; social and cultural covers it"
+  },
+  "119-hr-2509": {
+    "skip": "Changes what public health coverage for older residents pays for integrated behavioral care, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-2511": {
+    "skip": "Food labeling rules"
+  },
+  "119-hr-2512": {
+    "slot": "seeks",
+    "text": "a bill to let food assistance for low-income households pay for hot prepared foods",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2512"
+    ]
+  },
+  "119-hr-2525": {
+    "slot": "seeks",
+    "text": "a bill to fund more rental vouchers for low-income households in fast-growing areas",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2525"
+    ]
+  },
+  "119-hr-2527": {
+    "skip": "Vision screening programs for children, not coverage or aid"
+  },
+  "119-hr-2530": {
+    "skip": "Sets what school lunches contain, not who gets meals"
+  },
+  "119-hr-2532": {
+    "skip": "Agency staffing, not a change to coverage or aid"
+  },
+  "119-hr-2533": {
+    "skip": "A payment model test, not a change to coverage or cost"
+  },
+  "119-hr-2536": {
+    "skip": "Grants for new farmers"
+  },
+  "119-hr-2538": {
+    "skip": "A payment model test for ambulances, not a change to coverage or cost"
+  },
+  "119-hr-2539": {
+    "skip": "Sets the milk schools serve, not who gets meals"
+  },
+  "119-hr-2540": {
+    "slot": "seeks",
+    "text": "a bill to raise the savings limit for the low-income cash benefit for older and disabled people from $2,000 to $10,000 for a person and from $3,000 to $20,000 for a couple, rising with prices",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2540"
+    ]
+  },
+  "119-hr-2553": {
+    "slot": "seeks",
+    "text": "a bill to cap what enrollees in individually purchased and employer health plans pay for covered prescription drugs at $2,000 a year per person and $4,000 per family",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2553"
+    ]
+  },
+  "119-hr-2558": {
+    "skip": "Food trade names"
+  },
+  "119-hr-2571": {
+    "slot": "seeks",
+    "text": "a bill to keep stop-loss insurance bought by self-insured employer health plans outside the rules for health insurance",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2571"
+    ]
+  },
+  "119-hr-2584": {
+    "slot": "seeks",
+    "text": "a bill to bar regional governments from using national funds for cash assistance for low-income families with children to replace their own spending",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2584"
+    ]
+  },
+  "119-hr-2586": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for low-income residents pay for care of people in jail or prison during the 30 days before their release",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2586"
+    ]
+  },
+  "119-hr-2587": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-2590": {
+    "skip": "A hospital demonstration, not a change to coverage or cost"
+  },
+  "119-hr-2610": {
+    "slot": "seeks",
+    "text": "a bill to raise what public health coverage for older residents pays its private plans in areas where hospital wages rose by more than 20 percent in a year",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2610"
+    ]
+  },
+  "119-hr-2615": {
+    "skip": "Food safety rules"
+  },
+  "119-hr-2630": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-2638": {
+    "skip": "Farm agency liaison"
+  },
+  "119-hr-2639": {
+    "slot": "seeks",
+    "text": "a bill to cover audio-only telehealth at home from the national health service for tribal communities under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2639"
+    ]
+  },
+  "119-hr-2666": {
+    "skip": "Budget process: cost estimate rules"
+  },
+  "119-hr-2680": {
+    "slot": "seeks",
+    "text": "a bill to give free school breakfast and lunch to students in households with income up to 224 percent of the poverty line, up from 130 percent, ending reduced-price meals",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2680"
+    ]
+  },
+  "119-hr-2687": {
+    "skip": "A tax credit for kidney donors, not income support"
+  },
+  "119-hr-2710": {
+    "skip": "Parking rules for new buildings; no change to housing aid"
+  },
+  "119-hr-2716": {
+    "skip": "Death records to stop payments to the dead, not a change to benefits"
+  },
+  "119-hr-2744": {
+    "slot": "seeks",
+    "text": "a bill to let people on continued employer coverage enroll in public health coverage for older residents later without a late penalty",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2744"
+    ]
+  },
+  "119-hr-2747": {
+    "slot": "seeks",
+    "text": "a bill to fund grants and loans to build or keep affordable homes in neighborhoods short of them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2747"
+    ]
+  },
+  "119-hr-2753": {
+    "slot": "seeks",
+    "text": "a bill to bar the legislature from considering a budget bill that would cut enrollment or benefits in public health coverage for low-income residents or in food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2753"
+    ]
+  },
+  "119-hr-2756": {
+    "skip": "Biotechnology initiative"
+  },
+  "119-hr-2757": {
+    "slot": "seeks",
+    "text": "a bill to cover diagnostic and treatment services by audiologists under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2757"
+    ]
+  },
+  "119-hr-2758": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-2776": {
+    "skip": "Import safety rules"
+  },
+  "119-hr-2779": {
+    "skip": "Abortion payment reporting; social and cultural covers it"
+  },
+  "119-hr-2780": {
+    "slot": "seeks",
+    "text": "a bill to count only a recently separated veteran's own income, not the household's, for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2780"
+    ]
+  },
+  "119-hr-2793": {
+    "slot": "seeks",
+    "text": "a bill to let people opt out of the hospital part of public health coverage for older residents without losing their public pension, and to opt back in without penalty",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2793"
+    ]
+  },
+  "119-hr-2811": {
+    "skip": "Who regional governments may hire to run food aid; no change to who gets it or how much"
+  },
+  "119-hr-2812": {
+    "skip": "Youth farm grants"
+  },
+  "119-hr-2818": {
+    "skip": "Eligibility checks for child care centers in a meal program; no change to who gets meals"
+  },
+  "119-hr-2830": {
+    "skip": "Data on brain injuries, not coverage or aid"
+  },
+  "119-hr-2840": {
+    "skip": "Housing supply planning; no change to housing aid"
   }
 }
