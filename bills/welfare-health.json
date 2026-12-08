@@ -8743,5 +8743,270 @@
   },
   "119-hr-7790": {
     "skip": "Fees for medical records"
+  },
+  "119-hr-7792": {
+    "skip": "Loan insurance rules, not housing aid"
+  },
+  "119-hr-7808": {
+    "skip": "Budget process: debt ratios"
+  },
+  "119-hr-7828": {
+    "slot": "seeks",
+    "text": "a bill to raise the low-income cash benefit for older and disabled people to the poverty line, to raise its asset limits from $2,000 to $10,000 for individuals and to $20,000 for couples, to raise how much other and earned income it ignores, to index them to inflation, and to end its lower rate for married couples",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7828"
+    ]
+  },
+  "119-hr-7830": {
+    "skip": "Hospital discharge plans"
+  },
+  "119-hr-7837": {
+    "slot": "seeks",
+    "text": "a bill to require a test in public health coverage for older residents, from 2029, in which drug makers give enrollees the lowest price they charge in comparable wealthy countries",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7837"
+    ]
+  },
+  "119-hr-7856": {
+    "skip": "Fair housing rules, not housing aid"
+  },
+  "119-hr-7860": {
+    "slot": "seeks",
+    "text": "a bill to stop paying premium subsidies twice for anyone enrolled more than once in individually purchased health insurance, and to require consent for enrollments made by agents and brokers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7860"
+    ]
+  },
+  "119-hr-7861": {
+    "slot": "seeks",
+    "text": "a bill to require insurers selling individual and small-business health plans to spend at least 85 percent of premiums on care, up from 80 percent, and to fine agents and brokers who enroll people improperly",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7861"
+    ]
+  },
+  "119-hr-7868": {
+    "skip": "Donor expense support, not coverage or aid"
+  },
+  "119-hr-7871": {
+    "skip": "Drug pricing rules for value-based contracts"
+  },
+  "119-hr-7875": {
+    "skip": "Treatment grants, not coverage or aid"
+  },
+  "119-hr-7879": {
+    "skip": "Antibiotic resistance strategy"
+  },
+  "119-hr-7895": {
+    "skip": "Rules for drug benefit managers, not coverage or cost"
+  },
+  "119-hr-7905": {
+    "slot": "seeks",
+    "text": "a bill to count podiatrists as physicians in public health coverage for low-income residents, so that it covers their care, and to ease paperwork for diabetic shoes in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7905"
+    ]
+  },
+  "119-hr-7909": {
+    "slot": "seeks",
+    "text": "a bill to let people aged 50 to 64 buy into public health coverage for older residents, to repeal the period's budget law's health changes and to make other changes to health costs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7909"
+    ]
+  },
+  "119-hr-7912": {
+    "skip": "Hospital disclosure, not coverage or cost"
+  },
+  "119-hr-7920": {
+    "skip": "Ownership rules for hospitals, not coverage or cost"
+  },
+  "119-hr-7925": {
+    "slot": "seeks",
+    "text": "a bill to limit cash assistance for low-income families with children, among immigrants, to permanent residents and a few others, ending eligibility for refugees and asylees",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7925"
+    ]
+  },
+  "119-hr-7931": {
+    "skip": "State dental benefit rules, not coverage or cost"
+  },
+  "119-hr-7938": {
+    "slot": "seeks",
+    "text": "a bill to fund disaster relief payments to farm, meat processing and grocery workers through their unions and membership groups",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7938"
+    ]
+  },
+  "119-hr-7953": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-7956": {
+    "skip": "Rural health office grants"
+  },
+  "119-hr-7975": {
+    "slot": "seeks",
+    "text": "a bill to cancel the period's budget law's added funds for immigration enforcement and to repeal its food assistance changes",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7975"
+    ]
+  },
+  "119-hr-7999": {
+    "slot": "seeks",
+    "text": "a bill to pay schools 10 cents more for each breakfast served after the school day starts",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7999"
+    ]
+  },
+  "119-hr-8018": {
+    "skip": "Transplant regulation"
+  },
+  "119-hr-8028": {
+    "skip": "Fraud data reporting, not a change to food aid"
+  },
+  "119-hr-8029": {
+    "skip": "Homeland security funding, not coverage or aid"
+  },
+  "119-hr-8032": {
+    "skip": "Payment rules for cancer drugs, not coverage or cost"
+  },
+  "119-hr-8046": {
+    "skip": "Online grocery standards, not a change to food aid"
+  },
+  "119-hr-8047": {
+    "skip": "Resident purchase of manufactured home parks, not housing aid"
+  },
+  "119-hr-8055": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments keep new mothers in the national food program for low-income pregnant women, new mothers and young children for up to two years after birth",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8055"
+    ]
+  },
+  "119-hr-8060": {
+    "skip": "Elder abuse programs"
+  },
+  "119-hr-8083": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-8089": {
+    "skip": "Workforce programs"
+  },
+  "119-hr-8104": {
+    "skip": "Fertilizer reporting"
+  },
+  "119-hr-8109": {
+    "skip": "Hospital payment rules, not coverage or cost"
+  },
+  "119-hr-8119": {
+    "slot": "seeks",
+    "text": "a bill to require employer and private health plans to cover infertility treatment, including fertility preservation before treatments that can cause infertility",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8119"
+    ]
+  },
+  "119-hr-8122": {
+    "skip": "Crisis line follow-up grants, not coverage or aid"
+  },
+  "119-hr-8124": {
+    "skip": "Crisis stabilization grants, not coverage or aid"
+  },
+  "119-hr-8135": {
+    "skip": "Economic advisory duties, not coverage or aid"
+  },
+  "119-hr-8143": {
+    "slot": "seeks",
+    "text": "a bill to require drug plans in public health coverage for older residents to give lower-cost generic and biosimilar drugs preferred places on their lists",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8143"
+    ]
+  },
+  "119-hr-8153": {
+    "skip": "Awareness campaign, not coverage or aid"
+  },
+  "119-hr-8157": {
+    "skip": "Organic oversight"
+  },
+  "119-hr-8159": {
+    "skip": "A study"
+  },
+  "119-hr-8160": {
+    "skip": "Research and awareness"
+  },
+  "119-hr-8171": {
+    "skip": "Demonstration grants, not a change to aid"
+  },
+  "119-hr-8185": {
+    "skip": "Eviction legal aid and data, not housing aid"
+  },
+  "119-hr-8190": {
+    "skip": "Agency staffing, not a change to benefits"
+  },
+  "119-hr-8201": {
+    "skip": "Required services at grant-funded clinics, not coverage or cost"
+  },
+  "119-hr-8251": {
+    "skip": "Farm disaster aid"
+  },
+  "119-hr-8261": {
+    "slot": "seeks",
+    "text": "a bill to end cost sharing for chronic care management in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8261"
+    ]
+  },
+  "119-hr-8270": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to count what enrollees pay for covered drugs bought without using their insurance toward their deductibles and out-of-pocket limits",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8270"
+    ]
+  },
+  "119-hr-8271": {
+    "skip": "Hospital bed reporting"
+  },
+  "119-hr-8291": {
+    "skip": "Disaster recovery grants, not housing aid"
+  },
+  "119-hr-8298": {
+    "slot": "seeks",
+    "text": "a bill to stop counting free food and shelter from others as income for the low-income cash benefit for older and disabled people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8298"
+    ]
+  },
+  "119-hr-8317": {
+    "skip": "Technology tests, not coverage or cost"
+  },
+  "119-hr-8319": {
+    "skip": "Payment rules for remote monitoring, not coverage or cost"
+  },
+  "119-hr-8337": {
+    "skip": "Seafood purchasing"
+  },
+  "119-hr-8344": {
+    "slot": "seeks",
+    "text": "a bill to repeal the rule that withholds part of the public pension from recipients under full retirement age who keep working",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8344"
+    ]
+  },
+  "119-hr-8358": {
+    "skip": "Research stamp"
   }
 }
