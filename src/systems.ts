@@ -32,7 +32,7 @@ const MAIN: Variant = { goalposts: "range", geometric: false, overrides: true, d
 
 const mean = (values: number[]): number => values.reduce((total, value) => total + value, 0) / values.length
 
-const quantile = (sorted: number[], share: number): number => {
+export const quantile = (sorted: number[], share: number): number => {
   const position = share * (sorted.length - 1)
   const below = Math.floor(position)
   const above = Math.min(below + 1, sorted.length - 1)

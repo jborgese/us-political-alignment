@@ -819,8 +819,26 @@ a.column-head:hover .full {
 .strip-axis .track::before {
   display: none;
 }
+.strip-poles .track {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--track-pad);
+  height: auto;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+.strip-poles .track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.strip-poles .icon {
+  width: 14px;
+  height: 14px;
+}
 .track {
-  --at: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * var(--level) / 100);
+  --at: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * (100 - var(--level)) / 100);
   position: relative;
   height: 30px;
 }
@@ -835,7 +853,7 @@ a.column-head:hover .full {
 .strip-tick {
   position: absolute;
   top: 0;
-  left: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * var(--level) / 100);
+  left: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * (100 - var(--level)) / 100);
   transform: translateX(-50%);
   font-family: var(--font-data);
   font-size: 11px;
@@ -846,7 +864,7 @@ a.column-head:hover .full {
 .spread {
   position: absolute;
   top: calc(50% - 1px);
-  left: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * var(--low) / 100);
+  left: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * (100 - var(--high)) / 100);
   width: calc((100% - 2 * var(--track-pad)) * (var(--high) - var(--low)) / 100);
   height: 2px;
   background: var(--ink-3);
@@ -934,6 +952,68 @@ a.column-head:hover .full {
   font-family: var(--font-data);
   font-weight: 500;
   color: var(--ink-2);
+}
+.pushes {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+}
+.push {
+  --from-at: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * var(--from) / 100);
+  --to-at: calc(var(--track-pad) + (100% - 2 * var(--track-pad)) * var(--to) / 100);
+  position: relative;
+  display: block;
+  height: 16px;
+}
+.push .shaft {
+  position: absolute;
+  top: 6px;
+  left: var(--from-at);
+  width: calc(var(--to-at) - var(--from-at));
+  height: 4px;
+  background: var(--party, var(--ink-2));
+}
+.push[data-direction="left"] .shaft::before,
+.push[data-direction="right"] .shaft::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  border: 6px solid transparent;
+}
+.push[data-direction="left"] .shaft::before {
+  right: 100%;
+  border-right-color: var(--party, var(--ink-2));
+}
+.push[data-direction="right"] .shaft::after {
+  left: 100%;
+  border-left-color: var(--party, var(--ink-2));
+}
+.push[data-direction="none"] .shaft {
+  left: calc(var(--from-at) - 3px);
+  top: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.push-name {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+.push-name b {
+  font-family: var(--font-data);
+  font-weight: 500;
+  color: var(--ink);
+}
+.push[data-direction="left"] .push-name {
+  right: calc(100% - var(--from-at) + 12px);
+}
+.push[data-direction="right"] .push-name,
+.push[data-direction="none"] .push-name {
+  left: calc(var(--to-at) + 12px);
 }
 
 .marker:hover,
@@ -1438,6 +1518,10 @@ footer {
   .tick-label {
     right: 5px;
     font-size: 10px;
+  }
+  .push[data-direction] .push-name {
+    left: auto;
+    right: calc(100% - var(--from-at) + 12px);
   }
   .reference .name,
   .records .detail,
