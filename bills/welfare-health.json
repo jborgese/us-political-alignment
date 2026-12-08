@@ -5030,5 +5030,225 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/1428"
     ]
+  },
+  "119-hr-1448": {
+    "skip": "Grants for mental health training, not coverage or aid"
+  },
+  "119-hr-1457": {
+    "skip": "Free identification cards, not coverage or aid"
+  },
+  "119-hr-1463": {
+    "skip": "Medical test regulation"
+  },
+  "119-hr-1466": {
+    "skip": "Liability for emergency devices"
+  },
+  "119-hr-1476": {
+    "skip": "Changes what public health coverage for older residents' drug plans collect from drugmakers, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-1480": {
+    "skip": "Grants for rural health centers, not coverage or aid"
+  },
+  "119-hr-1493": {
+    "skip": "Brain injury programs and a study, not coverage or aid"
+  },
+  "119-hr-1509": {
+    "skip": "Provider enrollment rules; no change to who or what is covered"
+  },
+  "119-hr-1517": {
+    "skip": "Changes how public health coverage for older residents pays physical therapists, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-1518": {
+    "skip": "Research and training centers, not coverage or aid"
+  },
+  "119-hr-1521": {
+    "skip": "Rules on what plans pay dentists and optometrists for services they do not cover; no change to coverage or cost"
+  },
+  "119-hr-1523": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for older residents pay for its diabetes prevention program when delivered online",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1523"
+    ]
+  },
+  "119-hr-1528": {
+    "slot": "seeks",
+    "text": "a bill to extend work requirements for food assistance for low-income households to adults up to age 65 and to parents of children aged seven and over, to end the exemptions for homeless people, veterans and young adults leaving foster care, and to narrow regional waivers",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1528"
+    ]
+  },
+  "119-hr-1529": {
+    "skip": "An equipment tax credit, not income support"
+  },
+  "119-hr-1538": {
+    "skip": "How a food program delivers to older residents, not who gets it or what it covers"
+  },
+  "119-hr-1539": {
+    "skip": "Medical device labeling"
+  },
+  "119-hr-1561": {
+    "skip": "Drug test strip programs, not coverage or aid"
+  },
+  "119-hr-1562": {
+    "skip": "Drug test strip grants, not coverage or aid"
+  },
+  "119-hr-1598": {
+    "slot": "seeks",
+    "text": "a bill to let people with disabilities who work keep buying into public health coverage for low-income residents after age 64",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1598"
+    ]
+  },
+  "119-hr-1607": {
+    "skip": "Ownership documents for disaster housing aid; no change to who gets it or how much"
+  },
+  "119-hr-1609": {
+    "skip": "Fair housing planning rules; no change to housing aid"
+  },
+  "119-hr-1613": {
+    "skip": "Farm crop insurance"
+  },
+  "119-hr-1616": {
+    "skip": "Lets nurse practitioners and physician assistants document services already covered; no change to what is covered or what enrollees pay"
+  },
+  "119-hr-1627": {
+    "skip": "Prescribing rules; no change to coverage or cost"
+  },
+  "119-hr-1648": {
+    "skip": "Livestock market rules"
+  },
+  "119-hr-1657": {
+    "skip": "Cosmetics testing rules"
+  },
+  "119-hr-1667": {
+    "slot": "seeks",
+    "text": "a bill to cover acupuncture under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1667"
+    ]
+  },
+  "119-hr-1669": {
+    "skip": "Health training program, not coverage or aid"
+  },
+  "119-hr-1683": {
+    "skip": "Staffing rules for nursing homes, a provider rule"
+  },
+  "119-hr-1700": {
+    "slot": "seeks",
+    "text": "a bill to raise public pension benefits, most for low earners, tie their yearly increases to older people's costs, set a new minimum benefit and pay children's benefits to students until 22, paid for by applying the payroll tax to earnings above $250,000 and taxing more investment and business income",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1700"
+    ]
+  },
+  "119-hr-1708": {
+    "skip": "Changes training payments to hospitals, not coverage or aid"
+  },
+  "119-hr-1715": {
+    "skip": "Public health programs, not coverage or aid"
+  },
+  "119-hr-1719": {
+    "skip": "Farm energy programs"
+  },
+  "119-hr-1750": {
+    "skip": "Health grants for rare diseases, not coverage or aid"
+  },
+  "119-hr-1757": {
+    "slot": "seeks",
+    "text": "a bill to stop counting a spouse's income and savings, and marriage itself, against the low-income cash benefit for people with disabilities, for adults with intellectual or developmental disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1757"
+    ]
+  },
+  "119-hr-1769": {
+    "skip": "Fair housing planning rules; no change to housing aid"
+  },
+  "119-hr-1771": {
+    "skip": "Improper payment reporting, not a change to aid"
+  },
+  "119-hr-1776": {
+    "slot": "seeks",
+    "text": "a bill to pay insurers up to $6 billion a year, through 2030, to lower premiums for individually purchased health insurance sold outside the public marketplaces in plans that do not cover abortion",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1776"
+    ]
+  },
+  "119-hr-1782": {
+    "slot": "seeks",
+    "text": "a bill to extend bonus food assistance for buying produce to frozen fruits and vegetables",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1782"
+    ]
+  },
+  "119-hr-1796": {
+    "skip": "Disease research and treatment grants, not coverage or aid"
+  },
+  "119-hr-1806": {
+    "skip": "Research and education, not coverage or aid"
+  },
+  "119-hr-1813": {
+    "slot": "seeks",
+    "text": "a bill to raise the most milk that a national food program for low-income pregnant women, new mothers and young children provides each month",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1813"
+    ]
+  },
+  "119-hr-1832": {
+    "skip": "Food labeling rules"
+  },
+  "119-hr-1853": {
+    "skip": "Farm conservation study"
+  },
+  "119-hr-1854": {
+    "skip": "Farm conservation rules"
+  },
+  "119-hr-1859": {
+    "slot": "seeks",
+    "text": "a bill to stop counting income from a first year of apprenticeship when deciding eligibility for cash assistance for low-income families with children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1859"
+    ]
+  },
+  "119-hr-1864": {
+    "skip": "Research oversight"
+  },
+  "119-hr-1876": {
+    "skip": "Agency offices, not a change to benefits"
+  },
+  "119-hr-1877": {
+    "skip": "Data access rules, not a change to benefits"
+  },
+  "119-hr-1902": {
+    "skip": "Mental health programs for first responders, not coverage or aid"
+  },
+  "119-hr-1904": {
+    "skip": "Farm research"
+  },
+  "119-hr-1906": {
+    "skip": "Rural grant priorities, not coverage or aid"
+  },
+  "119-hr-1909": {
+    "skip": "Maternal death reviews, not coverage or aid"
+  },
+  "119-hr-1920": {
+    "skip": "Foreign ownership of farmland"
+  },
+  "119-hr-1921": {
+    "slot": "seeks",
+    "text": "a bill to cover fully implanted middle-ear hearing devices under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1921"
+    ]
   }
 }
