@@ -6815,5 +6815,324 @@
   },
   "119-hr-5204": {
     "skip": "Technical corrections"
+  },
+  "119-hr-5217": {
+    "skip": "Rural clinic designation rules"
+  },
+  "119-hr-5220": {
+    "skip": "Budget process: spending control rules"
+  },
+  "119-hr-5243": {
+    "skip": "Reporting on private plans' extra benefits, not a change to coverage or cost"
+  },
+  "119-hr-5252": {
+    "skip": "Overdose kit grants"
+  },
+  "119-hr-5278": {
+    "slot": "seeks",
+    "text": "a bill to require private and employer health plans to cover inhalers for asthma and lung disease with no deductible and no more than $15 a month in cost sharing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5278"
+    ]
+  },
+  "119-hr-5281": {
+    "skip": "Provider directory rules for private plans, not coverage or cost"
+  },
+  "119-hr-5319": {
+    "skip": "Data sharing with immigration enforcement, not coverage or aid"
+  },
+  "119-hr-5340": {
+    "skip": "Data sharing with immigration enforcement, not coverage or aid"
+  },
+  "119-hr-5341": {
+    "skip": "Meat inspection exemptions"
+  },
+  "119-hr-5345": {
+    "skip": "Identity theft services, not a change to benefits"
+  },
+  "119-hr-5347": {
+    "skip": "Reporting rules for provider groups, not coverage or cost"
+  },
+  "119-hr-5348": {
+    "skip": "Identity numbers for children, not a change to benefits"
+  },
+  "119-hr-5353": {
+    "skip": "Peer mental health support programs, not coverage or aid"
+  },
+  "119-hr-5355": {
+    "skip": "Cancer screening outreach, not coverage or aid"
+  },
+  "119-hr-5357": {
+    "skip": "Licensing rules for college mental health providers"
+  },
+  "119-hr-5364": {
+    "skip": "Fraud enforcement, not a change to coverage or aid"
+  },
+  "119-hr-5367": {
+    "skip": "Farm credit for beginning farmers"
+  },
+  "119-hr-5371-a9": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to extend the expanded premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/CR26",
+      "https://amendments-rules.house.gov/amendments/UNDELA_061_xml250916161335335.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a24": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to keep food assistance for low-income households paid without interruption during any lapse in funding",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/SNAP Contengency Amendment 251111173323499.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a28": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to repeal the period's budget law's shift of food assistance costs for low-income households to regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/SNAP Amendment Houlahan251111164837150.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a30": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to repeal the period's budget law's cuts of $186 billion to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/McGovern SNAP amendment CR251111170323787.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a33": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Permanent ACA Extension251111171624205.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a40": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to make the national food program for low-income pregnant women, new mothers and young children mandatory spending, so that funding lapses cannot interrupt it",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/SCANPA_053_xml251111180714203.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a43": {
+    "skip": "Outreach, not a change to food aid"
+  },
+  "119-hr-5371-sa-a46": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to extend the expanded premium subsidies for individually purchased health insurance for one year",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/1 year ACA Extension251111182353957.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a47": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Final ACA CR Amendment251111182454496.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a48": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to repeal the period's budget law's changes to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Randall_1001251111182546191.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a50": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Randall_1002251111183107803.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a52": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to repeal the period's budget law's new paperwork requirements for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Randall_1003251111183410652.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a53": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to bar using its funds for anything that would raise premiums for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/ACA Premiums Rate251111183619728.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a54": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to release at once funds for food assistance for low-income households and for the national food program for mothers and young children, and to keep both funded during funding lapses",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/BILLS-119hr5860ih251111184237997.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a56": {
+    "skip": "Budget process: budget scorekeeping"
+  },
+  "119-hr-5371-sa-a58": {
+    "skip": "Legislative staff eligibility, not coverage or aid"
+  },
+  "119-hr-5371-sa-a73": {
+    "skip": "Equipment grants for rural health facilities, not coverage or aid"
+  },
+  "119-hr-5371-sa-a77": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to extend the premium subsidies for individually purchased health insurance for one year",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/H.R. 5371 - Clean One Year ACA Enhanced Premium Tax Creditdocx251111202859562.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a80": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to extend for three years the expanded premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/Bonamici Amendment ACA Tax Credit 3 Year Extension251111205354697.pdf"
+    ],
+    "event": {
+      "ids": [
+        "subsidy-extension"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-5371-sa-a81": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to suspend some administrative requirements on recipients of food assistance for low-income households during a funding lapse",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/2025.11.11 CR Amendment - SNAP Adminstrative Suspension251111214248576.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a85": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to remove the cap on the deduction for housing costs in food assistance for low-income households, raising benefits for households with high housing costs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/SNAP Benefits Fairness Act251111223458836.pdf"
+    ],
+    "sameAs": "119-hr-793"
+  },
+  "119-hr-5383": {
+    "skip": "Peer mentoring in social services grants, not coverage or aid"
+  },
+  "119-hr-5384": {
+    "skip": "Training grant preferences, not coverage or aid"
+  },
+  "119-hr-5387": {
+    "skip": "Agency coordination, not a change to housing aid"
+  },
+  "119-hr-5398": {
+    "skip": "Pay for border agency staff during funding lapses, not coverage or aid"
+  },
+  "119-hr-5427": {
+    "skip": "A tax on billionaires, not coverage or income support"
+  },
+  "119-hr-5428": {
+    "skip": "Medical education grants"
+  },
+  "119-hr-5435": {
+    "skip": "Newborn screening, not coverage or aid"
+  },
+  "119-hr-5439": {
+    "slot": "seeks",
+    "text": "a bill to test home-delivered meals tailored to diet-related diseases for some enrollees in public health coverage for older residents",
+    "progress": "reported",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5439"
+    ]
+  },
+  "119-hr-5444": {
+    "skip": "Laboratory workforce programs"
+  },
+  "119-hr-5448": {
+    "slot": "seeks",
+    "text": "a bill to require public and private health coverage to cover, with no cost sharing through 2029, the vaccines the national immunization committee recommended as of October 2024",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5448"
+    ]
+  },
+  "119-hr-5454": {
+    "skip": "Prompt payment rules for private plans, not coverage or cost"
+  },
+  "119-hr-5462": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for low-income residents pay for care in mental health facilities with up to 36 beds, which it now bars",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5462"
+    ]
+  },
+  "119-hr-5467": {
+    "slot": "seeks",
+    "text": "a bill to require drug plans in public health coverage for older residents to cover all drugs for autoimmune diseases and certain blood disorders",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5467"
+    ]
+  },
+  "119-hr-5468": {
+    "skip": "Farm education grants"
+  },
+  "119-hr-5469": {
+    "skip": "Research and data, not coverage or aid"
+  },
+  "119-hr-5471": {
+    "skip": "Aquaculture programs"
+  },
+  "119-hr-5496": {
+    "slot": "seeks",
+    "text": "a bill to let community health centers and rural clinics be paid for telehealth visits under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5496"
+    ]
+  },
+  "119-hr-5536": {
+    "skip": "A disease initiative, not coverage or aid"
+  },
+  "119-hr-5542": {
+    "skip": "Budget process: automatic stopgap funding at the prior year's rate, not a program change"
+  },
+  "119-hr-5551": {
+    "skip": "Farm support programs"
+  },
+  "119-hr-5557": {
+    "skip": "Student mental health grants, not coverage or aid"
+  },
+  "119-hr-5575": {
+    "skip": "Emergency response programs, not coverage or aid"
   }
 }
