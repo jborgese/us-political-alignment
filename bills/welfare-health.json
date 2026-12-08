@@ -3298,5 +3298,440 @@
       ],
       "way": "against"
     }
+  },
+  "119-hr-1-a401": {
+    "skip": "Reproductive care at colleges; social and cultural covers it"
+  },
+  "119-hr-1-a420": {
+    "skip": "Transport funding, not coverage or income support"
+  },
+  "119-hr-1-a437": {
+    "slot": "seeks",
+    "text": "an amendment to replace the whole budget bill with a universal monthly cash allowance for every child from birth",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Tlaib_Child Poverty250520175634389.pdf"
+    ]
+  },
+  "119-hr-1-a442": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its requirement that regional governments pay part of the cost of food assistance for low-income households unless the budget office finds it is not an unfunded mandate on them",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Reconciliation Amendment- SNAP cost share250520180359434.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a443": {
+    "skip": "Nutrition education, not food aid"
+  },
+  "119-hr-1-a448": {
+    "skip": "A housing tax credit for developers, by its usual area Taxation"
+  },
+  "119-hr-1-a449": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to deduct what people pay for car insurance when judging their eligibility for benefits paid with national funds",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Tlaib_Auto Insurance Payments250520181710193.pdf"
+    ]
+  },
+  "119-hr-1-a452": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block its cuts to public health coverage for low-income residents if people with disabilities would lose coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Medicaid Amendment250520182451865.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a465": {
+    "skip": "A manufacturing tax credit, not coverage or income support"
+  },
+  "119-hr-1-a468": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-a473": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its shift of food assistance costs for low-income households to regional governments, paid for by dropping its extension of estate and gift tax relief",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/SNAP Amendment.docx250520195610068.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a486": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to end automatic eligibility for food assistance for low-income households through other low-income benefits",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Cloud_Amendmnet - BBCE Loophole250520203414559.pdf"
+    ]
+  },
+  "119-hr-1-a495": {
+    "skip": "A mining tax credit, not coverage or income support"
+  },
+  "119-hr-1-a497": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to fund grants to regional and local governments to build, repair and keep affordable housing",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HOMEIPPCDBG_RCP119-3_WilliamsGA_M.Alexis250520205723458.pdf"
+    ]
+  },
+  "119-hr-1-a507": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to public health coverage for low-income residents and its changes to individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Torres Amendment Strike Health Provisions final250520214159852.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a515": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Torres Amendment Strike SNAP Provisions250520215321208.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a516": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to fund rental vouchers, repairs to public housing, grants to build affordable housing, and down payment help for first-time buyers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HCRA_xml250520215336859.pdf"
+    ]
+  },
+  "119-hr-1-a518": {
+    "skip": "Student aid, not coverage or income support"
+  },
+  "119-hr-1-a529": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-a544": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to stop counting military housing allowances as income for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/BASIC ALLOWANCE FOR HOUSING - RECONCILIATION AMENDMENT (BISHOP-GA02)250521175827580.pdf"
+    ]
+  },
+  "119-hr-1-sa-a5": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements until the budget office certifies that they will not raise hospitals' unpaid care costs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Senate Amendment_ Work Requirements _ Uncompensated Care  250701123403136.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a13": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Medicaid amendment.docx (1)250701123530686.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a17": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a19": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt people with disabilities from its requirement to prove eligibility for public health coverage for low-income residents every six months",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Reconcilation HR 1 Medicaid Disability Amendment250701123700522.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a23": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements for public health coverage for low-income residents until the budget office certifies that they reduce no one's eligibility among people with addictions",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Senate Amendment_ Work Requirements _ SUD Eligibility 250701123802747.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a25": {
+    "skip": "Strikes a title mostly about student aid, not coverage or income support"
+  },
+  "119-hr-1-sa-a32": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its tighter rules on the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/MCCLELLAN_01250701123902649.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a34": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements until the budget office certifies that they reduce no one's eligibility for public health coverage for low-income residents among people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Senate Amendment_ Work Requirements _ Disability Eligibility250701123947059.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a36": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block its work requirements for public health coverage for low-income residents if they would reduce anyone's access to preventive or primary care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/BEATTY.001 - Reconciliation bill amdt250701123953913.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a37": {
+    "skip": "Veterans health system staffing, in the Armed Forces area"
+  },
+  "119-hr-1-sa-a41": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to fund more rental vouchers for low-income households in fast-growing areas",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/TITUS_175_xml250701132230054.pdf"
+    ]
+  },
+  "119-hr-1-sa-a64": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its limits on the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/OBBBA Striking Changes to Medicaid Provider Tax250701124349493.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a65": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until it is certified that they will not raise deaths among children, older residents or people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rep. Dexter - H.R.1 Medicaid Amendment250701124359999.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a69": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its delay of a rule easing enrollment in help with premiums and cost sharing for low-income older residents, unless the budget office certifies that the delay will not reduce their care or raise their costs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/MCBRIDE_AMNDMT250701124512465.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a73": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-sa-a78": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to food assistance for low-income households until it is certified that they cut no benefits for households with children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/MCCLAIN DELANEY RECONCILIATION-001250701124632523.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a80": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to food assistance for low-income households until it is certified that no child, older resident or veteran will go hungry as a result",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rep. Dexter - H.R. 1 SNAP Amendment250701124725627.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a86": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its requirement that regional governments share the cost of food assistance for low-income households until reports certify that it will cut no benefits and narrow no eligibility",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/MCCLAIN DELANEY RECONCILIATION-002250701124831961.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a89": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar using any funds to narrow eligibility, enrollment, funding or benefits of public health coverage for children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/TOKUDA Amendment CHIP Funding250701124843802.pdf"
+    ]
+  },
+  "119-hr-1-sa-a110": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to fund grants to regional and local governments to build, repair and keep affordable housing",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/HOMEIPPCDBG_WilliamsGA_OBBBA250701125200434.pdf"
+    ]
+  },
+  "119-hr-1-sa-a121": {
+    "skip": "Strikes a funding bar on an abortion provider; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-1-sa-a123": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to require regional governments to spend all their savings from lower enrollment on public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/CARTLA_023_xml250701132243977.pdf"
+    ]
+  },
+  "119-hr-1-sa-a129": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until the budget office certifies that they will not harm community health centers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Whitesides HealthCare Amdt HR1-250701125941269.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a134": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a140": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cut to the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Amendment 10250701132725568.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   }
 }
