@@ -8388,5 +8388,360 @@
   },
   "119-hr-7567-a74": {
     "skip": "Conservation standards"
+  },
+  "119-hr-7567-a88": {
+    "skip": "Notices by email, not a change to food aid"
+  },
+  "119-hr-7567-a89": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to stop counting military housing allowances as income for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_313_xml260421190744096.pdf"
+    ]
+  },
+  "119-hr-7567-a116": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to open a national rural home loan program for low-income buyers to households with income up to the local median",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/BYNUM_069_xml260422091146725.pdf"
+    ]
+  },
+  "119-hr-7567-a130": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to let a national program that buys food for food banks fund regional governments to buy food from small and new farmers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_312_xml260422093836107.pdf"
+    ]
+  },
+  "119-hr-7567-a168": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to set the food that a national program buys for food banks at $500 million a year from 2027, rising with food prices",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/COSTA_TEFAP Amendment-pages-2260422103929208.pdf"
+    ]
+  },
+  "119-hr-7567-a182": {
+    "skip": "Seaweed farming"
+  },
+  "119-hr-7567-a183": {
+    "skip": "Conservation pilot"
+  },
+  "119-hr-7567-a189": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to fund changes to shelters and housing so that homeless people with pets can stay in them",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/CROWCO_118_xml260422110850657.pdf"
+    ]
+  },
+  "119-hr-7567-a195": {
+    "skip": "Labels on food packaging, not a change to food aid"
+  },
+  "119-hr-7567-a197": {
+    "skip": "Conservation payments"
+  },
+  "119-hr-7567-a207": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to repeal the period's budget law's rule that updates to the food plan behind food assistance benefits may not raise their cost",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/Thrifty Food Plan Amendment -- 2026 Farm Bill260422112206923.pdf"
+    ]
+  },
+  "119-hr-7567-a210": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to fund food assistance for low-income households for up to 90 days of any lapse in funding",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/Feed Our Families Amendment260422112444729.pdf"
+    ]
+  },
+  "119-hr-7567-a236": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to remove the three-month time limit on food assistance for low-income households for adults who do not meet work requirements",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/BILLS-119-95-A000370-Amdt-95 ASA 3260422113733598.pdf"
+    ]
+  },
+  "119-hr-7567-a237": {
+    "skip": "Who staffs eligibility offices, not a change to food aid"
+  },
+  "119-hr-7567-a241": {
+    "skip": "Fuel standards"
+  },
+  "119-hr-7567-a245": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to raise and index to inflation the funding of a national program that gives low-income older people vouchers for farmers' markets, and to add eggs and fish to what it covers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/KAPTUR_044_xml260422114255605.pdf"
+    ]
+  },
+  "119-hr-7567-a247": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to turn a national program that adds money for fruit and vegetables bought with food assistance into guaranteed funding for regional governments, raising it from $56 million to $1.5 billion",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/MAGAZI_065_xml260423100143499.pdf"
+    ]
+  },
+  "119-hr-7567-a248": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to repeal the period's budget law's increase in regional governments' share of food assistance administrative costs, and to have the national government pay all of their food assistance staff costs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/SNAP Admin Amendment Floor AMS260422114239026.pdf"
+    ]
+  },
+  "119-hr-7567-a252": {
+    "skip": "A study"
+  },
+  "119-hr-7567-a255": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to base food assistance benefits for low-income households on a costlier food plan, raising them, to remove the cap on the housing cost deduction, to add a standard medical deduction for older and disabled people and to repeal the time limit for adults who do not meet work requirements",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/ASA FARM Closing the Meal Gap Rules Amendment Adams260422114526928.pdf"
+    ]
+  },
+  "119-hr-7567-a257": {
+    "skip": "Conservation practices"
+  },
+  "119-hr-7567-a263": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to remove the three-month time limit on food assistance for low-income households for adults who do not meet work requirements",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/ASA FARM Improving Access to Nutrition Rules Amendment Adams260422114726858.pdf"
+    ],
+    "sameAs": "119-hr-7567-a236"
+  },
+  "119-hr-7567-a267": {
+    "skip": "Local purchasing for school meals, not a change to meal aid"
+  },
+  "119-hr-7567-a271": {
+    "skip": "A report"
+  },
+  "119-hr-7567-a274": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to write into law the lower threshold, 25 percent of students already on other aid, at which a school may serve free meals to all its students",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/GILLEN_073_xml260422115006907.pdf"
+    ],
+    "sameAs": "119-hr-5128"
+  },
+  "119-hr-7567-a279": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to let local governments run summer grocery benefits for low-income children where their regional government has not joined the program",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/CARSIN_052_xml260422160351067.pdf"
+    ]
+  },
+  "119-hr-7567-a285": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to suspend the period's budget law's shift of food assistance administrative costs to regional governments until the agriculture agency certifies it will not cut benefits or participation",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/Amendment Draft_McClain Delaney260422115445982.pdf"
+    ]
+  },
+  "119-hr-7567-a286": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to suspend the period's budget law's food assistance changes until the agriculture agency certifies they will not cut benefits for households with children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_340_xml (002)260424174953257.pdf"
+    ]
+  },
+  "119-hr-7567-a292": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to remove the cap on the deduction for housing costs in food assistance for low-income households, raising benefits for households with high housing costs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_354_xml260422115536227.pdf"
+    ],
+    "sameAs": "119-hr-793"
+  },
+  "119-hr-7567-a297": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to require schools to enroll children in free meals using records that already show they qualify, to back-date that enrollment to the start of the school year, and to bar singling out children whose families owe meal fees",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/OMARMN_061_xml260422115705411.pdf"
+    ],
+    "sameAs": "119-hr-5655"
+  },
+  "119-hr-7567-a300": {
+    "skip": "Demonstration of application processes, not a change to food aid"
+  },
+  "119-hr-7567-a306": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to make school meals free for every child",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/OMARMN_062_xml260422115946604.pdf"
+    ]
+  },
+  "119-hr-7567-a310": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to delay some of the period's budget law's food assistance changes until the agriculture agency certifies they will not worsen food security",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_350_xml (1)260422132652958.pdf"
+    ]
+  },
+  "119-hr-7567-a320": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to bar food assistance for low-income households from paying for sugary drinks, candy and ultra-processed foods",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_359_xml260422161012182.pdf"
+    ]
+  },
+  "119-hr-7567-a330": {
+    "skip": "Farm aid"
+  },
+  "119-hr-7567-a342": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to bar food assistance for low-income households from paying for sugary soft drinks and energy drinks",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_362_xml v2260427103716593.pdf"
+    ],
+    "event": {
+      "ids": [
+        "soft-drink-amendment"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-7567-a351": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to delay the period's budget law's shift of food assistance benefit and administrative costs to regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/FB Amendment Cost Shift Delay260423161710648.pdf"
+    ]
+  },
+  "119-hr-7567-a365": {
+    "skip": "A tax on billionaires, not coverage or income support"
+  },
+  "119-hr-7567-a367": {
+    "skip": "Crop insurance reviews"
+  },
+  "119-hr-7567-a369": {
+    "skip": "Crop insurance rules"
+  },
+  "119-hr-7571": {
+    "slot": "seeks",
+    "text": "a bill to let a national program that adds money for fruit and vegetables bought with food assistance cover the full cost in persistently poor areas, and to fund statewide expansion of it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7571"
+    ]
+  },
+  "119-hr-7580": {
+    "slot": "seeks",
+    "text": "a bill to bar food assistance for low-income households from paying for sugary drinks, candy, energy drinks and high-sugar desserts and snacks",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7580"
+    ]
+  },
+  "119-hr-7581": {
+    "skip": "Hospital training demonstration"
+  },
+  "119-hr-7586": {
+    "skip": "Sale rules for government-financed homes, not housing aid"
+  },
+  "119-hr-7601": {
+    "skip": "Herbicide policy"
+  },
+  "119-hr-7602": {
+    "skip": "Health reports"
+  },
+  "119-hr-7609": {
+    "skip": "Rural area definitions"
+  },
+  "119-hr-7623": {
+    "skip": "Commemorative medal"
+  },
+  "119-hr-7658": {
+    "skip": "Card security, not a change to food aid"
+  },
+  "119-hr-7726-a2": {
+    "skip": "A study"
+  },
+  "119-hr-7726-a5": {
+    "slot": "seeks",
+    "text": "an amendment to a child care bill to end copayments for child care aid from a national block grant for families with income up to 85 percent of the regional median, and to cap them at 7 percent of income for others",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7726",
+      "https://amendments-rules.house.gov/amendments/rcp119-32am_302_xml260602130620140.pdf"
+    ]
+  },
+  "119-hr-7727": {
+    "skip": "Rural hospital designation rules"
+  },
+  "119-hr-7734": {
+    "skip": "Farm research"
+  },
+  "119-hr-7753": {
+    "skip": "Sale rules for government-held homes, not housing aid"
+  },
+  "119-hr-7761": {
+    "skip": "Farm property lending"
+  },
+  "119-hr-7762": {
+    "skip": "Crop loss pilot"
+  },
+  "119-hr-7765": {
+    "skip": "Fair housing rules, not housing aid"
+  },
+  "119-hr-7767": {
+    "slot": "seeks",
+    "text": "a bill to tax billionaires' wealth and use it to pay rebates to households, repeal the period's budget law's health changes, widen premium subsidies for individually purchased health insurance and add dental, hearing and vision care to public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7767"
+    ]
+  },
+  "119-hr-7779": {
+    "skip": "Research"
+  },
+  "119-hr-7790": {
+    "skip": "Fees for medical records"
   }
 }
