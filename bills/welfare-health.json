@@ -8084,5 +8084,309 @@
       "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
       "https://amendments-rules.house.gov/amendments/FY26 LHHS Medicare PA Floor Amendment260121162536658.pdf"
     ]
+  },
+  "119-hr-7148-sa-a22": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to cancel the period's budget law's $75 billion increase for immigration enforcement and use the savings to undo its cuts to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7148",
+      "https://amendments-rules.house.gov/amendments/HORSFO_070_xml260202132210467.pdf"
+    ]
+  },
+  "119-hr-7148-sa-a36": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to withhold child care funds, cash assistance for low-income families with children and a social services block grant from regional governments that the health department finds do not follow national eligibility or documentation rules",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7148",
+      "https://amendments-rules.house.gov/amendments/AMENDMENT TO THE SENATE AMENDMENT - Daycare260202150631969.pdf"
+    ]
+  },
+  "119-hr-7148-sa-a45": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to cut $5.2 billion from aid to resettled refugees, which pays for cash benefits, health care, child care and job programs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7148",
+      "https://amendments-rules.house.gov/amendments/AMENDMENT TO THE SENATE AMENDMENT - Refugee260202152404790.pdf"
+    ]
+  },
+  "119-hr-7148-sa-a47": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to cancel the period's budget law's $75 billion increase for immigration enforcement and use the savings to undo some of its health coverage cuts",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7148",
+      "https://amendments-rules.house.gov/amendments/AMO_065_xml260202152820629.pdf"
+    ]
+  },
+  "119-hr-7153": {
+    "skip": "Farm security"
+  },
+  "119-hr-7164": {
+    "slot": "seeks",
+    "text": "a bill to widen the help that lowers deductibles and copays for low- and middle-income buyers of individually purchased health insurance, basing it on better plans from 2028",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7164"
+    ]
+  },
+  "119-hr-7173": {
+    "skip": "Rules for political appointees at health agencies"
+  },
+  "119-hr-7186": {
+    "skip": "Limits on investors buying homes, not housing aid"
+  },
+  "119-hr-7189": {
+    "slot": "seeks",
+    "text": "a bill to cover HIV prevention services from pharmacists in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7189"
+    ]
+  },
+  "119-hr-7195": {
+    "skip": "Aid to timber businesses"
+  },
+  "119-hr-7196": {
+    "skip": "Assisted suicide law; social and cultural covers it"
+  },
+  "119-hr-7198": {
+    "skip": "A study"
+  },
+  "119-hr-7212": {
+    "skip": "Hemp regulation"
+  },
+  "119-hr-7213": {
+    "slot": "seeks",
+    "text": "a bill to limit every national assistance benefit to citizens and nationals who prove their citizenship, ending eligibility for lawfully present immigrants",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7213"
+    ]
+  },
+  "119-hr-7227": {
+    "slot": "seeks",
+    "text": "a bill to bar cost sharing in private and employer health plans for mental health and addiction care from the start of pregnancy until a year after it ends",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7227"
+    ]
+  },
+  "119-hr-7237": {
+    "skip": "Abortion drug warnings; social and cultural covers it"
+  },
+  "119-hr-7243": {
+    "skip": "Grants to developers for local taxes and fees, not housing aid"
+  },
+  "119-hr-7253": {
+    "skip": "Advertising for a work program"
+  },
+  "119-hr-7259": {
+    "skip": "A report"
+  },
+  "119-hr-7264": {
+    "skip": "Floodplain easements"
+  },
+  "119-hr-7277": {
+    "slot": "seeks",
+    "text": "a bill to pay ambulance services under public health coverage for older residents when they treat patients without taking them to a hospital",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7277"
+    ]
+  },
+  "119-hr-7282": {
+    "skip": "Energy codes for building"
+  },
+  "119-hr-7318": {
+    "skip": "Organic farming programs"
+  },
+  "119-hr-7324": {
+    "skip": "Provider bonus payments, not coverage or cost"
+  },
+  "119-hr-7326": {
+    "skip": "Housing design competition grants, not housing aid"
+  },
+  "119-hr-7344": {
+    "skip": "Purchasing rules for a housing grant, not housing aid"
+  },
+  "119-hr-7352": {
+    "skip": "Antibiotic development payments"
+  },
+  "119-hr-7367": {
+    "skip": "Demonstration grants, not a change to aid"
+  },
+  "119-hr-7374": {
+    "skip": "Data sharing with immigration enforcement, not coverage or aid"
+  },
+  "119-hr-7383": {
+    "slot": "seeks",
+    "text": "a bill to restore the exemption of veterans from the work requirements for food assistance for low-income households, which the period's budget law ended",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7383"
+    ]
+  },
+  "119-hr-7391": {
+    "skip": "Drug discount rules for clinics, not coverage or cost"
+  },
+  "119-hr-7406": {
+    "skip": "Organic standards"
+  },
+  "119-hr-7409": {
+    "skip": "Hospital payment rules, not coverage or cost"
+  },
+  "119-hr-7417": {
+    "skip": "Screening program grants, not coverage or aid"
+  },
+  "119-hr-7444": {
+    "slot": "seeks",
+    "text": "a bill to make permanent the wider telehealth coverage in public health coverage for older residents, including visits from home anywhere in the country",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7444"
+    ]
+  },
+  "119-hr-7455": {
+    "skip": "How regional governments buy food for food banks, not how much"
+  },
+  "119-hr-7464": {
+    "skip": "Crop insurance research"
+  },
+  "119-hr-7469": {
+    "slot": "seeks",
+    "text": "a bill to make permanent online grocery buying with food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7469"
+    ]
+  },
+  "119-hr-7475": {
+    "skip": "Farm loans"
+  },
+  "119-hr-7478": {
+    "slot": "seeks",
+    "text": "a bill to require hospitals in public health coverage for older residents to offer financial help to patients who cannot pay and to follow limits on collecting medical debt, with fines of up to $1 million",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7478"
+    ]
+  },
+  "119-hr-7482": {
+    "skip": "Prize competitions"
+  },
+  "119-hr-7486": {
+    "skip": "Disaster support for hospitals, not coverage or cost"
+  },
+  "119-hr-7520": {
+    "skip": "Physician payment rules, not coverage or cost"
+  },
+  "119-hr-7522": {
+    "slot": "seeks",
+    "text": "a bill to repeal the work requirements that limit food assistance for low-income households to three months in three years for working-age adults without young children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7522"
+    ]
+  },
+  "119-hr-7533": {
+    "skip": "Rural economic grants"
+  },
+  "119-hr-7535": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents to cover 12 telehealth mental health visits a year for enrollees recently released from prison",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7535"
+    ]
+  },
+  "119-hr-7537": {
+    "skip": "Criminal penalties for health companies, not coverage or cost"
+  },
+  "119-hr-7542": {
+    "slot": "seeks",
+    "text": "a bill to make school lunch free for every child in participating schools, raising the national payment per free lunch to $4.86, and to repay schools for families' unpaid meal debt",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7542"
+    ]
+  },
+  "119-hr-7546": {
+    "slot": "seeks",
+    "text": "a bill to cover medically necessary wigs in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7546"
+    ]
+  },
+  "119-hr-7547": {
+    "skip": "Farm research"
+  },
+  "119-hr-7562": {
+    "skip": "Farm agency office"
+  },
+  "119-hr-7567": {
+    "slot": "seeks",
+    "text": "the farm bill, which renewed farm and food programs through 2031 and, by the budget office's estimate, left national spending on food assistance for low-income households almost unchanged",
+    "progress": "passed-chamber",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7567"
+    ]
+  },
+  "119-hr-7567-a15": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to require public health coverage for older residents and for low-income residents to cover food and nutrition services",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/Food as Medicine Coverage Act of 2026 Farm bill Amendment260420184310096.pdf"
+    ]
+  },
+  "119-hr-7567-a23": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to bar food assistance for low-income households from paying for soda",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/NUTRITION_331_xml260422113939688.pdf"
+    ],
+    "event": {
+      "ids": [
+        "soft-drink-amendment"
+      ],
+      "way": "for"
+    }
+  },
+  "119-hr-7567-a43": {
+    "skip": "Food security measurement"
+  },
+  "119-hr-7567-a51": {
+    "skip": "Land restoration"
+  },
+  "119-hr-7567-a54": {
+    "skip": "A report"
+  },
+  "119-hr-7567-a58": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to let food assistance for low-income households pay for sliced meats and cheeses from deli counters",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_335_xml260421172319616.pdf"
+    ]
+  },
+  "119-hr-7567-a73": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to expand the national agriculture agency's purchases of food directly from farmers for food banks",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_320_xml[80]260421175202369.pdf"
+    ]
+  },
+  "119-hr-7567-a74": {
+    "skip": "Conservation standards"
   }
 }
