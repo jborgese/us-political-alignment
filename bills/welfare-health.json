@@ -6540,5 +6540,280 @@
   },
   "119-hr-4706": {
     "skip": "Foreign ownership of farmland and homes"
+  },
+  "119-hr-4708": {
+    "skip": "Farm pest research"
+  },
+  "119-hr-4709": {
+    "skip": "Newborn screening programs, not coverage or aid"
+  },
+  "119-hr-4729": {
+    "skip": "Research safety rules"
+  },
+  "119-hr-4731": {
+    "skip": "Training payments to hospitals, not coverage or aid"
+  },
+  "119-hr-4734": {
+    "slot": "seeks",
+    "text": "a bill to bar officials from withholding or delaying public pension benefits without legal authority, and to bar privatizing, cutting staff of or closing offices of the agency that pays them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4734"
+    ]
+  },
+  "119-hr-4737": {
+    "skip": "Food labeling rules"
+  },
+  "119-hr-4744": {
+    "skip": "Community mental health grants, not coverage or aid"
+  },
+  "119-hr-4745": {
+    "slot": "seeks",
+    "text": "a bill to raise the national funding share for mental health and addiction care in public health coverage for low-income residents above earlier spending levels",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4745"
+    ]
+  },
+  "119-hr-4752": {
+    "slot": "seeks",
+    "text": "a bill to cover genetic testing for inherited cancer risk, and related screening, under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4752"
+    ]
+  },
+  "119-hr-4757": {
+    "skip": "Livestock disease rules"
+  },
+  "119-hr-4761": {
+    "skip": "Legal aid for tenants facing eviction; no change to housing aid"
+  },
+  "119-hr-4792": {
+    "skip": "Changes what public health coverage for older residents pays air ambulances, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-4793": {
+    "skip": "Budget process: trust fund reporting"
+  },
+  "119-hr-4807": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's limits on the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4807"
+    ]
+  },
+  "119-hr-4821": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-4832": {
+    "skip": "Farm product programs"
+  },
+  "119-hr-4865": {
+    "skip": "Farm soil research"
+  },
+  "119-hr-4872": {
+    "slot": "seeks",
+    "text": "a bill to make rental vouchers an entitlement for every eligible low-income household, end bars on eligibility, ban refusing tenants for using vouchers, and fund affordable housing and homelessness grants permanently",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4872"
+    ]
+  },
+  "119-hr-4882": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-4883": {
+    "skip": "A database, not coverage or aid"
+  },
+  "119-hr-4903": {
+    "skip": "Research, not coverage or aid"
+  },
+  "119-hr-4921": {
+    "skip": "Grants to let homeless shelters take pets; no change to housing aid"
+  },
+  "119-hr-4939": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-4957": {
+    "slot": "seeks",
+    "text": "a bill to keep rural rental assistance in place when its housing is foreclosed, make permanent a program to preserve that housing, and widen eligibility for rural home repair loans and grants",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4957"
+    ]
+  },
+  "119-hr-4958": {
+    "skip": "Food safety rules"
+  },
+  "119-hr-4967": {
+    "slot": "seeks",
+    "text": "a bill to stop counting public pension and disability benefits as income for food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4967"
+    ]
+  },
+  "119-hr-4968": {
+    "slot": "seeks",
+    "text": "a bill to apply the payroll tax to all earnings after 2031 and tie yearly increases in public pension benefits to older people's costs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4968"
+    ]
+  },
+  "119-hr-4977": {
+    "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-4979": {
+    "skip": "Disease monitoring grants"
+  },
+  "119-hr-4981": {
+    "skip": "Fundraising stamp for research"
+  },
+  "119-hr-4985": {
+    "skip": "Park grants"
+  },
+  "119-hr-4987": {
+    "skip": "Food labeling rules"
+  },
+  "119-hr-4989": {
+    "skip": "Agency coordination, not a change to housing aid"
+  },
+  "119-hr-5010": {
+    "skip": "Farm credit rules"
+  },
+  "119-hr-5030": {
+    "skip": "Farm marketing grants"
+  },
+  "119-hr-5031": {
+    "skip": "Changes what drug plans pay long-term care pharmacies, not coverage or cost"
+  },
+  "119-hr-5033": {
+    "skip": "Temperature standards in assisted housing; no change to who gets aid or how much"
+  },
+  "119-hr-5034": {
+    "skip": "Safety standards in assisted housing; no change to who gets aid or how much"
+  },
+  "119-hr-5038": {
+    "skip": "Meat inspection rules"
+  },
+  "119-hr-5043": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's changes to food assistance for low-income households and to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5043"
+    ]
+  },
+  "119-hr-5045": {
+    "skip": "Research grants"
+  },
+  "119-hr-5052": {
+    "skip": "Nursing workforce review"
+  },
+  "119-hr-5055": {
+    "slot": "seeks",
+    "text": "a bill to let households of older and disabled people with no earnings certify for food assistance for low-income households for 36 months, and to let regional governments simplify their medical expense deduction",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5055"
+    ]
+  },
+  "119-hr-5064": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-5077": {
+    "slot": "seeks",
+    "text": "a bill to let community development grants pay for building new affordable housing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5077"
+    ]
+  },
+  "119-hr-5081": {
+    "slot": "seeks",
+    "text": "a bill to extend the wider coverage of telehealth visits under public health coverage for older residents, including from home",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5081"
+    ]
+  },
+  "119-hr-5094": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's new cost sharing for adults in public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5094"
+    ]
+  },
+  "119-hr-5105": {
+    "slot": "seeks",
+    "text": "a bill to let community development grants pay for building new housing for low- and moderate-income people",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5105"
+    ]
+  },
+  "119-hr-5128": {
+    "slot": "seeks",
+    "text": "a bill to let more schools serve free meals to all students, by lowering the share of students on other aid a school needs from 40 to 25 percent",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5128"
+    ]
+  },
+  "119-hr-5129": {
+    "slot": "seeks",
+    "text": "a bill to set food assistance benefits for low-income households from a more generous food budget, raising them",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5129"
+    ]
+  },
+  "119-hr-5133": {
+    "skip": "Drug labeling"
+  },
+  "119-hr-5139": {
+    "slot": "seeks",
+    "text": "a bill to cap what private health plans may charge for epinephrine injectors",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5139"
+    ]
+  },
+  "119-hr-5153": {
+    "skip": "Budget process: a tariff trust fund"
+  },
+  "119-hr-5158": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-5162": {
+    "skip": "Cancer awareness grants, not coverage or aid"
+  },
+  "119-hr-5178": {
+    "slot": "seeks",
+    "text": "a bill to let regional governments set up coordinated care for people with sickle cell disease in public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5178"
+    ]
+  },
+  "119-hr-5197": {
+    "slot": "seeks",
+    "text": "a bill to cap what enrollees in the drug benefit of public health coverage for older residents pay for a covered drug at its net price or its cash price, whichever is lower",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5197"
+    ]
+  },
+  "119-hr-5198": {
+    "skip": "Rural clinic designation rules"
+  },
+  "119-hr-5199": {
+    "skip": "Staffing rules for rural clinics"
+  },
+  "119-hr-5204": {
+    "skip": "Technical corrections"
   }
 }
