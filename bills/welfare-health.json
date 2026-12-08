@@ -5250,5 +5250,255 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/1921"
     ]
+  },
+  "119-hr-1951": {
+    "skip": "Rural cooperative grants"
+  },
+  "119-hr-1952": {
+    "skip": "Farm education grants"
+  },
+  "119-hr-1961": {
+    "skip": "Agency after-action reviews"
+  },
+  "119-hr-1966": {
+    "skip": "Grants for maternal health providers, not coverage or aid"
+  },
+  "119-hr-1979": {
+    "skip": "Budget process: line item veto"
+  },
+  "119-hr-1981": {
+    "skip": "Incentives for landlords to accept rental vouchers; no change to who gets housing aid or how much"
+  },
+  "119-hr-1991": {
+    "skip": "Farm loan limits"
+  },
+  "119-hr-1995": {
+    "skip": "Farm supply chain report"
+  },
+  "119-hr-2001": {
+    "skip": "Dental workforce grants"
+  },
+  "119-hr-2005": {
+    "skip": "Changes what public health coverage for older residents pays equipment suppliers, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-2013": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for older residents cover occupational therapy at home on its own, without other home health services",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2013"
+    ]
+  },
+  "119-hr-2016": {
+    "slot": "seeks",
+    "text": "a bill to keep food assistance for low-income households funded for the first 90 days of any lapse in yearly appropriations",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2016"
+    ]
+  },
+  "119-hr-2031": {
+    "slot": "seeks",
+    "text": "a bill to renew the national grants that fund affordable housing for low-income households, loosen their rules and spending deadlines, and add a loan guarantee program",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2031"
+    ]
+  },
+  "119-hr-2040": {
+    "skip": "Infant health pilot grants, not coverage or aid"
+  },
+  "119-hr-2045": {
+    "slot": "seeks",
+    "text": "a bill to add dental, vision and hearing care, including dentures, eyeglasses and hearing aids, to public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2045"
+    ]
+  },
+  "119-hr-2049": {
+    "skip": "A right to fertility treatment, not coverage of it; social and cultural covers it"
+  },
+  "119-hr-2064": {
+    "slot": "seeks",
+    "text": "a bill to fund grants to regional governments to help eligible people buy a home",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2064"
+    ]
+  },
+  "119-hr-2079": {
+    "skip": "Penalties on agents for fraudulent enrollment, not a change to coverage or cost"
+  },
+  "119-hr-2083": {
+    "skip": "Veterans homes construction, in the Armed Forces area"
+  },
+  "119-hr-2084": {
+    "skip": "Farm research"
+  },
+  "119-hr-2092": {
+    "skip": "Telehealth guidance, not coverage or aid"
+  },
+  "119-hr-2097": {
+    "skip": "School choice, not coverage or income support"
+  },
+  "119-hr-2107": {
+    "skip": "Training payments to children's hospitals, not coverage or aid"
+  },
+  "119-hr-2114": {
+    "skip": "Organ trafficking rules; no general change to coverage"
+  },
+  "119-hr-2124": {
+    "skip": "Foreign ownership of farmland"
+  },
+  "119-hr-2142": {
+    "slot": "seeks",
+    "text": "a bill to bar recovering overpaid public pension and low-income disability benefits paid in error ten or more years before the agency found the error",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2142"
+    ]
+  },
+  "119-hr-2156": {
+    "skip": "Farm disaster aid"
+  },
+  "119-hr-2162": {
+    "skip": "Food labeling standard"
+  },
+  "119-hr-2168": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-2172": {
+    "slot": "seeks",
+    "text": "a bill to cover pharmacy services and drugs given without a pump as part of home infusion therapy under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2172"
+    ]
+  },
+  "119-hr-2185": {
+    "skip": "Fur farming ban"
+  },
+  "119-hr-2197": {
+    "skip": "Gender care funding at clinics, not what coverage pays for; social and cultural covers it"
+  },
+  "119-hr-2203": {
+    "skip": "Animal feed rules"
+  },
+  "119-hr-2206": {
+    "slot": "seeks",
+    "text": "a bill to fund yearly grants for emergency rent, mortgage and utility payments and urgent repairs for extremely and very low-income families at risk of homelessness",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2206"
+    ]
+  },
+  "119-hr-2226": {
+    "skip": "Pregnancy center rules; social and cultural covers it"
+  },
+  "119-hr-2227": {
+    "skip": "Livestock disaster aid"
+  },
+  "119-hr-2235": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-2263": {
+    "slot": "seeks",
+    "text": "a bill to make permanent the wider coverage of telehealth visits under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2263"
+    ]
+  },
+  "119-hr-2284": {
+    "slot": "seeks",
+    "text": "a bill to cut the share of funds for cash assistance for low-income families with children that regional governments may spend on administration from 15 to 10 percent",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2284"
+    ]
+  },
+  "119-hr-2307": {
+    "skip": "Farm statistics commission"
+  },
+  "119-hr-2314": {
+    "skip": "Residency reporting rules"
+  },
+  "119-hr-2326": {
+    "skip": "Dietary guidelines"
+  },
+  "119-hr-2338": {
+    "slot": "seeks",
+    "text": "a bill to extend the earned income credit to low-income college students and otherwise enlarge it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2338"
+    ]
+  },
+  "119-hr-2343": {
+    "slot": "seeks",
+    "text": "a bill to cover home infusions of a protein therapy for an inherited lung disorder under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2343"
+    ]
+  },
+  "119-hr-2354": {
+    "slot": "seeks",
+    "text": "a bill to require regional governments to spend at least 25 percent of their funds for cash assistance for low-income families with children on work supports, training and work activities",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2354"
+    ]
+  },
+  "119-hr-2357": {
+    "slot": "seeks",
+    "text": "a bill to let striking workers and their households keep food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2357"
+    ]
+  },
+  "119-hr-2359": {
+    "slot": "seeks",
+    "text": "a bill to require regional governments to commit and spend their funds for cash assistance for low-income families with children within set deadlines",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2359"
+    ]
+  },
+  "119-hr-2362": {
+    "skip": "Mortgage application notices"
+  },
+  "119-hr-2372": {
+    "skip": "Medical device rules"
+  },
+  "119-hr-2379": {
+    "slot": "seeks",
+    "text": "a bill to let a national food coupon program for low-income older residents pay for tree nuts",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2379"
+    ]
+  },
+  "119-hr-2381": {
+    "skip": "Reauthorizes cancer screening grants, keeping who they serve"
+  },
+  "119-hr-2383": {
+    "skip": "Overdose drug grants for schools"
+  },
+  "119-hr-2391": {
+    "skip": "An occupational tax credit, not income support"
+  },
+  "119-hr-2396": {
+    "skip": "Farm contract funding"
+  },
+  "119-hr-2397": {
+    "slot": "seeks",
+    "text": "a bill to limit cash assistance and services for low-income families with children to families with income below twice the poverty line",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2397"
+    ]
   }
 }
