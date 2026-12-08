@@ -4785,5 +4785,250 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/963"
     ]
+  },
+  "119-hr-991": {
+    "skip": "Budget process: cost estimate rules"
+  },
+  "119-hr-1020": {
+    "skip": "An equipment tax credit, not income support"
+  },
+  "119-hr-1042": {
+    "slot": "seeks",
+    "text": "a bill to fund grants to buy hotels and other buildings and turn them into housing for people who are homeless or at risk of it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1042"
+    ]
+  },
+  "119-hr-1059": {
+    "slot": "seeks",
+    "text": "a bill to require adults aged 18 to 65 who can work to work or volunteer 20 hours a week to keep public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1059"
+    ]
+  },
+  "119-hr-1063": {
+    "skip": "Farm credit rules"
+  },
+  "119-hr-1067": {
+    "skip": "A business tax credit, not income support"
+  },
+  "119-hr-1082": {
+    "skip": "Drug and tissue product rules"
+  },
+  "119-hr-1085": {
+    "skip": "Research funding rules"
+  },
+  "119-hr-1086": {
+    "skip": "Farm export promotion"
+  },
+  "119-hr-1096": {
+    "slot": "seeks",
+    "text": "a bill to cover three primary care visits a year with no cost sharing in public health coverage for older residents and for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1096"
+    ]
+  },
+  "119-hr-1116": {
+    "skip": "Food production rules"
+  },
+  "119-hr-1127": {
+    "skip": "Health workforce loan repayment"
+  },
+  "119-hr-1133": {
+    "slot": "seeks",
+    "text": "a bill to abolish the community development grants that fund housing repair, public services and development in low-income areas",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1133"
+    ]
+  },
+  "119-hr-1142": {
+    "skip": "Drug adherence guidance; no change to coverage or cost"
+  },
+  "119-hr-1143": {
+    "slot": "seeks",
+    "text": "a bill to cover home infusions of an immune therapy for two nerve disorders under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1143"
+    ]
+  },
+  "119-hr-1153": {
+    "skip": "Changes training payments to hospitals, not coverage or aid"
+  },
+  "119-hr-1157": {
+    "slot": "seeks",
+    "text": "a bill to let buyers of individually purchased health insurance take deposits into a health savings account in place of reduced cost sharing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1157"
+    ]
+  },
+  "119-hr-1162": {
+    "skip": "How public health coverage for low-income residents pays for primary care; no change to coverage or cost"
+  },
+  "119-hr-1171": {
+    "slot": "seeks",
+    "text": "a bill to add fall-risk checks and prevention services to the yearly wellness visit in public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1171"
+    ]
+  },
+  "119-hr-1172": {
+    "slot": "seeks",
+    "text": "a bill to stop counting earnings from work done without legal authorization toward eligibility for and benefits of the public pension",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1172"
+    ]
+  },
+  "119-hr-1175": {
+    "slot": "seeks",
+    "text": "a bill to test letting blind recipients of the public disability benefit keep part of their benefit as their earnings rise, instead of losing it all",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1175"
+    ]
+  },
+  "119-hr-1178": {
+    "skip": "Food labeling rules"
+  },
+  "119-hr-1189": {
+    "skip": "A national disease plan, not coverage or aid"
+  },
+  "119-hr-1195": {
+    "slot": "seeks",
+    "text": "a bill to bar national funds from paying the administrative costs of regional governments' own health coverage for immigrants who are ineligible for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1195"
+    ]
+  },
+  "119-hr-1197": {
+    "skip": "Research and prevention programs, not coverage or aid"
+  },
+  "119-hr-1198": {
+    "slot": "seeks",
+    "text": "a bill to extend work requirements for food assistance for low-income households to adults up to age 60 and to parents of children aged six and over, and to add work requirements to national housing assistance",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1198"
+    ]
+  },
+  "119-hr-1221": {
+    "skip": "Budget process: trust fund accounting, not a program change"
+  },
+  "119-hr-1230": {
+    "skip": "Farm training grants"
+  },
+  "119-hr-1246": {
+    "skip": "Rural development loans"
+  },
+  "119-hr-1254": {
+    "skip": "Grants for rural obstetric services, not coverage or aid"
+  },
+  "119-hr-1256": {
+    "skip": "A reporting requirement, not a change to coverage or aid"
+  },
+  "119-hr-1279": {
+    "slot": "seeks",
+    "text": "a bill to require adults aged 18 to 65 to work, volunteer or train 80 hours a month to keep public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1279"
+    ]
+  },
+  "119-hr-1291": {
+    "skip": "Research methods"
+  },
+  "119-hr-1296": {
+    "skip": "A business tax credit, not income support"
+  },
+  "119-hr-1300": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans to cover prostate cancer screening for men at high risk",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1300"
+    ]
+  },
+  "119-hr-1303": {
+    "skip": "Staffing rules for nursing homes, a provider rule"
+  },
+  "119-hr-1305": {
+    "skip": "Research measures, not coverage or aid"
+  },
+  "119-hr-1326": {
+    "skip": "Research agreements"
+  },
+  "119-hr-1349": {
+    "skip": "Abortion drug rules; social and cultural covers it"
+  },
+  "119-hr-1358": {
+    "skip": "Visiting rules in hospitals; no change to coverage or cost"
+  },
+  "119-hr-1376": {
+    "skip": "Farm animal disease payments"
+  },
+  "119-hr-1381": {
+    "skip": "A funding condition on providers about vaccination status; no change to coverage or cost"
+  },
+  "119-hr-1388": {
+    "skip": "Budget process: loan accounting rules"
+  },
+  "119-hr-1389": {
+    "slot": "seeks",
+    "text": "a bill to let adults with disabilities marry without losing the public pension's benefit for adults disabled since childhood or the low-income cash benefit for people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1389"
+    ]
+  },
+  "119-hr-1397": {
+    "slot": "seeks",
+    "text": "a bill to let people buy dental plans through the individual insurance marketplaces without also buying a health plan there",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1397"
+    ]
+  },
+  "119-hr-1398": {
+    "slot": "seeks",
+    "text": "a bill to suspend food assistance for low-income households whose cards are used only outside their region for more than 60 days, until they prove they still live there, and to bar using it at stores the household owns",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1398"
+    ]
+  },
+  "119-hr-1406": {
+    "slot": "seeks",
+    "text": "a bill to cover more types of approved lung cancer screening tests under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1406"
+    ]
+  },
+  "119-hr-1407": {
+    "slot": "seeks",
+    "text": "a bill to make permanent the coverage of telehealth visits from home under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1407"
+    ]
+  },
+  "119-hr-1417": {
+    "skip": "Technical help for rural health facilities, not coverage or aid"
+  },
+  "119-hr-1428": {
+    "slot": "seeks",
+    "text": "a bill to set the poverty guidelines that decide eligibility for food assistance, children's health coverage, school meals and other aid from regional costs of food, housing, utilities, transport and health insurance, never lower than now",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1428"
+    ]
   }
 }
