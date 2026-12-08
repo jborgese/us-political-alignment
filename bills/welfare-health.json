@@ -3733,5 +3733,485 @@
       ],
       "way": "against"
     }
+  },
+  "119-hr-1-sa-a141": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its health changes unless the budget office certifies that none of them would reduce access to health coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/HR 1 Amendment Health Coverage Loss250701125836450.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a147": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its new cost sharing for adults added to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/StrikeCostsharingMedicaidExpansion-Amendment_ARS250701125855312.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a150": {
+    "skip": "A definition, not a change to coverage or aid"
+  },
+  "119-hr-1-sa-a156": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike all its provisions that would cause people to lose public health coverage or food assistance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Amendment Text_Rules_Jeffries 712025250701130044799.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health",
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a157": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its changes to public health coverage for low-income residents that the budget office expected to leave 9.2 million people uninsured",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Randall Strike Medicaid Provisions250701130123576.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a158": {
+    "skip": "Funding for hospitals, not coverage or aid"
+  },
+  "119-hr-1-sa-a162": {
+    "skip": "Immigration enforcement, not coverage or income support"
+  },
+  "119-hr-1-sa-a167": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its changes that raise what buyers of individually purchased health insurance pay",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Chu Protect ACA Amendment for Rules250701130321357.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a168": {
+    "skip": "Strikes a funding bar on family planning providers that offer abortion; services covered don't change; social and cultural covers it"
+  },
+  "119-hr-1-sa-a186": {
+    "skip": "An energy tax credit, not coverage or income support"
+  },
+  "119-hr-1-sa-a192": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/2025.07.01 HCAA Amendment to HR1_FINAL_PDF250701130651853.pdf"
+    ]
+  },
+  "119-hr-1-sa-a203": {
+    "skip": "Military child care, in the Armed Forces area"
+  },
+  "119-hr-1-sa-a208": {
+    "skip": "The earned income credit, by its usual area Taxation"
+  },
+  "119-hr-1-sa-a211": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its shift of food assistance costs for low-income households to regional governments, paid for by dropping its extension of estate and gift tax relief",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Magaziner 5250701131001424.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a212": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to enlarge premium subsidies for individually purchased health insurance for some people with low income",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/SEWELL_012_xml250701131119092.pdf"
+    ]
+  },
+  "119-hr-1-sa-a218": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar its cuts to provider taxes, which help fund public health coverage for low-income residents, in regions where they would harm rural hospitals",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Amendment 2250701131250163.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a223": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its extension of work requirements for food assistance for low-income households to adults aged 55 to 64",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/SNAP work requirements amendment 250701131340571.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a225": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DAVIKS - ACA tax credits250701131409957.pdf"
+    ]
+  },
+  "119-hr-1-sa-a227": {
+    "skip": "A renter tax credit, by its usual area Taxation"
+  },
+  "119-hr-1-sa-a229": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar its cuts to provider taxes, which help fund public health coverage for low-income residents, where they would leave fewer children covered",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Amendment 4250701131451135.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a250": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to use revenue from oil, gas and coal leases to pay the health care costs of people who lose public health coverage for low-income residents under the bill",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rivas Amendment 2250701131815128.pdf"
+    ]
+  },
+  "119-hr-1-sa-a257": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its increase in the share of food assistance administrative costs that regional governments pay",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Goldman SNAP Cost Sharing Amendment250701152401464.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a273": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its further limits on provider taxes and on the payments regional governments direct to providers in public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DAVIKS - Medicaid SDPs250701132150103.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a275": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block its health changes if they would raise death rates by reducing access to health care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Menendez Mortality Rate Amdt250701132249717.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a279": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block it unless its cuts to public health coverage for low-income residents and to food assistance for low-income households would leave no fewer families eligible for free school meals",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Scott Amendment_School Meals 001250701132327527.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health",
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a295": {
+    "skip": "Nutrition education, not food aid"
+  },
+  "119-hr-1-sa-a310": {
+    "slot": "seeks",
+    "text": "an amendment to replace the whole budget bill with a universal monthly cash allowance for every child from birth",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Tlaib_Child Poverty v2250701133726268.pdf"
+    ]
+  },
+  "119-hr-1-sa-a317": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to require public health coverage for low-income residents and for children to cover women with full benefits for 12 months after giving birth",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Pou amendment Medicaid250701134022543.pdf"
+    ]
+  },
+  "119-hr-1-sa-a322": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to public health coverage for low-income residents and its changes to individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Torres 1 Strike Health Provisions250701134231952.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a324": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt veterans from its cuts to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/SNAP Veteran Amendment250701134224697.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a326": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its cuts to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Torres 2 Strike SNAP Provisions250701134312815.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a333": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to add notice, a grace period and presumed eligibility to its more frequent eligibility checks for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rep. Bell - Healthcare Amendment250701134754170.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a334": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its new cost sharing for adults added to public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/McGarvey Amendment to HR1 Strike Sec 71120250701134754248.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a337": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to block it until the national auditor certifies that it takes from no one the benefits the law entitles them to and closes no nursing homes or rural hospitals",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/HR1_Amendment 34 (1)250701141233557.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health",
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a340": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its limits on the provider taxes regional governments use to fund public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rep. Pappas - H.R.1 Medicaid Amendment250701134901199.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a351": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a367": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its requirement that adults prove eligibility for public health coverage for low-income residents every six months",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/BYNUM Amendment To remove the requirement that people re-certify for Medicaid every 6 months250701140040128.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a369": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a378": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to spend over $150 billion on rental vouchers, repairs to public housing, grants to build affordable housing, and down payment help for first-time buyers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/HR1 Housing Crisis250701140619392.pdf"
+    ]
+  },
+  "119-hr-1-sa-a383": {
+    "skip": "Transport grants, not coverage or income support"
+  },
+  "119-hr-1-sa-a384": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its shift of food assistance costs for low-income households to regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rep. Pappas - H.R. 1 SNAP Amendment250701140813552.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a388": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar any cut in enrollment in a national food program for low-income pregnant women, new mothers and young children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/HR 1 WIC Amdt Bonamici Updated250701144755035.pdf"
+    ]
+  },
+  "119-hr-1-sa-a403": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar regional governments from narrowing eligibility for public health coverage for low-income residents for pregnant women, children, people with disabilities, and parents or caretakers of children or of people with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Protect Vulnerable Communities Amendment250701142058632.pdf"
+    ]
+  },
+  "119-hr-1-sa-a404": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its provisions that would take coverage from millions of people, and to restore staff of the national health agencies",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Frost Amendment to Strike Healthcare Sections250701144205366.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a408": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until the national health agency certifies that no benefits will be cut",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/DeGette amdt 1 - certification250701142544102.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   }
 }
