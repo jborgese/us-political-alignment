@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the earned income credit by more than doubling the earnings on which it is figured and the incomes at which it phases out",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2800",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2800ih/html/BILLS-119hr2800ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require hospitals in public health coverage for older residents to offer financial help to patients who cannot pay and to follow limits on collecting medical debt, with fines of up to $1 million",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7478"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to restore the exemption of veterans from the work requirements for food assistance for low-income households, which the period's budget law ended",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7383"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to exempt veterans from the work requirements for food assistance for low-income households",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/NUTRITION_319_xml260421193320379.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to cap what private health plans charge enrollees for a month's supply of selected insulin at the lower of $35 or a quarter of the plan's negotiated price",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_128_xml250519183816161.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to cap what private health plans charge enrollees for a month's supply of selected insulin at the lower of $35 or a quarter of the plan's negotiated price",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/Vasquez insulin amendment to HR1250701131819147.pdf"
+      ]
+    }
+  ]
+}

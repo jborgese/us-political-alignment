@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private health plans to cover treatment of birth defects of the eyes, ears, teeth, mouth or jaw, with cost sharing no higher than for other medical care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3277",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3277ih/html/BILLS-119hr3277ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private and employer health plans that cover breast cancer treatment to cover every type of breast reconstruction",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5813"
+      ]
+    }
+  ]
+}

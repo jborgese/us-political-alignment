@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover HIV prevention services from pharmacists in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7189"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to end the contracts of private plans in public health coverage for older residents whose prior approval denials are reversed on appeal too often",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6109"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private plans in public health coverage for older residents to reconsider every coverage denial automatically, without the enrollee asking",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6110"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar new and returning enrollment in any private plan in public health coverage for older residents whose average monthly payment exceeds the average cost of ordinary public coverage, except special-needs plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6112",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6112ih/html/BILLS-119hr6112ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit each insurer to three private plans a year in public health coverage for older residents, and to allow more than one only if each differs significantly in premiums, benefits or cost sharing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6113",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6113ih/html/BILLS-119hr6113ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

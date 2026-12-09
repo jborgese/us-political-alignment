@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let food assistance for low-income households pay for hot prepared foods",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2512"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to let food assistance for low-income households pay for hot foods ready to eat",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/Farm Bill Amendment Text260421122459548.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise public pension benefits by the local pay adjustment given to national government employees where the recipient lives",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3075"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to replace in full food assistance for low-income households stolen from recipients' benefit cards",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3117"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require national rules for regional governments to replace food assistance for low-income households stolen by identity theft or card skimming",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9359",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9359ih/html/BILLS-119hr9359ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

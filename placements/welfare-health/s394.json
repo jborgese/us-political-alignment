@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_221_xml250519183400285.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to extend the premium subsidies for individually purchased health insurance for one year",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/H.R. 5371 - Clean One Year ACA Enhanced Premium Tax Creditdocx251111202859562.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cap what private health plans charge enrollees for a drug at the nationwide average of consumer purchase prices for that drug",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10133",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10133ih/html/BILLS-119hr10133ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    }
+  ]
+}

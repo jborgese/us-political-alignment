@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored the farm bill, which renewed farm and food programs through 2031 and, by the budget office's estimate, left national spending on food assistance for low-income households almost unchanged",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7567"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let community health centers and rural clinics be paid for telehealth visits under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5496"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make juice the default in some packages of the national food program for low-income pregnant women, new mothers and young children, with a $3 fruit and vegetable voucher as an option",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9304"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to set the monthly juice amounts in some packages of the national food program for low-income pregnant women, new mothers and young children at 128 ounces",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9305"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let participants in a food assistance program for low-income pregnant women, new mothers and young children choose nonfat, 1 percent, 2 percent or whole milk",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4742"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop reducing the public pension of beneficiaries below full retirement age because of wages earned as health care workers or first responders during a pandemic",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6543"
+      ]
+    }
+  ]
+}

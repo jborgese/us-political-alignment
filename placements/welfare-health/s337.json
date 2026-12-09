@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to require the national government to find jobs for people who must meet its work requirements but cannot find work",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/RCP119-3amd_006_xml250520101531109.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace the tax credit for children with a refundable monthly payment of $300 per child aged six and over and $360 per younger child, reduced for higher incomes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2763",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2763ih/html/BILLS-119hr2763ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    }
+  ]
+}

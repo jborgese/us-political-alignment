@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a refundable tax credit of $500 a month, paid in advance, for each adult aged 18 to 24 who is not claimed as a dependent",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9031",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9031ih/html/BILLS-119hr9031ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents, children's coverage and private plans to cover human milk fortifier for premature infants at no cost",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4569"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to end copayments for generic drugs for the lowest-income enrollees in the drug benefit of public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4139"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to put all of another bill's funding toward programs that house and care for homeless veterans, including rental aid, support services and health care",
+      "sources": [
+        "https://rules.house.gov/bill/119/s-2",
+        "https://amendments-rules.house.gov/amendments/Homeless Vets260608114248428.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

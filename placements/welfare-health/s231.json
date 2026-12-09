@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the tax credit for children from $2,000 to $3,500 per child, and to $4,500 under age six, raise its age limit to 17 and its refundable part for some families, and to give certain public-service workers in distressed areas a $3,500 credit",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/782"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to raise the savings limit for the low-income cash benefit for older and disabled people from $2,000 to $10,000 for a person and from $3,000 to $20,000 for a couple, rising with prices",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2540"
+      ]
+    }
+  ]
+}

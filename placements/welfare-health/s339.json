@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the number of drugs whose prices public health coverage for older residents negotiates each year from 20 to 50, and to extend the negotiated prices to private plans that agree to them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6166"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public and private health coverage to cover, with no cost sharing through 2029, the vaccines the national immunization committee recommended as of October 2024",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5448"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to cap yearly out-of-pocket prescription drug costs at $2,000 for people with private insurance",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_121_xml250520135652074.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend public health coverage for low-income residents to people 65 and over whose disability has medically improved and to extend coverage of telehealth visits for older residents, among many other health, commerce and environment changes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1768"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace the tax credit for children with a refundable monthly payment of $300 per child aged six and over and $360 per younger child, reduced for higher incomes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2763",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2763ih/html/BILLS-119hr2763ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a funding bill to withhold child care funds, cash assistance for low-income families with children and a social services block grant from regional governments that the health department finds do not follow national eligibility or documentation rules",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7148",
+        "https://amendments-rules.house.gov/amendments/AMENDMENT TO THE SENATE AMENDMENT - Daycare260202150631969.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a funding bill to cut $5.2 billion from aid to resettled refugees, which pays for cash benefits, health care, child care and job programs",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7148",
+        "https://amendments-rules.house.gov/amendments/AMENDMENT TO THE SENATE AMENDMENT - Refugee260202152404790.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end income tax on public pension benefits, with national funds replacing what the pension and health trust funds lose",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/904"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/539"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7"
+      ]
+    }
+  ]
+}

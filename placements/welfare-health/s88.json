@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a broad housing bill to fund national housing trust funds and affordable housing production, to let public housing grow by repealing its cap on new units, and to add help for renters and first-time buyers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9540"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to keep the expanded premium subsidies for individually purchased health insurance until the budget office certifies that their end would not reduce access to mental health and addiction care",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/BALINT_031_xml250701175919225.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay ambulance services under public health coverage for older residents when they treat patients without taking them to a hospital",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7277"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to fund down payment help for rental voucher holders and a national rural home loan program, to open paths to homeownership",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/BALINT_055_xml260422111633494.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to make permanent a program that preserves affordable rental housing for low-income rural residents, and to address rural rental assistance expiring when that housing's loans end",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/BALINT_054_xml260422112005400.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

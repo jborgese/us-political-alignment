@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to phase in the public pension payroll tax on earnings above the current cap from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9296"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to repeal the period's budget law's rule that updates to the food plan behind food assistance benefits may not raise their cost",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/Thrifty Food Plan Amendment -- 2026 Farm Bill260422112206923.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add checks for memory loss and dementia to the yearly wellness visit in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3501"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to restore eligibility for food assistance for low-income households to most lawfully present immigrants, including refugees and asylees",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/Qualified Alien Eligibility for SNAP Benefits Amendment -- 2026 Farm Bill260422112620780.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise survivor benefits from the public pension for widows and widowers in two-income households",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10235"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to bar denying the tax credit for children to people who have become citizens through naturalization",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/Rules Amnd OBBB.safeharbor250701155133538.pdf"
+      ]
+    }
+  ]
+}

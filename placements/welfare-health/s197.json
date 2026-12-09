@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to end the program that lets some recipients of food assistance for low-income households buy restaurant meals",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10268"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require adults aged 19 to 59 to work or train 80 hours a month to keep public health coverage for low-income residents, and to extend the work requirements of food assistance for low-income households to people aged 56 to 60, parents of children aged six and over and others now exempt, ending regional waivers of them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1452"
+      ]
+    }
+  ]
+}

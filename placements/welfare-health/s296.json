@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5343",
+        "https://www.cbo.gov/publication/61903"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the tax credit for children to as much as $4,200 per child, fully refundable and limited to six children, to add a refundable credit of up to $2,800 for pregnant women from 20 weeks, and to end the child care tax credit, the head of household filing status and the higher earned income credit rates for families with more children",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/353"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments to spend at least 25 percent of their funds for cash assistance for low-income families with children on work supports, training and work activities",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2354"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments in a pilot combine national funds for food assistance for low-income households, cash assistance for low-income families with children, child care, energy bill aid and housing subsidies into one flexible grant for antipoverty programs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6949",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6949ih/html/BILLS-119hr6949ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to limit all aid paid from the block grant for cash assistance for low-income families with children to families with income under twice the poverty line, to require regional governments to spend the grant within two years, and to tighten checks on improper payments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8872"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

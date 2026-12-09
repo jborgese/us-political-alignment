@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay parents $2,000 for each child born, rising with inflation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6234"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay every child under 19 a monthly payment equal to one-twelfth of the gap between the poverty line for two people and for one person",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6235",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6235ih/html/BILLS-119hr6235ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to replace the whole budget bill with a universal monthly cash allowance for every child from birth",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/Tlaib_Child Poverty250520175634389.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to replace the whole budget bill with a universal monthly cash allowance for every child from birth",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/Tlaib_Child Poverty v2250701133726268.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to deduct what people pay for car insurance when judging their eligibility for benefits paid with national funds",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/Tlaib_Auto Insurance Payments250520181710193.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to require motor vehicle insurance premiums to count as an expense when deciding eligibility for nationally funded benefits and assistance",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/Tlaib_Auto Insurance v2250701135118163.pdf"
+      ]
+    }
+  ]
+}

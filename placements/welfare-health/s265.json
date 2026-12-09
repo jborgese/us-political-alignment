@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to take back rental voucher funds that a local housing agency did not use in the year and give them to agencies that used all of theirs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9584",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9584ih/html/BILLS-119hr9584ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to count children and youth who stay with others or in motels because they have nowhere else to go as homeless, making them eligible for national homelessness aid",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6403"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a tax credit for fertility treatment expenses of up to $20,000, phased out above $200,000 of income",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1878",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr1878ih/html/BILLS-119hr1878ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to set public housing rent for families that include a police officer, firefighter or emergency medical technician at the higher of 15 percent of adjusted monthly income or 5 percent of monthly income",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7701",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7701ih/html/BILLS-119hr7701ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for older residents and for low-income residents, and private health plans, to cover yearly screening mammograms from age 30 with no cost sharing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8551",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8551ih/html/BILLS-119hr8551ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    }
+  ]
+}

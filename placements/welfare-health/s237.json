@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar private health plans from limiting benefits or networks for people with kidney failure who also have public health coverage for older residents in ways that differ from other enrollees",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2199",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2199.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen coverage of obesity treatment, including by more providers and with weight-loss drugs, under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4231"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cap what enrollees in public health coverage for older residents pay as coinsurance for outpatient surgery centers at the hospital deductible",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3006"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents cover telehealth visits with audiologists, physical and occupational therapists and speech-language pathologists, permanently",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1614"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover palliative dialysis under public health coverage for older residents for people who elect hospice care, with separate payment for it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8376",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8376ih/html/BILLS-119hr8376ih.htm"
+      ]
+    }
+  ]
+}

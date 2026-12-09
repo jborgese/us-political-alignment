@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to keep stop-loss insurance bought by self-insured employer health plans outside the rules for health insurance",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2571"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar national funds from paying for gender transition treatment for minors, to withhold certain national funds from regional governments that require providers to offer it or allow it without parental consent, and to let people harmed by it sue providers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2387",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2387.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to cover allergy and asthma testing and allergy shots, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11024"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let small employers and self-employed people band together in association health plans that are treated as large employer plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+        "https://www.cbo.gov/publication/62490"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require adults aged 19 to 59 to work or train 80 hours a month to keep public health coverage for low-income residents, and to extend the work requirements of food assistance for low-income households to people aged 56 to 60, parents of children aged six and over and others now exempt, ending regional waivers of them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1452"
+      ]
+    }
+  ]
+}

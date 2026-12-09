@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to create a program, funded at $200 million a year, that buys food from local farms and gives it out through nonprofit and other food distribution groups",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4782",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4782ih/html/BILLS-119hr4782ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to raise the savings limit for the low-income cash benefit for older and disabled people from $2,000 to $10,000 for a person and from $3,000 to $20,000 for a couple, rising with prices",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2540"
+      ]
+    }
+  ]
+}

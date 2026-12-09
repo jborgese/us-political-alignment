@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require a taxpayer, spouse and child to hold a work-authorized national identification number issued to a citizen or lawful resident before the filing deadline to claim the tax credit for children and the earned income credit",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/778",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr778ih/html/BILLS-119hr778ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar the public pension from recovering overpayments caused by its own error more than six months before it finds them, and to limit how much it withholds to recover others",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10243"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to phase down over eight years the higher national funding share for adults added to low-income public health coverage until it equals the regular share, and to let regional governments narrow eligibility for that group",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3321ih/html/BILLS-119hr3321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to end automatic eligibility for food assistance for low-income households through other low-income benefits, so that every household must pass the program's own income and asset tests",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/416"
+      ]
+    }
+  ]
+}

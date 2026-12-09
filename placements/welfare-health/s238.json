@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover nutrition therapy from dietitians in public health coverage for older residents for more conditions, including obesity, cancer and eating disorders, beyond diabetes and kidney disease",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6199"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents and for children to cover women for 12 months after birth and cover dental care in pregnancy, to allow two years of postpartum eligibility for the food program for mothers and young children, and to fund maternal care grants, financed by higher tobacco taxes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6303"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pilot grants to programs that give medically tailored meals, produce prescriptions and groceries to support health",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7906",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7906ih/html/BILLS-119hr7906ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to require public health coverage for low-income residents and for children to cover pregnant and postpartum women continuously for 12 months",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_094_xml250520162321137.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

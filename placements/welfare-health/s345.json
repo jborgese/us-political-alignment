@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a refundable tax credit for 75 percent of home heating and cooling costs above 3 percent of income, up to $1,500 ($3,000 for couples), for people with income up to $75,000 ($150,000 for couples)",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7044"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to move $1 billion from foreign affairs funds to a national program that helps low-income households pay energy bills",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10587"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the period's budget law's new cost sharing for adults in public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5094"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make permanent the wider telehealth coverage in public health coverage for older residents, including visits from home anywhere in the country",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7444"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to lengthen the 2026 enrollment period for individually purchased health insurance to run from November 1, 2025 to May 1, 2026",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5972",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5972ih/html/BILLS-119hr5972ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend open enrollment for individually purchased health insurance through May 2026, repeal the period's budget law's added verification requirements, add a monthly special enrollment period for people with income up to 150 percent of the poverty line, and fund enrollment assistance",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6760",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6760ih/html/BILLS-119hr6760ih.htm"
+      ]
+    }
+  ]
+}

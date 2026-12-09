@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a broad health equity bill that, among other changes, pays for language services in public health coverage, expands data on health disparities and funds a more diverse health workforce",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9877"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the period's budget law's work requirement for public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11194"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to require public health coverage for older residents and for low-income residents to cover food and nutrition services",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/Food as Medicine Coverage Act of 2026 Farm bill Amendment260420184310096.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to set the national share of public health coverage for low-income residents' spending at 100 percent for services received through urban health organizations that serve tribal communities under the national health program for tribal communities",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4722"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund grants to regional governments to plan, run and expand programs that provide locally grown produce to reduce diet-related chronic conditions and food insecurity",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8390",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8390ih/html/BILLS-119hr8390ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

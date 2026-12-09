@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to keep paying food assistance for low-income households during a lapse in the program's yearly funding, and to repay benefits missed in the lapse that began in 2025",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5822",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5822.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover non-opioid pain medicines under the public drug benefit for older residents with no deductible, at the lowest cost-sharing level, and without prior approval or a requirement to try other drugs first",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1227"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let people buy dental plans through the individual insurance marketplaces without also buying a health plan there",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1397"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to give free hepatitis C drugs, without cost sharing, to people covered by public health coverage for low-income residents and for children, people in prison, uninsured people and people served by the national health program for tribal communities, and to older residents under public health coverage from 2028 to 2032, with grants for testing and treatment",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9682"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

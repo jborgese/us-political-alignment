@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the earned income credit and open it to workers aged 18 and over with no upper age limit, replace the tax credit for children with a monthly allowance of up to $350 per child, and add a $500 credit per dependent, with higher corporate and capital gains taxes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/463"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to keep food assistance for low-income households funded for the first 90 days of any lapse in yearly appropriations",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2016"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to fund food assistance for low-income households for up to 90 days of any lapse in funding",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/Feed Our Families Amendment260422112444729.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to let taxpayers use the previous year's earnings to calculate the earned income credit",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/SYKES_032_xml250519103451431.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the tax credit for children fully refundable and paid in advance each month, and to raise the earned income credit",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/SYKES_033_xml250519105127142.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to let taxpayers use the previous year's earnings to calculate the earned income credit",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/SYKES_032_xml250519103451431 EITC Lookback250701124226769.pdf"
+      ]
+    }
+  ]
+}

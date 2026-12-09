@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a refundable tax credit of $4,200 a year ($8,400 for couples) for citizens, phasing out up to $100,000 of income ($200,000 for couples), paid for by taxing the unrealized gains of the very wealthy",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10367"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise payments for meals and snacks served in child and adult day care under a national meal program, paying all home day care providers the higher rate",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2859"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the period's budget law's limits on the provider taxes regional governments use to fund public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4807"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to bar its funds from being used to carry out cuts to public health coverage for low-income residents or to individually purchased health insurance",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/CR Amendment - Healthcare251111154654396.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to bar its funds from being used to carry out cuts to food assistance for low-income households, the food assistance program for low-income pregnant women, new mothers and young children, or other nutrition programs",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/CR Amendment - Food251111155046735.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to put another bill's funding toward $10 billion each for food assistance for low-income households and household energy bill aid, along with $10 billion each for police, highways and teacher grants and $20 billion to pay down the national debt",
+      "sources": [
+        "https://rules.house.gov/bill/119/s-2",
+        "https://amendments-rules.house.gov/amendments/LANDSM_093_xml260608123807119.pdf"
+      ]
+    }
+  ]
+}

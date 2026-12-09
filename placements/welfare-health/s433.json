@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to fund grants to regional and local governments to build, repair and keep affordable housing",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/HOMEIPPCDBG_WilliamsGA_OBBBA250701125200434.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to fund grants to regional and local governments to build, repair and keep affordable housing",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HOMEIPPCDBG_RCP119-3_WilliamsGA_M.Alexis250520205723458.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to add a year's funding for a national program that buys food for food banks",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/Amendment SNAP Relief Fund250701153440304.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to change the late enrollment penalty in public health coverage for older residents to 15 percent of the premium for twice the months missed, instead of 10 percent a year for life, and to let people with other health coverage enroll later without penalty",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3665"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the national share of public health coverage for low-income residents' spending on maternal health care above its 2019 level to 90 percent, for prenatal and postpartum care from maternity providers and doulas",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4150"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let students with a zero or negative student aid index, or who are independent, qualify for food assistance for low-income households, and to change how educational loans are counted",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8246",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8246ih/html/BILLS-119hr8246ih.htm"
+      ]
+    }
+  ]
+}

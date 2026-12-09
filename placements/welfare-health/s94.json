@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a food funding bill to bar its funds from carrying out the period's budget law's limits on who can get food assistance for low-income households",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-8646",
+        "https://amendments-rules.house.gov/amendments/BYNUM_080_xml (002)260602133042199.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to open a national rural home loan program for low-income buyers to households with income up to the local median",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/BYNUM_069_xml260422091146725.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise from 26 to 31 the age up to which health plans must cover adult children as dependents, from 2027",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10252",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10252ih/html/BILLS-119hr10252ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pilot national matching deposits of 50 percent of savings, up to $5,000 a year, into savings accounts of 20,000 first-time home buyers for a down payment, closing costs or repairs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7244",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7244ih/html/BILLS-119hr7244ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

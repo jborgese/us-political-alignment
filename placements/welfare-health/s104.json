@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents and for children to keep children enrolled continuously from birth to age six and then for longer periods until 19, and former foster youth too",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4641"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a food funding bill to add $25 million to a national program that buys food for food banks",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-8646",
+        "https://amendments-rules.house.gov/amendments/2_8646_AMD_TEFAP260528114044276.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a resolution to overturn a national rule that, from 2027, ended premium subsidies for individually purchased health insurance for many lawfully present immigrants and for those with income below the poverty line, tightened checks of applicants' income and enrollment, and let plans drop adult dental care from the benefits they must cover",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-joint-resolution/197"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover yearly lung cancer screening without prior approval in public and private health coverage for people for whom it is recommended, and to extend tobacco cessation coverage in public health coverage for low-income residents to all enrollees, not only pregnant women",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6178"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to run a two-year trial letting hospitals give outpatient observation care at home to people with public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8923",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8923ih/html/BILLS-119hr8923ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

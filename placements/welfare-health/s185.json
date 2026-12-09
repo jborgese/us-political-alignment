@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar employer and private health plans from charging more for cancer drugs taken at home than for those given by a provider",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4101"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit every national assistance benefit to citizens and nationals who prove their citizenship, ending eligibility for lawfully present immigrants",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7213"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to define short-term health plans as lasting up to 12 months, with a renewal option at a premium that does not reflect added underwriting",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8082",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8082ih/html/BILLS-119hr8082ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let small employers and self-employed people band together in association health plans that are treated as large employer plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+        "https://www.cbo.gov/publication/62490"
+      ]
+    }
+  ]
+}

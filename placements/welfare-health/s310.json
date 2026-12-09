@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a refundable tax credit of up to $1,200, or $2,400 on a joint return, for what people pay for electricity, gas and propane at home in years when consumer prices rise more than 2 percent, phased out above $75,000 of income, or $150,000 on a joint return",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6758",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6758ih/html/BILLS-119hr6758ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make every child eligible for free summer meals, wherever they are served, and to allow take-home meals everywhere",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9587"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to remove the cap on the deduction for housing costs in food assistance for low-income households, raising benefits for households with high housing costs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/793"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to replace the cap on food assistance benefits per household with a minimum benefit",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/MCIVER_029_xml250701170012394.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover screening for blocked leg arteries, with no cost sharing, in public health coverage for older residents and for low-income residents for people at risk",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/307"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

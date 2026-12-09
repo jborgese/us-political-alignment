@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/247",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr247ih/html/BILLS-119hr247ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/2025.07.01 HCAA Amendment to HR1_FINAL_PDF250701130651853.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/APTC Extension_xml250520125605456.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to extend the expanded premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://rules.house.gov/bill/119/CR26",
+        "https://amendments-rules.house.gov/amendments/UNDELA_061_xml250916161335335.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7973",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add residential treatment for substance use disorders, including room and board, to public health coverage for older residents, with the need for it reviewed at least every 30 days",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9538",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9538ih/html/BILLS-119hr9538ih.htm"
+      ]
+    }
+  ]
+}

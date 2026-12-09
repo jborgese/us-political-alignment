@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/191"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require adults aged 19 to 59 to work or train 80 hours a month to keep public health coverage for low-income residents, and to extend the work requirements of food assistance for low-income households to people aged 56 to 60, parents of children aged six and over and others now exempt, ending regional waivers of them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1452"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require adults aged 18 to 65 to work, volunteer or train 80 hours a month to keep public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1279"
+      ]
+    }
+  ]
+}

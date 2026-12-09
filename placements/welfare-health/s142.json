@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/DAVIKS - ACA tax credits250701131409957.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting free food and shelter from others as income for the low-income cash benefit for older and disabled people",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8298"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/DAVIKS_022_xml250520145831733.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make premium subsidies for individually purchased health insurance more generous with no income cap, and to extend them to low-income adults left without public coverage where regional governments did not expand it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10730"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to give enrollees in public health coverage for older residents a yearly enrollment period, from 2028, in which supplemental insurers may not refuse them or charge more for their health",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10725",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10725ih/html/BILLS-119hr10725ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let people under the usual age for public health coverage for older residents enroll in it if they are diagnosed with early-onset Alzheimer's disease",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10726",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10726ih/html/BILLS-119hr10726ih.htm"
+      ]
+    }
+  ]
+}

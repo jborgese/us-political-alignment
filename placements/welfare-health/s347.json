@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to delay the period's budget law's shift of food assistance administrative costs to regional governments until its work requirements for veterans, homeless people, former foster youth, people aged 55 to 64 and parents of children 14 and older are repealed",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_326_updated_xml260422114501686.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover, with no cost sharing, preventive opioid overdose reversal drugs handed out at discharge from a hospital or emergency care, under public health coverage for older residents, public health coverage for low-income residents and military health coverage",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5120",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5120ih/html/BILLS-119hr5120ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the period's budget law's requirement that regional governments' waivers of national rules for public health coverage for low-income residents cost the national government no more than without them, and to rescind the funds it appropriated",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8234",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8234ih/html/BILLS-119hr8234ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to send leftover penalties collected for violations of lending rules for service members to a housing voucher program for homeless veterans",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/PETTER_031_xml250520101102683.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a child care bill to bar withholding child care funds from any regional government not shown to have waste, fraud or abuse",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7726",
+        "https://amendments-rules.house.gov/amendments/PETTER_103_Stop Child Care Scams Act260602140941934.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    }
+  ]
+}

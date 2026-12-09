@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the work requirements that limit food assistance for low-income households to three months in three years for working-age adults without young children",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7522"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to set food assistance benefits for low-income households from a more generous food budget, raising them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5129"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to remove the three-month time limit on food assistance for low-income households for adults who do not meet work requirements",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/BILLS-119-95-A000370-Amdt-95 ASA 3260422113733598.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to base food assistance benefits for low-income households on a costlier food plan, raising them, to remove the cap on the housing cost deduction, to add a standard medical deduction for older and disabled people and to repeal the time limit for adults who do not meet work requirements",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/ASA FARM Closing the Meal Gap Rules Amendment Adams260422114526928.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let striking workers and their households keep food assistance for low-income households",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2357"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover community health services, such as screenings and home visits by community health workers, under public health coverage for older residents, and to let regional governments cover them under public health coverage for low-income residents with a higher national share of the cost",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10414"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to keep rural rental assistance in place when its housing is foreclosed, make permanent a program to preserve that housing, and widen eligibility for rural home repair loans and grants",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4957"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require employer and private health plans to cover infertility treatment, including fertility preservation before treatments that can cause infertility",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8119"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen rental vouchers for young people leaving foster care, letting them apply 180 days before leaving and dropping the requirement that they be homeless or at risk of it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9072"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments cover maternity health homes that coordinate pregnancy and postpartum care in public health coverage for low-income residents, with a temporarily higher national share of the cost",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3365"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to authorize regional governments to replace food assistance for low-income households stolen from recipients' benefit cards, and to add investigative powers and civil penalties for benefit theft",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3887",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3887ih/html/BILLS-119hr3887ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    }
+  ]
+}

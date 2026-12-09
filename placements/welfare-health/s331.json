@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make everyone under 26 eligible for public health coverage for low-income residents regardless of income, and to enroll every newborn automatically",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11163"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let counties work out the income limits for national housing aid by ZIP code or across neighboring counties instead of by the usual area",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5651"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans to cover implanted hearing devices and related care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4606"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a new type of rental voucher for families with a child under 6 or expecting one that are homeless, unstably housed, living in high-poverty areas or at risk of displacement",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10688",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10688ih/html/BILLS-119hr10688ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for older residents and for low-income residents, and private health plans, to cover yearly screening mammograms from age 30 with no cost sharing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10100",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10100ih/html/BILLS-119hr10100ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

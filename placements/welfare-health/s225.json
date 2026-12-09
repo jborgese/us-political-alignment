@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to put $70 billion of another bill's immigration enforcement funding toward undoing the period's budget law's cuts to public health coverage for low-income residents and to premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://rules.house.gov/bill/119/s-2",
+        "https://amendments-rules.house.gov/amendments/JEFFNY_014_xml260608112237994.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace the tax credit for children with a refundable monthly payment of $300 per child aged six and over and $360 per younger child, reduced for higher incomes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2763",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2763ih/html/BILLS-119hr2763ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to restore premium subsidies for individually purchased health insurance to lawfully present immigrants who lost them under the period's budget law, and to let regional governments open their basic health plans to residents with incomes up to 250 percent of the poverty line, up from 200 percent",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10692",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10692ih/html/BILLS-119hr10692ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend a food assistance program's eligibility for new mothers from six months to two years after birth, and to fund grants for maternal health services",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7973",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7973ih/html/BILLS-119hr7973ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a measure that would bar fast-track budget bills from reducing coverage or benefits in public health coverage for low-income residents and food assistance for low-income households",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025050603",
+        "https://democrats-budget.house.gov/news/press-releases/boyle-files-discharge-petition-prevent-cuts-medicaid-and-food-assistance"
+      ]
+    }
+  ]
+}

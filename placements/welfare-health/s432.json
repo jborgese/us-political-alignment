@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make rental vouchers an entitlement for every eligible low-income household, end bars on eligibility, ban refusing tenants for using vouchers, and fund affordable housing and homelessness grants permanently",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4872"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund a large expansion of housing aid, including public housing repairs, new affordable housing, more rental vouchers, and housing for older and disabled people",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6771"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to fund rental vouchers, repairs to public housing, grants to build affordable housing, and down payment help for first-time buyers",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HCRA_xml250520215336859.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to spend over $150 billion on rental vouchers, repairs to public housing, grants to build affordable housing, and down payment help for first-time buyers",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/HR1 Housing Crisis250701140619392.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let community development grants pay for building new affordable housing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5077"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private health plans and public health coverage for older residents to cover HIV prevention drugs, related tests, counseling and follow-up care with no cost sharing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5127",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5127ih/html/BILLS-119hr5127ih.htm"
+      ]
+    }
+  ]
+}

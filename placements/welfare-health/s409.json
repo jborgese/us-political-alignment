@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the national funding share for mental health and addiction care in public health coverage for low-income residents above earlier spending levels",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4745"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for low-income residents pay for care of people in jail or prison during the 30 days before their release",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2586"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to end the 190-day lifetime limit on inpatient psychiatric hospital care in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4619"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents to cover addiction medication for opioid use without prior approval or dose limits",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11184"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise to 90 percent the national share of public health coverage for low-income residents of the costs, in 2027 to 2029, of care facilities and home services for people with intellectual and developmental disabilities that come from complying with certain national rules",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9940",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9940ih/html/BILLS-119hr9940ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

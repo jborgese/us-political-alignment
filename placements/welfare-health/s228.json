@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let suppliers charge enrollees in public health coverage for older residents the added cost of lighter manual wheelchairs made of titanium or carbon fiber, above what the program pays",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1703",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1703.xml"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to count podiatrists as physicians in public health coverage for low-income residents, so that it covers their care, and to ease paperwork for diabetic shoes in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7905"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents pay permanently for heart and lung rehabilitation delivered by video at home",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/783"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to shorten the time private plans in public health coverage for older residents have to decide prior approval requests",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8375"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for older residents pay for services by supervised radiologist assistants",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9984",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9984ih/html/BILLS-119hr9984ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

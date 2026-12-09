@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to renew and raise funding for a national program that buys food for food banks",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3784"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to expand the national agriculture agency's purchases of food directly from farmers for food banks",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_320_xml[80]260421175202369.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to put another bill's funding toward extending the expanded premium subsidies for individually purchased health insurance for two years and delaying for two years the period's budget law's shift of food assistance costs to regional governments",
+      "sources": [
+        "https://rules.house.gov/bill/119/s-2",
+        "https://amendments-rules.house.gov/amendments/SALINA_096_xml - Fund Families not ICE Act260605205103252.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover three primary care visits a year with no cost sharing in public health coverage for older residents and for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1096"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let a national homelessness grant program pay for household furniture, with delivery and setup, for people who are homeless or recently rehoused",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6477",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6477ih/html/BILLS-119hr6477ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to give enrollees in individually purchased health insurance a 60-day window to switch plans when their plan drops a provider they use, and to hold their cost sharing with that provider at in-network levels during the window",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10959",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10959ih/html/BILLS-119hr10959ih.htm"
+      ]
+    }
+  ]
+}

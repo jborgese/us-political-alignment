@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend the expanded premium subsidies for individually purchased health insurance for two years with eligibility ending at seven times the poverty line, to let enrollees take the subsidies directly or into health savings accounts, to require a minimum premium, and to fund the payments that lower deductibles for low-income enrollees",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6316"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to end income tax on public pension benefits, with national funds replacing what the pension and health trust funds lose",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/904"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require a work-authorized identification number for each child and for the taxpayer to claim the tax credit for children, and to treat a missing or wrong number as a math error the tax agency can correct",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/547"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar national funding for public health coverage for low-income residents and for children during the period before an enrollee's citizenship or immigration status is verified, and to end regional governments' duty to cover people during that period",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4209",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4209ih/html/BILLS-119hr4209ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar health plans, including public health programs, from requiring prior authorization, step therapy or medical necessity review for any item or service the plan covers, from 2026",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/639"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay insurers up to $6 billion a year, through 2030, to lower premiums for individually purchased health insurance sold outside the public marketplaces in plans that do not cover abortion",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1776"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let people opt out of the hospital part of public health coverage for older residents without losing their public pension, and to opt back in without penalty",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2793"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make permanent, and extend to all national spending, the ban on paying for abortion or for health insurance that covers it, except after rape or incest or when the woman's life is in danger, and to bar subsidized individual insurance from covering abortion",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let food assistance for low-income households pay for hot rotisserie chicken",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8403"
+      ]
+    }
+  ],
+  "noPosition": [
+    "employer-plan-bill",
+    "soft-drink-amendment"
+  ]
+}

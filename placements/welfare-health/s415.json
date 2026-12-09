@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to test letting more families in public housing or with rental vouchers save part of their rising earnings in an escrow account",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4385"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar health insurers, including those in public health coverage for low-income residents, from capping the time for which they pay for anesthesia during a procedure",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6545",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6545ih/html/BILLS-119hr6545ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require private and public health plans to cover yearly lung cancer screening with no cost sharing or prior approval for adults aged 50 to 80 at increased risk",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6314",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6314ih/html/BILLS-119hr6314ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let public health coverage for low-income residents pay for care in psychiatric institutions of any size and for people of any age, if they mainly treat mental illness or substance use and meet national standards",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6727"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}
