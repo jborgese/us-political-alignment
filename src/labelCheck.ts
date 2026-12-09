@@ -10,6 +10,7 @@ import {
   loadLabelCheckAnswers,
   loadLabelDraws,
   pathsFor,
+  refuseOtherLabelModel,
   type ApiLabelDraw,
   type LabelCheckAnswer,
 } from "./files.ts"
@@ -110,11 +111,6 @@ export const summarizeLabelCheck = (draws: ApiLabelDraw[], sample: LabelSample, 
       deliberated >= summary.deliberation.needed &&
       (undeliberated.length === 0 || onceAgreement >= ONCE_LINE),
   }
-}
-
-export const refuseOtherLabelModel = (categoryId: string, draws: ApiLabelDraw[], model: string): void => {
-  const other = draws.find((draw) => draw.model !== model)?.model
-  if (other !== undefined) throw new Error(`runs/${categoryId} holds labels from ${other}. Set RATER_MODEL to it.`)
 }
 
 const buildRequests = async (root: string, keys: string[]): Promise<BillToLabel[]> => {

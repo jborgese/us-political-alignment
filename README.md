@@ -33,6 +33,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run picks -- welfare-health` | Checks the official acts in each researched member's record against the builder's rule, using classes given by hand. See [Checking researched records](#checking-researched-records). | Yes, free key |
 | `npm run rater-check -- welfare-health` | Asks Claude Code on your Claude plan to rate a fixed sample of pairs again, and measures how often it agrees with the API rater. See [Testing a backup rater](#testing-a-backup-rater). | Yes, Claude plan |
 | `npm run label-check -- welfare-health` | Asks Claude Code on your Claude plan to label a fixed sample of acts the API labeler has answered, and measures how often it agrees. See [Testing a backup labeler](#testing-a-backup-labeler). | Yes, Claude plan |
+| `npm run label-backup -- welfare-health` | Labels the acts `records` listed through Claude Code on your Claude plan once it has passed the label check. See [Testing a backup labeler](#testing-a-backup-labeler). | Yes, Claude plan |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -268,6 +269,14 @@ The backup holds when all three of these pass:
 - **Class on acts asked twice:** how often Claude Code gives the API labeler's first class comes within 5 points of how often the API labeler's second answer gave it.
 - **Deliberation on acts asked twice:** how often Claude Code deliberates comes within 5 points of how often the API labeler deliberated on its second answers.
 - **Class on acts answered once:** at least 95% of the answers Claude Code gave without deliberating have the API labeler's class. An act it deliberated over would be asked again, so its first answer does not count here.
+
+Once the check holds, `CLAUDE_CONFIG_DIR=~/.claude-rater npm run label-backup -- <category-id> [limit]` labels the acts `records` listed through Claude Code instead of the batch API:
+
+- It refuses until the check holds with the current instructions and model, and while a `label` batch is still pending.
+- It asks each act in turn, and asks a deliberated act again until one class has two answers, counting the API labeler's answers and its own alike. An act whose saved answers already settle it gets its label without a call.
+- Each answer goes to `label-draws.jsonl` as it arrives, marked `"via": "claude-code"`, and the labels file is rewritten after each one, so a stopped run resumes where it left off.
+- Its limit counts answers, where `label`'s counts acts.
+- Do not run it while `label` is running: both rewrite the labels file.
 
 ## Listening for roll calls
 

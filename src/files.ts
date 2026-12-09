@@ -538,6 +538,11 @@ export const loadLabelDraws = async (file: string): Promise<LabelDraw[]> =>
 
 export const isApiDraw = (draw: LabelDraw): draw is ApiLabelDraw => "batchId" in draw
 
+export const refuseOtherLabelModel = (categoryId: string, draws: ApiLabelDraw[], model: string): void => {
+  const other = draws.find((draw) => draw.model !== model)?.model
+  if (other !== undefined) throw new Error(`runs/${categoryId} holds labels from ${other}. Set RATER_MODEL to it.`)
+}
+
 export const loadLabelCheckAnswers = async (file: string): Promise<LabelCheckAnswer[]> =>
   (await readLinesIfPresent(file)).map((line, index) => parseAs(labelCheckAnswerSchema, JSON.parse(line), `${file} line ${index + 1}`))
 

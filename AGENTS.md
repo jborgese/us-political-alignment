@@ -57,6 +57,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run picks -- <category-id>`: checks each researched record's official acts against the builder's rule, ranked by the hand classes in `research/<category-id>.json`. Prints only; it reads Congress.gov through the same cache as `records`.
 - `npm run rater-check -- <category-id> [pairs|close]`: asks Claude Code, signed in to the user's Claude account, to rate a fixed sample of pairs the category's run rated in both orders (100 by default, or with `close` every pair less than 10 points apart), and reports how often it agrees with the API rater. It uses no API credit but does use the user's plan limits, so ask the user before running it.
 - `npm run label-check -- <category-id>`: asks Claude Code, signed in to the user's Claude account, to label a fixed sample of 200 acts the API labeler has answered, and reports whether it labels like the API labeler. It uses no API credit but does use the user's plan limits, so ask the user before running it.
+- `npm run label-backup -- <category-id> [limit]`: the same as `label` through Claude Code on the user's Claude plan, saving each answer as it arrives. It refuses until `label-check <category-id>` holds on the category. It uses no API credit but does use the user's plan limits, so ask first.
 
 ---
 

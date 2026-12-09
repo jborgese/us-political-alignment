@@ -4,11 +4,13 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
-import { labelCategory } from "../src/label.ts"
-import { createBatchLabeler } from "../src/rater.ts"
+import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
+import { labelCategory, labelWithBackup } from "../src/label.ts"
+import { labelCheckHolds } from "../src/labelCheck.ts"
+import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
+vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
 
 const CATEGORY_ID = "welfare-health"
 const MODEL = "test-model"
@@ -29,7 +31,7 @@ const draw = (key: string, reach: string, deliberated: boolean) => ({
   drawnAt: "2026-12-07T21:25:44.973667+00:00",
 })
 
-const writeDraws = async (root: string, draws: ReturnType<typeof draw>[]): Promise<void> => {
+const writeDraws = async (root: string, draws: object[]): Promise<void> => {
   await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
   await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), draws.map((line) => `${JSON.stringify(line)}\n`).join(""))
 }
@@ -145,5 +147,162 @@ describe("labelCategory", () => {
     onTestFinished(() => rm(root, { recursive: true, force: true }))
 
     await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("Run records first.")
+  })
+})
+
+describe("labelWithBackup", () => {
+  const label = vi.fn<CliLabeler["label"]>()
+  const labeler: CliLabeler = { label }
+  const answer = (reach: "a1" | "a2" | "b" | "c", deliberated: boolean) => ({
+    label: { reach, reason: "A reason." },
+    deliberated,
+    thinkingTokens: deliberated ? 300 : 0,
+    inputTokens: 3300,
+  })
+  const claudeCodeDraw = (key: string, reach: string, deliberated: boolean) => ({
+    key,
+    reach,
+    deliberated,
+    reason: "A reason.",
+    model: MODEL,
+    via: "claude-code",
+    drawnAt: expect.any(String),
+    inputTokens: 3300,
+  })
+  const checkAnswer = {
+    key: "119-hr-9",
+    reach: "c",
+    deliberated: false,
+    thinkingTokens: 0,
+    reason: "A reason.",
+    model: MODEL,
+    checkedAt: "2026-12-09T08:00:00.000Z",
+    promptHash: "prompt",
+    textHash: "text",
+    via: "claude-code",
+    inputTokens: 3300,
+  }
+
+  beforeEach(() => {
+    label.mockReset()
+    vi.mocked(labelCheckHolds).mockReset().mockReturnValue(true)
+  })
+
+  it("refuses while a label batch is pending", async () => {
+    const root = await writeProject({})
+    await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
+    await writeFile(
+      path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
+      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", requests: [{ id: "label-0", key: "119-hr-1" }] }),
+    )
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(
+      `A label batch is still pending for ${CATEGORY_ID}. Run label ${CATEGORY_ID} to collect it first.`,
+    )
+    expect(label).not.toHaveBeenCalled()
+  })
+
+  it("refuses a model other than the labels' model before checking the gate", async () => {
+    const root = await writeProject({})
+    await writeDraws(root, [draw("119-hr-1", "c", false)])
+
+    await expect(labelWithBackup(root, CATEGORY_ID, "other-model", labeler, {})).rejects.toThrow(
+      `runs/${CATEGORY_ID} holds labels from ${MODEL}. Set RATER_MODEL to it.`,
+    )
+    expect(labelCheckHolds).not.toHaveBeenCalled()
+    expect(label).not.toHaveBeenCalled()
+  })
+
+  it("refuses until the label check holds, judged on the API's answers", async () => {
+    vi.mocked(labelCheckHolds).mockReturnValue(false)
+    const root = await writeProject({})
+    const fromApi = draw("119-hr-1", "c", false)
+    await writeDraws(root, [fromApi, { ...claudeCodeDraw("119-hr-2", "b", false), drawnAt: "2026-12-09T08:00:00.000Z" }])
+    await writeFile(path.join(root, "runs", CATEGORY_ID, "label-check.jsonl"), `${JSON.stringify(checkAnswer)}\n`)
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(`Run label-check ${CATEGORY_ID} first.`)
+    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL)
+    expect(label).not.toHaveBeenCalled()
+  })
+
+  it("settles an act answered once without deliberating", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    label.mockResolvedValue(answer("a2", false))
+    const seen: [string, number][] = []
+
+    const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, { onLabeled: (line, done) => seen.push([line.key, done]) })
+
+    expect(outcome).toEqual({ status: "complete", answered: 1, changed: 0 })
+    expect(label).toHaveBeenCalledWith({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(toLabel[0]) })
+    expect(seen).toEqual([["119-hr-1", 1]])
+    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
+  })
+
+  it("asks a deliberated act again until two answers match", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    label.mockResolvedValueOnce(answer("a2", true)).mockResolvedValueOnce(answer("c", true)).mockResolvedValueOnce(answer("a2", false))
+
+    const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    expect(outcome).toEqual({ status: "complete", answered: 3, changed: 0 })
+    expect(await readDraws(root)).toEqual([
+      claudeCodeDraw("119-hr-1", "a2", true),
+      claudeCodeDraw("119-hr-1", "c", true),
+      claudeCodeDraw("119-hr-1", "a2", false),
+    ])
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toMatchObject({ "119-hr-1": "a2" })
+  })
+
+  it("counts the API's answers and Claude Code's alike", async () => {
+    const root = await writeProject({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
+    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a1", true)])
+    label.mockResolvedValue(answer("a1", true))
+
+    const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    expect(outcome).toEqual({ status: "complete", answered: 1, changed: 1 })
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toMatchObject({ "119-hr-1": "a1" })
+  })
+
+  it("writes the label of an act its answers already settle, without asking", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "b" })
+    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a2", true), draw("119-hr-7-a3", "c", false)])
+
+    const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    expect(outcome).toEqual({ status: "complete", answered: 0, changed: 1 })
+    expect(label).not.toHaveBeenCalled()
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
+  })
+
+  it("stops at the limit and resumes", async () => {
+    const root = await writeProject({ "119-hr-7-a3": "c" })
+    label.mockResolvedValue(answer("c", false))
+
+    const first = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, { limit: 1 })
+    const second = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    expect([first, second]).toEqual([
+      { status: "limited", answered: 1, changed: 0, remaining: 1 },
+      { status: "complete", answered: 1, changed: 0 },
+    ])
+    expect(label).toHaveBeenCalledTimes(2)
+  })
+
+  it("is complete when the limit is reached exactly as the last act settles", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    label.mockResolvedValue(answer("c", false))
+
+    expect(await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, { limit: 1 })).toEqual({ status: "complete", answered: 1, changed: 0 })
+  })
+
+  it("keeps the answers given before a stop", async () => {
+    const root = await writeProject({ "119-hr-7-a3": "c" })
+    label.mockResolvedValueOnce(answer("b", false)).mockRejectedValueOnce(new Error("Usage limit reached"))
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Usage limit reached")
+    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "b", false)])
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "b", "119-hr-7-a3": "c" })
   })
 })

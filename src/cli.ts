@@ -4,8 +4,8 @@ import process from "node:process"
 
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
-import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type RatingSet } from "./files.ts"
-import { labelCategory, type LabelOutcome } from "./label.ts"
+import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type LabelDraw, type RatingSet } from "./files.ts"
+import { labelCategory, labelWithBackup, type LabelOutcome } from "./label.ts"
 import { checkLabeler, type LabelCheckProgress } from "./labelCheck.ts"
 import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
@@ -31,6 +31,7 @@ const USAGE = [
   "       node src/cli.ts picks <category-id>",
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
   "       node src/cli.ts label-check <category-id>",
+  "       node src/cli.ts label-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
 ].join("\n")
 
@@ -123,6 +124,16 @@ const placeBackup = async (root: string, categoryId: string, limit?: string): Pr
 const label = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
   console.log(describeLabels(await labelCategory(root, categoryId, run.model, run.limit)))
+}
+
+const describeBackupLabel = (draw: LabelDraw, done: number): void =>
+  console.log(`${done} ${draw.key}: ${draw.reach} (${draw.deliberated ? "deliberated" : "not deliberated"})`)
+
+const labelBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(run.model), { limit: run.limit, onLabeled: describeBackupLabel })
+  const said = `Claude Code gave ${outcome.answered} answers, which changed the label of ${outcome.changed} acts.`
+  console.log(outcome.status === "limited" ? `${said} ${outcome.remaining} acts still need an answer; run the same command again.` : said)
 }
 
 const report = async (root: string, categoryId: string): Promise<void> => {
@@ -307,6 +318,7 @@ const COMMANDS = [
   { name: "picks", run: picks },
   { name: "rater-check", run: raterCheck },
   { name: "label-check", run: labelCheck },
+  { name: "label-backup", run: labelBackup },
 ]
 
 const main = async (args: string[]): Promise<void> => {

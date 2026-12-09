@@ -3,17 +3,21 @@ import path from "node:path"
 
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
 import {
+  isApiDraw,
   isSettled,
   labelOf,
+  loadLabelCheckAnswers,
   loadLabelDraws,
   loadLabels,
   loadPendingLabels,
   pathsFor,
+  refuseOtherLabelModel,
   type LabelDraw,
   type Labels,
   type PendingLabels,
 } from "./files.ts"
-import { createBatchLabeler } from "./rater.ts"
+import { labelCheckHolds } from "./labelCheck.ts"
+import { createBatchLabeler, type CliLabeler } from "./rater.ts"
 import { TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
 
 export type LabelOutcome =
@@ -21,6 +25,21 @@ export type LabelOutcome =
   | { status: "submitted"; batchId: string; count: number; remaining: number }
   | { status: "waiting"; batchId: string; total: number; submittedAt: string }
   | { status: "collected"; labeled: number; changed: number; failed: number; remaining: number }
+
+export type BackupOutcome =
+  | { status: "complete"; answered: number; changed: number }
+  | { status: "limited"; answered: number; changed: number; remaining: number }
+
+export interface BackupOptions {
+  limit?: number
+  onLabeled?: (draw: LabelDraw, done: number) => void
+}
+
+interface BackupState {
+  labels: Labels
+  draws: LabelDraw[]
+  answered: number
+}
 
 const readToLabel = async (file: string): Promise<BillToLabel[]> => {
   try {
@@ -107,4 +126,70 @@ export const labelCategory = async (root: string, categoryId: string, model: str
   await mkdir(paths.runDir, { recursive: true })
   await writeFile(paths.labelsBatch, `${JSON.stringify(saved)}\n`)
   return { status: "submitted", batchId, count: batch.length, remaining: remaining.length - batch.length }
+}
+
+const settledLabels = (toLabel: BillToLabel[], labels: Labels, draws: LabelDraw[]): Labels => ({
+  ...labels,
+  ...Object.fromEntries(
+    toLabel.flatMap(({ key }) => (drawsOf(draws, key).length > 0 && isSettled(drawsOf(draws, key)) ? [[key, labelOf(drawsOf(draws, key))]] : [])),
+  ),
+})
+
+export const labelWithBackup = async (
+  root: string,
+  categoryId: string,
+  model: string,
+  labeler: CliLabeler,
+  { limit, onLabeled }: BackupOptions,
+): Promise<BackupOutcome> => {
+  const paths = pathsFor(root, categoryId)
+  const [labels, draws, pending, toLabel] = await Promise.all([
+    loadLabels(paths.labels),
+    loadLabelDraws(paths.labelDraws),
+    loadPendingLabels(paths.labelsBatch),
+    readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
+  ])
+  if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it first.`)
+  const apiDraws = draws.filter(isApiDraw)
+  refuseOtherLabelModel(categoryId, apiDraws, model)
+  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model)) {
+    throw new Error(
+      `Claude Code has not passed the label check on ${categoryId} with the current instructions and model. Run label-check ${categoryId} first.`,
+    )
+  }
+  const settled = settledLabels(toLabel, labels, draws)
+  if (toLabel.some(({ key }) => settled[key] !== labels[key])) await writeLabels(paths.labels, settled)
+
+  const answerOnce = async (item: BillToLabel, state: BackupState): Promise<BackupState> => {
+    const answer = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(item) })
+    const draw: LabelDraw = {
+      key: item.key,
+      reach: answer.label.reach,
+      deliberated: answer.deliberated,
+      reason: answer.label.reason,
+      model,
+      via: "claude-code",
+      drawnAt: new Date().toISOString(),
+      inputTokens: answer.inputTokens,
+    }
+    await appendFile(paths.labelDraws, `${JSON.stringify(draw)}\n`)
+    const next = [...state.draws, draw]
+    const updated = { ...state.labels, [item.key]: labelOf(drawsOf(next, item.key)) }
+    await writeLabels(paths.labels, updated)
+    onLabeled?.(draw, state.answered + 1)
+    return { labels: updated, draws: next, answered: state.answered + 1 }
+  }
+
+  const answerAll = async (items: BillToLabel[], state: BackupState): Promise<BackupState> => {
+    const [item, ...rest] = items
+    if (item === undefined || state.answered >= (limit ?? Number.POSITIVE_INFINITY)) return state
+    if (needsDraw([item], state.labels, state.draws).length === 0) return answerAll(rest, state)
+    return answerAll(items, await answerOnce(item, state))
+  }
+
+  await mkdir(paths.runDir, { recursive: true })
+  const final = await answerAll(needsDraw(toLabel, settled, draws), { labels: settled, draws, answered: 0 })
+  const remaining = needsDraw(toLabel, final.labels, final.draws).length
+  const changed = toLabel.filter(({ key }) => key in labels && labels[key] !== final.labels[key]).length
+  return remaining > 0 ? { status: "limited", answered: final.answered, changed, remaining } : { status: "complete", answered: final.answered, changed }
 }
