@@ -17,6 +17,8 @@ const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;"
 
 export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (character) => ESCAPES[character])
 
+export const typeset = (text: string): string => text.replace(/'/g, "’")
+
 export const embedJson = (value: unknown): string => JSON.stringify(value).replace(/</g, "\\u003c")
 
 export const icon = (name: string, className = "icon"): string =>
@@ -38,6 +40,8 @@ export const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-reword" viewBox="0 0 24 24"><path d="M4 7h10M4 12h6M4 17h4"/><path d="M19.5 14.5a4 4 0 1 1-1.2-4.3"/><path d="M19.6 7.6v3h-3"/></symbol>
 <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><path d="M9 8.5L20 17M9 15.5L20 7"/></symbol>
 <symbol id="i-record" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
@@ -124,9 +128,15 @@ export const usPartyKey = (records: { kind: string; symbol: string | null }[]): 
     ? `<li><span class="glyph us-party"></span>US party</li>`
     : ""
 
-export const pageHead = (css: string): string =>
+export interface PageMeta {
+  title: string
+  description: string
+}
+
+export const pageHead = (css: string, { title, description }: PageMeta): string =>
   [
-    `<title>${SITE_NAME}</title>`,
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}">`,
     `<meta name="claude:viewport-fit-sides" content="cover">`,
     `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">`,
     `<style>${css}</style>`,

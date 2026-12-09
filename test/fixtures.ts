@@ -105,7 +105,6 @@ export const siteRecord = (
 
 export const siteData = (records: SiteRecord[]): SiteData => ({
   title: "Sample issue",
-  question: "Which record shows more support?",
   highPole: "more support",
   lowPole: "less support",
   model: "model-a",

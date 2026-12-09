@@ -83,6 +83,16 @@ describe("buildHomePage", () => {
     expect(opening).toContain("US parties and caucuses")
   })
 
+  it("chains the three steps with an arrow between each pair and keeps each step's words for screen readers", () => {
+    const body = page({})
+    const steps = body.slice(body.indexOf('<ol class="hero-steps">'), body.indexOf("</ol>", body.indexOf('<ol class="hero-steps">')))
+
+    expect(steps.match(/<li /g)).toHaveLength(3)
+    expect(steps.match(/step-arrow/g)).toHaveLength(2)
+    expect(steps).toMatch(/^<ol class="hero-steps"><li title="[^"]+"><svg class="icon"/)
+    expect(steps).toContain('<b>Names hidden</b><span class="visually-hidden"> A language model compares two records at a time, without names or parties</span>')
+  })
+
   it("still builds when no issue is published", () => {
     const body = page({})
 

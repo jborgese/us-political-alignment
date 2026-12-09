@@ -77,7 +77,7 @@ const hero = (records: HomeRecord[]): string =>
     `<li>${emblems((symbol) => `data-symbol="${symbol}"`, shownOnce(records.map((record) => record.symbol)).map((symbol) => ({ glyph: "", flag: null, symbol })))}${usPartyKey(records) ? "US parties and caucuses" : "Caucuses"}</li>`,
     `<li>${emblems(() => `data-kind="party"`, shownOnce(records.map((record) => record.flag)).map((flag) => ({ glyph: "", flag, symbol: null })))}Parties abroad</li>`,
     `</ul>`,
-    `<ol class="hero-steps">${HERO_STEPS.map(({ icon: name, title, text }) => `<li>${icon(name)}<b>${title}</b><span>${text}</span></li>`).join("")}</ol>`,
+    `<ol class="hero-steps">${HERO_STEPS.map(({ icon: name, title, text }, index) => `<li title="${escapeHtml(text)}">${index > 0 ? icon("arrow-right", "icon step-arrow") : ""}${icon(name)}<b>${title}</b><span class="visually-hidden"> ${text}</span></li>`).join("")}</ol>`,
     `</section>`,
   ].join("\n")
 
@@ -121,15 +121,19 @@ export const buildHomePage = ({ issues }: HomeData, assets: SiteAssets): SitePag
   const records = published.flatMap((issue) => issue.records)
   const axis = axisFor(records.map((record) => record.score))
   return {
-    head: pageHead(assets.css),
+    head: pageHead(assets.css, {
+      title: SITE_NAME,
+      description: "Where US parties and House caucuses sit next to parties abroad, issue by issue, placed by their records with names hidden.",
+    }),
     body: [
       SYMBOLS,
       `<main class="page">`,
       `<header class="masthead"><div class="site-name">${SITE_NAME} <span class="pilot">Pilot</span></div></header>`,
       hero(records),
-      `<div class="section-head"><h2>Support by issue</h2><p class="question">One column per issue. Higher is stronger support for the position at the top of that issue's scale.</p></div>`,
+      `<div class="section-head"><h2>Support by issue</h2></div>`,
       `<section class="scale" aria-label="Scores by issue">`,
       `<ul class="key" aria-label="Marker key">${partyKey(records)}<li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(records)}<li class="unpublished">${icon("none")}${UNPUBLISHED}</li></ul>`,
+      `<div class="pole">${icon("arrow-up")}More support</div>`,
       `<div class="plot overview" style="--columns:${issues.length}">`,
       `<div class="y-axis">${tickLabels(axis)}</div>`,
       ...issues.map((issue) => column(issue, axis)),

@@ -77,6 +77,21 @@ const rangeText = (record) => {
   return `${record.range.low} to ${record.range.high} when reworded`
 }
 
+const leftRightText = (record) => (record.leftRight === null ? "" : `${record.leftRight} on the left-right axis`)
+
+const onGauge = (score) => Math.min(100, Math.max(0, score))
+
+const showScore = (record) => {
+  const block = document.getElementById("evidence-score-block")
+  const words = ["on the 0 to 100 scale", rangeText(record), leftRightText(record)].filter((text) => text !== "")
+  block.style.setProperty("--score", onGauge(record.score))
+  block.style.setProperty("--lean", record.leftRight)
+  block.title = `${record.score} ${words.join(", ")}`
+  document.getElementById("evidence-score").textContent = String(record.score)
+  document.getElementById("evidence-score-words").textContent = words.join(", ")
+  document.getElementById("evidence-lean").hidden = record.leftRight === null
+}
+
 const showEvidence = (record) => {
   const head = document.getElementById("evidence-head")
   head.dataset.kind = record.kind
@@ -84,11 +99,8 @@ const showEvidence = (record) => {
   document.getElementById("evidence-glyph").replaceChildren(glyphContent(record))
   document.getElementById("evidence-name").textContent = record.name
   document.getElementById("evidence-detail").textContent = record.detail
-  document.getElementById("evidence-score").textContent = String(record.score)
+  showScore(record)
   document.getElementById("evidence-change").textContent = changeText(record)
-  document.getElementById("evidence-range").textContent = rangeText(record)
-  document.getElementById("evidence-left-right").textContent =
-    record.leftRight === null ? "" : `${record.leftRight} on the left-right axis`
   document.getElementById("evidence-sections").replaceChildren(...record.sections.map(sectionNode))
 }
 
@@ -295,7 +307,7 @@ const seatStatus = (seat) => {
   const record = seat.index === null ? null : data.records[seat.index]
   const who = `${seat.name}, ${partyText(seat)}${seat.role ? `, ${seat.role}` : ""}`
   if (record === null) return `${who}: ${seat.note}.`
-  const leftRight = record.leftRight === null ? ` ${seat.note}.` : `, ${record.leftRight} on the left-right axis.`
+  const leftRight = record.leftRight === null ? ` ${seat.note}.` : `, ${leftRightText(record)}.`
   return `${who}: ${record.score} on this issue${leftRight} Evidence below.`
 }
 
@@ -365,7 +377,7 @@ new ResizeObserver(layoutScale).observe(document.querySelector(".scale"))
 document.fonts?.ready.then(layoutScale)
 if (countryButtons.length > 0) {
   scaleSection.hidden = true
-  evidenceSection.hidden = true
 } else {
+  evidenceSection.hidden = false
   select(data.selected)
 }

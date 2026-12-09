@@ -31,6 +31,7 @@ import {
   pageHead,
   partyKey,
   tickLabels,
+  typeset,
   usPartyKey,
   type Axis,
   type SiteAssets,
@@ -81,13 +82,12 @@ export interface SiteRecord {
 
 export interface SiteSystems {
   title: string
-  scope: string
+  halves: string[]
   countries: SystemLevel[]
 }
 
 export interface SiteData {
   title: string
-  question: string
   highPole: string
   lowPole: string
   model: string
@@ -196,7 +196,7 @@ const roundedSystems = (systems: RatingSet["systems"]): SiteSystems | null =>
     ? null
     : {
         title: systems.title,
-        scope: systems.scope,
+        halves: systems.halves.map((half) => half.label),
         countries: systemLevels(systems).map((country) => ({
           ...country,
           level: Math.round(country.level),
@@ -259,7 +259,6 @@ export const buildSiteData = (set: RatingSet): SiteData => {
   const records = [...subjects, ...anchors].toSorted((a, b) => b.score - a.score)
   return {
     title: set.category.title,
-    question: set.category.question,
     highPole: set.category.highPole,
     lowPole: set.category.lowPole,
     model: set.comparisons[0].model,
@@ -427,12 +426,8 @@ const leftRightAxis = (data: SiteData): string =>
     ...LEFT_RIGHT_TICKS.map((tick) => `<span class="x-tick" style="--x:${100 - tick}">${tick}</span>`),
     `</div>`,
     `<div class="x-poles"><span>${icon("arrow-left")}Left</span><span>Right${icon("arrow-right")}</span></div>`,
+    `<div class="x-title">Average score on ${escapeHtml(listed(data.leftRightFrom.map((label) => label.toLowerCase())))}</div>`,
   ].join("")
-
-const scaleNote = (data: SiteData): string =>
-  hasLeftRight(data)
-    ? `<p class="scale-note">${icon("move")}Height is the score on this issue. Left to right is the average score on ${escapeHtml(listed(data.leftRightFrom.map((label) => label.toLowerCase())))}, ${FEWEST_ISSUES_FOR_LEFT_RIGHT} issues shown or more; records with fewer sit apart. Marks shift slightly only to stay visible.</p>`
-    : `<p class="scale-note">${icon("move")}Only height is measured. Marks shift sideways only to stay visible.</p>`
 
 const plotClasses = (data: SiteData): string =>
   [
@@ -460,17 +455,17 @@ const SYSTEM_TICKS = [0, 25, 50, 75, 100]
 const countryRow = (country: SystemLevel): string => {
   const halves = country.halves.map((half) => `${half.label} ${half.level}`).join(", ")
   const spokenRow = `${country.name}, ${country.level}, ${country.low} to ${country.high} under other choices; ${halves}`
-  return `<li><button type="button" class="country" data-legislature="${escapeHtml(country.legislature)}" aria-pressed="false" aria-label="${escapeHtml(spokenRow)}" style="--level:${country.level};--low:${country.low};--high:${country.high}"><span class="country-name">${escapeHtml(country.name)} <b class="name-level">${country.level}</b></span><span class="track"><span class="spread"></span>${glyph({ glyph: "", flag: country.flag, symbol: null })}<b class="level">${country.level}</b></span><span class="halves">${country.halves.map((half) => `<span>${escapeHtml(half.label)} <b>${half.level}</b></span>`).join("")}</span></button></li>`
+  return `<li><button type="button" class="country" data-legislature="${escapeHtml(country.legislature)}" aria-pressed="false" aria-label="${escapeHtml(spokenRow)}" style="--level:${country.level};--low:${country.low};--high:${country.high}"><span class="country-name">${icon("chevron", "icon opener")}${escapeHtml(country.name)} <b class="name-level">${country.level}</b></span><span class="track"><span class="spread"></span>${glyph({ glyph: "", flag: country.flag, symbol: null })}<b class="level">${country.level}</b></span><span class="halves">${country.halves.map((half) => `<b>${half.level}</b>`).join("")}</span></button></li>`
 }
 
 const systemStrip = (systems: SiteSystems | null): string =>
   systems === null
     ? ""
     : [
-        `<section class="systems" aria-label="${escapeHtml(systems.title)}">`,
-        `<h2>${icon("scale")}${escapeHtml(systems.title)}</h2>`,
-        `<p class="systems-note">${escapeHtml(systems.scope)} in place before the period, from 0 at the lowest value among OECD countries to 100 at the highest. Its own scale, not the scale of the records. Bars show the range under other reasonable choices. Select a country to open its chart.</p>`,
-        `<div class="strip-axis" aria-hidden="true"><span class="track">${SYSTEM_TICKS.map((tick) => `<span class="strip-tick" style="--level:${tick}">${tick}</span>`).join("")}</span></div>`,
+        `<section class="systems" aria-label="${escapeHtml(typeset(systems.title))}">`,
+        `<h2>${icon("scale")}${escapeHtml(typeset(systems.title))}</h2>`,
+        `<ul class="key" aria-label="Strip key"><li><span class="spread-key"></span>Range under other choices</li><li>0 is the lowest in the OECD, 100 the highest</li></ul>`,
+        `<div class="strip-axis" aria-hidden="true"><span class="track">${SYSTEM_TICKS.map((tick) => `<span class="strip-tick" style="--level:${tick}">${tick}</span>`).join("")}</span><span class="halves">${systems.halves.map((half) => `<span>${escapeHtml(half)}</span>`).join("")}</span></div>`,
         `<ul class="countries">${systems.countries.map(countryRow).join("")}</ul>`,
         `<div class="strip-axis strip-poles" aria-hidden="true"><span class="track"><span>${icon("arrow-left")}Left</span><span>Right${icon("arrow-right")}</span></span></div>`,
         `</section>`,
@@ -490,20 +485,19 @@ const tableRows = (data: SiteData): string =>
     })
     .join("")
 
+const check = (iconName: string, figure: string, words: string, iconClass = "icon"): string =>
+  `<li title="${escapeHtml(figure === "" ? words : `${figure} ${words}`)}">${icon(iconName, iconClass)}${figure === "" ? "" : `<strong>${figure}</strong>`}<span class="visually-hidden"> ${escapeHtml(words)}</span></li>`
+
 const largestMove = (records: SiteRecord[]): string => {
   const moves = records.flatMap((record) =>
     record.kind === "anchor" || record.previousScore === null ? [] : [Math.abs(record.score - record.previousScore)],
   )
-  return moves.length > 0
-    ? `<li>${icon("move")}<strong>${Math.max(...moves)}</strong> points was the largest move since the previous run</li>`
-    : ""
+  return moves.length > 0 ? check("move", String(Math.max(...moves)), "points was the largest move since the previous run") : ""
 }
 
 const largestRewordedMove = (records: SiteRecord[]): string => {
   const moves = records.flatMap(({ score, range }) => (range ? [range.high - score, score - range.low] : []))
-  return moves.length > 0
-    ? `<li>${icon("reword")}<strong>${Math.max(...moves)}</strong> points was the largest move when reworded</li>`
-    : ""
+  return moves.length > 0 ? check("reword", String(Math.max(...moves)), "points was the largest move when reworded") : ""
 }
 
 const heldBack = (records: HeldBack[]): string =>
@@ -551,15 +545,18 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
   const charted = { ...data, records: data.records.filter((record) => record.kind !== "member") }
   const axis = axisFor(charted.records.map((record) => record.score))
   return {
-    head: pageHead(assets.css),
+    head: pageHead(assets.css, {
+      title: `${data.title}: ${SITE_NAME}`,
+      description: `Where US parties and House caucuses sit next to parties abroad on ${data.title.toLowerCase()}, placed by their records with names hidden.`,
+    }),
     body: [
       SYMBOLS,
       `<main class="page">`,
-      `<header class="masthead"><div class="site-name"><a href="${HOME_HREF}">${SITE_NAME}</a> <span class="pilot">Pilot</span></div>${issueNav(issues)}<h1>${escapeHtml(data.title)}</h1><p class="question">${escapeHtml(data.question)}</p></header>`,
+      `<header class="masthead"><div class="site-name"><a href="${HOME_HREF}">${SITE_NAME}</a> <span class="pilot">Pilot</span></div>${issueNav(issues)}<h1>${escapeHtml(data.title)}</h1></header>`,
       `<ul class="checks" aria-label="Checks on this run">`,
-      `<li>${icon("check", "icon ok")}Reference records in order</li>`,
-      `<li>${icon("orders")}<strong>${percent(data.agreementAcrossOrders)}</strong> same result in both orders</li>`,
-      `<li>${icon("balance")}<strong>${percent(data.wonByFirstListed)}</strong> won by the record shown first</li>`,
+      check("check", "", "Reference records in order", "icon ok"),
+      check("orders", percent(data.agreementAcrossOrders), "same result in both orders"),
+      check("balance", percent(data.wonByFirstListed), "won by the record shown first"),
       largestMove(data.records),
       largestRewordedMove(data.records),
       `</ul>`,
@@ -568,7 +565,7 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
       ...chartCard(data, [
         `<ul class="key" aria-label="Marker key">${partyKey(charted.records)}<li><span class="glyph caucus"></span>Caucus</li>${usPartyKey(charted.records)}<li><span class="glyph anchor"></span>Reference record</li>${isReworded(charted.records) ? `<li><span class="range-key"></span>Range when reworded</li>` : ""}</ul>`,
         groupButtons(data.systems === null ? data.groups : data.groups.filter((group) => group.flag === null)),
-        `<div class="pole">${icon("shield")}${escapeHtml(capitalized(data.highPole))}</div>`,
+        `<div class="pole">${icon("shield")}${escapeHtml(typeset(capitalized(data.highPole)))}</div>`,
         `<div class="${plotClasses(charted)}">`,
         `<div class="y-axis">${tickLabels(axis)}</div>`,
         column(
@@ -581,13 +578,12 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
         column(data, "reference", axis, (record) => record.kind === "anchor"),
         hasLeftRight(charted) ? leftRightAxis(charted) : "",
         `</div>`,
-        `<div class="pole">${icon("cut")}${escapeHtml(capitalized(data.lowPole))}</div>`,
-        scaleNote(charted),
+        `<div class="pole">${icon("cut")}${escapeHtml(typeset(capitalized(data.lowPole)))}</div>`,
       ]),
       `</section>`,
       heldBack(data.heldBack),
-      `<section class="evidence" aria-live="polite" aria-label="Evidence for the selected record">`,
-      `<div class="evidence-head" id="evidence-head"><span class="glyph" id="evidence-glyph"></span><div class="who"><h2 id="evidence-name"></h2><p id="evidence-detail"></p></div><div class="score"><b id="evidence-score"></b><span>on the 0 to 100 scale</span><span id="evidence-change"></span><span id="evidence-range"></span><span id="evidence-left-right"></span></div></div>`,
+      `<section class="evidence" aria-live="polite" aria-label="Evidence for the selected record" hidden>`,
+      `<div class="evidence-head" id="evidence-head"><span class="glyph" id="evidence-glyph"></span><div class="who"><h2 id="evidence-name"></h2><p id="evidence-detail"></p></div><div class="evidence-score" id="evidence-score-block"><span class="score-figure"><span class="gauge" aria-hidden="true"><span class="gauge-fill"></span></span><b id="evidence-score"></b></span><span class="visually-hidden" id="evidence-score-words"></span><span class="lean" id="evidence-lean" aria-hidden="true"><span>${icon("arrow-left")}Left</span><span class="lean-track"><span class="lean-dot"></span></span><span>Right${icon("arrow-right")}</span></span><span id="evidence-change"></span></div></div>`,
       `<ul class="tier-key" aria-label="Kinds of evidence"><li>${icon("official_act")}Official act</li><li>${icon("influence")}Influence</li><li>${icon("statement")}Statement</li></ul>`,
       `<div class="sections" id="evidence-sections"></div>`,
       `</section>`,
