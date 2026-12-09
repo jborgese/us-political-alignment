@@ -167,6 +167,15 @@ export const labelRequestFor = async (
   return details === null ? null : { key, title: details.title, text: await labelText(bills, details.summary, details.bill) }
 }
 
+export const buildLabelRequests = async (root: string, keys: string[]): Promise<BillToLabel[]> => {
+  if (keys.length === 0) return []
+  const sources = { bills: createBillSources(path.join(root, BILL_CACHE_DIR)), amendments: await loadAmendments(root) }
+  const built = await inSequence(keys, async (key) => ({ key, request: await labelRequestFor(sources, key) }))
+  const unbuilt = built.filter(({ request }) => request === null).map(({ key }) => key)
+  if (unbuilt.length > 0) throw new Error(`Could not build the text of: ${unbuilt.join(", ")}`)
+  return built.flatMap(({ request }) => (request === null ? [] : [request]))
+}
+
 const amendmentsOf = (amendments: Amendments, bioguideId: string): Gathered[] =>
   Object.entries(amendments).flatMap(([key, amendment]): Gathered[] => {
     const relation = amendment.sponsor === bioguideId ? "sponsored" : amendment.cosponsors?.includes(bioguideId) ? "cosponsored" : null

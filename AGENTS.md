@@ -70,7 +70,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `categories/`: one file per issue category, holding the question put to the rater, the slots every record fills, and the anchor records
 - `events/`: one file per issue category, holding the shared wording of each program change, listed by legislature
 - `key.json`: maps each blinded id to a name, a legislature, and a member's roll call ID, and lists the terms no record may contain
-- `labels/<category-id>.json`: the reach class of each act a built record may cite, written by `label`
+- `labels/<category-id>.json`: the reach class of each act a built record may cite, written by `label` or `label-backup`
 - `packets/<category-id>/`: one evidence packet per subject, named by blinded id
 - `placements/<category-id>/`: packets placed on the finished scale against a fixed panel instead of rated into it; `<id>.<label>.json` is a calibration copy of a subject on the scale
 - `research/<category-id>.json`: reach classes given by hand, blind to the member, for the acts that can change a researched record's acts, and the members' official acts the builder cannot see; read by `picks`

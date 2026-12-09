@@ -2,7 +2,7 @@
 
 **Status:** In Progress
 **Owner:** Jared Borgese
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Related:** [Phase 6 placement spec](2026-11-phase-6-placement.md) (Ticket 4 calibration, Ticket 7 count-matched panel); [vote listener spec](2026-11-vote-listener.md); research doc ([US Political Alignment in International Context](https://claude.ai/artifact/FweXcgFWFgWdpf6JHGvvc1)), sections "Chamber diagrams for phase 6" and "Count-matched placement: results"; PR #31
 
 ---
@@ -236,9 +236,10 @@ flowchart LR
 - `RATER_MODEL` at `medium` effort, with the backup rater's other settings: no tools, plugins, hooks or MCP servers, a new empty folder for each call, and no API key in the environment.
 - **Deliberation:** an answer counts as deliberated when Claude Code reports thinking tokens for it (`usage.output_tokens_details.thinking_tokens` above 0). The API labeler reads deliberation from a thinking block in the response. In Claude Code's streamed output a thinking block came back exactly when that count was above 0.
   - The count is read from the result `--output-format json` prints, the format the Claude Code caller already uses. In the probe the stream's final result line carried it, as 0 when nothing was thought. A missing count is an error, never read as 0. The first 5 answers of Ticket 7's run confirm the field before the run goes on.
-- **Act text:** `label-check` builds each sampled act's title and text the way `records` does, from the Congress.gov cache and `amendments.json`. Fetching an expired response needs `CONGRESS_API_KEY`, which is free.
+- **Act text:** `label-check` and `label-backup` build each act's title and text the way `records` does, from the Congress.gov cache and `amendments.json`, rather than taking the text in `records`' list, which can predate a change to how text is built. Fetching an expired response needs `CONGRESS_API_KEY`, which is free.
   - The text the API saw was not saved, and the API's answers date from 2 to 9 December 2026. A summary Congress.gov added since then changes what Claude Code sees.
   - Such drift works against the backup: it makes even a perfect copy disagree more. It can make the check stricter, not looser.
+  - Since 9 December 2026 a bill's text starts at its long title, leaving out the lines naming its sponsors (PR #76). The API's answers on 1,320 welfare-health acts were drawn on the older text. They are taken out of `label-draws.jsonl` before the check runs, so it compares like with like.
 
 **Probe (8 December 2026, 3 acts, answers not saved):**
 

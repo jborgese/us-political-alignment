@@ -4,6 +4,7 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
+import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
 import { labelCategory, labelWithBackup } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
@@ -11,6 +12,10 @@ import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
 vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
+vi.mock("../src/billSources.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../src/billSources.ts")>()),
+  createBillSources: vi.fn(),
+}))
 
 const CATEGORY_ID = "welfare-health"
 const MODEL = "test-model"
@@ -152,6 +157,17 @@ describe("labelCategory", () => {
 
 describe("labelWithBackup", () => {
   const label = vi.fn<CliLabeler["label"]>()
+  const billDetails = vi.fn<BillSources["billDetails"]>()
+  const details = (bill: { congress: number; type: string; number: string }): BillDetails => ({
+    bill,
+    title: `Care Act ${bill.number}`,
+    policyArea: "Health",
+    latestAction: null,
+    cosponsors: 0,
+    progress: "introduced",
+    summary: `Summary of bill ${bill.number}.`,
+    costEstimates: [],
+  })
   const labeler: CliLabeler = { label }
   const answer = (reach: "a1" | "a2" | "b" | "c", deliberated: boolean) => ({
     label: { reach, reason: "A reason." },
@@ -186,6 +202,30 @@ describe("labelWithBackup", () => {
   beforeEach(() => {
     label.mockReset()
     vi.mocked(labelCheckHolds).mockReset().mockReturnValue(true)
+    billDetails.mockReset().mockImplementation(async (bill) => details(bill))
+    vi.mocked(createBillSources).mockReset().mockReturnValue({ memberBills: vi.fn(), billDetails, billText: vi.fn(), houseRoster: vi.fn() })
+  })
+
+  it("sends each act's text as records builds it today, not the text in the list", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    const stale = [{ ...toLabel[0], text: "Ms. Sitting (for herself) introduced the following bill" }, ...toLabel.slice(1)]
+    await writeFile(path.join(root, ".cache", "to-label", `${CATEGORY_ID}.json`), JSON.stringify(stale))
+    label.mockResolvedValue(answer("a2", false))
+
+    await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    expect(label).toHaveBeenCalledWith({
+      system: LABEL_SYSTEM_PROMPT,
+      message: buildLabelMessage({ title: "Care Act 1", text: "Summary of bill 1." }),
+    })
+  })
+
+  it("stops before asking when an act's text cannot be built", async () => {
+    const root = await writeProject({ "119-hr-7-a3": "c" })
+    billDetails.mockImplementation(async (bill) => (bill.number === "2" ? null : details(bill)))
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Could not build the text of: 119-hr-2")
+    expect(label).not.toHaveBeenCalled()
   })
 
   it("refuses while a label batch is pending", async () => {

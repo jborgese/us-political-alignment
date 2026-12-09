@@ -1,12 +1,9 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
-import path from "node:path"
 
-import { BILL_CACHE_DIR, createBillSources } from "./billSources.ts"
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
 import {
   isApiDraw,
-  loadAmendments,
   loadLabelCheckAnswers,
   loadLabelDraws,
   pathsFor,
@@ -16,7 +13,7 @@ import {
 } from "./files.ts"
 import { LABEL_OUTPUT_SCHEMA, type CliLabeler } from "./rater.ts"
 import { LINE_MARGIN } from "./raterCheck.ts"
-import { labelRequestFor, type BillToLabel } from "./recordBuilder.ts"
+import { buildLabelRequests } from "./recordBuilder.ts"
 import { inSequence } from "./voteSources.ts"
 
 export const CHECKED_ACTS = 100
@@ -113,14 +110,6 @@ export const summarizeLabelCheck = (draws: ApiLabelDraw[], sample: LabelSample, 
   }
 }
 
-const buildRequests = async (root: string, keys: string[]): Promise<BillToLabel[]> => {
-  const sources = { bills: createBillSources(path.join(root, BILL_CACHE_DIR)), amendments: await loadAmendments(root) }
-  const built = await inSequence(keys, async (key) => ({ key, request: await labelRequestFor(sources, key) }))
-  const unbuilt = built.filter(({ request }) => request === null).map(({ key }) => key)
-  if (unbuilt.length > 0) throw new Error(`Could not build the text of: ${unbuilt.join(", ")}`)
-  return built.flatMap(({ request }) => (request === null ? [] : [request]))
-}
-
 export const checkLabeler = async (
   root: string,
   categoryId: string,
@@ -132,7 +121,7 @@ export const checkLabeler = async (
   const draws = (await loadLabelDraws(paths.labelDraws)).filter(isApiDraw)
   refuseOtherLabelModel(categoryId, draws, model)
   const sample = sampleActs(draws, CHECKED_ACTS)
-  const requests = await buildRequests(root, [...sample.twice, ...sample.once])
+  const requests = await buildLabelRequests(root, [...sample.twice, ...sample.once])
   const textHashes = new Map(requests.map((request) => [request.key, labelTextHash(request)]))
   const earlier = currentCheckAnswers(await loadLabelCheckAnswers(paths.labelCheck), sample, model).filter(
     (answer) => answer.textHash === textHashes.get(answer.key),

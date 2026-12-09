@@ -18,7 +18,7 @@ import {
 } from "./files.ts"
 import { labelCheckHolds } from "./labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "./rater.ts"
-import { TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
+import { buildLabelRequests, TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
 
 export type LabelOutcome =
   | { status: "complete" }
@@ -187,8 +187,9 @@ export const labelWithBackup = async (
     return answerAll(items, await answerOnce(item, state))
   }
 
+  const requests = await buildLabelRequests(root, needsDraw(toLabel, settled, draws).map(({ key }) => key))
   await mkdir(paths.runDir, { recursive: true })
-  const final = await answerAll(needsDraw(toLabel, settled, draws), { labels: settled, draws, answered: 0 })
+  const final = await answerAll(requests, { labels: settled, draws, answered: 0 })
   const remaining = needsDraw(toLabel, final.labels, final.draws).length
   const changed = toLabel.filter(({ key }) => key in labels && labels[key] !== final.labels[key]).length
   return remaining > 0 ? { status: "limited", answered: final.answered, changed, remaining } : { status: "complete", answered: final.answered, changed }
