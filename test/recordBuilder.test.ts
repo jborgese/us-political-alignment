@@ -8,6 +8,7 @@ import { createBillSources, type BillDetails, type BillSources, type ListedBill 
 import { buildRecords } from "../src/recordBuilder.ts"
 import type { BillRef } from "../src/votes.ts"
 import { createVoteSources, noAnswerError, type VoteSources } from "../src/voteSources.ts"
+import { introducedBillText } from "./fixtures.ts"
 
 vi.mock("../src/voteSources.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/voteSources.ts")>()),
@@ -268,6 +269,25 @@ describe("buildRecords", () => {
     expect(outcome.toLabel).toEqual([{ key: "119-hr-1", title: "Care Act 1", text: "Summary of bill 1." }])
     expect(await readJsonAt(root, `.cache/to-label/${CATEGORY_ID}.json`)).toEqual(outcome.toLabel)
     expect(outcome.written.map((file) => path.relative(root, file))).toEqual(["key.json"])
+  })
+
+  it("lists a bill without a summary with its text from the long title on, so no member is named", async () => {
+    const root = await writeProject({ [`labels/${CATEGORY_ID}.json`]: { "119-hr-2": "a2" } })
+    vi.mocked(createBillSources).mockReturnValue({
+      ...fakeBills,
+      billDetails: async (bill) => (bill.number === "1" ? { ...details(bill), summary: null } : fakeBills.billDetails(bill)),
+      billText: async () => introducedBillText("SECTION 1. SHORT TITLE."),
+    })
+
+    const outcome = await buildRecords(root, CATEGORY_ID, { write: false, all: false, now })
+
+    expect(outcome.toLabel).toEqual([
+      {
+        key: "119-hr-1",
+        title: "Care Act 1",
+        text: "A BILL To extend public coverage. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE.",
+      },
+    ])
   })
 
   it("keeps going past a member whose bills get no answer, builds and writes the rest, and lists who is missing", async () => {

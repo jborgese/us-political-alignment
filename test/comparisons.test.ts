@@ -5,11 +5,12 @@ import {
   buildSystemPrompt,
   describeEvidence,
   fingerprintRecords,
+  labelTextOf,
   remainingMatchups,
   stabilityMatchups,
   supersededComparisons,
 } from "../src/comparisons.ts"
-import { act, buildSet, comparison, record, reworded } from "./fixtures.ts"
+import { act, buildSet, comparison, introducedBillText, record, reworded } from "./fixtures.ts"
 
 const pairIds = (set: ReturnType<typeof buildSet>): string[] =>
   remainingMatchups(set).map(({ first, second }) => `${first.id}>${second.id}`)
@@ -145,5 +146,25 @@ describe("what the rater is sent", () => {
     expect(prompt).toContain("do not prefer a record because its evidence is official rather than stated")
     expect(prompt).toContain("A guarantee the record keeps in place counts as support for it")
     expect(prompt).toContain("Treat it as unknown, not as opposition.")
+  })
+})
+
+describe("the bill text a label request carries", () => {
+  it.each(["A BILL", "AN ACT", "JOINT RESOLUTION"])("starts at the long title after %s, leaving out who introduced the bill", (heading) => {
+    const text = labelTextOf(introducedBillText("SECTION 1. SHORT TITLE.", heading))
+    expect(text).toBe(
+      `${heading} To extend public coverage. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE.`,
+    )
+  })
+
+  it("keeps 6,000 characters counted from the long title, so the sponsor lines take none of them", () => {
+    const text = labelTextOf(introducedBillText("x".repeat(10_000)))
+    expect(text).toHaveLength(6000)
+    expect(text).toMatch(/^A BILL To extend public coverage\./)
+  })
+
+  it("sends no text when there is no long title to start from", () => {
+    expect(labelTextOf("Ms. Sitting introduced the following bill")).toBeNull()
+    expect(labelTextOf(null)).toBeNull()
   })
 })

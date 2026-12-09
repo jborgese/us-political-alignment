@@ -3,6 +3,11 @@ import type { SiteData, SiteRecord } from "../src/site.ts"
 
 export const act = (text: string, slot = "acts"): Evidence => ({ slot, tier: "official_act", text })
 
+const RULE = "_".repeat(71)
+
+export const introducedBillText = (body: string, heading = "A BILL"): string =>
+  `[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 1 Introduced in House (IH)] <DOC> 119th CONGRESS 1st Session H. R. 1 To extend public coverage. ${RULE} IN THE HOUSE OF REPRESENTATIVES April 9, 2025 Ms. Sitting (for herself and Mr. Newcomer of Ohio) introduced the following bill; which was referred to the Committee on Ways and Means ${RULE} ${heading} To extend public coverage. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, ${body}`
+
 export const record = (id: string, items: Evidence[], emptySlots: string[] = []): Packet => ({
   id,
   items,
