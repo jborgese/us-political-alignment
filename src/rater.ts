@@ -141,11 +141,12 @@ const cliOutputSchema = z.discriminatedUnion("is_error", [
   z.object({ is_error: z.literal(true), result: z.string().optional() }),
   z.object({
     is_error: z.literal(false),
-    structured_output: verdictSchema,
+    structured_output: z.unknown(),
     usage: z.object({
       input_tokens: z.number(),
       cache_creation_input_tokens: z.number().default(0),
       cache_read_input_tokens: z.number().default(0),
+      output_tokens_details: z.object({ thinking_tokens: z.number().optional() }).nullish(),
     }),
   }),
 ])
@@ -159,7 +160,28 @@ export interface CliRater {
   rate: (request: Omit<RatingRequest, "id">) => Promise<CliAnswer>
 }
 
-const cliArguments = (model: string, system: string): string[] => [
+export interface CliLabel {
+  label: Label
+  deliberated: boolean
+  thinkingTokens: number
+  inputTokens: number
+}
+
+export interface CliLabeler {
+  label: (request: Omit<RatingRequest, "id">) => Promise<CliLabel>
+}
+
+interface CliOutput {
+  answer: unknown
+  inputTokens: number
+  thinkingTokens: number | undefined
+}
+
+const VERDICT_OUTPUT_SCHEMA = JSON.stringify(z.toJSONSchema(verdictSchema, { target: "draft-7" }))
+
+export const LABEL_OUTPUT_SCHEMA = JSON.stringify(z.toJSONSchema(labelSchema, { target: "draft-7" }))
+
+const cliArguments = (model: string, system: string, schema: string): string[] => [
   "-p",
   "--model",
   model,
@@ -176,16 +198,17 @@ const cliArguments = (model: string, system: string): string[] => [
   "--output-format",
   "json",
   "--json-schema",
-  JSON.stringify(z.toJSONSchema(verdictSchema, { target: "draft-7" })),
+  schema,
 ]
 
-const readCliAnswer = (stdout: string): CliAnswer => {
+const readCliOutput = (stdout: string): CliOutput => {
   const output = cliOutputSchema.parse(JSON.parse(stdout))
   if (output.is_error) throw new Error(`Claude Code answered with an error: ${output.result ?? "no message"}`)
-  const { input_tokens, cache_creation_input_tokens, cache_read_input_tokens } = output.usage
+  const { input_tokens, cache_creation_input_tokens, cache_read_input_tokens, output_tokens_details } = output.usage
   return {
-    verdict: output.structured_output,
+    answer: output.structured_output,
     inputTokens: input_tokens + cache_creation_input_tokens + cache_read_input_tokens,
+    thinkingTokens: output_tokens_details?.thinking_tokens,
   }
 }
 
@@ -208,13 +231,26 @@ const runCli = (args: string[], input: string, cwd: string): Promise<string> =>
     child.stdin.end(input)
   })
 
+const askCli = async (model: string, schema: string, { system, message }: Omit<RatingRequest, "id">): Promise<CliOutput> => {
+  const emptyDir = await mkdtemp(path.join(os.tmpdir(), "rater-"))
+  try {
+    return readCliOutput(await runCli(cliArguments(model, system, schema), message, emptyDir))
+  } finally {
+    await rm(emptyDir, { recursive: true, force: true })
+  }
+}
+
 export const createCliRater = (model: string): CliRater => ({
-  rate: async ({ system, message }) => {
-    const emptyDir = await mkdtemp(path.join(os.tmpdir(), "rater-"))
-    try {
-      return readCliAnswer(await runCli(cliArguments(model, system), message, emptyDir))
-    } finally {
-      await rm(emptyDir, { recursive: true, force: true })
-    }
+  rate: async (request) => {
+    const { answer, inputTokens } = await askCli(model, VERDICT_OUTPUT_SCHEMA, request)
+    return { verdict: verdictSchema.parse(answer), inputTokens }
+  },
+})
+
+export const createCliLabeler = (model: string): CliLabeler => ({
+  label: async (request) => {
+    const { answer, inputTokens, thinkingTokens } = await askCli(model, LABEL_OUTPUT_SCHEMA, request)
+    if (thinkingTokens === undefined) throw new Error("Claude Code reported no thinking token count, so whether it deliberated is unknown.")
+    return { label: labelSchema.parse(answer), deliberated: thinkingTokens > 0, thinkingTokens, inputTokens }
   },
 })

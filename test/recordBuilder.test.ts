@@ -5,7 +5,8 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources, type ListedBill } from "../src/billSources.ts"
-import { buildRecords } from "../src/recordBuilder.ts"
+import { labelTextOf } from "../src/comparisons.ts"
+import { buildRecords, labelRequestFor } from "../src/recordBuilder.ts"
 import type { BillRef } from "../src/votes.ts"
 import { createVoteSources, noAnswerError, type VoteSources } from "../src/voteSources.ts"
 import { introducedBillText } from "./fixtures.ts"
@@ -380,5 +381,47 @@ describe("buildRecords", () => {
 
     expect(rollCall).toHaveBeenCalledTimes(1)
     expect(again.builds[0].record.content.items[0]).toEqual({ event: "budget", stance: "Voted for" })
+  })
+})
+
+describe("labelRequestFor", () => {
+  const amendments = { "119-hr-1-a3": { bill: "119-hr-1", sponsor: "N000005", summary: "Restores food aid.", sources: [source] } }
+  const billText = vi.fn(fakeBills.billText)
+  const sourcesWith = (bills: Partial<BillSources>) => ({ bills: { ...fakeBills, billText, ...bills }, amendments })
+
+  beforeEach(() => {
+    billText.mockClear()
+  })
+
+  it("a bill with a summary sends its title and summary", async () => {
+    const request = await labelRequestFor(sourcesWith({}), "119-hr-5")
+
+    expect(request).toEqual({ key: "119-hr-5", title: "Care Act 5", text: "Summary of bill 5." })
+    expect(billText).not.toHaveBeenCalled()
+  })
+
+  it("a bill without a summary sends its text from the long title on, without its sponsors", async () => {
+    const text = introducedBillText("SECTION 1. SHORT TITLE.")
+    const sources = sourcesWith({
+      billDetails: async (bill) => ({ ...details(bill), summary: null }),
+      billText: async () => text,
+    })
+
+    const request = await labelRequestFor(sources, "119-hr-5")
+
+    expect(request).toEqual({ key: "119-hr-5", title: "Care Act 5", text: labelTextOf(text) })
+    expect(request?.text).not.toContain("introduced the following")
+  })
+
+  it("an amendment sends its summary as title and text", async () => {
+    expect(await labelRequestFor(sourcesWith({}), "119-hr-1-a3")).toEqual({
+      key: "119-hr-1-a3",
+      title: "Restores food aid.",
+      text: "Restores food aid.",
+    })
+  })
+
+  it("an act Congress.gov has no details for gives null", async () => {
+    expect(await labelRequestFor(sourcesWith({}), "119-hr-9")).toBeNull()
   })
 })

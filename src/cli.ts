@@ -4,14 +4,15 @@ import process from "node:process"
 
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
-import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type RatingSet } from "./files.ts"
-import { labelCategory, type LabelOutcome } from "./label.ts"
+import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type LabelDraw, type RatingSet } from "./files.ts"
+import { labelCategory, labelWithBackup, type LabelOutcome } from "./label.ts"
+import { checkLabeler, type LabelCheckProgress } from "./labelCheck.ts"
 import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
-import { createCliRater } from "./rater.ts"
+import { createCliLabeler, createCliRater } from "./rater.ts"
 import { checkRater, CLOSE_POINTS, CLOSE_SAMPLE, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
@@ -29,6 +30,8 @@ const USAGE = [
   "       node src/cli.ts label <category-id> [limit]",
   "       node src/cli.ts picks <category-id>",
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
+  "       node src/cli.ts label-check <category-id>",
+  "       node src/cli.ts label-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
 ].join("\n")
 
@@ -121,6 +124,16 @@ const placeBackup = async (root: string, categoryId: string, limit?: string): Pr
 const label = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
   console.log(describeLabels(await labelCategory(root, categoryId, run.model, run.limit)))
+}
+
+const describeBackupLabel = (draw: LabelDraw, done: number): void =>
+  console.log(`${done} ${draw.key}: ${draw.reach} (${draw.deliberated ? "deliberated" : "not deliberated"})`)
+
+const labelBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(run.model), { limit: run.limit, onLabeled: describeBackupLabel })
+  const said = `Claude Code gave ${outcome.answered} answers, which changed the label of ${outcome.changed} acts.`
+  console.log(outcome.status === "limited" ? `${said} ${outcome.remaining} acts still need an answer; run the same command again.` : said)
 }
 
 const report = async (root: string, categoryId: string): Promise<void> => {
@@ -269,6 +282,30 @@ const raterCheck = async (root: string, categoryId: string, sample?: string): Pr
   if (!result.holds) process.exitCode = 1
 }
 
+const describeLabelCheckAnswer = ({ answer, agrees, done, total }: LabelCheckProgress): void =>
+  console.log(
+    `${done}/${total} ${answer.key}: ${agrees ? "same as" : "differs from"} the API labeler, ${answer.deliberated ? `deliberated (${answer.thinkingTokens} thinking tokens)` : "not deliberated"}, ${answer.inputTokens} input tokens`,
+  )
+
+const labelCheck = async (root: string, categoryId: string, extra?: string): Promise<void> => {
+  if (extra !== undefined) throw new Error(USAGE)
+  const run = modelAndLimit()
+  const result = await checkLabeler(root, categoryId, run.model, createCliLabeler(run.model), describeLabelCheckAnswer)
+  console.log(
+    [
+      `Claude Code as the labeler of ${categoryId}: ${result.answers} answers, saved in ${path.relative(root, result.file)}`,
+      `  ${result.twice.acts} acts the API labeler deliberated over and asked twice. Its second answer matched its first on ${percent(result.twice.apiAgreement)} of them and was deliberated on ${percent(result.deliberation.apiShare)}.`,
+      `    Same class as the API labeler's first answer: ${percent(result.twice.agreement)}, needs ${percent(result.twice.needed)}`,
+      `    Deliberated: ${percent(result.deliberation.share)}, needs ${percent(result.deliberation.needed)}`,
+      `  ${result.once.acts} acts the API labeler answered once without deliberating. Claude Code answered ${result.once.undeliberated} of them without deliberating.`,
+      `    Same class as the API labeler on those: ${percent(result.once.agreement)}, needs ${percent(result.once.needed)}`,
+      `  Input tokens per answer: ${result.meanInputTokens}`,
+      result.holds ? "The backup holds." : "The backup does not hold.",
+    ].join("\n"),
+  )
+  if (!result.holds) process.exitCode = 1
+}
+
 const COMMANDS = [
   { name: "check", run: check },
   { name: "rate", run: rateWith(rateCategory) },
@@ -280,6 +317,8 @@ const COMMANDS = [
   { name: "label", run: label },
   { name: "picks", run: picks },
   { name: "rater-check", run: raterCheck },
+  { name: "label-check", run: labelCheck },
+  { name: "label-backup", run: labelBackup },
 ]
 
 const main = async (args: string[]): Promise<void> => {

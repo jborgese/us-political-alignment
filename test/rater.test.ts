@@ -5,7 +5,7 @@ import { PassThrough } from "node:stream"
 
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { createBatchLabeler, createCliRater } from "../src/rater.ts"
+import { createBatchLabeler, createCliLabeler, createCliRater, LABEL_OUTPUT_SCHEMA } from "../src/rater.ts"
 
 vi.mock("node:child_process", () => ({ spawn: vi.fn() }))
 
@@ -86,6 +86,56 @@ describe("createCliRater", () => {
     answerWith("", 1)
 
     await expect(rate()).rejects.toThrow("claude stopped (exit 1): logged in")
+  })
+
+  it("accepts output whose usage has no thinking token details", async () => {
+    const usage = { input_tokens: 2, cache_creation_input_tokens: 900, cache_read_input_tokens: 14000, output_tokens: 300 }
+
+    answerWith(cliOutput({ usage: { ...usage, output_tokens_details: null } }))
+    expect((await rate()).verdict).toEqual({ choice: "B", reason: "Record B did more." })
+
+    answerWith(cliOutput({ usage: { ...usage, output_tokens_details: {} } }))
+    expect((await rate()).verdict).toEqual({ choice: "B", reason: "Record B did more." })
+  })
+})
+
+describe("createCliLabeler", () => {
+  const reason = "Changes eligibility for the whole program."
+  const usage = { input_tokens: 2, cache_creation_input_tokens: 900, cache_read_input_tokens: 14000, output_tokens: 300 }
+  const labelOutput = (thinking: unknown, structured: unknown = { reach: "a2", reason }): string =>
+    cliOutput({ structured_output: structured, usage: { ...usage, ...(thinking === undefined ? {} : { output_tokens_details: thinking }) } })
+  const label = () => createCliLabeler("model-a").label({ system: "Label system", message: "<title>\nCare Act\n</title>" })
+
+  it("reads the label and deliberation from Claude Code's answer", async () => {
+    const stdin = answerWith(labelOutput({ thinking_tokens: 316 }))
+
+    expect(await label()).toEqual({ label: { reach: "a2", reason }, deliberated: true, thinkingTokens: 316, inputTokens: 14902 })
+
+    const [, args] = vi.mocked(spawn).mock.calls[0] as unknown as [string, string[]]
+    expect(args[args.indexOf("--json-schema") + 1]).toBe(LABEL_OUTPUT_SCHEMA)
+    expect(args[args.indexOf("--effort") + 1]).toBe("medium")
+    expect(args[args.indexOf("--system-prompt") + 1]).toBe("Label system")
+    expect(stdin.join("")).toBe("<title>\nCare Act\n</title>")
+  })
+
+  it("an answer with no thinking tokens is not deliberated", async () => {
+    answerWith(labelOutput({ thinking_tokens: 0 }))
+
+    expect(await label()).toMatchObject({ deliberated: false, thinkingTokens: 0 })
+  })
+
+  it("refuses an answer without a thinking token count", async () => {
+    answerWith(labelOutput(undefined))
+    await expect(label()).rejects.toThrow(/thinking/)
+
+    answerWith(labelOutput({}))
+    await expect(label()).rejects.toThrow(/thinking/)
+  })
+
+  it("refuses a class the label schema does not have", async () => {
+    answerWith(labelOutput({ thinking_tokens: 0 }, { reach: "d", reason: "x" }))
+
+    await expect(label()).rejects.toThrow()
   })
 })
 

@@ -2,7 +2,7 @@
 
 **Status:** In Progress
 **Owner:** Jared Borgese
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-09
 **Related:** [Phase 6 placement spec](2026-11-phase-6-placement.md) (Ticket 4 calibration, Ticket 7 count-matched panel); [vote listener spec](2026-11-vote-listener.md); research doc ([US Political Alignment in International Context](https://claude.ai/artifact/FweXcgFWFgWdpf6JHGvvc1)), sections "Chamber diagrams for phase 6" and "Count-matched placement: results"; PR #31
 
 ---
@@ -216,6 +216,57 @@ flowchart LR
 **Callouts:**
 - About 525 records × 20 comparisons = 10,500 comparisons per issue. At the rate of the last placement run ($3.25 for 660) that is about $52.
 - `site/chambers.json` turns a chamber on only once its members are placed on every published issue.
+
+**Open questions:**
+- None.
+
+#### 4.3.7 Backup labeler
+
+**Responsibility:** label acts through Claude Code on a Claude plan, without API credit, once a check shows its answers can stand in for the API labeler's.
+
+**Interfaces:**
+- `npm run label-check -- <issue>`: asks Claude Code to label a fixed sample of acts the API labeler has already answered, and says whether the backup holds. Answers go to `runs/<issue>/label-check.jsonl` as they arrive.
+- `npm run label-backup -- <issue> [limit]`: does what `label` does, one act at a time, through Claude Code. Each answer goes to `label-draws.jsonl` as it arrives, marked `"via": "claude-code"` with no batch id, and `labels/<issue>.json` is rewritten after each one. A run stopped by a usage limit or by hand picks up where it left off.
+- `label-backup` refuses until `label-check` holds on the issue, and while a `label` batch is pending.
+
+**Access and data:** Claude plan usage, no API credit; asks first. Both run with `CLAUDE_CONFIG_DIR` set to the backup rater's config folder, signed in to the plan that pays.
+
+**How it asks:**
+- The same instructions and act text as `label` (`LABEL_SYSTEM_PROMPT`, `buildLabelMessage`), with the label schema passed as `--json-schema`.
+- `RATER_MODEL` at `medium` effort, with the backup rater's other settings: no tools, plugins, hooks or MCP servers, a new empty folder for each call, and no API key in the environment.
+- **Deliberation:** an answer counts as deliberated when Claude Code reports thinking tokens for it (`usage.output_tokens_details.thinking_tokens` above 0). The API labeler reads deliberation from a thinking block in the response. In Claude Code's streamed output a thinking block came back exactly when that count was above 0.
+  - The count is read from the result `--output-format json` prints, the format the Claude Code caller already uses. In the probe the stream's final result line carried it, as 0 when nothing was thought. A missing count is an error, never read as 0. The first 5 answers of Ticket 7's run confirm the field before the run goes on.
+- **Act text:** `label-check` and `label-backup` build each act's title and text the way `records` does, from the Congress.gov cache and `amendments.json`, rather than taking the text in `records`' list, which can predate a change to how text is built. Fetching an expired response needs `CONGRESS_API_KEY`, which is free.
+  - The text the API saw was not saved, and the API's answers date from 2 to 9 December 2026. A summary Congress.gov added since then changes what Claude Code sees.
+  - Such drift works against the backup: it makes even a perfect copy disagree more. It can make the check stricter, not looser.
+  - Since 9 December 2026 a bill's text starts at its long title, leaving out the lines naming its sponsors (PR #76). The API's answers on 1,320 welfare-health acts were drawn on the older text. They are taken out of `label-draws.jsonl` before the check runs, so it compares like with like.
+
+**Probe (8 December 2026, 3 acts, answers not saved):**
+
+| Act | API answers (* deliberated) | Claude Code | Thinking tokens |
+|---|---|---|---|
+| H.J.Res. 197 | b\*, b\* | b | 316 |
+| H.R. 10415 | a2\*, c\*, c | c | 241 |
+| H.J.Res. 187 | c | c | 0 |
+
+Each call used 2,415 to 3,978 input tokens and 143 to 492 output tokens.
+
+**The check:**
+- **Sample:** fixed by a hash of each act's key, so every run takes the same acts. 100 acts the API asked twice because its first answer was deliberated (group T), and 100 it answered once without deliberating (group O). That is 200 answers, about 660,000 input tokens.
+- **Same class, group T:** Claude Code's answer matches the API's first answer within 5 points of how often the API's second answer did on the same acts. Across all 635 such acts, the API's second answer matched its first on 577 (90.9%).
+- **Deliberation, group T:** Claude Code deliberates within 5 points of how often the API deliberated on its second answer to the same acts. Across all 635 that was 609 (95.9%). Missing deliberation is the costly error, because an unsteady act would settle on one answer.
+- **Same class, group O:** of the acts Claude Code answers without deliberating, at least 95% match the API's answer. The API never asked these twice, so no measured line exists; Jared set 95% on 8 December 2026, above group T's line because these are the acts the API found easy.
+- It holds when all three pass. A labeler as steady as the API should match it about as often as the API matches itself, as with the backup rater.
+- An answer stays valid while the instructions, the schema, the act's text and the model are unchanged. Each line saves a hash of them, and `label-check` asks a changed act again. It refuses a `RATER_MODEL` other than the one behind the issue's labels.
+- Only the latest answer for each sampled act counts, in the check and in `label-backup`'s gate, so a rerun that fails also closes the gate. Answers for acts that new API labels pushed out of the sample do not count.
+- `label-backup`'s gate checks that the saved check answers came from the current instructions, schema and model. It does not rebuild the 200 sampled texts on every run, since a changed act text says nothing about whether Claude Code labels like the API.
+
+**Callouts:**
+- Jared chose the full backup over a tie-break-only one on 8 December 2026 (Appendix A).
+- Once the check holds, answers from both routes count alike under the asking-again rule, and one act's answers may mix them. Every saved answer keeps its route.
+- After the check, labeling costs about 4,000 input tokens an act: the API run averaged 1.26 answers an act (3,333 for 2,637).
+- H.R. 2763 is settled this way: one more answer, after the check holds.
+- The label instructions are welfare's. An issue with label instructions of its own needs API labels before its own check can run.
 
 **Open questions:**
 - None.
@@ -660,6 +711,45 @@ As a reader, I need every member placed so that the chamber diagrams are full.
 **Definition of done:** House and Senate published.
 **Rollback / feature flag:** turn the chamber off in `site/chambers.json`.
 
+### Ticket 7 — Label check
+
+**User Story:**
+As the owner of the labels, I need to know that Claude Code labels like the API labeler before its answers count, so that labeling can go on without API credit.
+
+**Acceptance Criteria (checkbox-ready):**
+- [ ] One Claude Code caller in `src/rater.ts` serves both the rating schema and the label schema, and reports deliberation from thinking tokens.
+- [ ] The record builder can build one act's label text by its key, so `label` and `label-check` send text built the same way.
+- [ ] `label-check` samples, asks, saves and resumes as in §4.3.7. It prints the three measures with their lines, the input tokens per answer, and whether the backup holds.
+- [ ] Tests: the sample is fixed; the lines and the verdict on made-up answers; a changed act is asked again; a wrong model is refused; a missing thinking count is an error.
+- [ ] README: the command, and how the check asks and decides, beside "Testing a backup rater". AGENTS.md: the command, and that it asks first.
+- [ ] After Jared approves, one run on welfare-health: about 200 answers on the plan.
+
+**Rollout:**
+**Test plan:** unit tests with the Claude Code caller mocked; the first 5 answers of the real run read before it goes on.
+**Legacy / migration handling:** none; nothing that exists changes.
+
+**Definition of done:** the run's result is recorded under §4.3.7.
+**Rollback / feature flag:** delete `label-check.jsonl`.
+
+### Ticket 8 — Backup labeler
+
+**User Story:**
+As the owner of the labels, I need to label acts through Claude Code, so that records are not held back for lack of API credit.
+
+**Acceptance Criteria (checkbox-ready):**
+- [ ] `label-draws.jsonl` accepts an answer marked `"via": "claude-code"` with no batch id. Existing lines read as before.
+- [ ] `label-backup` refuses until `label-check` holds and while a `label` batch is pending. It asks one act at a time, saves each answer and rewrites the labels as it goes, and resumes after a stop.
+- [ ] Tests: both refusals; the asking-again rule over answers from both routes; resuming after a stop.
+- [ ] README and AGENTS.md: the command, and that it asks first.
+- [ ] After Jared approves, one run on welfare-health settles H.R. 2763.
+
+**Rollout:**
+**Test plan:** unit tests; after the run, `records -- welfare-health preview all` lists no act to label.
+**Legacy / migration handling:** the API's answers stay as they are.
+
+**Definition of done:** H.R. 2763 is settled, and the 207 records it held back can be written.
+**Rollback / feature flag:** revert the commit that added the answers; the labels come back with it.
+
 ---
 
 ## 6. Rollout plan
@@ -677,6 +767,7 @@ Each run's report shows its calibration and its order agreement before anything 
 - The pilot copies miss the calibration line: stop before Ticket 6 and revisit what built records include.
 - A full run's order agreement falls below 93%: hold that issue's chamber off.
 - A blinding failure is found in a bill's text: fix it, re-place the records that used it, and hold the chamber off until then.
+- The label check fails: stop `label-backup` and label through the API.
 
 ---
 
@@ -694,6 +785,7 @@ Each run's report shows its calibration and its order agreement before anything 
 | A language model researching each member on the web | Covers statements and influence | Hard to source, audit and blind at scale; costly | Revisit after this pipeline |
 | Jared writes every bill's text by hand | No shared drafting style | Up to 12 items for each of about 525 members per issue, many of them different bills | Cost in time; the model drafts and Jared reviews a sample |
 | Prefer bills that split the member's party | Tells members apart better | Picks evidence for difference, not consequence | Most consequential first |
+| A tie-break-only backup labeler: at most one Claude Code answer an act, never its first | No check needed, since every settled class keeps an API answer; small | Every new act's first answer still needs API credit | Jared chose the full backup with a check |
 
 ### B. Reference tables / mappings
 
