@@ -3,6 +3,7 @@ import path from "node:path"
 
 import { BILL_CACHE_DIR, createBillSources, readCacheJson, writeCacheFile, type BillSources, type ListedBill } from "./billSources.ts"
 import { BUILT_LABEL, buildRecord, isCitable, rosterSubjects, type BuiltRecord, type CandidateBill } from "./build.ts"
+import { labelTextOf } from "./comparisons.ts"
 import {
   loadAmendments,
   loadLabelDraws,
@@ -25,7 +26,6 @@ type Subject = Key["subjects"][number]
 export const TO_WORD_DIR = path.join(".cache", "to-word")
 export const TO_LABEL_DIR = path.join(".cache", "to-label")
 export const TO_FETCH_DIR = path.join(".cache", "to-fetch")
-const LABEL_TEXT_LIMIT = 6000
 const FEWEST_HOUSE_VOTERS = 400
 
 export interface MemberBuild {
@@ -144,7 +144,7 @@ const toLabelList = async (bills: BillSources, gathered: Gathered[], builds: Mem
       await unlessNoAnswer(`the text of ${key}`, async () => ({
         key,
         title: found.word.title,
-        text: found.word.summary ?? (found.bill ? ((await bills.billText(found.bill))?.slice(0, LABEL_TEXT_LIMIT) ?? null) : null),
+        text: found.word.summary ?? (found.bill ? labelTextOf(await bills.billText(found.bill)) : null),
       })),
     ]
   }).then((lists) => lists.flat())

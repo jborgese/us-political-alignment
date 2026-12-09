@@ -155,3 +155,12 @@ export const LABEL_SYSTEM_PROMPT = [
 
 export const buildLabelMessage = ({ title, text }: { title: string; text: string | null }): string =>
   ["<title>", title, "</title>", "", "<text>", text ?? "No summary or text is available.", "</text>"].join("\n")
+
+const LABEL_TEXT_LIMIT = 6000
+const LONG_TITLE = /(?<=_{5} )(?:A BILL|AN ACT|JOINT RESOLUTION)\b/
+
+export const labelTextOf = (billText: string | null): string | null => {
+  if (billText === null) return null
+  const start = billText.search(LONG_TITLE)
+  return start === -1 ? null : billText.slice(start, start + LABEL_TEXT_LIMIT)
+}
