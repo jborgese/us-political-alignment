@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend the earned income credit to workers with no children aged 18 and over, ending its lower age limit of 25 and upper limit of 65",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10955",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10955ih/html/BILLS-119hr10955ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover nutrition therapy for eating disorders under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2495"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let people displaced by or living in disaster areas use the previous year's earned income, if higher, for the earned income credit and the refundable part of the tax credit for children, among other disaster tax relief",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6842",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6842ih/html/BILLS-119hr6842ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover acupuncture under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1667"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover custom fabricated breast prostheses, including replacements, after breast removal under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10921",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10921ih/html/BILLS-119hr10921ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover peer support services for people with mental health or substance use conditions at community mental health centers and health clinics under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6841",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6841ih/html/BILLS-119hr6841ih.htm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make school breakfast and lunch free for every child in participating schools, with higher national payments per meal, and to widen free meals and summer grocery benefits for children, and meals in child care and after-school programs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8798"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to make school meals free for every child",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/OMARMN_062_xml260422115946604.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require schools to enroll children in free meals using records that already show they qualify, to back-date that enrollment to the start of the school year, and to bar singling out children whose families owe meal fees",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5655"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace the tax credit for children with a refundable monthly payment of $300 per child aged six and over and $360 per younger child, reduced for higher incomes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2763",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2763ih/html/BILLS-119hr2763ih.htm"
+      ]
+    }
+  ]
+}

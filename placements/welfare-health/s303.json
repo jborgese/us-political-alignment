@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover services in assisted living under public health coverage for low-income residents and to favor low-income housing tax credit projects that provide long-term care for older people",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8662"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let short-term health plans, which need not cover existing conditions, last up to a year and be renewed for up to three years, undoing a four-month limit, and to make insurers renew them on request",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6420"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let people whose income is too high for premium subsidies buy catastrophic health plans, which have lower premiums and high deductibles",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6421"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to limit all aid paid from the block grant for cash assistance for low-income families with children to families with income under twice the poverty line, to require regional governments to spend the grant within two years, and to tighten checks on improper payments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8872"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

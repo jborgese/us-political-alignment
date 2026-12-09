@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to apply the payroll tax to all earnings after 2031 and tie yearly increases in public pension benefits to older people's costs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4968"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to bar using any funds to narrow eligibility, enrollment, funding or benefits of public health coverage for children",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/TOKUDA Amendment CHIP Funding250701124843802.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting public pension and disability benefits as income for food assistance for low-income households",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4967"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to set separate food cost adjustments for urban and rural parts of one region when setting maximum monthly food assistance benefits for low-income households",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6368"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

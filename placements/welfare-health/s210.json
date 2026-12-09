@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to repeal the period's budget law's shift of food assistance costs for low-income households to regional governments",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/SNAP Amendment Houlahan251111164837150.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to bar distributing its funds if the budget office finds it would raise the cost of living, including health insurance premiums, for households with taxable income under $400,000",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/Cost of Living Amendment Houlahan251111155439836.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to exempt people with disabilities from the period's budget law's requirement to re-prove eligibility for public health coverage for low-income residents every six months",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/OBBBA ADA Amendment Houlahan251111163110027.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    }
+  ]
+}

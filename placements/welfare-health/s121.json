@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to require regional governments to spend all their savings from lower enrollment on public health coverage for low-income residents",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_008_xml250520164839790.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to require regional governments to spend all their savings from lower enrollment on public health coverage for low-income residents",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/CARTLA_023_xml250701132243977.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise to 100 percent the national share of what regional governments spend on outreach and enrollment for public health coverage for low-income residents and for children",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8650",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr8650ih/html/BILLS-119hr8650ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
+      ]
+    }
+  ]
+}

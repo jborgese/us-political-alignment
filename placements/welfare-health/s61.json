@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a funding bill to cancel the period's budget law's $75 billion increase for immigration enforcement and use the savings to undo some of its health coverage cuts",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7148",
+        "https://amendments-rules.house.gov/amendments/AMO_065_xml260202152820629.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to delay some of the period's budget law's food assistance changes until the agriculture agency certifies they will not worsen food security",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_350_xml (1)260422132652958.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to move all of another bill's funding to a national program that helps low-income households pay energy bills",
+      "sources": [
+        "https://rules.house.gov/bill/119/s-2",
+        "https://amendments-rules.house.gov/amendments/AMO_079_xml260608124258641.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repay regional governments that use their own funds to keep the national food program for low-income pregnant women, new mothers and young children running during a funding lapse",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5705"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the public pension's one-time payment on a worker's death from $255 to $2,900, rising with inflation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6424"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

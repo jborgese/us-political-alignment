@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a broad housing bill that, among other changes, opened a national affordable housing grant program to households with income up to the local median, excluded veterans' disability payments from income for a supportive housing program, and eased rules for building homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+        "https://www.cbo.gov/publication/62570"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to keep rural rental assistance in place when its housing is foreclosed, make permanent a program to preserve that housing, and widen eligibility for rural home repair loans and grants",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4957"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to bar food assistance for low-income households from paying for soft drinks, candy, ice cream and prepared desserts",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/479"
+      ]
+    }
+  ]
+}

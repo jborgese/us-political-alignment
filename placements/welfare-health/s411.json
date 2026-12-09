@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar regional governments from using national funds for cash assistance for low-income families with children to replace their own spending",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2584"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make the child and dependent care tax credit refundable and larger, and to raise the tax-free limit on child care benefits from employers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2900"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise what public health coverage for older residents pays its private plans in areas where hospital wages rose by more than 20 percent in a year",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2610"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar public health coverage for low-income residents, for children and for older residents from paying for gender transition procedures, to drop those procedures from the benefits individual insurance must cover, and to end tax deductions for them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3205",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3205ih/html/BILLS-119hr3205ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to limit all aid paid from the block grant for cash assistance for low-income families with children to families with income under twice the poverty line, to require regional governments to spend the grant within two years, and to tighten checks on improper payments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8872"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

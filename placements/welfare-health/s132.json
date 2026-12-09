@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to phase out by 2030 the five-month wait for the public disability benefit, and to end the two-year wait before its recipients join public health coverage for older residents when other insurance would cost them more than a set share of income",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/930"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let local governments in regions that did not expand public health coverage for low-income residents cover low-income adults themselves, with the national government paying its share for that coverage",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/608"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to keep the expanded premium subsidies for individually purchased health insurance, and to offer subsidized individual insurance to people who would lose coverage under the bill and to low-income adults in regions that did not expand public health coverage for low-income residents",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/APTC incr and cov gap_xml250520130011069.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add dental, vision and hearing care, including dentures, eyeglasses and hearing aids, to public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2045"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let enrollees in public health coverage for older residents buy supplemental insurance at any time without being refused or charged more for their health, and to end limits on what that insurance may cover for new enrollees",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/610"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

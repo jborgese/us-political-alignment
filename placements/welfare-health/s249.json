@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund grants to regional governments to help eligible people buy a home",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2064"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to make the expanded premium subsidies for individually purchased health insurance permanent",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/Permanent ACA Extension251111171624205.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to extend the expanded premium subsidies for individually purchased health insurance for one year",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/1 year ACA Extension251111182353957.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover audio-only telehealth at home from the national health program for tribal communities under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2639"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to confirm that regional governments are repaid for food assistance for low-income households and another national nutrition program, and to require repayment for other nutrition programs",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/SNAP Amdt251111170146918.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

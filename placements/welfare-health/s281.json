@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend the earned income credit to low-income college students and otherwise enlarge it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2338"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting yearly cost-of-living increases in the public pension, railroad retirement and veterans' benefits, and regional supplements to the low-income cash benefit for older and disabled people, as income for food assistance for low-income households",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6986"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to make the tax credit for children fully refundable, so that families whose income is too low to owe tax receive all of it",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/CTC Full Refundability Amendment to Rules Committee Print 119-3250519132526768.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to apply the payroll tax to all earnings by 2035 and raise its rate from 6.2 to 6.5 percent, and to raise public pension benefits for lifetime low earners and long-time recipients",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3517"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar cost sharing in private and employer health plans for mental health and addiction care from the start of pregnancy until a year after it ends",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7227"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents to cover prenatal, delivery and postpartum services from doulas, midwives and lactation support providers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9712"
+      ]
+    }
+  ]
+}

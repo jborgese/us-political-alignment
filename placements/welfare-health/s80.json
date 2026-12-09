@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal in full the national health insurance law that created premium subsidies for individually purchased insurance, expanded public health coverage for low-income adults, and barred insurers from refusing people with existing conditions",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/114"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments waive national rules for individually purchased health insurance and pay residents their premium subsidies into personal health accounts instead, to widen tax-favored health savings accounts, association plans and short-term plans, and to bar national funds from paying for abortion or gender transition procedures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6512",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6512ih/html/BILLS-119hr6512ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to exempt people from the requirement to hold health insurance where fewer than two insurers sell individually purchased plans, and to bar subsidies for national officials and legislators who must buy such plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/127"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a funding bill to bar housing and community development funds from paying for assistance to people who are not nationals or lawful permanent residents, or going to regional, local or tribal governments that run programs offering such assistance",
+      "sources": [
+        "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
+        "https://amendments-rules.house.gov/amendments/BIGGS_103_xml260121090927778.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend short-term health plans to an initial term of under 12 months and up to 36 months with renewals",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/90"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let small employers and self-employed people band together in association health plans that are treated as large employer plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+        "https://www.cbo.gov/publication/62490"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to repeal a 2022 law, including its provisions that let public health coverage for older residents negotiate the prices of some drugs and that capped what its enrollees pay for drugs each year, along with the law's climate and tax measures",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/191"
+      ]
+    }
+  ],
+  "noPosition": [
+    "soft-drink-amendment"
+  ]
+}

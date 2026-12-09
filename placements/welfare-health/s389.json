@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let buyers of individually purchased health insurance take deposits into a health savings account in place of reduced cost sharing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1157"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/539"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit cash assistance for low-income families with children, among immigrants, to permanent residents and a few others, ending eligibility for refugees and asylees",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7925"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar sex offenders from premium subsidies for individually purchased health insurance and from national funding for public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7453",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7453ih/html/BILLS-119hr7453ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to start immediately the period's budget law's limits on which immigrants may get public health coverage for low-income residents, and to end the higher national funding share for regional governments that use their own funds to cover immigrants without legal status",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4384",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4384ih/html/BILLS-119hr4384ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to end eligibility for food assistance for low-income households for entrants from one country admitted under a special immigration status",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/HAITIAN SNAP260421160200545.pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to give free school breakfast and lunch to students in households with income up to 224 percent of the poverty line, up from 130 percent, ending reduced-price meals",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2680"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make school breakfast and lunch free for every child in participating schools, with higher national payments per meal, and to widen free meals in summer, child care and after-school programs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8728"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a refundable tax credit of up to $350 for what people pay for gas and electricity at home",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/615"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents to cover lung cancer biomarker testing from 2027",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6320",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6320ih/html/BILLS-119hr6320ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for older residents to cover lung cancer biomarker testing from 2027, paid at 100 percent of reasonable charges",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6321",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6321ih/html/BILLS-119hr6321ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to offer a public health insurance plan run by the national government alongside private plans in the marketplace for individually purchased health insurance, from 2027",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7023"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar public health coverage for low-income residents from recovering the cost of care from enrollees' estates after they die, and to lift its existing liens on their homes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6951"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover outpatient care for people with ALS, including specialist, therapy, nursing, dietary and respiratory support, under public health coverage for older residents from 2027, paid at a set amount per visit",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7336",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7336ih/html/BILLS-119hr7336ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to have public health coverage for older residents pay for testing and treatment by pharmacists for flu, COVID-19, RSV and strep throat, which it had covered only during the pandemic emergency",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3164",
+        "https://www.cbo.gov/publication/62827"
+      ]
+    }
+  ]
+}

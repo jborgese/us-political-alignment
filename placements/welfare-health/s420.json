@@ -1,0 +1,16 @@
+{
+  "items": [],
+  "emptySlots": [
+    "changes-health",
+    "changes-income",
+    "seeks"
+  ],
+  "noPosition": [
+    "budget-law-health",
+    "subsidy-extension",
+    "employer-plan-bill",
+    "budget-law-food",
+    "food-funding-bill",
+    "soft-drink-amendment"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to end automatic eligibility for food assistance for low-income households through other low-income benefits",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/Cloud_Amendmnet - BBCE Loophole250520203414559.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require an asset test, $10,000 or $20,000 for couples from 2029, for adults covered by public health coverage for low-income residents through its expansion",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9345"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to lower in steps, from 70 percent to 55 percent by 2029, the national share of funding for public health coverage for low-income residents in the capital district, and then set it by the regular formula",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5815",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5815ih/html/BILLS-119hr5815ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a health bill to bar premium subsidies for individually purchased health insurance from paying for plans that cover abortion",
+      "sources": [
+        "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+        "https://amendments-rules.house.gov/amendments/PTC Abortion Amendment251216105310936.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a health bill to require health insurers to pay out-of-network providers the same rates as in-network providers and not to stop in-network providers from treating out-of-network patients",
+      "sources": [
+        "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+        "https://amendments-rules.house.gov/amendments/Provider Networks Amendment251216110543866.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a health bill to let anyone buy catastrophic health plans, which have lower premiums and high deductibles",
+      "sources": [
+        "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+        "https://amendments-rules.house.gov/amendments/Catastrophic Plan Amendment251216110921375.pdf"
+      ]
+    }
+  ]
+}

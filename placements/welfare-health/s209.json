@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to repeal the food assistance changes of the period's budget law, including its wider work requirements, its new cost share for regional governments and its limit on benefit growth. Those changes reduced national funding for food assistance for low-income households by about 16 percent over ten years",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6088",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6088ih/html/BILLS-119hr6088ih.htm",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48552/R48552.7.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to keep food assistance for low-income households, the national food program for low-income pregnant women, new mothers and young children, and a related block grant funded during a lapse in this year's funding",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5950"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to keep food assistance for low-income households paid without interruption during any lapse in funding",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/SNAP Contengency Amendment 251111173323499.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen automatic eligibility for the national food program for low-income pregnant women, new mothers and young children to households on public health coverage, food assistance, early education programs and other aid, and to lengthen certification periods",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10393"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to have the national government pay 100 percent of the administrative personnel costs of food assistance for low-income households, up from about half, and to set a pay floor for regional administrators",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3442"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to repeal the period's budget law's increase in regional governments' share of food assistance administrative costs, and to have the national government pay all of their food assistance staff costs",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/SNAP Admin Amendment Floor AMS260422114239026.pdf"
+      ]
+    }
+  ]
+}

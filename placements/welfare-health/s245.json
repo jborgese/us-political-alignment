@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar regional governments from covering immigrants without legal status in public health coverage for low-income residents, even with their own funds, except for emergencies",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/584"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting the sale of a person's home as income when setting their premiums in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3007"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6130"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to let small employers and self-employed people band together in association health plans that are treated as large employer plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+        "https://www.cbo.gov/publication/62490"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Signed a petition to force a vote on a one-year extension, with an income cap and checks against fraud, of the expanded premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://clerk.house.gov/DischargePetition/2025121013",
+        "https://www.washingtonexaminer.com/news/3915717/obamacare-discharge-petitions-limbo-democratic-leadership/"
+      ]
+    }
+  ]
+}

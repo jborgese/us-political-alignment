@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for low-income residents and for children to keep adults, not only children, enrolled for 12 months at a time",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4028"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to make home and community-based long-term care a required benefit of public health coverage for low-income residents, to widen eligibility for it, to end recovery of care costs from enrollees' estates and to support the direct care workforce",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8540"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise the national funding share for home and community-based care under public health coverage for low-income residents in 2026 and 2027",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4029"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to add long-term personal care at home as a benefit of public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10020"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cap yearly out-of-pocket costs in traditional public health coverage for older residents at $5,000 from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/11041"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar private health plans from charging cost sharing for diagnostic and supplemental breast examinations",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3037",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr3037ih/html/BILLS-119hr3037ih.htm"
+      ]
+    }
+  ]
+}

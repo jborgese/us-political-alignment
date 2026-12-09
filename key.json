@@ -825,6 +825,3986 @@
         "Steil"
       ],
       "rollCallId": "S001213"
+    },
+    {
+      "id": "s54",
+      "name": "Robert B. Aderholt",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000055"
+    },
+    {
+      "id": "s55",
+      "name": "Jake Auchincloss",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000148"
+    },
+    {
+      "id": "s56",
+      "name": "Mark E. Amodei",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000369"
+    },
+    {
+      "id": "s57",
+      "name": "Alma S. Adams",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000370"
+    },
+    {
+      "id": "s58",
+      "name": "Rick W. Allen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000372"
+    },
+    {
+      "id": "s59",
+      "name": "Jodey C. Arrington",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000375"
+    },
+    {
+      "id": "s60",
+      "name": "Mark Alford",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000379"
+    },
+    {
+      "id": "s61",
+      "name": "Gabe Amo",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000380"
+    },
+    {
+      "id": "s62",
+      "name": "Yassamin Ansari",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "A000381"
+    },
+    {
+      "id": "s63",
+      "name": "Sanford D. Bishop",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B000490"
+    },
+    {
+      "id": "s64",
+      "name": "Cliff Bentz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B000668"
+    },
+    {
+      "id": "s65",
+      "name": "Stephanie I. Bice",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B000740"
+    },
+    {
+      "id": "s66",
+      "name": "Lauren Boebert",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B000825"
+    },
+    {
+      "id": "s67",
+      "name": "Gus M. Bilirakis",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001257"
+    },
+    {
+      "id": "s68",
+      "name": "Vern Buchanan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001260"
+    },
+    {
+      "id": "s69",
+      "name": "Suzanne Bonamici",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001278"
+    },
+    {
+      "id": "s70",
+      "name": "Joyce Beatty",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001281"
+    },
+    {
+      "id": "s71",
+      "name": "Andy Barr",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001282"
+    },
+    {
+      "id": "s72",
+      "name": "Julia Brownley",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001285"
+    },
+    {
+      "id": "s73",
+      "name": "Ami Bera",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001287"
+    },
+    {
+      "id": "s74",
+      "name": "Brian Babin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001291"
+    },
+    {
+      "id": "s75",
+      "name": "Donald S. Beyer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001292"
+    },
+    {
+      "id": "s76",
+      "name": "Mike Bost",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001295"
+    },
+    {
+      "id": "s77",
+      "name": "Brendan F. Boyle",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001296"
+    },
+    {
+      "id": "s78",
+      "name": "Don Bacon",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001298"
+    },
+    {
+      "id": "s79",
+      "name": "Jack Bergman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001301"
+    },
+    {
+      "id": "s80",
+      "name": "Andy Biggs",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001302"
+    },
+    {
+      "id": "s81",
+      "name": "Troy Balderson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001306"
+    },
+    {
+      "id": "s82",
+      "name": "James R. Baird",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001307"
+    },
+    {
+      "id": "s83",
+      "name": "Tim Burchett",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001309"
+    },
+    {
+      "id": "s84",
+      "name": "Shontel M. Brown",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001313"
+    },
+    {
+      "id": "s85",
+      "name": "Aaron Bean",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001314"
+    },
+    {
+      "id": "s86",
+      "name": "Nikki Budzinski",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001315"
+    },
+    {
+      "id": "s87",
+      "name": "Josh Brecheen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001317"
+    },
+    {
+      "id": "s88",
+      "name": "Becca Balint",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001318"
+    },
+    {
+      "id": "s89",
+      "name": "Tom Barrett",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001321"
+    },
+    {
+      "id": "s90",
+      "name": "Michael Baumgartner",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001322"
+    },
+    {
+      "id": "s91",
+      "name": "Nicholas J. Begich",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001323"
+    },
+    {
+      "id": "s92",
+      "name": "Wesley Bell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001324"
+    },
+    {
+      "id": "s93",
+      "name": "Sheri Biggs",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001325"
+    },
+    {
+      "id": "s94",
+      "name": "Janelle S. Bynum",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001326"
+    },
+    {
+      "id": "s95",
+      "name": "Everton Blair",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "B001328"
+    },
+    {
+      "id": "s96",
+      "name": "Ken Calvert",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C000059"
+    },
+    {
+      "id": "s97",
+      "name": "James E. Clyburn",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C000537"
+    },
+    {
+      "id": "s98",
+      "name": "Kat Cammack",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001039"
+    },
+    {
+      "id": "s99",
+      "name": "John R. Carter",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001051"
+    },
+    {
+      "id": "s100",
+      "name": "Tom Cole",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001053"
+    },
+    {
+      "id": "s101",
+      "name": "Ed Case",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001055"
+    },
+    {
+      "id": "s102",
+      "name": "Jim Costa",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001059"
+    },
+    {
+      "id": "s103",
+      "name": "Emanuel Cleaver",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001061"
+    },
+    {
+      "id": "s104",
+      "name": "Kathy Castor",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001066"
+    },
+    {
+      "id": "s105",
+      "name": "Yvette D. Clarke",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001067"
+    },
+    {
+      "id": "s106",
+      "name": "Steve Cohen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001068"
+    },
+    {
+      "id": "s107",
+      "name": "Joe Courtney",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001069"
+    },
+    {
+      "id": "s108",
+      "name": "André Carson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001072"
+    },
+    {
+      "id": "s109",
+      "name": "Judy Chu",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001080"
+    },
+    {
+      "id": "s110",
+      "name": "Eric A. \"Rick\" Crawford",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001087"
+    },
+    {
+      "id": "s111",
+      "name": "Joaquin Castro",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001091"
+    },
+    {
+      "id": "s112",
+      "name": "Katherine M. Clark",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001101"
+    },
+    {
+      "id": "s113",
+      "name": "Earl L. \"Buddy\" Carter",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001103"
+    },
+    {
+      "id": "s114",
+      "name": "James Comer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001108"
+    },
+    {
+      "id": "s115",
+      "name": "J. Luis Correa",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001110"
+    },
+    {
+      "id": "s116",
+      "name": "Michael Cloud",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001115"
+    },
+    {
+      "id": "s117",
+      "name": "Sean Casten",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001117"
+    },
+    {
+      "id": "s118",
+      "name": "Dan Crenshaw",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001120"
+    },
+    {
+      "id": "s119",
+      "name": "Jason Crow",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001121"
+    },
+    {
+      "id": "s120",
+      "name": "Gilbert Ray Cisneros",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001123"
+    },
+    {
+      "id": "s121",
+      "name": "Troy A. Carter",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001125"
+    },
+    {
+      "id": "s122",
+      "name": "Mike Carey",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001126"
+    },
+    {
+      "id": "s123",
+      "name": "Mike Collins",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001129"
+    },
+    {
+      "id": "s124",
+      "name": "Jasmine Crockett",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001130"
+    },
+    {
+      "id": "s125",
+      "name": "Greg Casar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001131"
+    },
+    {
+      "id": "s126",
+      "name": "Elijah Crane",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001132"
+    },
+    {
+      "id": "s127",
+      "name": "Juan Ciscomani",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001133"
+    },
+    {
+      "id": "s128",
+      "name": "Herbert C. Conaway",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001136"
+    },
+    {
+      "id": "s129",
+      "name": "Jeff Crank",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "C001137"
+    },
+    {
+      "id": "s130",
+      "name": "Danny K. Davis",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000096"
+    },
+    {
+      "id": "s131",
+      "name": "Diana DeGette",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000197"
+    },
+    {
+      "id": "s132",
+      "name": "Lloyd Doggett",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000399"
+    },
+    {
+      "id": "s133",
+      "name": "Christopher R. Deluzio",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000530"
+    },
+    {
+      "id": "s134",
+      "name": "Monica De La Cruz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000594"
+    },
+    {
+      "id": "s135",
+      "name": "Mario Diaz-Balart",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000600"
+    },
+    {
+      "id": "s136",
+      "name": "Scott DesJarlais",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000616"
+    },
+    {
+      "id": "s137",
+      "name": "Suzan K. DelBene",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000617"
+    },
+    {
+      "id": "s138",
+      "name": "Mark DeSaulnier",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000623"
+    },
+    {
+      "id": "s139",
+      "name": "Debbie Dingell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000624"
+    },
+    {
+      "id": "s140",
+      "name": "Warren Davidson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000626"
+    },
+    {
+      "id": "s141",
+      "name": "Neal P. Dunn",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000628"
+    },
+    {
+      "id": "s142",
+      "name": "Sharice Davids",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000629"
+    },
+    {
+      "id": "s143",
+      "name": "Madeleine Dean",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000631"
+    },
+    {
+      "id": "s144",
+      "name": "Troy Downing",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000634"
+    },
+    {
+      "id": "s145",
+      "name": "Maxine Dexter",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "D000635"
+    },
+    {
+      "id": "s146",
+      "name": "Jake Ellzey",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000071"
+    },
+    {
+      "id": "s147",
+      "name": "Mike Ezell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000235"
+    },
+    {
+      "id": "s148",
+      "name": "Chuck Edwards",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000246"
+    },
+    {
+      "id": "s149",
+      "name": "Tom Emmer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000294"
+    },
+    {
+      "id": "s150",
+      "name": "Dwight Evans",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000296"
+    },
+    {
+      "id": "s151",
+      "name": "Adriano Espaillat",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000297"
+    },
+    {
+      "id": "s152",
+      "name": "Ron Estes",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000298"
+    },
+    {
+      "id": "s153",
+      "name": "Veronica Escobar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000299"
+    },
+    {
+      "id": "s154",
+      "name": "Gabe Evans",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000300"
+    },
+    {
+      "id": "s155",
+      "name": "Sarah Elfreth",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "E000301"
+    },
+    {
+      "id": "s156",
+      "name": "Cleo Fields",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000110"
+    },
+    {
+      "id": "s157",
+      "name": "Pat Fallon",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000246"
+    },
+    {
+      "id": "s158",
+      "name": "Randy Feenstra",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000446"
+    },
+    {
+      "id": "s159",
+      "name": "Virginia Foxx",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000450"
+    },
+    {
+      "id": "s160",
+      "name": "Bill Foster",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000454"
+    },
+    {
+      "id": "s161",
+      "name": "Charles J. \"Chuck\" Fleischmann",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000459"
+    },
+    {
+      "id": "s162",
+      "name": "Lois Frankel",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000462"
+    },
+    {
+      "id": "s163",
+      "name": "Lizzie Fletcher",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000468"
+    },
+    {
+      "id": "s164",
+      "name": "Russ Fulcher",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000469"
+    },
+    {
+      "id": "s165",
+      "name": "Michelle Fischbach",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000470"
+    },
+    {
+      "id": "s166",
+      "name": "Scott Fitzgerald",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000471"
+    },
+    {
+      "id": "s167",
+      "name": "Scott Franklin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000472"
+    },
+    {
+      "id": "s168",
+      "name": "Mike Flood",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000474"
+    },
+    {
+      "id": "s169",
+      "name": "Brad Finstad",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000475"
+    },
+    {
+      "id": "s170",
+      "name": "Maxwell Frost",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000476"
+    },
+    {
+      "id": "s171",
+      "name": "Valerie P. Foushee",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000477"
+    },
+    {
+      "id": "s172",
+      "name": "Russell Fry",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000478"
+    },
+    {
+      "id": "s173",
+      "name": "Vince Fong",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000480"
+    },
+    {
+      "id": "s174",
+      "name": "Shomari Figures",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000481"
+    },
+    {
+      "id": "s175",
+      "name": "Julie Fedorchak",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000482"
+    },
+    {
+      "id": "s176",
+      "name": "Laura Friedman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000483"
+    },
+    {
+      "id": "s177",
+      "name": "Randy Fine",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000484"
+    },
+    {
+      "id": "s178",
+      "name": "Clay Fuller",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "F000485"
+    },
+    {
+      "id": "s179",
+      "name": "Sam Graves",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000546"
+    },
+    {
+      "id": "s180",
+      "name": "Al Green",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000553"
+    },
+    {
+      "id": "s181",
+      "name": "Brett Guthrie",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000558"
+    },
+    {
+      "id": "s182",
+      "name": "John Garamendi",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000559"
+    },
+    {
+      "id": "s183",
+      "name": "Paul A. Gosar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000565"
+    },
+    {
+      "id": "s184",
+      "name": "H. Morgan Griffith",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000568"
+    },
+    {
+      "id": "s185",
+      "name": "Glenn Grothman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000576"
+    },
+    {
+      "id": "s186",
+      "name": "Vicente Gonzalez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000581"
+    },
+    {
+      "id": "s187",
+      "name": "Josh Gottheimer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000583"
+    },
+    {
+      "id": "s188",
+      "name": "Jesús G. \"Chuy\" García",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000586"
+    },
+    {
+      "id": "s189",
+      "name": "Sylvia R. Garcia",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000587"
+    },
+    {
+      "id": "s190",
+      "name": "Lance Gooden",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000589"
+    },
+    {
+      "id": "s191",
+      "name": "Michael Guest",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000591"
+    },
+    {
+      "id": "s192",
+      "name": "Carlos A. Gimenez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000593"
+    },
+    {
+      "id": "s193",
+      "name": "Robert Garcia",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000598"
+    },
+    {
+      "id": "s194",
+      "name": "Daniel S. Goldman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000599"
+    },
+    {
+      "id": "s195",
+      "name": "Craig A. Goldman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000601"
+    },
+    {
+      "id": "s196",
+      "name": "Laura Gillen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000602"
+    },
+    {
+      "id": "s197",
+      "name": "Brandon Gill",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000603"
+    },
+    {
+      "id": "s198",
+      "name": "Maggie Goodlander",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000604"
+    },
+    {
+      "id": "s199",
+      "name": "Adelita S. Grijalva",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000606"
+    },
+    {
+      "id": "s200",
+      "name": "James Gallagher",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "G000607"
+    },
+    {
+      "id": "s201",
+      "name": "Steny H. Hoyer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H000874"
+    },
+    {
+      "id": "s202",
+      "name": "James A. Himes",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001047"
+    },
+    {
+      "id": "s203",
+      "name": "Bill Huizenga",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001058"
+    },
+    {
+      "id": "s204",
+      "name": "Steven Horsford",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001066"
+    },
+    {
+      "id": "s205",
+      "name": "Richard Hudson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001067"
+    },
+    {
+      "id": "s206",
+      "name": "Jared Huffman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001068"
+    },
+    {
+      "id": "s207",
+      "name": "J. French Hill",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001072"
+    },
+    {
+      "id": "s208",
+      "name": "Clay Higgins",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001077"
+    },
+    {
+      "id": "s209",
+      "name": "Jahana Hayes",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001081"
+    },
+    {
+      "id": "s210",
+      "name": "Chrissy Houlahan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001085"
+    },
+    {
+      "id": "s211",
+      "name": "Diana Harshbarger",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001086"
+    },
+    {
+      "id": "s212",
+      "name": "Ashley Hinson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001091"
+    },
+    {
+      "id": "s213",
+      "name": "Erin Houchin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001093"
+    },
+    {
+      "id": "s214",
+      "name": "Val T. Hoyle",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001094"
+    },
+    {
+      "id": "s215",
+      "name": "Wesley Hunt",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001095"
+    },
+    {
+      "id": "s216",
+      "name": "Harriet M. Hageman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001096"
+    },
+    {
+      "id": "s217",
+      "name": "Abraham J. Hamadeh",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001098"
+    },
+    {
+      "id": "s218",
+      "name": "Mike Haridopolos",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001099"
+    },
+    {
+      "id": "s219",
+      "name": "Pat Harrigan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001101"
+    },
+    {
+      "id": "s220",
+      "name": "Mark Harris",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "H001102"
+    },
+    {
+      "id": "s221",
+      "name": "Darrell Issa",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "I000056"
+    },
+    {
+      "id": "s222",
+      "name": "Glenn Ivey",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "I000058"
+    },
+    {
+      "id": "s223",
+      "name": "Henry C. \"Hank\" Johnson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000288"
+    },
+    {
+      "id": "s224",
+      "name": "Jim Jordan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000289"
+    },
+    {
+      "id": "s225",
+      "name": "Hakeem S. Jeffries",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000294"
+    },
+    {
+      "id": "s226",
+      "name": "Mike Johnson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000299"
+    },
+    {
+      "id": "s227",
+      "name": "Dusty Johnson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000301"
+    },
+    {
+      "id": "s228",
+      "name": "John Joyce",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000302"
+    },
+    {
+      "id": "s229",
+      "name": "Ronny Jackson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000304"
+    },
+    {
+      "id": "s230",
+      "name": "Sara Jacobs",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000305"
+    },
+    {
+      "id": "s231",
+      "name": "John James",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000307"
+    },
+    {
+      "id": "s232",
+      "name": "Jonathan L. Jackson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000309"
+    },
+    {
+      "id": "s233",
+      "name": "Julie Johnson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000310"
+    },
+    {
+      "id": "s234",
+      "name": "Brian Jack",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "J000311"
+    },
+    {
+      "id": "s235",
+      "name": "Marcy Kaptur",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000009"
+    },
+    {
+      "id": "s236",
+      "name": "William R. Keating",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000375"
+    },
+    {
+      "id": "s237",
+      "name": "Mike Kelly",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000376"
+    },
+    {
+      "id": "s238",
+      "name": "Robin L. Kelly",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000385"
+    },
+    {
+      "id": "s239",
+      "name": "Trent Kelly",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000388"
+    },
+    {
+      "id": "s240",
+      "name": "Ro Khanna",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000389"
+    },
+    {
+      "id": "s241",
+      "name": "Raja Krishnamoorthi",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000391"
+    },
+    {
+      "id": "s242",
+      "name": "David Kustoff",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000392"
+    },
+    {
+      "id": "s243",
+      "name": "Young Kim",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000397"
+    },
+    {
+      "id": "s244",
+      "name": "Sydney Kamlager-Dove",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000400"
+    },
+    {
+      "id": "s245",
+      "name": "Kevin Kiley",
+      "kind": "member",
+      "group": "House members",
+      "party": "Independent",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000401"
+    },
+    {
+      "id": "s246",
+      "name": "Timothy M. Kennedy",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000402"
+    },
+    {
+      "id": "s247",
+      "name": "Mike Kennedy",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000403"
+    },
+    {
+      "id": "s248",
+      "name": "Brad Knott",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "K000405"
+    },
+    {
+      "id": "s249",
+      "name": "Teresa Leger Fernandez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000273"
+    },
+    {
+      "id": "s250",
+      "name": "Zoe Lofgren",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000397"
+    },
+    {
+      "id": "s251",
+      "name": "Frank D. Lucas",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000491"
+    },
+    {
+      "id": "s252",
+      "name": "John B. Larson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000557"
+    },
+    {
+      "id": "s253",
+      "name": "Rick Larsen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000560"
+    },
+    {
+      "id": "s254",
+      "name": "Stephen F. Lynch",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000562"
+    },
+    {
+      "id": "s255",
+      "name": "Robert E. Latta",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000566"
+    },
+    {
+      "id": "s256",
+      "name": "Ted Lieu",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000582"
+    },
+    {
+      "id": "s257",
+      "name": "Barry Loudermilk",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000583"
+    },
+    {
+      "id": "s258",
+      "name": "Darin LaHood",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000585"
+    },
+    {
+      "id": "s259",
+      "name": "Susie Lee",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000590"
+    },
+    {
+      "id": "s260",
+      "name": "Mike Levin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000593"
+    },
+    {
+      "id": "s261",
+      "name": "Julia Letlow",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000595"
+    },
+    {
+      "id": "s262",
+      "name": "Anna Paulina Luna",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000596"
+    },
+    {
+      "id": "s263",
+      "name": "Laurel M. Lee",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000597"
+    },
+    {
+      "id": "s264",
+      "name": "Nick LaLota",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000598"
+    },
+    {
+      "id": "s265",
+      "name": "Michael Lawler",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000599"
+    },
+    {
+      "id": "s266",
+      "name": "Nicholas A. Langworthy",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000600"
+    },
+    {
+      "id": "s267",
+      "name": "Greg Landsman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000601"
+    },
+    {
+      "id": "s268",
+      "name": "Summer L. Lee",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000602"
+    },
+    {
+      "id": "s269",
+      "name": "Morgan Luttrell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000603"
+    },
+    {
+      "id": "s270",
+      "name": "George Latimer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000606"
+    },
+    {
+      "id": "s271",
+      "name": "Sam T. Liccardo",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "L000607"
+    },
+    {
+      "id": "s272",
+      "name": "Nancy Mace",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M000194"
+    },
+    {
+      "id": "s273",
+      "name": "James P. McGovern",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M000312"
+    },
+    {
+      "id": "s274",
+      "name": "Nicole Malliotakis",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M000317"
+    },
+    {
+      "id": "s275",
+      "name": "Kweisi Mfume",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M000687"
+    },
+    {
+      "id": "s276",
+      "name": "Tracey Mann",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M000871"
+    },
+    {
+      "id": "s277",
+      "name": "Lisa C. McClain",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001136"
+    },
+    {
+      "id": "s278",
+      "name": "Gregory W. Meeks",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001137"
+    },
+    {
+      "id": "s279",
+      "name": "Betty McCollum",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001143"
+    },
+    {
+      "id": "s280",
+      "name": "Michael T. McCaul",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001157"
+    },
+    {
+      "id": "s281",
+      "name": "Gwen Moore",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001160"
+    },
+    {
+      "id": "s282",
+      "name": "Doris O. Matsui",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001163"
+    },
+    {
+      "id": "s283",
+      "name": "Tom McClintock",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001177"
+    },
+    {
+      "id": "s284",
+      "name": "Thomas Massie",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001184"
+    },
+    {
+      "id": "s285",
+      "name": "Grace Meng",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001188"
+    },
+    {
+      "id": "s286",
+      "name": "John R. Moolenaar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001194"
+    },
+    {
+      "id": "s287",
+      "name": "Seth Moulton",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001196"
+    },
+    {
+      "id": "s288",
+      "name": "Brian J. Mast",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001199"
+    },
+    {
+      "id": "s289",
+      "name": "Daniel Meuser",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001204"
+    },
+    {
+      "id": "s290",
+      "name": "Carol D. Miller",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001205"
+    },
+    {
+      "id": "s291",
+      "name": "Joseph D. Morelle",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001206"
+    },
+    {
+      "id": "s292",
+      "name": "Lucy McBath",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001208"
+    },
+    {
+      "id": "s293",
+      "name": "Gregory F. Murphy",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001210"
+    },
+    {
+      "id": "s294",
+      "name": "Mary E. Miller",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001211"
+    },
+    {
+      "id": "s295",
+      "name": "Barry Moore",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001212"
+    },
+    {
+      "id": "s296",
+      "name": "Blake D. Moore",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001213"
+    },
+    {
+      "id": "s297",
+      "name": "Frank J. Mrvan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001214"
+    },
+    {
+      "id": "s298",
+      "name": "Mariannette Miller-Meeks",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001215"
+    },
+    {
+      "id": "s299",
+      "name": "Cory Mills",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001216"
+    },
+    {
+      "id": "s300",
+      "name": "Jared Moskowitz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001217"
+    },
+    {
+      "id": "s301",
+      "name": "Richard McCormick",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001218"
+    },
+    {
+      "id": "s302",
+      "name": "Morgan McGarvey",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001220"
+    },
+    {
+      "id": "s303",
+      "name": "Max L. Miller",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001222"
+    },
+    {
+      "id": "s304",
+      "name": "Seth Magaziner",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001223"
+    },
+    {
+      "id": "s305",
+      "name": "Nathaniel Moran",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001224"
+    },
+    {
+      "id": "s306",
+      "name": "Kevin Mullin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001225"
+    },
+    {
+      "id": "s307",
+      "name": "Robert Menendez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001226"
+    },
+    {
+      "id": "s308",
+      "name": "Jennifer L. McClellan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001227"
+    },
+    {
+      "id": "s309",
+      "name": "Celeste Maloy",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001228"
+    },
+    {
+      "id": "s310",
+      "name": "LaMonica McIver",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001229"
+    },
+    {
+      "id": "s311",
+      "name": "Ryan Mackenzie",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001230"
+    },
+    {
+      "id": "s312",
+      "name": "John W. Mannion",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001231"
+    },
+    {
+      "id": "s313",
+      "name": "April McClain Delaney",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001232"
+    },
+    {
+      "id": "s314",
+      "name": "Mark B. Messmer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001233"
+    },
+    {
+      "id": "s315",
+      "name": "Kelly Morrison",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001234"
+    },
+    {
+      "id": "s316",
+      "name": "Riley M. Moore",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001235"
+    },
+    {
+      "id": "s317",
+      "name": "Tim Moore",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001236"
+    },
+    {
+      "id": "s318",
+      "name": "Kristen McDonald Rivet",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001237"
+    },
+    {
+      "id": "s319",
+      "name": "Sarah McBride",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001238"
+    },
+    {
+      "id": "s320",
+      "name": "John J. McGuire",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001239"
+    },
+    {
+      "id": "s321",
+      "name": "Addison P. McDowell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001240"
+    },
+    {
+      "id": "s322",
+      "name": "Dave Min",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001241"
+    },
+    {
+      "id": "s323",
+      "name": "Christian D. Menefee",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001245"
+    },
+    {
+      "id": "s324",
+      "name": "Analilia Mejia",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "M001246"
+    },
+    {
+      "id": "s325",
+      "name": "Jerrold Nadler",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000002"
+    },
+    {
+      "id": "s326",
+      "name": "Richard E. Neal",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000015"
+    },
+    {
+      "id": "s327",
+      "name": "Troy E. Nehls",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000026"
+    },
+    {
+      "id": "s328",
+      "name": "Donald Norcross",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000188"
+    },
+    {
+      "id": "s329",
+      "name": "Dan Newhouse",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000189"
+    },
+    {
+      "id": "s330",
+      "name": "Ralph Norman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000190"
+    },
+    {
+      "id": "s331",
+      "name": "Joe Neguse",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000191"
+    },
+    {
+      "id": "s332",
+      "name": "Zachary Nunn",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "N000193"
+    },
+    {
+      "id": "s333",
+      "name": "Jay Obernolte",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000019"
+    },
+    {
+      "id": "s334",
+      "name": "Burgess Owens",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000086"
+    },
+    {
+      "id": "s335",
+      "name": "Ilhan Omar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000173"
+    },
+    {
+      "id": "s336",
+      "name": "Andrew Ogles",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000175"
+    },
+    {
+      "id": "s337",
+      "name": "Johnny Olszewski",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000176"
+    },
+    {
+      "id": "s338",
+      "name": "Robert F. Onder",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "O000177"
+    },
+    {
+      "id": "s339",
+      "name": "Frank Pallone",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000034"
+    },
+    {
+      "id": "s340",
+      "name": "Nancy Pelosi",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000197"
+    },
+    {
+      "id": "s341",
+      "name": "Chellie Pingree",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000597"
+    },
+    {
+      "id": "s342",
+      "name": "Mark Pocan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000607"
+    },
+    {
+      "id": "s343",
+      "name": "Gary J. Palmer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000609"
+    },
+    {
+      "id": "s344",
+      "name": "Jimmy Panetta",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000613"
+    },
+    {
+      "id": "s345",
+      "name": "Chris Pappas",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000614"
+    },
+    {
+      "id": "s346",
+      "name": "Ayanna Pressley",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000617"
+    },
+    {
+      "id": "s347",
+      "name": "Brittany Pettersen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000620"
+    },
+    {
+      "id": "s348",
+      "name": "Nellie Pou",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000621"
+    },
+    {
+      "id": "s349",
+      "name": "Jimmy Patronis",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "P000622"
+    },
+    {
+      "id": "s350",
+      "name": "Mike Quigley",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "Q000023"
+    },
+    {
+      "id": "s351",
+      "name": "Deborah K. Ross",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000305"
+    },
+    {
+      "id": "s352",
+      "name": "Harold Rogers",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000395"
+    },
+    {
+      "id": "s353",
+      "name": "Mike D. Rogers",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000575"
+    },
+    {
+      "id": "s354",
+      "name": "Patrick Ryan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000579"
+    },
+    {
+      "id": "s355",
+      "name": "Raul Ruiz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000599"
+    },
+    {
+      "id": "s356",
+      "name": "David Rouzer",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000603"
+    },
+    {
+      "id": "s357",
+      "name": "Jamie Raskin",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000606"
+    },
+    {
+      "id": "s358",
+      "name": "John H. Rutherford",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000609"
+    },
+    {
+      "id": "s359",
+      "name": "Guy Reschenthaler",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000610"
+    },
+    {
+      "id": "s360",
+      "name": "John W. Rose",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000612"
+    },
+    {
+      "id": "s361",
+      "name": "Delia C. Ramirez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000617"
+    },
+    {
+      "id": "s362",
+      "name": "Michael A. Rulli",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000619"
+    },
+    {
+      "id": "s363",
+      "name": "Luz M. Rivas",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000620"
+    },
+    {
+      "id": "s364",
+      "name": "Emily Randall",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000621"
+    },
+    {
+      "id": "s365",
+      "name": "Josh Riley",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "R000622"
+    },
+    {
+      "id": "s366",
+      "name": "Maria Elvira Salazar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000168"
+    },
+    {
+      "id": "s367",
+      "name": "Robert C. \"Bobby\" Scott",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000185"
+    },
+    {
+      "id": "s368",
+      "name": "Pete Sessions",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000250"
+    },
+    {
+      "id": "s369",
+      "name": "Brad Sherman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000344"
+    },
+    {
+      "id": "s370",
+      "name": "Christopher H. Smith",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000522"
+    },
+    {
+      "id": "s371",
+      "name": "Victoria Spartz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S000929"
+    },
+    {
+      "id": "s372",
+      "name": "Janice D. Schakowsky",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001145"
+    },
+    {
+      "id": "s373",
+      "name": "Michael K. Simpson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001148"
+    },
+    {
+      "id": "s374",
+      "name": "Linda T. Sánchez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001156"
+    },
+    {
+      "id": "s375",
+      "name": "Marilyn Strickland",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001159"
+    },
+    {
+      "id": "s376",
+      "name": "Adrian Smith",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001172"
+    },
+    {
+      "id": "s377",
+      "name": "Steve Scalise",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001176"
+    },
+    {
+      "id": "s378",
+      "name": "David Schweikert",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001183"
+    },
+    {
+      "id": "s379",
+      "name": "Terri A. Sewell",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001185"
+    },
+    {
+      "id": "s380",
+      "name": "Marlin A. Stutzman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001188"
+    },
+    {
+      "id": "s381",
+      "name": "Austin Scott",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001189"
+    },
+    {
+      "id": "s382",
+      "name": "Jason Smith",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001195"
+    },
+    {
+      "id": "s383",
+      "name": "Elise M. Stefanik",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001196"
+    },
+    {
+      "id": "s384",
+      "name": "Lloyd Smucker",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001199"
+    },
+    {
+      "id": "s385",
+      "name": "Darren Soto",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001200"
+    },
+    {
+      "id": "s386",
+      "name": "Mary Gay Scanlon",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001205"
+    },
+    {
+      "id": "s387",
+      "name": "Greg Stanton",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001211"
+    },
+    {
+      "id": "s388",
+      "name": "Pete Stauber",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001212"
+    },
+    {
+      "id": "s389",
+      "name": "W. Gregory Steube",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001214"
+    },
+    {
+      "id": "s390",
+      "name": "Haley M. Stevens",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001215"
+    },
+    {
+      "id": "s391",
+      "name": "Kim Schrier",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001216"
+    },
+    {
+      "id": "s392",
+      "name": "Melanie A. Stansbury",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001218"
+    },
+    {
+      "id": "s393",
+      "name": "Dale W. Strong",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001220"
+    },
+    {
+      "id": "s394",
+      "name": "Hillary J. Scholten",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001221"
+    },
+    {
+      "id": "s395",
+      "name": "Emilia Strong Sykes",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001223"
+    },
+    {
+      "id": "s396",
+      "name": "Keith Self",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001224"
+    },
+    {
+      "id": "s397",
+      "name": "Eric Sorensen",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001225"
+    },
+    {
+      "id": "s398",
+      "name": "Andrea Salinas",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001226"
+    },
+    {
+      "id": "s399",
+      "name": "Derek Schmidt",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001228"
+    },
+    {
+      "id": "s400",
+      "name": "Jefferson Shreve",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001229"
+    },
+    {
+      "id": "s401",
+      "name": "Suhas Subramanyam",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001230"
+    },
+    {
+      "id": "s402",
+      "name": "Lateefah Simon",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "S001231"
+    },
+    {
+      "id": "s403",
+      "name": "Thomas P. Tiffany",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000165"
+    },
+    {
+      "id": "s404",
+      "name": "Bennie G. Thompson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000193"
+    },
+    {
+      "id": "s405",
+      "name": "Mike Thompson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000460"
+    },
+    {
+      "id": "s406",
+      "name": "Michael R. Turner",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000463"
+    },
+    {
+      "id": "s407",
+      "name": "Glenn Thompson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000467"
+    },
+    {
+      "id": "s408",
+      "name": "Dina Titus",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000468"
+    },
+    {
+      "id": "s409",
+      "name": "Paul Tonko",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000469"
+    },
+    {
+      "id": "s410",
+      "name": "Norma J. Torres",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000474"
+    },
+    {
+      "id": "s411",
+      "name": "Claudia Tenney",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000478"
+    },
+    {
+      "id": "s412",
+      "name": "William R. Timmons",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000480"
+    },
+    {
+      "id": "s413",
+      "name": "Rashida Tlaib",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000481"
+    },
+    {
+      "id": "s414",
+      "name": "Lori Trahan",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000482"
+    },
+    {
+      "id": "s415",
+      "name": "Ritchie Torres",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000486"
+    },
+    {
+      "id": "s416",
+      "name": "Jill N. Tokuda",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000487"
+    },
+    {
+      "id": "s417",
+      "name": "Shri Thanedar",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000488"
+    },
+    {
+      "id": "s418",
+      "name": "David J. Taylor",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000490"
+    },
+    {
+      "id": "s419",
+      "name": "Derek Tran",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000491"
+    },
+    {
+      "id": "s420",
+      "name": "Mark Tedford",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "T000493"
+    },
+    {
+      "id": "s421",
+      "name": "Lauren Underwood",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "U000040"
+    },
+    {
+      "id": "s422",
+      "name": "Nydia M. Velázquez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000081"
+    },
+    {
+      "id": "s423",
+      "name": "David G. Valadao",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000129"
+    },
+    {
+      "id": "s424",
+      "name": "Juan Vargas",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000130"
+    },
+    {
+      "id": "s425",
+      "name": "Marc A. Veasey",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000131"
+    },
+    {
+      "id": "s426",
+      "name": "Jefferson Van Drew",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000133"
+    },
+    {
+      "id": "s427",
+      "name": "Beth Van Duyne",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000134"
+    },
+    {
+      "id": "s428",
+      "name": "Derrick Van Orden",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000135"
+    },
+    {
+      "id": "s429",
+      "name": "Gabe Vasquez",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000136"
+    },
+    {
+      "id": "s430",
+      "name": "Eugene Simon Vindman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000138"
+    },
+    {
+      "id": "s431",
+      "name": "Matt Van Epps",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "V000139"
+    },
+    {
+      "id": "s432",
+      "name": "Maxine Waters",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000187"
+    },
+    {
+      "id": "s433",
+      "name": "Nikema Williams",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000788"
+    },
+    {
+      "id": "s434",
+      "name": "Joe Wilson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000795"
+    },
+    {
+      "id": "s435",
+      "name": "Debbie Wasserman Schultz",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000797"
+    },
+    {
+      "id": "s436",
+      "name": "Tim Walberg",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000798"
+    },
+    {
+      "id": "s437",
+      "name": "Robert J. Wittman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000804"
+    },
+    {
+      "id": "s438",
+      "name": "Daniel Webster",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000806"
+    },
+    {
+      "id": "s439",
+      "name": "Frederica S. Wilson",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000808"
+    },
+    {
+      "id": "s440",
+      "name": "Steve Womack",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000809"
+    },
+    {
+      "id": "s441",
+      "name": "Ann Wagner",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000812"
+    },
+    {
+      "id": "s442",
+      "name": "Randy K. Weber Sr.",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000814"
+    },
+    {
+      "id": "s443",
+      "name": "Roger Williams",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000816"
+    },
+    {
+      "id": "s444",
+      "name": "Bruce Westerman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000821"
+    },
+    {
+      "id": "s445",
+      "name": "Bonnie Watson Coleman",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000822"
+    },
+    {
+      "id": "s446",
+      "name": "Tony Wied",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000829"
+    },
+    {
+      "id": "s447",
+      "name": "George Whitesides",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000830"
+    },
+    {
+      "id": "s448",
+      "name": "James R. Walkinshaw",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000831"
+    },
+    {
+      "id": "s449",
+      "name": "Aisha Wahab",
+      "kind": "member",
+      "group": "House members",
+      "party": "Democratic",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "W000832"
+    },
+    {
+      "id": "s450",
+      "name": "Rudy Yakym",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "Y000067"
+    },
+    {
+      "id": "s451",
+      "name": "Ryan K. Zinke",
+      "kind": "member",
+      "group": "House members",
+      "party": "Republican",
+      "legislature": "us-house",
+      "aliases": [],
+      "rollCallId": "Z000018"
     }
   ]
 }

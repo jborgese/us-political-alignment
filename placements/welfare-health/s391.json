@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund regional governments to buy fruit, vegetables, meat and grain from small farms and give them to people in need through food banks and other emergency food providers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6697"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to let a national program that buys food for food banks fund regional governments to buy food from small and new farmers",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_312_xml260422093836107.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen the help that lowers deductibles and copays for low- and middle-income buyers of individually purchased health insurance, basing it on better plans from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7164"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let regional governments open public health coverage for low-income residents to any resident who buys in, from 2026",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3995"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen a national program that gives free vaccines to uninsured, underinsured and low-income children, and to expand vaccine coverage in public health coverage for low-income residents and for children",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8425"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to widen public health coverage for older residents of diabetes self-management training, adding 10 hours of initial training and 2 hours a year, letting more kinds of practitioners give it, and testing it online",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3826"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to enroll everyone in public health coverage for older residents, from 2028, in its lowest-premium private plan unless they decline, to bar those who join a private plan from leaving it for three years except in hardship, to cut what the program pays its private plans to 75 percent of the benchmark, and to require those plans to cover hospice care",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3467"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to bar food assistance for low-income households from paying for sugary drinks, candy and ultra-processed foods",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/nutrition_359_xml260422161012182.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the farm bill to run a pilot in a few metropolitan areas testing food assistance for low-income households that limits eligible foods by nutrition standards and rewards nutrient-dense foods",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7567",
+        "https://amendments-rules.house.gov/amendments/NUTRITION_367_xml (1)260427090410147.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit personal care services under public health coverage for low-income residents to people unable to perform three or more activities of daily living",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7713",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr7713ih/html/BILLS-119hr7713ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

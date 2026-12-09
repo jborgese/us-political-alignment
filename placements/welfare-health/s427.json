@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover ultrasound tests done at home under public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2477"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require health plans to enroll people who place their newborns for adoption, and cover their care, when the adopting parent is enrolled and asks for it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5899",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr5899ih/html/BILLS-119hr5899ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a health bill to replace its association health plan provisions with rules letting groups of employers, including self-employed people, be treated as one employer for group health plans, with eligibility, governance, rating and nondiscrimination rules",
+      "sources": [
+        "https://rules.house.gov/bill/119/PIH-Lower-Health-Care-Premiums-for-All-Americans-Act",
+        "https://amendments-rules.house.gov/amendments/VANDUY_067_xml251216124817603.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to let pools run by health marketplaces be treated as employers so they can offer group health plans, including plans that cover only drugs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9081",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9081ih/html/BILLS-119hr9081ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend the expanded premium subsidies for individually purchased health insurance for as long as savings from cancelling unspent aid to a foreign country can pay for them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6050"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop counting dependents' earnings as household income for premium subsidies for individually purchased health insurance",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3769"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a funding bill to cancel the period's budget law's $75 billion increase for immigration enforcement and use the savings to undo its cuts to public health coverage for low-income residents",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-7148",
+        "https://amendments-rules.house.gov/amendments/HORSFO_070_xml260202132210467.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cap what enrollees in individually purchased and employer health plans pay for covered prescription drugs at $2,000 a year per person and $4,000 per family",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2553"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to pay recipients of the public pension, the low-income cash benefit for older and disabled people, railroad retirement and veterans' disability benefits an extra $200 a month for the first half of 2026",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6193"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to add a 1 percent tax on share buybacks by corporations with over $10 billion in assets and use it to fund permanent supportive housing, rapid rehousing and mental health services for homeless veterans and veterans at risk of homelessness",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/G051325.021250519184812487.pdf"
+      ]
+    }
+  ]
+}

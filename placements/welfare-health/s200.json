@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend the expanded premium subsidies for individually purchased health insurance for two years, ending eligibility at six times the poverty line, to tighten how private plans in public health coverage for older residents are paid for their enrollees' diagnoses, and to curb fraudulent enrollment in subsidized plans",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6010"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make permanent the coverage of telehealth visits under public health coverage for older residents wherever the patient is, ending its limits to rural areas and medical sites",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4206",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4206ih/html/BILLS-119hr4206ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to extend public health coverage for older residents to all services that chiropractors provide, not only spinal manipulation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/539"
+      ]
+    }
+  ],
+  "emptySlots": [
+    "changes-health",
+    "changes-income"
+  ],
+  "noPosition": [
+    "budget-law-health",
+    "subsidy-extension",
+    "employer-plan-bill",
+    "budget-law-food",
+    "food-funding-bill",
+    "soft-drink-amendment"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cancel $70 billion of immigration enforcement funds and give it to national child care programs",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9824"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund grants to buy hotels and other buildings and turn them into housing for people who are homeless or at risk of it",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1042"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to bar any cut in enrollment in a national food program for low-income pregnant women, new mothers and young children",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+        "https://amendments-rules.house.gov/amendments/BONAMI_026_xml250519135113409.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to the budget bill to bar any cut in enrollment in a national food program for low-income pregnant women, new mothers and young children",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-1-sa",
+        "https://amendments-rules.house.gov/amendments/HR 1 WIC Amdt Bonamici Updated250701144755035.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend to 36 months the period food assistance for low-income households can be certified for households of only older or disabled adults, widen its medical expense deduction, raise the minimum benefit for one- and two-person households, and open a commodity food program to low-income adults with disabilities",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8256"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments to replace, in full, summer grocery benefits for households with school-age children that are stolen through card skimming or cloning, and to require security measures against that theft",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3700"
+      ]
+    }
+  ]
+}

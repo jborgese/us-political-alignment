@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a broad housing bill that, among other changes, renews a national affordable housing grant program, changes rural housing aid and homelessness grants, and adds grants for local governments that build more housing",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6337"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to keep rural rental assistance in place when its housing is foreclosed, make permanent a program to preserve that housing, and widen eligibility for rural home repair loans and grants",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4957"
+      ]
+    }
+  ]
+}

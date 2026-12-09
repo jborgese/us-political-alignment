@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit all aid paid from the block grant for cash assistance for low-income families with children to families with income under twice the poverty line, to require regional governments to spend the grant within two years, and to tighten checks on improper payments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/8872"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments to commit and spend their funds for cash assistance for low-income families with children within set deadlines",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2359"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to remove the upper age limit on eligibility for the earned income credit",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2972",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2972ih/html/BILLS-119hr2972ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create a tax credit of 30 percent of the costs of caring for a family member, above $2,000 and up to $5,000, for working caregivers",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2036",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2036ih/html/BILLS-119hr2036ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create an income tax credit for half of infertility treatment costs, up to a set limit, reduced at higher incomes, with up to $5,000 of it refundable",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4639",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4639ih/html/BILLS-119hr4639ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    }
+  ]
+}

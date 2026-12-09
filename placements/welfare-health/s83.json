@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to guarantee recipients of the public pension their full scheduled benefits and yearly cost-of-living increases, with added national funds to pay for them when its trust fund runs short",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6079"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to promote involuntary psychiatric commitment of homeless people, to make national housing and homelessness aid conditional on drug or mental health treatment for some recipients, and to favor grants to places that ban encampments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6174"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to stop paying premium subsidies twice for anyone enrolled more than once in individually purchased health insurance, using identity number checks",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6515"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require housing and shelter projects for homeless people that receive national funds to offer substance use treatment to each resident who needs it, except unaccompanied minors",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/10487",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr10487ih/html/BILLS-119hr10487ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to compare enrollment lists quarterly to find people enrolled both in public health coverage for low-income residents or for children and in individually purchased health insurance, and to stop their premium subsidies",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/6516",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr6516ih/html/BILLS-119hr6516ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to limit food assistance for low-income households to immigrants who are lawful permanent residents and have lawfully lived in the country for at least 10 years",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/9456",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr9456ih/html/BILLS-119hr9456ih.htm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to test home-delivered meals tailored to diet-related diseases for some enrollees in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5439"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to raise national payments for school meals permanently, by 45 cents per lunch and 28 cents per breakfast, with yearly increases for inflation",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5753"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to repeal the period's budget law's cuts of $186 billion to food assistance for low-income households",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/McGovern SNAP amendment CR251111170323787.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require public health coverage for older residents, for low-income residents and for children, and the health plan for national employees, to cover medically necessary formulas and foods for digestive and metabolic disorders",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5684"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to cover medically necessary wigs in public health coverage for older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/7546"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to create grants to owners of housing built for grandparents and other relatives raising children",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5916"
+      ]
+    }
+  ]
+}

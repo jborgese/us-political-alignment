@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted against"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted for"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted against"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to fund food assistance for low-income households and the national food program for low-income pregnant women, new mothers and young children automatically during any lapse in funding, every year",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5860"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a stopgap funding bill to release at once funds for food assistance for low-income households and for the national food program for mothers and young children, and to keep both funded during funding lapses",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-5371-sa",
+        "https://amendments-rules.house.gov/amendments/BILLS-119hr5860ih251111184237997.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Filed an amendment to a food funding bill to release funds for food assistance for low-income households and for the national food program for low-income pregnant women, new mothers and young children at once during any lapse in funding",
+      "sources": [
+        "https://rules.house.gov/bill/119/hr-8646",
+        "https://amendments-rules.house.gov/amendments/STANSB_081_xml260529154315463.pdf"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to bar officials from withholding or delaying public pension benefits without legal authority, and to bar privatizing, cutting staff of or closing offices of the agency that pays them",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4734"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/842"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    }
+  ]
+}

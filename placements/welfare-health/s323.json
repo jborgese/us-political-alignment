@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted against"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted against"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to replace the tax credit for children with a refundable monthly payment of $300 per child aged six and over and $360 per younger child, reduced for higher incomes",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2763",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr2763ih/html/BILLS-119hr2763ih.htm"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to enroll every resident in a single public health plan covering medical, dental, vision, hearing, mental health, and long-term care, with no premiums, deductibles, or copayments",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3069"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to make the expanded premium subsidies for individually purchased health insurance permanent and to repeal the period's budget law's changes to public health coverage for low-income and older residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/4849",
+        "https://www.govinfo.gov/content/pkg/BILLS-119hr4849ih/html/BILLS-119hr4849ih.htm"
+      ]
+    }
+  ],
+  "emptySlots": [
+    "changes-health"
+  ],
+  "noPosition": [
+    "budget-law-health",
+    "subsidy-extension",
+    "employer-plan-bill",
+    "budget-law-food"
+  ]
+}

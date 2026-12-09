@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "event": "budget-law-health",
+      "stance": "Voted for"
+    },
+    {
+      "event": "subsidy-extension",
+      "stance": "Voted against"
+    },
+    {
+      "event": "employer-plan-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "budget-law-food",
+      "stance": "Voted for"
+    },
+    {
+      "event": "food-funding-bill",
+      "stance": "Voted for"
+    },
+    {
+      "event": "soft-drink-amendment",
+      "stance": "Voted for"
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to extend work requirements for food assistance for low-income households to adults up to age 60 and to parents of children aged six and over, and to add work requirements to national housing assistance",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1198"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Sponsored a bill to require regional governments to check the immigration status of enrollees in public health coverage for low-income residents more strictly, to bar national funds for some temporarily admitted immigrants, and to block a rule that eased applying for and renewing that coverage",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/2445"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/3514"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to cover newly approved breakthrough medical devices under public health coverage for older residents for four years while a permanent coverage decision is made",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/5343",
+        "https://www.cbo.gov/publication/61903"
+      ]
+    },
+    {
+      "slot": "seeks",
+      "tier": "official_act",
+      "text": "Cosponsored a bill to require adults aged 18 to 65 to work, volunteer or train 80 hours a month to keep public health coverage for low-income residents",
+      "sources": [
+        "https://www.congress.gov/bill/119th-congress/house-bill/1279"
+      ]
+    }
+  ]
+}
