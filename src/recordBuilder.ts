@@ -136,6 +136,9 @@ const toWordList = (gathered: Gathered[], builds: MemberBuild[]): BillToWord[] =
     return found ? [{ key, ...found.word }] : []
   })
 
+const labelText = async (bills: BillSources, summary: string | null, bill: ListedBill["bill"] | undefined): Promise<string | null> =>
+  summary ?? (bill ? labelTextOf(await bills.billText(bill)) : null)
+
 const toLabelList = async (bills: BillSources, gathered: Gathered[], builds: MemberBuild[]): Promise<Fetched<BillToLabel>[]> =>
   inSequence([...new Set(builds.flatMap((build) => build.record.unlabeled))].toSorted(), async (key): Promise<Fetched<BillToLabel>[]> => {
     const found = firstOf(gathered, key)
@@ -144,10 +147,25 @@ const toLabelList = async (bills: BillSources, gathered: Gathered[], builds: Mem
       await unlessNoAnswer(`the text of ${key}`, async () => ({
         key,
         title: found.word.title,
-        text: found.word.summary ?? (found.bill ? labelTextOf(await bills.billText(found.bill)) : null),
+        text: await labelText(bills, found.word.summary, found.bill),
       })),
     ]
   }).then((lists) => lists.flat())
+
+const BILL_KEY_PARTS = /^(\d+)-([a-z]+)-(\d+)$/
+
+export const labelRequestFor = async (
+  { bills, amendments }: Pick<ActSources, "bills" | "amendments">,
+  key: string,
+): Promise<BillToLabel | null> => {
+  const amendment = amendments[key]
+  if (amendment) return { key, title: amendment.summary, text: amendment.summary }
+  const parts = BILL_KEY_PARTS.exec(key)
+  if (parts === null) return null
+  const [, congress, type, number] = parts
+  const details = await bills.billDetails({ congress: Number(congress), type, number })
+  return details === null ? null : { key, title: details.title, text: await labelText(bills, details.summary, details.bill) }
+}
 
 const amendmentsOf = (amendments: Amendments, bioguideId: string): Gathered[] =>
   Object.entries(amendments).flatMap(([key, amendment]): Gathered[] => {
