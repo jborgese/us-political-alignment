@@ -209,7 +209,8 @@ describe("buildSitePage", () => {
 
     expect(body.match(/class="range"/g)).toHaveLength(1)
     expect(body).toContain("Sample Caucus, 27, 21 to 33 when reworded")
-    expect(body).toContain("<strong>6</strong> points was the largest move when reworded")
+    expect(body).toContain('<li title="6 points was the largest move when reworded">')
+    expect(body).toContain('<strong>6</strong><span class="visually-hidden"> points was the largest move when reworded</span>')
     expect(body).toContain('<td class="num">21 to 33</td>')
   })
 
@@ -234,6 +235,19 @@ describe("buildSitePage", () => {
     expect(body).not.toContain("reworded")
   })
 
+
+  it("titles and describes the page by its issue", () => {
+    const { head } = buildSitePage(buildSiteData(rankedSet(IN_ORDER)), { css: "", js: "" }, [])
+
+    expect(head).toContain("<title>Test category: US Political Alignment</title>")
+    expect(head).toContain("sit next to parties abroad on test category, placed by their records")
+  })
+
+  it("keeps the evidence hidden until the page script fills it", () => {
+    const { body } = buildSitePage(buildSiteData(rankedSet(IN_ORDER)), { css: "", js: "" }, [])
+
+    expect(body).toContain('aria-label="Evidence for the selected record" hidden>')
+  })
 
   it("links the other published issues, marks the current one, and leaves an unpublished issue unlinked", () => {
     const issues = [
@@ -263,8 +277,7 @@ describe("buildSitePage", () => {
 
   const value = (amount: number) => ({ value: amount, year: 2024 })
   const stripSystems = {
-    title: "How firm each system is",
-    scope: "Taxes and work rules",
+    title: "How firm each country's system is",
     halves: [
       { id: "taxes", label: "Taxes" },
       { id: "rules", label: "Work rules" },
@@ -280,13 +293,18 @@ describe("buildSitePage", () => {
   it("draws each country's system on its own strip, a button that opens that country's chart", () => {
     const { body } = buildSitePage(buildSiteData({ ...rankedSet(IN_ORDER), systems: stripSystems }), { css: "", js: "" }, [])
 
-    expect(body).toContain('<section class="systems" aria-label="How firm each system is">')
-    expect(body).toContain('<p class="systems-note">Taxes and work rules in place before the period,')
-    expect(body).toContain("Its own scale, not the scale of the records.")
-    expect(body).toContain("Select a country to open its chart.</p>")
+    expect(body).toContain('<section class="systems" aria-label="How firm each country’s system is">')
+    expect(body).toContain("Range under other choices")
     expect(body).toContain('class="country" data-legislature="sample-house" aria-pressed="false"')
     expect(body).toContain('style="--level:100;--low:100;--high:100"')
     expect(body.match(/class="marker"[^>]*data-legislature="sample-house"/g)).toHaveLength(2)
+  })
+
+  it("names each half once above the strip and gives each country only its figures", () => {
+    const { body } = buildSitePage(buildSiteData({ ...rankedSet(IN_ORDER), systems: stripSystems }), { css: "", js: "" }, [])
+
+    expect(body).toContain('<span class="halves"><span>Taxes</span><span>Work rules</span></span>')
+    expect(body).toContain('<span class="halves"><b>100</b><b>100</b></span>')
   })
 
   it("names the left and right ends under the strip", () => {
@@ -383,7 +401,7 @@ describe("buildSitePage with a left-right axis", () => {
     expect(body).toContain("--x:30")
     expect(body.match(/data-unplaced/g)).toHaveLength(1)
     expect(body).toContain("Sample Caucus, 27, 70 on the left-right axis")
-    expect(body).toContain("average score on economics and immigration")
+    expect(body).toContain('<div class="x-title">Average score on economics and immigration</div>')
     expect(body).toContain('<th class="num">Left-right</th>')
   })
 
