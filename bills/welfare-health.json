@@ -1786,6 +1786,9 @@
   "119-hr-1640": {
     "skip": "Grants for legal help with inherited property; no change to housing aid"
   },
+  "119-hr-1645": {
+    "skip": "A public health program on climate effects, not a change to coverage or aid"
+  },
   "119-hr-1654": {
     "skip": "Rescission of funds, not a program change"
   },
@@ -5035,6 +5038,9 @@
   "119-hr-8804": {
     "skip": "Claims audit rules, a provider rule"
   },
+  "119-hr-8807": {
+    "skip": "Maternal health data, research and education in emergencies, not a change to coverage or aid"
+  },
   "119-hr-8816": {
     "skip": "A tax exclusion for union strike pay, not coverage or income support"
   },
@@ -5265,6 +5271,15 @@
   },
   "119-hr-9532": {
     "skip": "Payment rules between insurers, not a change to coverage or what enrollees pay"
+  },
+  "119-hr-9538": {
+    "slot": "seeks",
+    "text": "a bill to add residential treatment for substance use disorders, including room and board, to public health coverage for older residents, with the need for it reviewed at least every 30 days",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9538",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9538ih/html/BILLS-119hr9538ih.htm"
+    ]
   },
   "119-hr-9551": {
     "skip": "Penalties and agency funding to enforce existing mental health parity rules; no change to what plans cover"
