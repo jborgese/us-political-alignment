@@ -32,6 +32,7 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run label -- welfare-health` | Submits the acts `records` listed as needing a label to the Anthropic API as a batch, or collects an earlier batch into `labels/welfare-health.json`. See [Building members' records](#building-members-records). | Yes, paid |
 | `npm run picks -- welfare-health` | Checks the official acts in each researched member's record against the builder's rule, using classes given by hand. See [Checking researched records](#checking-researched-records). | Yes, free key |
 | `npm run rater-check -- welfare-health` | Asks Claude Code on your Claude plan to rate a fixed sample of pairs again, and measures how often it agrees with the API rater. See [Testing a backup rater](#testing-a-backup-rater). | Yes, Claude plan |
+| `npm run label-check -- welfare-health` | Asks Claude Code on your Claude plan to label a fixed sample of acts the API labeler has answered, and measures how often it agrees. See [Testing a backup labeler](#testing-a-backup-labeler). | Yes, Claude plan |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -63,6 +64,7 @@ To spend less before a full run:
 | `runs/<category-id>/panel.json` | The records every placed record is compared with, chosen on the first `place` run |
 | `runs/<category-id>/placements.jsonl` | One saved answer per line for the placed records |
 | `runs/<category-id>/rater-check.jsonl` | One answer per line from Claude Code, for the backup rater test |
+| `runs/<category-id>/label-check.jsonl` | One answer per line from Claude Code, for the backup labeler test |
 | `runs/<category-id>/report.md` | Scores with names |
 | `runs/<category-id>/spot-check.md` | Ten random pairs with no names or ids, for a human to judge |
 
@@ -245,6 +247,27 @@ The close-pair run, on welfare-health on 5 and 6 December 2026, held too:
 - It showed no lean:
   - It chose the first-listed record 52.0% of the time, against the API rater's 51.1% on the same orders.
   - The scale was refitted with its answers in place of the API rater's on every close pair. Records moved 0.8 points on average and 3.0 at most, and the average signed move was −0.05 points.
+
+## Testing a backup labeler
+
+The labeler costs money too. Claude Code can label on a Claude plan, but only once a check shows it labels like the API labeler. Whether the labeler deliberated decides whether an act is asked again, so the check measures that as well as the class.
+
+1. Sign in and confirm the account as in steps 1 and 2 of [Testing a backup rater](#testing-a-backup-rater).
+2. Run `CLAUDE_CONFIG_DIR=~/.claude-rater npm run label-check -- <category-id>`. It takes 200 acts the API labeler has answered, chosen by a fixed hash: 100 it deliberated over and asked twice, then 100 it answered once without deliberating. At about 3,300 input tokens an answer, that is about 660,000 in all.
+3. Each line it prints says whether the answer has the API labeler's class, and whether Claude Code deliberated, with its thinking tokens. Stop it if none of the first lines shows any thinking tokens: the deliberation line could not then pass.
+
+How it asks:
+
+- It sends the same instructions and act text as `label`, with the backup rater's settings: one call at a time, `medium` effort, no tools, a new empty folder, and no API key in its environment.
+- Claude Code deliberated when it reports thinking tokens. An answer that reports no count stops the run, rather than counting as one it did not deliberate over.
+- Each act's text is built the way `records` builds it today. Answers go to `label-check.jsonl` as they arrive, with a hash of the instructions and of the text, so a stopped run resumes where it left off and an act whose text has changed is asked again.
+- Only the latest answer for each sampled act counts. It refuses a `RATER_MODEL` other than the one behind the category's labels. The sample comes from the API labeler's answers, so run the check again after `label` adds some.
+
+The backup holds when all three of these pass:
+
+- **Class on acts asked twice:** how often Claude Code gives the API labeler's first class comes within 5 points of how often the API labeler's second answer gave it.
+- **Deliberation on acts asked twice:** how often Claude Code deliberates comes within 5 points of how often the API labeler deliberated on its second answers.
+- **Class on acts answered once:** at least 95% of the answers Claude Code gave without deliberating have the API labeler's class. An act it deliberated over would be asked again, so its first answer does not count here.
 
 ## Listening for roll calls
 

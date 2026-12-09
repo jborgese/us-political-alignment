@@ -4,7 +4,7 @@ import path from "node:path"
 
 import { describe, expect, it, onTestFinished } from "vitest"
 
-import { isSettled, labelOf, loadPlannedCategories, unsettledKeys, type LabelDraw } from "../src/files.ts"
+import { isSettled, labelOf, loadLabelDraws, loadPlannedCategories, unsettledKeys, type LabelDraw } from "../src/files.ts"
 
 const writeTemp = async (content: unknown): Promise<string> => {
   const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
@@ -59,5 +59,29 @@ describe("label draws", () => {
     expect(unsettledKeys([draw("c", false, "119-hr-1"), draw("b", true, "119-hr-2"), draw("a2", true, "119-hr-3"), draw("a2", true, "119-hr-3")])).toEqual([
       "119-hr-2",
     ])
+  })
+})
+
+describe("label-draws.jsonl", () => {
+  const apiAnswer = { key: "119-hr-1", reach: "a2", deliberated: true, reason: "A reason.", model: "test-model", batchId: "batch-1", drawnAt: "2026-12-07T21:25:44.973667+00:00" }
+  const claudeCodeAnswer = { key: "119-hr-1", reach: "a2", deliberated: false, reason: "A reason.", model: "test-model", via: "claude-code", drawnAt: "2026-12-09T08:00:00.000Z", inputTokens: 3300 }
+  const writeLines = async (lines: unknown[]): Promise<string> => {
+    const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
+    onTestFinished(() => rm(dir, { recursive: true, force: true }))
+    const file = path.join(dir, "label-draws.jsonl")
+    await writeFile(file, lines.map((line) => `${JSON.stringify(line)}\n`).join(""))
+    return file
+  }
+
+  it("holds answers from the API and from Claude Code", async () => {
+    expect(await loadLabelDraws(await writeLines([apiAnswer, claudeCodeAnswer]))).toEqual([apiAnswer, claudeCodeAnswer])
+  })
+
+  it("refuses an answer that claims to come from both", async () => {
+    await expect(loadLabelDraws(await writeLines([{ ...apiAnswer, via: "claude-code", inputTokens: 3300 }]))).rejects.toThrow("is not valid")
+  })
+
+  it("still reads the repo's own answers", async () => {
+    expect((await loadLabelDraws(path.join("runs", "welfare-health", "label-draws.jsonl"))).length).toBeGreaterThan(3000)
   })
 })

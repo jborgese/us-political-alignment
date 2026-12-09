@@ -237,7 +237,7 @@ const researchSchema = z.strictObject({
     .default({}),
 })
 
-const labelDrawSchema = z.strictObject({
+const apiLabelDrawSchema = z.strictObject({
   key: z.string().regex(BILL_KEY_PATTERN),
   reach: z.enum(REACH),
   deliberated: z.boolean(),
@@ -245,6 +245,33 @@ const labelDrawSchema = z.strictObject({
   model: z.string().min(1),
   batchId: z.string().min(1),
   drawnAt: z.iso.datetime({ offset: true }),
+})
+
+const cliLabelDrawSchema = z.strictObject({
+  key: z.string().regex(BILL_KEY_PATTERN),
+  reach: z.enum(REACH),
+  deliberated: z.boolean(),
+  reason: z.string(),
+  model: z.string().min(1),
+  via: z.literal("claude-code"),
+  drawnAt: z.iso.datetime({ offset: true }),
+  inputTokens: z.number().int().nonnegative(),
+})
+
+const labelDrawSchema = z.union([apiLabelDrawSchema, cliLabelDrawSchema])
+
+const labelCheckAnswerSchema = z.strictObject({
+  key: z.string().regex(BILL_KEY_PATTERN),
+  reach: z.enum(REACH),
+  deliberated: z.boolean(),
+  thinkingTokens: z.number().int().nonnegative(),
+  reason: z.string(),
+  model: z.string().min(1),
+  checkedAt: z.iso.datetime(),
+  promptHash: z.string().min(1),
+  textHash: z.string().min(1),
+  via: z.literal("claude-code"),
+  inputTokens: z.number().int().nonnegative(),
 })
 
 const pendingLabelsSchema = z.strictObject({
@@ -280,6 +307,8 @@ export type Labels = z.infer<typeof labelsSchema>
 export type Research = z.infer<typeof researchSchema>
 export type PendingLabels = z.infer<typeof pendingLabelsSchema>
 export type LabelDraw = z.infer<typeof labelDrawSchema>
+export type ApiLabelDraw = z.infer<typeof apiLabelDrawSchema>
+export type LabelCheckAnswer = z.infer<typeof labelCheckAnswerSchema>
 export type Reach = (typeof REACH)[number]
 export type WordedBill = z.infer<typeof wordedBillSchema>
 export type BillProgress = (typeof BILL_PROGRESS)[number]
@@ -352,6 +381,7 @@ export interface CategoryPaths {
   report: string
   spotCheck: string
   raterCheck: string
+  labelCheck: string
 }
 
 export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
@@ -383,6 +413,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
     raterCheck: path.join(runDir, "rater-check.jsonl"),
+    labelCheck: path.join(runDir, "label-check.jsonl"),
   }
 }
 
@@ -504,6 +535,11 @@ export const loadLabels = (file: string): Promise<Labels> =>
 
 export const loadLabelDraws = async (file: string): Promise<LabelDraw[]> =>
   (await readLinesIfPresent(file)).map((line, index) => parseAs(labelDrawSchema, JSON.parse(line), `${file} line ${index + 1}`))
+
+export const isApiDraw = (draw: LabelDraw): draw is ApiLabelDraw => "batchId" in draw
+
+export const loadLabelCheckAnswers = async (file: string): Promise<LabelCheckAnswer[]> =>
+  (await readLinesIfPresent(file)).map((line, index) => parseAs(labelCheckAnswerSchema, JSON.parse(line), `${file} line ${index + 1}`))
 
 const VOTES_TO_SETTLE = 2
 
