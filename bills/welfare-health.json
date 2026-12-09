@@ -1,4 +1,7 @@
 {
+  "119-hjres-3": {
+    "skip": "A balanced-budget constitutional amendment, not a program change"
+  },
   "119-hjres-6": {
     "skip": "Budget amendment, not a program change"
   },
@@ -38,6 +41,24 @@
   "119-hr-1-a131": {
     "skip": "A study, not a change to coverage or aid"
   },
+  "119-hr-1-a139": {
+    "skip": "A school scholarship tax credit, not coverage or income support"
+  },
+  "119-hr-1-a147": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its work requirement for food assistance for low-income households for adults aged 60 to 64",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/WATSONCOLEMAN.002250520123113067.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-a148": {
     "skip": "A study, not a change to coverage or aid"
   },
@@ -56,6 +77,42 @@
       "way": "against"
     }
   },
+  "119-hr-1-a153": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to send leftover penalties collected for violations of lending rules for service members to a housing voucher program for homeless veterans",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/PETTER_031_xml250520101102683.pdf"
+    ]
+  },
+  "119-hr-1-a155": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
+  },
+  "119-hr-1-a159": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt rural areas from its cuts to food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/ag-fcd-amd_076_xml250520102111615.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a162": {
+    "skip": "Travel tax credit, not coverage or income support"
+  },
+  "119-hr-1-a163": {
+    "skip": "Hiring credit for employers, not coverage or income support"
+  },
+  "119-hr-1-a165": {
+    "skip": "An investigation of a regional government's funds, not a change to coverage or aid"
+  },
   "119-hr-1-a171": {
     "skip": "Notices to enrollees, not a change to coverage or aid"
   },
@@ -64,6 +121,21 @@
   },
   "119-hr-1-a174": {
     "skip": "A website for veterans, not a change to coverage or aid"
+  },
+  "119-hr-1-a176": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage for low-income residents until the national health agency certifies that no child under 18 loses eligibility for public health coverage for low-income residents or for children",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/051925.145250520191859464.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   },
   "119-hr-1-a179": {
     "skip": "Notices to veterans, not a change to coverage or aid"
@@ -130,6 +202,21 @@
     ],
     "sameAs": "119-hr-2763"
   },
+  "119-hr-1-a279": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its bar on premium subsidies for individually purchased health insurance for people who do not meet the work requirement for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_229_xml250520134458877.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-a281": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to cap yearly out-of-pocket prescription drug costs at $2,000 for people with private insurance",
@@ -149,6 +236,24 @@
     "sources": [
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
       "https://amendments-rules.house.gov/amendments/ag-fcd-amd_077_xml250519141834392.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a299": {
+    "skip": "Environmental grants, not coverage or income support"
+  },
+  "119-hr-1-a303": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its removal of exemptions that let some immigrants receive food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/WATSONCOLEMAN.006250520144251551.pdf"
     ],
     "event": {
       "ids": [
@@ -208,6 +313,21 @@
   "119-hr-1-a323": {
     "skip": "Student loan rules, not coverage or income support"
   },
+  "119-hr-1-a33": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to keep families with children as young as 7 from losing food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/S. Brown Rules Committee Amendment- Reconciliation250519143854716.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-a349": {
     "skip": "An energy tax credit, not coverage or income support"
   },
@@ -225,6 +345,24 @@
   },
   "119-hr-1-a372": {
     "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-a388": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt from its limits the payments regional governments direct to hospitals under public health coverage for low-income residents where those payments were approved before it took effect",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/DAVIKS_023_xml - SDPs250520165508190.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-a389": {
+    "skip": "Staffing of an energy assistance office, not a change to coverage or aid"
   },
   "119-hr-1-a399": {
     "slot": "seeks",
@@ -389,6 +527,9 @@
   "119-hr-1-a505": {
     "skip": "School vouchers, not coverage or income support"
   },
+  "119-hr-1-a517": {
+    "skip": "A sense of the legislature, not a change to coverage or aid"
+  },
   "119-hr-1-a523": {
     "skip": "A new name for the bill, not a change to coverage or aid"
   },
@@ -422,6 +563,42 @@
       "way": "against"
     }
   },
+  "119-hr-1-a546": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1-a68": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to cap what private health plans charge enrollees for a month's supply of selected insulin at the lower of $35 or a quarter of the plan's negotiated price",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/HEALTH-FCD-AMD_128_xml250519183816161.pdf"
+    ]
+  },
+  "119-hr-1-a73": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to add a 1 percent tax on share buybacks by corporations with over $10 billion in assets and use it to fund permanent supportive housing, rapid rehousing and mental health services for homeless veterans and veterans at risk of homelessness",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/G051325.021250519184812487.pdf"
+    ]
+  },
+  "119-hr-1-a81": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its rule on how help with energy bills counts toward the utility allowance in food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
+      "https://amendments-rules.house.gov/amendments/Budget Reconciliation Floor Amendment 1 LIHEAP250519192226029.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-a88": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to create a refundable tax credit of $850 once a year for short-term foster parents",
@@ -430,6 +607,9 @@
       "https://rules.house.gov/bill/119/hr-ORH-one-big-beautiful-bill-act",
       "https://amendments-rules.house.gov/amendments/JOHNSO_015_xml250519203911202.pdf"
     ]
+  },
+  "119-hr-1-sa-a101": {
+    "skip": "Military spending, not coverage or income support"
   },
   "119-hr-1-sa-a111": {
     "skip": "Notices to veterans, not a change to coverage or aid"
@@ -585,6 +765,42 @@
       "way": "against"
     }
   },
+  "119-hr-1-sa-a193": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its rule on how help with energy bills counts toward the utility allowance in food assistance for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Costa LIHEAP Amendment250701130705544.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a217": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to food assistance for low-income households until the national agriculture agency determines that they cause no material economic harm to farmers, ranchers and producers",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/TOKUDA Amendment Protecting Agricultural Producers250701131231206.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-food"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a219": {
+    "skip": "Staffing of an energy assistance office, not a change to coverage or aid"
+  },
+  "119-hr-1-sa-a220": {
+    "skip": "A report, not a change to coverage or aid"
+  },
   "119-hr-1-sa-a238": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to bar its limits on the provider taxes that help regional governments fund public health coverage for low-income residents wherever those limits would reduce the number of residents over 59 who receive covered care",
@@ -614,6 +830,15 @@
       ],
       "way": "against"
     }
+  },
+  "119-hr-1-sa-a251": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to cap what private health plans charge enrollees for a month's supply of selected insulin at the lower of $35 or a quarter of the plan's negotiated price",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Vasquez insulin amendment to HR1250701131819147.pdf"
+    ]
   },
   "119-hr-1-sa-a258": {
     "slot": "seeks",
@@ -678,6 +903,9 @@
   "119-hr-1-sa-a293": {
     "skip": "Restores pensions of retirees of a private company, not coverage or income support"
   },
+  "119-hr-1-sa-a302": {
+    "skip": "A school scholarship tax credit, not coverage or income support"
+  },
   "119-hr-1-sa-a313": {
     "skip": "A sense of the legislature, not a change to coverage or aid"
   },
@@ -729,6 +957,36 @@
   "119-hr-1-sa-a38": {
     "skip": "Energy tax credits, not coverage or income support"
   },
+  "119-hr-1-sa-a396": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its limits on the payments regional governments direct to hospitals under public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/TAS Medicaid amendment 250701141833052.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a400": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its changes to public health coverage until a national advisory commission certifies that they close no nursing homes",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Nursing Home Closure Amendment250701141258227.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-sa-a405": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to strike its phased-in caps on the provider taxes regional governments use to fund public health coverage for low-income residents",
@@ -746,6 +1004,21 @@
   },
   "119-hr-1-sa-a412": {
     "skip": "Student aid, not coverage or income support"
+  },
+  "119-hr-1-sa-a413": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to keep lawfully present immigrants eligible for public health coverage for older residents and for premium subsidies for individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Immigrant.Health.Amendment250701142939961.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   },
   "119-hr-1-sa-a417": {
     "slot": "seeks",
@@ -776,6 +1049,24 @@
       ],
       "way": "against"
     }
+  },
+  "119-hr-1-sa-a429": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt children in regions that already give 12 months of continuous eligibility from its six-month eligibility rechecks for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/COSTA AMMENDMENT FOR CHILDREN MEDICAID ELGIBILITY 250701145114277.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a441": {
+    "skip": "Plan and physician payment rules, a provider rule"
   },
   "119-hr-1-sa-a449": {
     "slot": "seeks",
@@ -809,6 +1100,15 @@
       "way": "against"
     }
   },
+  "119-hr-1-sa-a465": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to bar denying the tax credit for children to people who have become citizens through naturalization",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Rules Amnd OBBB.safeharbor250701155133538.pdf"
+    ]
+  },
   "119-hr-1-sa-a478": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to strike its new requirements that regional governments share the cost of food assistance for low-income households",
@@ -827,6 +1127,42 @@
   "119-hr-1-sa-a491": {
     "skip": "Energy retrofit grants for assisted housing, not coverage or income support"
   },
+  "119-hr-1-sa-a495": {
+    "skip": "Notices to enrollees, not a change to coverage or aid"
+  },
+  "119-hr-1-sa-a496": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to raise its rural health fund to $100 billion over five years and require the budget office to ensure that its limits on the provider taxes that help regional governments fund public health coverage for low-income residents do not reduce access to substance use or mental health care in rural and underserved areas",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/BALINT_027_xml250701173033965.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a497": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to exempt people in substance use treatment from its checks every six months of eligibility for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/BALINT_028_xml250701173109751.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
+  "119-hr-1-sa-a498": {
+    "skip": "Bars funds for investigating abortion and fertility care; social and cultural covers it"
+  },
   "119-hr-1-sa-a500": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to create a tax credit for 50% of out-of-pocket spending on up to three mobility devices a year",
@@ -834,6 +1170,21 @@
     "sources": [
       "https://rules.house.gov/bill/119/hr-1-sa",
       "https://amendments-rules.house.gov/amendments/COHEN_48_HR1_Mobility_Means_Freedom_Amendment250701221408340.pdf"
+    ]
+  },
+  "119-hr-1-sa-a525": {
+    "skip": "Energy tax credits, not coverage or income support"
+  },
+  "119-hr-1-sa-a529": {
+    "skip": "A school scholarship tax credit, not coverage or income support"
+  },
+  "119-hr-1-sa-a54": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to let taxpayers use the previous year's earnings to calculate the earned income credit",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/SYKES_032_xml250519103451431 EITC Lookback250701124226769.pdf"
     ]
   },
   "119-hr-1-sa-a56": {
@@ -851,6 +1202,21 @@
       "way": "against"
     }
   },
+  "119-hr-1-sa-a57": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to strike its checks every six months of eligibility for public health coverage for low-income residents, keeping annual determinations",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/TOKUDA Amendment Medicaid Certification250701125506338.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
+  },
   "119-hr-1-sa-a59": {
     "slot": "seeks",
     "text": "an amendment to the budget bill to make the tax credit for children fully refundable and to raise it from $2,000 per child to $6,360 for newborns, $4,320 for children up to age six and $3,600 for older children",
@@ -859,6 +1225,24 @@
       "https://rules.house.gov/bill/119/hr-1-sa",
       "https://amendments-rules.house.gov/amendments/RCP_template_new_section_DelBene CTC250701124309114.pdf"
     ]
+  },
+  "119-hr-1-sa-a72": {
+    "skip": "Travel tax credit, not coverage or income support"
+  },
+  "119-hr-1-sa-a9": {
+    "slot": "seeks",
+    "text": "an amendment to the budget bill to hold back its work requirements for public health coverage for low-income residents until the budget office certifies that they add no administrative cost for regional governments",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-1-sa",
+      "https://amendments-rules.house.gov/amendments/Senate Amendment_ Work Requirements _ Financial Burden to States 250701123518448.pdf"
+    ],
+    "event": {
+      "ids": [
+        "budget-law-health"
+      ],
+      "way": "against"
+    }
   },
   "119-hr-1-sa-a95": {
     "slot": "seeks",
@@ -904,6 +1288,26 @@
   "119-hr-37": {
     "skip": "Debt limit procedures, not a program change"
   },
+  "119-hr-87": {
+    "skip": "Vaccine schedule rules, not a change to coverage or aid"
+  },
+  "119-hr-88": {
+    "skip": "Device approval rules"
+  },
+  "119-hr-89": {
+    "skip": "Drug prescribing rules, not coverage or aid"
+  },
+  "119-hr-90": {
+    "slot": "seeks",
+    "text": "a bill to extend short-term health plans to an initial term of under 12 months and up to 36 months with renewals",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/90"
+    ]
+  },
+  "119-hr-91": {
+    "skip": "Agency abolition, not a change to coverage or aid"
+  },
   "119-hr-113": {
     "skip": "Budget process rules, not a program change"
   },
@@ -934,6 +1338,14 @@
   },
   "119-hr-137": {
     "skip": "Income tax rates and deductions; it mentions the premium credit only in passing"
+  },
+  "119-hr-140": {
+    "slot": "seeks",
+    "text": "a bill to let people in disaster areas use the previous year's earned income for the earned income credit, among other disaster tax relief",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/140"
+    ]
   },
   "119-hr-191": {
     "slot": "seeks",
@@ -970,6 +1382,9 @@
   "119-hr-291": {
     "skip": "Rural development grants, not coverage or income support"
   },
+  "119-hr-292": {
+    "skip": "Farm programs"
+  },
   "119-hr-293": {
     "slot": "seeks",
     "text": "a bill to add maple syrup to the foods that low-income older people can buy with farmers' market vouchers",
@@ -984,11 +1399,20 @@
   "119-hr-343": {
     "skip": "Changes which providers get family planning grants, not who is served"
   },
+  "119-hr-374": {
+    "skip": "Tax agency funding, not coverage or income support"
+  },
   "119-hr-387": {
     "skip": "A report, not a change to coverage or aid"
   },
   "119-hr-388": {
     "skip": "Farm programs"
+  },
+  "119-hr-389": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-402": {
+    "skip": "Debt limit reporting, not coverage or income support"
   },
   "119-hr-416": {
     "slot": "seeks",
@@ -998,6 +1422,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/416"
     ]
   },
+  "119-hr-456": {
+    "skip": "Research program"
+  },
   "119-hr-463": {
     "slot": "seeks",
     "text": "a bill to raise the earned income credit and open it to workers aged 18 and over with no upper age limit, replace the tax credit for children with a monthly allowance of up to $350 per child, and add a $500 credit per dependent, with higher corporate and capital gains taxes",
@@ -1005,6 +1432,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/463"
     ]
+  },
+  "119-hr-483": {
+    "skip": "Reporting rules for provider groups, not a change to coverage or aid"
   },
   "119-hr-497": {
     "slot": "seeks",
@@ -1041,17 +1471,34 @@
   "119-hr-575": {
     "skip": "Certification of conservation program contractors"
   },
+  "119-hr-639": {
+    "slot": "seeks",
+    "text": "a bill to bar health plans, including public health programs, from requiring prior authorization, step therapy or medical necessity review for any item or service the plan covers, from 2026",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/639"
+    ]
+  },
   "119-hr-646": {
     "skip": "Grants for childcare and housing facilities; no change to housing aid"
   },
   "119-hr-649": {
     "skip": "Sets the milk schools serve, not who gets meals"
   },
+  "119-hr-661": {
+    "skip": "Research program"
+  },
   "119-hr-685": {
     "skip": "Drug approval for abortion; social and cultural covers it"
   },
+  "119-hr-688": {
+    "skip": "A website of pregnancy resources, not a change to coverage or aid"
+  },
   "119-hr-724": {
     "skip": "Budget office disclosure"
+  },
+  "119-hr-737": {
+    "skip": "Debt limit procedures, not a program change"
   },
   "119-hr-742": {
     "slot": "seeks",
@@ -1059,6 +1506,17 @@
     "progress": "introduced",
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/742"
+    ]
+  },
+  "119-hr-751": {
+    "skip": "Research program"
+  },
+  "119-hr-762": {
+    "slot": "seeks",
+    "text": "a bill to require regional governments to recover overpayments of food assistance for low-income households, to count every payment error however small, and to raise the weight of overpayments in the penalty formula for regional governments with high error rates to 25 percent from 10 percent",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/762"
     ]
   },
   "119-hr-778": {
@@ -1081,6 +1539,9 @@
   "119-hr-796": {
     "skip": "Drug labeling and information rules"
   },
+  "119-hr-829": {
+    "skip": "Budget process, not a program change"
+  },
   "119-hr-842": {
     "slot": "seeks",
     "text": "a bill to add blood tests that screen for many types of cancer at once to public health coverage for older residents, from 2028",
@@ -1094,6 +1555,9 @@
   },
   "119-hr-852": {
     "skip": "Food safety investigations"
+  },
+  "119-hr-855": {
+    "skip": "Planning grants and research for local housing; no change to who gets housing aid or how much"
   },
   "119-hr-879": {
     "skip": "Changes what Medicare pays doctors, not who is covered, what is covered or what enrollees pay"
@@ -1123,6 +1587,9 @@
   "119-hr-935": {
     "skip": "Health workforce training grants"
   },
+  "119-hr-958": {
+    "skip": "Primary care training grants, not coverage or aid"
+  },
   "119-hr-965": {
     "slot": "seeks",
     "text": "a bill to stop counting veterans' disability payments as income when deciding eligibility for a rental assistance program for homeless veterans",
@@ -1147,6 +1614,9 @@
   "119-hr-1011": {
     "skip": "Farm disaster conservation payments"
   },
+  "119-hr-1019": {
+    "skip": "Address verification rules for enrollees, not a change to coverage or aid"
+  },
   "119-hr-1051": {
     "skip": "Drug approval rules"
   },
@@ -1158,6 +1628,9 @@
   },
   "119-hr-1092": {
     "skip": "Debt limit procedures, not a program change"
+  },
+  "119-hr-1108": {
+    "skip": "A plan for diagnostic tests, not a change to coverage or aid"
   },
   "119-hr-1117": {
     "skip": "Tax treatment of drug advertising"
@@ -1184,6 +1657,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/1227"
     ]
+  },
+  "119-hr-1231": {
+    "skip": "Grants for recovery housing, not coverage or aid"
   },
   "119-hr-1244": {
     "slot": "seeks",
@@ -1213,6 +1689,12 @@
   },
   "119-hr-1317": {
     "skip": "Lets nurse practitioners and physician assistants document, supervise or certify services already covered; no change to what is covered or what enrollees pay"
+  },
+  "119-hr-1339": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-1380": {
+    "skip": "Farm programs"
   },
   "119-hr-1394": {
     "skip": "Food labeling standard"
@@ -1266,6 +1748,9 @@
   },
   "119-hr-1520": {
     "skip": "Disability discrimination rules for transplants"
+  },
+  "119-hr-1532": {
+    "skip": "Drug approval rules"
   },
   "119-hr-1596": {
     "skip": "Names a research center"
@@ -1336,14 +1821,26 @@
   "119-hr-1775": {
     "skip": "Rural hospital designation rules"
   },
+  "119-hr-1784": {
+    "skip": "Provider identifier rules against fraud, not a change to coverage or aid"
+  },
+  "119-hr-1785": {
+    "skip": "Payment conditions against telehealth fraud, a provider rule"
+  },
   "119-hr-1794": {
     "skip": "Drug approval rules"
+  },
+  "119-hr-1805": {
+    "skip": "Hospital payment rules"
   },
   "119-hr-1812": {
     "skip": "Grants for child care in long-term care facilities, not coverage or aid"
   },
   "119-hr-1827": {
     "skip": "An employer child care tax credit, by its usual area Taxation"
+  },
+  "119-hr-1843": {
+    "skip": "Drug approval rules"
   },
   "119-hr-1858": {
     "skip": "Watershed programs"
@@ -1360,6 +1857,14 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr1878ih/html/BILLS-119hr1878ih.htm"
     ]
   },
+  "119-hr-1899": {
+    "slot": "seeks",
+    "text": "a bill to make permanent coverage of audio-only telehealth visits for evaluation and management and behavioral health care under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/1899"
+    ]
+  },
   "119-hr-1901": {
     "slot": "seeks",
     "text": "a bill to fund public health coverage for children permanently, to keep the option of enrolling children on the findings of other aid programs, and to let regional governments extend it to children above their income limits",
@@ -1373,6 +1878,9 @@
   },
   "119-hr-1931": {
     "skip": "Hospital payment rules"
+  },
+  "119-hr-1950": {
+    "skip": "Legislative procedure, not a program change"
   },
   "119-hr-1967": {
     "skip": "A renaming, not a change to coverage or aid"
@@ -1388,6 +1896,9 @@
   },
   "119-hr-2004": {
     "skip": "Orders a study; no change to coverage"
+  },
+  "119-hr-2015": {
+    "skip": "Organ transplant allocation rules, not coverage or aid"
   },
   "119-hr-2036": {
     "slot": "seeks",
@@ -1422,6 +1933,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/2082"
     ]
+  },
+  "119-hr-2087": {
+    "skip": "Gambling rules, not coverage or income support"
   },
   "119-hr-2088": {
     "skip": "Community grants, not coverage or income support"
@@ -1480,6 +1994,9 @@
   "119-hr-2242": {
     "skip": "Payment integrity reporting for cash assistance, not a change to who gets aid"
   },
+  "119-hr-2300": {
+    "skip": "Food safety rules"
+  },
   "119-hr-2309": {
     "skip": "Provider enrollment checks against fraud"
   },
@@ -1521,6 +2038,15 @@
   "119-hr-2462": {
     "skip": "Livestock pest control"
   },
+  "119-hr-2479": {
+    "slot": "seeks",
+    "text": "a bill to entitle every household that includes someone aged 18 to 30 and qualifies for rental vouchers to receive one, with funding appropriated every year from 2027",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/2479",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr2479ih/html/BILLS-119hr2479ih.htm"
+    ]
+  },
   "119-hr-2484": {
     "skip": "Rules on doctors dispensing drugs; no change to coverage or cost"
   },
@@ -1545,6 +2071,9 @@
   "119-hr-2542": {
     "skip": "Drug rebate rules"
   },
+  "119-hr-2554": {
+    "skip": "Drug rebate rules, not coverage or cost"
+  },
   "119-hr-2560": {
     "skip": "Respite care grants, not coverage or aid"
   },
@@ -1566,6 +2095,9 @@
   "119-hr-2684": {
     "skip": "Housing inspections, not a change to aid"
   },
+  "119-hr-2695": {
+    "skip": "Grants to recovery nonprofits, not coverage or aid"
+  },
   "119-hr-2715": {
     "skip": "Import safety rules"
   },
@@ -1577,6 +2109,9 @@
   },
   "119-hr-2749": {
     "skip": "Home-improvement tax credit, not coverage or income support"
+  },
+  "119-hr-2762": {
+    "skip": "Family planning grants; social and cultural covers it"
   },
   "119-hr-2763": {
     "slot": "seeks",
@@ -1610,6 +2145,9 @@
   },
   "119-hr-2821": {
     "skip": "Drug testing rules"
+  },
+  "119-hr-2839": {
+    "skip": "Farm research"
   },
   "119-hr-2846": {
     "skip": "Leave for Public Health Service officers"
@@ -1656,8 +2194,23 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr3000ih/html/BILLS-119hr3000ih.htm"
     ]
   },
+  "119-hr-3035": {
+    "skip": "Water infrastructure, not coverage or income support"
+  },
+  "119-hr-3037": {
+    "slot": "seeks",
+    "text": "a bill to bar private health plans from charging cost sharing for diagnostic and supplemental breast examinations",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3037",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3037ih/html/BILLS-119hr3037ih.htm"
+    ]
+  },
   "119-hr-3038": {
     "skip": "Farm programs"
+  },
+  "119-hr-3053": {
+    "skip": "A study, not a change to coverage or aid"
   },
   "119-hr-3060": {
     "skip": "Biometric technology rules in assisted housing; no change to housing aid"
@@ -1670,11 +2223,23 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/3069"
     ]
   },
+  "119-hr-3099": {
+    "skip": "Training grants, not coverage or aid"
+  },
   "119-hr-3108": {
     "skip": "Payment conditions for remote monitoring"
   },
   "119-hr-3118": {
     "skip": "Income tax deduction for overtime pay, not coverage or income support"
+  },
+  "119-hr-3121": {
+    "skip": "Training grants, not coverage or aid"
+  },
+  "119-hr-3130": {
+    "skip": "Opioid prevention grants, not coverage or aid"
+  },
+  "119-hr-3162": {
+    "skip": "Drug importation rules"
   },
   "119-hr-3164": {
     "slot": "seeks",
@@ -1697,14 +2262,31 @@
   "119-hr-3211": {
     "skip": "Farm programs"
   },
+  "119-hr-3216": {
+    "skip": "Reporting on tax credit housing projects; no change to who gets housing aid or how much"
+  },
   "119-hr-3222": {
     "skip": "Changes what public health coverage for older residents pays private plans, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-3233": {
+    "slot": "seeks",
+    "text": "a bill to add infant food combinations and dinners to the foods provided by a food assistance program for low-income pregnant women, new mothers and young children",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3233"
+    ]
   },
   "119-hr-3235": {
     "skip": "Child support during pregnancy and grants for alternatives to abortion; no change to public coverage or aid"
   },
+  "119-hr-3253": {
+    "skip": "Farm programs"
+  },
   "119-hr-3254": {
     "skip": "Disaster grants to farm worker organizations, not a change to coverage or aid"
+  },
+  "119-hr-3263": {
+    "skip": "Physician payment rules, a provider rule"
   },
   "119-hr-3277": {
     "slot": "seeks",
@@ -1805,6 +2387,9 @@
   "119-hr-3508": {
     "skip": "In-kind diaper supplies, not coverage, cash, food or housing aid"
   },
+  "119-hr-3511": {
+    "skip": "Health workforce training grants"
+  },
   "119-hr-3514": {
     "slot": "seeks",
     "text": "a bill to require private plans within public health coverage for older residents to decide prior approval requests electronically and within set deadlines, and to publish how many they approve",
@@ -1812,6 +2397,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/3514"
     ]
+  },
+  "119-hr-3527": {
+    "skip": "Health education programs; social and cultural covers it"
   },
   "119-hr-3546": {
     "skip": "Drug price rules; no change to who is covered or what is covered"
@@ -1822,11 +2410,20 @@
   "119-hr-3589": {
     "skip": "Reproductive health services and training; social and cultural covers it"
   },
+  "119-hr-3590": {
+    "skip": "Employer plan counting rule for school contractors, not coverage or aid"
+  },
   "119-hr-3593": {
+    "skip": "Health workforce training grants"
+  },
+  "119-hr-3655": {
     "skip": "Health workforce training grants"
   },
   "119-hr-3658": {
     "skip": "Grants for crisis response teams, not coverage or aid"
+  },
+  "119-hr-3659": {
+    "skip": "Fraud verification, not coverage or income support"
   },
   "119-hr-3686": {
     "skip": "Drug approval rules"
@@ -1834,11 +2431,22 @@
   "119-hr-3696": {
     "skip": "Housing anti-discrimination law"
   },
+  "119-hr-3700": {
+    "slot": "seeks",
+    "text": "a bill to require regional governments to replace, in full, summer grocery benefits for households with school-age children that are stolen through card skimming or cloning, and to require security measures against that theft",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3700"
+    ]
+  },
   "119-hr-3731": {
     "skip": "Changes what Medicare pays drugmakers, through price negotiation, not who is covered, what is covered or what enrollees pay"
   },
   "119-hr-3747": {
     "skip": "Provider training grants"
+  },
+  "119-hr-3749": {
+    "skip": "Research program"
   },
   "119-hr-3757": {
     "skip": "Mental health grants and data for LGBTQ youth; no change to coverage"
@@ -1851,6 +2459,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/3762",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr3762ih/html/BILLS-119hr3762ih.htm"
     ]
+  },
+  "119-hr-3778": {
+    "skip": "Changes what public health coverage for older residents pays rural ambulances, not who is covered, what is covered or what enrollees pay"
   },
   "119-hr-3785": {
     "skip": "Rescinds old unspent funds, not coverage or income support"
@@ -1889,8 +2500,23 @@
   "119-hr-3873": {
     "skip": "Research funding"
   },
+  "119-hr-3887": {
+    "slot": "seeks",
+    "text": "a bill to authorize regional governments to replace food assistance for low-income households stolen from recipients' benefit cards, and to add investigative powers and civil penalties for benefit theft",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/3887",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr3887ih/html/BILLS-119hr3887ih.htm"
+    ]
+  },
   "119-hr-3890": {
     "skip": "Changes training payments to hospitals, not coverage or aid"
+  },
+  "119-hr-3907": {
+    "skip": "Grants for enrollment help, not a change to coverage or aid"
+  },
+  "119-hr-3910": {
+    "skip": "Which parent's plan pays first for a child, not a change to coverage or aid"
   },
   "119-hr-3955": {
     "skip": "Drug stockpile rules"
@@ -1938,6 +2564,12 @@
   "119-hr-4030": {
     "skip": "Grants for treatment programs, not coverage or aid"
   },
+  "119-hr-4046": {
+    "skip": "Farm research"
+  },
+  "119-hr-4056": {
+    "skip": "Insurer litigation rules, not a change to coverage or aid"
+  },
   "119-hr-4079": {
     "skip": "Overdose drug grants for first responders"
   },
@@ -1967,6 +2599,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/4150"
     ]
   },
+  "119-hr-4151": {
+    "skip": "Services for older people, not coverage or income support"
+  },
   "119-hr-4156": {
     "skip": "Farm programs"
   },
@@ -1987,6 +2622,12 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/4185",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr4185ih/html/BILLS-119hr4185ih.htm"
     ]
+  },
+  "119-hr-4191": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-4205": {
+    "skip": "Farm research"
   },
   "119-hr-4206": {
     "slot": "seeks",
@@ -2012,6 +2653,9 @@
   "119-hr-4247": {
     "skip": "Disclosure rules in housing sales and leases; no change to housing aid"
   },
+  "119-hr-4262": {
+    "skip": "Health workforce training grants"
+  },
   "119-hr-4266": {
     "slot": "seeks",
     "text": "a bill to fund regional revolving loan funds that lend for building and renovating homes, with rent limits, for households with income up to 165 percent of the local median",
@@ -2020,6 +2664,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/4266",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr4266ih/html/BILLS-119hr4266ih.htm"
     ]
+  },
+  "119-hr-4269": {
+    "skip": "Hospital payment rules"
   },
   "119-hr-4277": {
     "skip": "Hospital payment rules"
@@ -2033,8 +2680,29 @@
   "119-hr-4317": {
     "skip": "Changes what Medicare pays drug middlemen, not who is covered, what is covered or what enrollees pay"
   },
+  "119-hr-4322": {
+    "skip": "Farm programs"
+  },
+  "119-hr-4331": {
+    "skip": "Access to claims data for researchers, not a change to coverage or aid"
+  },
   "119-hr-4348": {
     "skip": "Disease control grants"
+  },
+  "119-hr-4359": {
+    "skip": "Safety equipment grants for public housing, not a change to who gets housing aid or how much"
+  },
+  "119-hr-4384": {
+    "slot": "seeks",
+    "text": "a bill to start immediately the period's budget law's limits on which immigrants may get public health coverage for low-income residents, and to end the higher national funding share for regional governments that use their own funds to cover immigrants without legal status",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4384",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr4384ih/html/BILLS-119hr4384ih.htm"
+    ]
+  },
+  "119-hr-4414": {
+    "skip": "Farm research"
   },
   "119-hr-4417": {
     "skip": "Grants for cancer screening units, not coverage or aid"
@@ -2068,6 +2736,9 @@
   },
   "119-hr-4464": {
     "skip": "Budget scoring rules for preventive health, not a program change"
+  },
+  "119-hr-4477": {
+    "skip": "Improvement grants for manufactured housing communities, not rental aid to households"
   },
   "119-hr-4485": {
     "skip": "A report, not a change to coverage or aid"
@@ -2110,6 +2781,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/4611",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
     ]
+  },
+  "119-hr-4618": {
+    "skip": "Gender care liability law; social and cultural covers it"
   },
   "119-hr-4623": {
     "skip": "Drug advertising disclosure, not coverage or cost"
@@ -2156,6 +2830,9 @@
   "119-hr-4668": {
     "skip": "Vaccine injury liability"
   },
+  "119-hr-4681": {
+    "skip": "Health workforce loan repayment"
+  },
   "119-hr-4700": {
     "skip": "Meat inspection rules"
   },
@@ -2167,6 +2844,20 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/4710",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr4710ih/html/BILLS-119hr4710ih.htm"
     ]
+  },
+  "119-hr-4722": {
+    "slot": "seeks",
+    "text": "a bill to set the national share of public health coverage for low-income residents' spending at 100 percent for services received through urban health organizations that serve tribal communities under the national health program for tribal communities",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/4722"
+    ]
+  },
+  "119-hr-4723": {
+    "skip": "Research program"
+  },
+  "119-hr-4725": {
+    "skip": "Food labeling rules"
   },
   "119-hr-4742": {
     "slot": "seeks",
@@ -2209,6 +2900,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr4849ih/html/BILLS-119hr4849ih.htm"
     ]
   },
+  "119-hr-4856": {
+    "skip": "Housing supply and regulation, not coverage or income support"
+  },
+  "119-hr-4858": {
+    "skip": "Food safety rules"
+  },
   "119-hr-4874": {
     "skip": "Grants for services in assisted housing; no change to who gets aid or how much"
   },
@@ -2220,6 +2917,12 @@
   },
   "119-hr-4947": {
     "skip": "Farm programs"
+  },
+  "119-hr-4953": {
+    "skip": "Gender care liability law; social and cultural covers it"
+  },
+  "119-hr-4960": {
+    "skip": "Notices to enrollees, not a change to coverage or aid"
   },
   "119-hr-4969": {
     "skip": "A report, not a change to coverage or aid"
@@ -2234,6 +2937,12 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/4993"
     ]
+  },
+  "119-hr-5004": {
+    "skip": "Farm programs"
+  },
+  "119-hr-5006": {
+    "skip": "Data privacy, not a change to coverage or aid"
   },
   "119-hr-5018": {
     "slot": "seeks",
@@ -2259,8 +2968,20 @@
   "119-hr-5097": {
     "skip": "Farm programs"
   },
+  "119-hr-5104": {
+    "skip": "Heat response planning"
+  },
   "119-hr-5111": {
     "skip": "Farm conservation programs"
+  },
+  "119-hr-5120": {
+    "slot": "seeks",
+    "text": "a bill to cover, with no cost sharing, preventive opioid overdose reversal drugs handed out at discharge from a hospital or emergency care, under public health coverage for older residents, public health coverage for low-income residents and military health coverage",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5120",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr5120ih/html/BILLS-119hr5120ih.htm"
+    ]
   },
   "119-hr-5127": {
     "slot": "seeks",
@@ -2292,6 +3013,12 @@
   "119-hr-5160": {
     "skip": "Research program"
   },
+  "119-hr-5164": {
+    "skip": "Farm research"
+  },
+  "119-hr-5202": {
+    "skip": "Grants and a payment pilot for birth centers, not a change to who is covered"
+  },
   "119-hr-5223": {
     "slot": "seeks",
     "text": "a bill to end the ban on food assistance for low-income households for people with certain drug felony convictions, and to let people in custody apply up to 30 days before release",
@@ -2300,11 +3027,20 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/5223"
     ]
   },
+  "119-hr-5224": {
+    "skip": "Grants for child nutrition and activity programs, not a change to coverage or aid"
+  },
   "119-hr-5234": {
     "skip": "Sets where school meals' produce comes from, not who gets meals"
   },
   "119-hr-5241": {
     "skip": "Farm programs"
+  },
+  "119-hr-5256": {
+    "skip": "Drug discount rules for hospitals, not coverage or aid"
+  },
+  "119-hr-5259": {
+    "skip": "Organ transplant network fees, not coverage or aid"
   },
   "119-hr-5263": {
     "skip": "Building standards for factory-built homes, not housing aid"
@@ -2312,11 +3048,20 @@
   "119-hr-5269": {
     "skip": "Changes what Medicare pays labs, not who is covered, what is covered or what enrollees pay"
   },
+  "119-hr-5275": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-5280": {
+    "skip": "Farm conservation programs"
+  },
   "119-hr-5284": {
     "skip": "Renames the ages in Social Security notices; no change to benefits"
   },
   "119-hr-5314": {
     "skip": "Visitation rules in care facilities"
+  },
+  "119-hr-5316": {
+    "skip": "Drug compounding rules"
   },
   "119-hr-5343": {
     "slot": "seeks",
@@ -2352,6 +3097,15 @@
       "https://amendments-rules.house.gov/amendments/CR-AMD_02_xml250916145526869.pdf"
     ],
     "sameAs": "119-hr-4807"
+  },
+  "119-hr-5371-sa-a1": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to bar its funds from being used to carry out cuts to public health coverage for low-income residents or to individually purchased health insurance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/CR Amendment - Healthcare251111154654396.pdf"
+    ]
   },
   "119-hr-5371-sa-a17": {
     "slot": "seeks",
@@ -2401,6 +3155,24 @@
       "https://amendments-rules.house.gov/amendments/Scanlon SNAP Stolen Benefits Amendment251111172010500.pdf"
     ]
   },
+  "119-hr-5371-sa-a38": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to bar its funds from being used for any policy that would reduce the number of people with disabilities covered by public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/AMENDMENT - CR Medicaid for Individuals with Disabilities - 25.11.11251111173116909.pdf"
+    ]
+  },
+  "119-hr-5371-sa-a5": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to bar its funds from being used to carry out cuts to food assistance for low-income households, the food assistance program for low-income pregnant women, new mothers and young children, or other nutrition programs",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-5371-sa",
+      "https://amendments-rules.house.gov/amendments/CR Amendment - Food251111155046735.pdf"
+    ]
+  },
   "119-hr-5371-sa-a62": {
     "skip": "Veterans disability compensation, in the Armed Forces area"
   },
@@ -2425,8 +3197,14 @@
       "way": "for"
     }
   },
+  "119-hr-5374": {
+    "skip": "Job training grants, not coverage or income support"
+  },
   "119-hr-5376": {
     "skip": "Orders a study of a job-training grant program"
+  },
+  "119-hr-5377": {
+    "skip": "Health workforce training grants"
   },
   "119-hr-5379": {
     "skip": "Health workforce training grants"
@@ -2439,6 +3217,12 @@
   },
   "119-hr-5382": {
     "skip": "Health workforce training grants"
+  },
+  "119-hr-5404": {
+    "skip": "A commission, not a change to coverage or aid"
+  },
+  "119-hr-5405": {
+    "skip": "Budget process: continuing appropriations rules"
   },
   "119-hr-5412": {
     "skip": "Food pharmacy grants, not coverage or aid"
@@ -2482,6 +3266,9 @@
   "119-hr-5552": {
     "skip": "Budget process: automatic stopgap funding at the prior year's rate, not a program change"
   },
+  "119-hr-5553": {
+    "skip": "Grants for mental health services, not a change to coverage or aid"
+  },
   "119-hr-5554": {
     "slot": "seeks",
     "text": "a bill to cover fall prevention items such as grab bars, non-slip mats, shower chairs and bed rails under public health coverage for older residents",
@@ -2490,6 +3277,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/5554",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr5554ih/html/BILLS-119hr5554ih.htm"
     ]
+  },
+  "119-hr-5562": {
+    "skip": "Farm research"
   },
   "119-hr-5591": {
     "skip": "Blight removal grants, not housing aid"
@@ -2520,6 +3310,14 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/5662"
     ]
   },
+  "119-hr-5671": {
+    "slot": "seeks",
+    "text": "a bill to end coinsurance under public health coverage for older residents for colorectal cancer screening tests, whatever diagnosis or procedure follows",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/5671"
+    ]
+  },
   "119-hr-5710": {
     "skip": "Farm price support payments"
   },
@@ -2528,6 +3326,9 @@
   },
   "119-hr-5725": {
     "skip": "Mental health crisis response grants, not coverage or aid"
+  },
+  "119-hr-5737": {
+    "skip": "Reporting rules for imaging providers, not a change to coverage or aid"
   },
   "119-hr-5747": {
     "skip": "Laboratory safety rules, not coverage or aid"
@@ -2576,6 +3377,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/5836",
       "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5836.xml"
     ]
+  },
+  "119-hr-5854": {
+    "skip": "Farm research"
   },
   "119-hr-5857": {
     "skip": "Farm equipment repair rules"
@@ -2664,6 +3468,9 @@
   "119-hr-6025": {
     "skip": "Mortgage appraisal rules"
   },
+  "119-hr-6041": {
+    "skip": "Rural development grants, not coverage or income support"
+  },
   "119-hr-6054": {
     "skip": "Research funding"
   },
@@ -2695,6 +3502,9 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6113ih/html/BILLS-119hr6113ih.htm"
     ]
   },
+  "119-hr-6115": {
+    "skip": "A website for enrollees, not a change to coverage or aid"
+  },
   "119-hr-6130": {
     "slot": "seeks",
     "text": "a bill to cover blood tests that screen for early-stage dementia under public health coverage for older residents",
@@ -2706,6 +3516,9 @@
   "119-hr-6160": {
     "skip": "Physician payment rules, not coverage or cost"
   },
+  "119-hr-6169": {
+    "skip": "Farm programs"
+  },
   "119-hr-6182": {
     "slot": "seeks",
     "text": "a bill to require private health plans and public health coverage for low-income and for older residents to cover breast cancer screening and diagnostic imaging without cost sharing for people at higher risk or with dense breast tissue",
@@ -2715,11 +3528,20 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6182ih/html/BILLS-119hr6182ih.htm"
     ]
   },
+  "119-hr-6197": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-6210": {
+    "skip": "Outreach, not a change to coverage or aid"
+  },
   "119-hr-6211": {
     "skip": "License portability for health workers on federal contracts"
   },
   "119-hr-6219": {
     "skip": "Conscience rights for medical residents; social and cultural covers it"
+  },
+  "119-hr-6226": {
+    "skip": "Research program"
   },
   "119-hr-6232": {
     "slot": "seeks",
@@ -2775,6 +3597,15 @@
   "119-hr-6287": {
     "skip": "Energy tax credits, not coverage or income support"
   },
+  "119-hr-6288": {
+    "slot": "seeks",
+    "text": "a bill to cap cost sharing for prenatal services in private health plans after a miscarriage or stillbirth at what the plan's bundled birth payment would have charged, from 2027",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6288",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6288ih/html/BILLS-119hr6288ih.htm"
+    ]
+  },
   "119-hr-6295": {
     "skip": "Income tax deduction for tips, not a credit paid to families"
   },
@@ -2795,11 +3626,46 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6314ih/html/BILLS-119hr6314ih.htm"
     ]
   },
+  "119-hr-6319": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-6320": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for low-income residents to cover lung cancer biomarker testing from 2027",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6320",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6320ih/html/BILLS-119hr6320ih.htm"
+    ]
+  },
+  "119-hr-6321": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for older residents to cover lung cancer biomarker testing from 2027, paid at 100 percent of reasonable charges",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6321",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6321ih/html/BILLS-119hr6321ih.htm"
+    ]
+  },
   "119-hr-6327": {
     "skip": "Environmental review rules for housing, not housing aid"
   },
+  "119-hr-6368": {
+    "slot": "seeks",
+    "text": "a bill to set separate food cost adjustments for urban and rural parts of one region when setting maximum monthly food assistance benefits for low-income households",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6368"
+    ]
+  },
+  "119-hr-6369": {
+    "skip": "Farm programs"
+  },
   "119-hr-6385": {
     "skip": "Farm transition programs"
+  },
+  "119-hr-6388": {
+    "skip": "Farm conservation programs"
   },
   "119-hr-6393": {
     "skip": "Hospital payment rules"
@@ -2839,6 +3705,15 @@
   },
   "119-hr-6470": {
     "skip": "Budget process: CBO baseline updates"
+  },
+  "119-hr-6477": {
+    "slot": "seeks",
+    "text": "a bill to let a national homelessness grant program pay for household furniture, with delivery and setup, for people who are homeless or recently rehoused",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6477",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6477ih/html/BILLS-119hr6477ih.htm"
+    ]
   },
   "119-hr-6501": {
     "slot": "seeks",
@@ -2911,6 +3786,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6575ih/html/BILLS-119hr6575ih.htm"
     ]
   },
+  "119-hr-6593": {
+    "skip": "Farm programs"
+  },
+  "119-hr-6594": {
+    "skip": "Medical device rules"
+  },
   "119-hr-6609": {
     "skip": "Pharmacy benefit manager rules"
   },
@@ -2947,6 +3828,15 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/6645",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6645ih/html/BILLS-119hr6645ih.htm"
     ]
+  },
+  "119-hr-6672": {
+    "skip": "Health workforce training grants"
+  },
+  "119-hr-6679": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-6680": {
+    "skip": "A study, not a change to coverage or aid"
   },
   "119-hr-6703-a12": {
     "slot": "seeks",
@@ -2986,6 +3876,9 @@
     ],
     "sameAs": "119-hr-6575"
   },
+  "119-hr-6703-a18": {
+    "skip": "A reporting condition on hospitals, not a change to coverage or aid"
+  },
   "119-hr-6703-a19": {
     "slot": "seeks",
     "text": "an amendment to a health bill to replace its association health plan provisions with rules letting groups of employers, including self-employed people, be treated as one employer for group health plans, with eligibility, governance, rating and nondiscrimination rules",
@@ -3005,6 +3898,9 @@
     ],
     "sameAs": "119-hr-1901"
   },
+  "119-hr-6706": {
+    "skip": "Farm programs"
+  },
   "119-hr-6708": {
     "slot": "seeks",
     "text": "a bill to write into law a regulation that lets employers reimburse employees' premiums for individually purchased health insurance through tax-favored accounts",
@@ -3022,6 +3918,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/6727"
     ]
   },
+  "119-hr-6728": {
+    "skip": "Legal services grants, not coverage or aid"
+  },
   "119-hr-6737": {
     "skip": "Grants to housing developers, not coverage or income support"
   },
@@ -3037,8 +3936,29 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6758ih/html/BILLS-119hr6758ih.htm"
     ]
   },
+  "119-hr-6760": {
+    "slot": "seeks",
+    "text": "a bill to extend open enrollment for individually purchased health insurance through May 2026, repeal the period's budget law's added verification requirements, add a monthly special enrollment period for people with income up to 150 percent of the poverty line, and fund enrollment assistance",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6760",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6760ih/html/BILLS-119hr6760ih.htm"
+    ]
+  },
   "119-hr-6766": {
     "skip": "Visiting rules in nursing homes; no change to coverage or cost"
+  },
+  "119-hr-6784": {
+    "skip": "Home improvement tax credit, not coverage or income support"
+  },
+  "119-hr-6804": {
+    "skip": "Grants to rural hospitals, a provider rule"
+  },
+  "119-hr-6817": {
+    "skip": "Mental health grants, not coverage or aid"
+  },
+  "119-hr-6834": {
+    "skip": "Storage and distribution grants for emergency food providers, not a change to who gets food aid"
   },
   "119-hr-6837": {
     "skip": "Pharmacy benefit manager rules"
@@ -3050,6 +3970,15 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/6839",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr6839ih/html/BILLS-119hr6839ih.htm"
+    ]
+  },
+  "119-hr-6841": {
+    "slot": "seeks",
+    "text": "a bill to cover peer support services for people with mental health or substance use conditions at community mental health centers and health clinics under public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/6841",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr6841ih/html/BILLS-119hr6841ih.htm"
     ]
   },
   "119-hr-6842": {
@@ -3066,6 +3995,9 @@
   },
   "119-hr-6867": {
     "skip": "Clinical trial rules, not a change to coverage or aid"
+  },
+  "119-hr-6881": {
+    "skip": "A report, not a change to coverage or aid"
   },
   "119-hr-6894": {
     "slot": "seeks",
@@ -3093,6 +4025,9 @@
   "119-hr-6965": {
     "skip": "School gun safety information, not coverage or aid"
   },
+  "119-hr-6966": {
+    "skip": "Administrative funding for food programs, not a change to who gets aid"
+  },
   "119-hr-6972": {
     "skip": "Reporting conditions on family planning grants, not who is served"
   },
@@ -3114,8 +4049,25 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr7017ih/html/BILLS-119hr7017ih.htm"
     ]
   },
+  "119-hr-7080": {
+    "skip": "Energy programs, not coverage or income support"
+  },
+  "119-hr-7104": {
+    "slot": "seeks",
+    "text": "a bill to let people receiving the public pension's disability benefits who have a listed terminal illness, with no cure and a life expectancy of five years or less, elect expedited payment in exchange for a lower monthly benefit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7104"
+    ]
+  },
   "119-hr-7106": {
     "skip": "Who may supervise and certify care in nursing facilities"
+  },
+  "119-hr-7107": {
+    "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-7108": {
+    "skip": "Oversight reports on public housing agencies; no change to who gets housing aid or how much"
   },
   "119-hr-7118": {
     "slot": "seeks",
@@ -3132,8 +4084,20 @@
   "119-hr-7137": {
     "skip": "Pay for federal workers and contractors during a funding lapse, not coverage or aid"
   },
+  "119-hr-7148-a29": {
+    "slot": "seeks",
+    "text": "an amendment to a funding bill to bar housing and community development funds from paying for assistance to people who are not nationals or lawful permanent residents, or going to regional, local or tribal governments that run programs offering such assistance",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/PIH-FY2026-Consolidated-Appropriations",
+      "https://amendments-rules.house.gov/amendments/BIGGS_103_xml260121090927778.pdf"
+    ]
+  },
   "119-hr-7148-a31": {
     "skip": "A condition on funds for troop deployment, not a change to coverage or aid"
+  },
+  "119-hr-7148-a33": {
+    "skip": "Fair housing funding, not housing aid"
   },
   "119-hr-7148-a50": {
     "skip": "A condition on an official's pay, not a change to benefits"
@@ -3149,6 +4113,9 @@
   },
   "119-hr-7148-a62": {
     "skip": "Private pension plan benefits, not coverage or income support"
+  },
+  "119-hr-7148-a67": {
+    "skip": "Foreign border security funding, not coverage or income support"
   },
   "119-hr-7148-a8": {
     "skip": "A fraud enforcement condition on funds, not a change to aid"
@@ -3195,6 +4162,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr7244ih/html/BILLS-119hr7244ih.htm"
     ]
   },
+  "119-hr-7279": {
+    "skip": "Health workforce training grants"
+  },
+  "119-hr-7289": {
+    "skip": "Training advisory committee for health centers, not coverage or aid"
+  },
   "119-hr-7291": {
     "skip": "Food safety rules"
   },
@@ -3204,8 +4177,23 @@
   "119-hr-7316": {
     "skip": "Security of food assistance payment cards; no change to who gets food aid or how much"
   },
+  "119-hr-7330": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-7336": {
+    "slot": "seeks",
+    "text": "a bill to cover outpatient care for people with ALS, including specialist, therapy, nursing, dietary and respiratory support, under public health coverage for older residents from 2027, paid at a set amount per visit",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7336",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7336ih/html/BILLS-119hr7336ih.htm"
+    ]
+  },
   "119-hr-7360": {
     "skip": "Security grants for public housing buildings; no change to who gets housing aid or how much"
+  },
+  "119-hr-7366": {
+    "skip": "Dietary supplement rules"
   },
   "119-hr-7385": {
     "skip": "Grants to health programs, not a change to coverage or aid"
@@ -3213,11 +4201,32 @@
   "119-hr-7394": {
     "skip": "Training grants for health workers, not coverage or aid"
   },
+  "119-hr-7407": {
+    "skip": "Dietary supplement rules"
+  },
   "119-hr-7426": {
     "skip": "Farm programs"
   },
+  "119-hr-7453": {
+    "slot": "seeks",
+    "text": "a bill to bar sex offenders from premium subsidies for individually purchased health insurance and from national funding for public health coverage for low-income residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7453",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7453ih/html/BILLS-119hr7453ih.htm"
+    ]
+  },
+  "119-hr-7462": {
+    "skip": "Farm programs"
+  },
+  "119-hr-7465": {
+    "skip": "Vaccination grants, not coverage or aid"
+  },
   "119-hr-7466": {
     "skip": "Livestock rules"
+  },
+  "119-hr-7474": {
+    "skip": "Farm conservation programs"
   },
   "119-hr-7476": {
     "skip": "Water infrastructure grants, not coverage or income support"
@@ -3228,17 +4237,62 @@
   "119-hr-7504": {
     "skip": "A study, not a change to coverage or aid"
   },
+  "119-hr-7514": {
+    "skip": "Rural development loans for health facilities, not coverage or income support"
+  },
+  "119-hr-7518": {
+    "skip": "Farm research"
+  },
+  "119-hr-7528": {
+    "skip": "Drug shortage rules for compounders, a provider rule"
+  },
+  "119-hr-7567-a105": {
+    "skip": "Farm research"
+  },
   "119-hr-7567-a106": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-7567-a110": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to delay the period's budget law's shift of food assistance administrative costs to regional governments until its work requirements for veterans, homeless people, former foster youth, people aged 55 to 64 and parents of children 14 and older are repealed",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_326_updated_xml260422114501686.pdf"
+    ]
+  },
+  "119-hr-7567-a113": {
     "skip": "Farm conservation programs"
   },
   "119-hr-7567-a118": {
     "skip": "Equipment grants for food banks; no change to who gets food aid or how much"
+  },
+  "119-hr-7567-a120": {
+    "skip": "Administration of rural housing staffing, not a change to who gets housing aid or how much"
   },
   "119-hr-7567-a14": {
     "skip": "Sourcing rules for school meals, not a change to meal aid"
   },
   "119-hr-7567-a173": {
     "skip": "Security of food assistance payment cards; no change to who gets food aid or how much"
+  },
+  "119-hr-7567-a199": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to fund down payment help for rental voucher holders and a national rural home loan program, to open paths to homeownership",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/BALINT_055_xml260422111633494.pdf"
+    ]
+  },
+  "119-hr-7567-a203": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to make permanent a program that preserves affordable rental housing for low-income rural residents, and to address rural rental assistance expiring when that housing's loans end",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/BALINT_054_xml260422112005400.pdf"
+    ]
   },
   "119-hr-7567-a205": {
     "skip": "Farm programs"
@@ -3260,6 +4314,12 @@
   },
   "119-hr-7567-a229": {
     "skip": "Nutrition education, not food aid"
+  },
+  "119-hr-7567-a260": {
+    "skip": "Farm disaster aid"
+  },
+  "119-hr-7567-a265": {
+    "skip": "Who administers food assistance, not a change to coverage or aid"
   },
   "119-hr-7567-a266": {
     "slot": "seeks",
@@ -3283,6 +4343,27 @@
       "https://amendments-rules.house.gov/amendments/nutrition_305_xml260422115008753.pdf"
     ]
   },
+  "119-hr-7567-a281": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to repeal the restrictions on food assistance for low-income households for people with prior felony drug convictions",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/Restore Act farm bill amendment260422114920521.pdf"
+    ]
+  },
+  "119-hr-7567-a288": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to bar food assistance for low-income households from paying for seafood not harvested, cultivated and processed within the country and its waters",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/nutrition_346_xml260422115511234.pdf"
+    ]
+  },
+  "119-hr-7567-a302": {
+    "skip": "A study, not a change to coverage or aid"
+  },
   "119-hr-7567-a304": {
     "skip": "Food safety guidance for child care providers, not aid"
   },
@@ -3305,6 +4386,15 @@
     ],
     "sameAs": "119-hr-7206"
   },
+  "119-hr-7567-a319": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to run a pilot in a few metropolitan areas testing food assistance for low-income households that limits eligible foods by nutrition standards and rewards nutrient-dense foods",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/NUTRITION_367_xml (1)260427090410147.pdf"
+    ]
+  },
   "119-hr-7567-a322": {
     "slot": "seeks",
     "text": "an amendment to the farm bill to bar food assistance for low-income households from paying for soft drinks",
@@ -3320,6 +4410,9 @@
       "way": "for"
     }
   },
+  "119-hr-7567-a323": {
+    "skip": "A study, not a change to coverage or aid"
+  },
   "119-hr-7567-a335": {
     "slot": "seeks",
     "text": "an amendment to the farm bill to limit food assistance for low-income households to citizens and nationals",
@@ -3329,14 +4422,38 @@
       "https://amendments-rules.house.gov/amendments/nutrition_356_xml (002)260422154544978.pdf"
     ]
   },
+  "119-hr-7567-a336": {
+    "skip": "A report, not a change to coverage or aid"
+  },
   "119-hr-7567-a352": {
     "skip": "Who staffs eligibility offices, not a change to food aid"
+  },
+  "119-hr-7567-a353": {
+    "skip": "Farm programs"
+  },
+  "119-hr-7567-a356": {
+    "skip": "Administration of rural housing aid rules, not a change to who gets it or how much"
   },
   "119-hr-7567-a38": {
     "skip": "Farm programs"
   },
+  "119-hr-7567-a42": {
+    "slot": "seeks",
+    "text": "an amendment to the farm bill to end eligibility for food assistance for low-income households for entrants from one country admitted under a special immigration status",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7567",
+      "https://amendments-rules.house.gov/amendments/HAITIAN SNAP260421160200545.pdf"
+    ]
+  },
+  "119-hr-7567-a46": {
+    "skip": "Rural development grants, not coverage or income support"
+  },
   "119-hr-7567-a5": {
     "skip": "Farm conservation programs"
+  },
+  "119-hr-7567-a53": {
+    "skip": "Rural development loans for health facilities, not coverage or income support"
   },
   "119-hr-7567-a63": {
     "skip": "Pay for national wildland firefighters, not coverage or income support"
@@ -3353,6 +4470,9 @@
       "https://amendments-rules.house.gov/amendments/nutrition_315_xml260421174649572.pdf"
     ],
     "sameAs": "119-hr-416"
+  },
+  "119-hr-7567-a72": {
+    "skip": "Farm conservation programs"
   },
   "119-hr-7567-a85": {
     "skip": "Rules for farmers who supply nutrition programs, not a change to who gets food aid"
@@ -3378,14 +4498,74 @@
   "119-hr-7579": {
     "skip": "Rural development grants, not coverage or income support"
   },
+  "119-hr-7587": {
+    "skip": "Farm research"
+  },
+  "119-hr-7595": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-7596": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-7597": {
+    "skip": "A report, not a change to coverage or aid"
+  },
   "119-hr-7636": {
     "skip": "A refund of tariff costs, not coverage or income support"
+  },
+  "119-hr-7665": {
+    "skip": "Farm research"
+  },
+  "119-hr-7666": {
+    "skip": "Hospital payment rules"
+  },
+  "119-hr-7670": {
+    "skip": "A report, not a change to coverage or aid"
   },
   "119-hr-7685": {
     "skip": "Product safety rules, not coverage or aid"
   },
+  "119-hr-7686": {
+    "skip": "Classification of contract physicians, a provider rule"
+  },
+  "119-hr-7693": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-7694": {
+    "skip": "Public awareness campaign for clinical trials, not a change to coverage or aid"
+  },
+  "119-hr-7700": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-7701": {
+    "slot": "seeks",
+    "text": "a bill to set public housing rent for families that include a police officer, firefighter or emergency medical technician at the higher of 15 percent of adjusted monthly income or 5 percent of monthly income",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7701",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7701ih/html/BILLS-119hr7701ih.htm"
+    ]
+  },
+  "119-hr-7713": {
+    "slot": "seeks",
+    "text": "a bill to limit personal care services under public health coverage for low-income residents to people unable to perform three or more activities of daily living",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/7713",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr7713ih/html/BILLS-119hr7713ih.htm"
+    ]
+  },
   "119-hr-7717": {
     "skip": "Health data platforms, not a change to coverage or aid"
+  },
+  "119-hr-7726-a6": {
+    "slot": "seeks",
+    "text": "an amendment to a child care bill to bar withholding child care funds from any regional government not shown to have waste, fraud or abuse",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/hr-7726",
+      "https://amendments-rules.house.gov/amendments/PETTER_103_Stop Child Care Scams Act260602140941934.pdf"
+    ]
   },
   "119-hr-7726-a8": {
     "skip": "Grants to build child care supply, not aid to families"
@@ -3446,6 +4626,9 @@
   "119-hr-7867": {
     "skip": "Infant formula safety testing"
   },
+  "119-hr-7869": {
+    "skip": "Approval rules for public housing conversions; no change to who gets housing aid or how much"
+  },
   "119-hr-7880": {
     "skip": "Raw milk sales rules"
   },
@@ -3460,6 +4643,15 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/7906",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr7906ih/html/BILLS-119hr7906ih.htm"
     ]
+  },
+  "119-hr-7911": {
+    "skip": "Grants to nonprofits for caregiver wellness, not coverage or aid"
+  },
+  "119-hr-7913": {
+    "skip": "Farm research"
+  },
+  "119-hr-7914": {
+    "skip": "Farm conservation programs"
   },
   "119-hr-7947": {
     "skip": "Farm programs"
@@ -3488,6 +4680,12 @@
   "119-hr-8011": {
     "skip": "Global health worker support"
   },
+  "119-hr-8024": {
+    "skip": "Vaccination campaign, not a change to coverage or aid"
+  },
+  "119-hr-8067": {
+    "skip": "Research program"
+  },
   "119-hr-8074": {
     "skip": "Maternal health grants, not coverage or aid"
   },
@@ -3512,8 +4710,28 @@
   "119-hr-8091": {
     "skip": "Payment rules for surgical centers, a provider rule"
   },
+  "119-hr-8095": {
+    "slot": "seeks",
+    "text": "a bill to let national funds pay regional governments for public health coverage for low-income residents of children in foster care who are in qualified residential treatment programs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8095"
+    ]
+  },
+  "119-hr-8100": {
+    "skip": "Staffing rules for nursing homes, a provider rule"
+  },
   "119-hr-8129": {
     "skip": "A payment model for providers, not coverage or aid"
+  },
+  "119-hr-8146": {
+    "skip": "A website for utility project applicants, not a change to coverage or aid"
+  },
+  "119-hr-8149": {
+    "skip": "A study, not a change to coverage or aid"
+  },
+  "119-hr-8152": {
+    "skip": "Farm programs"
   },
   "119-hr-8156": {
     "skip": "A helpline grant program, not coverage or aid"
@@ -3533,6 +4751,15 @@
   "119-hr-8216": {
     "skip": "A study, not a change to coverage or aid"
   },
+  "119-hr-8234": {
+    "slot": "seeks",
+    "text": "a bill to repeal the period's budget law's requirement that regional governments' waivers of national rules for public health coverage for low-income residents cost the national government no more than without them, and to rescind the funds it appropriated",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8234",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8234ih/html/BILLS-119hr8234ih.htm"
+    ]
+  },
   "119-hr-8246": {
     "slot": "seeks",
     "text": "a bill to let students with a zero or negative student aid index, or who are independent, qualify for food assistance for low-income households, and to change how educational loans are counted",
@@ -3540,6 +4767,14 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/8246",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8246ih/html/BILLS-119hr8246ih.htm"
+    ]
+  },
+  "119-hr-8256": {
+    "slot": "seeks",
+    "text": "a bill to extend to 36 months the period food assistance for low-income households can be certified for households of only older or disabled adults, widen its medical expense deduction, raise the minimum benefit for one- and two-person households, and open a commodity food program to low-income adults with disabilities",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8256"
     ]
   },
   "119-hr-8293": {
@@ -3554,6 +4789,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8305ih/html/BILLS-119hr8305ih.htm"
     ]
   },
+  "119-hr-8310": {
+    "skip": "Protections for health care workers who raise concerns, a provider rule"
+  },
+  "119-hr-8339": {
+    "skip": "Drug manufacturing reporting rules"
+  },
   "119-hr-8355": {
     "skip": "A payment model test, not a change to coverage or cost"
   },
@@ -3566,6 +4807,15 @@
   "119-hr-8374": {
     "skip": "Farm programs"
   },
+  "119-hr-8376": {
+    "slot": "seeks",
+    "text": "a bill to cover palliative dialysis under public health coverage for older residents for people who elect hospice care, with separate payment for it",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8376",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8376ih/html/BILLS-119hr8376ih.htm"
+    ]
+  },
   "119-hr-8377": {
     "slot": "seeks",
     "text": "a bill to bar private plans within public health coverage for older residents from requiring prior approval for most items and services from 2027, to allow sanctions on plans that do not comply, and to limit tests of prior approval in traditional coverage",
@@ -3573,6 +4823,15 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/8377",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8377ih/html/BILLS-119hr8377ih.htm"
+    ]
+  },
+  "119-hr-8390": {
+    "slot": "seeks",
+    "text": "a bill to fund grants to regional governments to plan, run and expand programs that provide locally grown produce to reduce diet-related chronic conditions and food insecurity",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8390",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8390ih/html/BILLS-119hr8390ih.htm"
     ]
   },
   "119-hr-8403": {
@@ -3602,6 +4861,18 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8442ih/html/BILLS-119hr8442ih.htm"
     ]
   },
+  "119-hr-8472": {
+    "skip": "Farm programs"
+  },
+  "119-hr-8487": {
+    "slot": "seeks",
+    "text": "a bill to set cost-based payment for certified community behavioral health clinics under public health coverage for low-income residents, to add their services to public health coverage for older residents without the deductible, and to fund clinic grants",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8487",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8487ih/html/BILLS-119hr8487ih.htm"
+    ]
+  },
   "119-hr-8490": {
     "slot": "seeks",
     "text": "a bill to credit people who give at least 80 hours a month of unpaid care to a dependent relative with earnings toward the public pension, at half the national average wage, for up to five years",
@@ -3611,6 +4882,9 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8490ih/html/BILLS-119hr8490ih.htm"
     ]
   },
+  "119-hr-8500": {
+    "skip": "Review deadlines for coverage decisions; no change to what is covered"
+  },
   "119-hr-8502": {
     "skip": "Farm research"
   },
@@ -3619,6 +4893,27 @@
   },
   "119-hr-8507": {
     "skip": "Farm research"
+  },
+  "119-hr-8525": {
+    "skip": "Farm programs"
+  },
+  "119-hr-8526": {
+    "skip": "Quality standards for mammography facilities, a provider rule"
+  },
+  "119-hr-8531": {
+    "skip": "Farm programs"
+  },
+  "119-hr-8533": {
+    "skip": "Farm conservation programs"
+  },
+  "119-hr-8551": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for older residents and for low-income residents, and private health plans, to cover yearly screening mammograms from age 30 with no cost sharing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8551",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8551ih/html/BILLS-119hr8551ih.htm"
+    ]
   },
   "119-hr-8569": {
     "skip": "Budget process: CBO baseline rules"
@@ -3632,8 +4927,20 @@
   "119-hr-8578": {
     "skip": "Dietary guidelines"
   },
+  "119-hr-8622": {
+    "skip": "Physician payment rules, a provider rule"
+  },
+  "119-hr-8629": {
+    "skip": "Health center workforce grants, not coverage or aid"
+  },
   "119-hr-8646-a12": {
     "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-8646-a22": {
+    "skip": "Budget amendment, not a program change"
+  },
+  "119-hr-8646-a25": {
+    "skip": "A condition on another part of the bill, not a change to coverage or aid"
   },
   "119-hr-8646-a46": {
     "slot": "seeks",
@@ -3645,8 +4952,14 @@
     ],
     "sameAs": "119-hr-2983"
   },
+  "119-hr-8646-a51": {
+    "skip": "Nutrition education and outreach materials, not a change to coverage or aid"
+  },
   "119-hr-8646-a70": {
     "skip": "Administration of food aid, not a change to who gets it or how much"
+  },
+  "119-hr-8646-a78": {
+    "skip": "Grants to rural hospitals, a provider rule"
   },
   "119-hr-8646-a88": {
     "skip": "An immigration enforcement condition on funds, not a change to aid"
@@ -3690,6 +5003,9 @@
   "119-hr-8709": {
     "skip": "Savings accounts for home purchase, not coverage or income support"
   },
+  "119-hr-8722": {
+    "skip": "Farmland ownership reporting, not a change to coverage or aid"
+  },
   "119-hr-8749": {
     "slot": "seeks",
     "text": "a bill to cover home resiliency services, such as heat pumps and batteries for medical equipment, under public health coverage for older residents for enrollees at medical risk during a disaster",
@@ -3719,6 +5035,15 @@
   "119-hr-8804": {
     "skip": "Claims audit rules, a provider rule"
   },
+  "119-hr-8816": {
+    "skip": "A tax exclusion for union strike pay, not coverage or income support"
+  },
+  "119-hr-8829": {
+    "skip": "Grants and training for providers, not a change to coverage or aid"
+  },
+  "119-hr-8852": {
+    "skip": "Research program"
+  },
   "119-hr-8867": {
     "skip": "A public education campaign, not a change to coverage or aid"
   },
@@ -3727,6 +5052,24 @@
   },
   "119-hr-8872-a1": {
     "skip": "Oversight questions, not a change to aid"
+  },
+  "119-hr-8890": {
+    "skip": "Laboratory test rules, a provider rule"
+  },
+  "119-hr-8903": {
+    "skip": "A hotline and website for renters, not a change to coverage or aid"
+  },
+  "119-hr-8916": {
+    "skip": "Transportation grants to treatment providers, not coverage or aid"
+  },
+  "119-hr-8923": {
+    "slot": "seeks",
+    "text": "a bill to run a two-year trial letting hospitals give outpatient observation care at home to people with public health coverage for older residents",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/8923",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr8923ih/html/BILLS-119hr8923ih.htm"
+    ]
   },
   "119-hr-8939": {
     "skip": "A study, not a change to coverage or aid"
@@ -3740,6 +5083,9 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8941ih/html/BILLS-119hr8941ih.htm"
     ]
   },
+  "119-hr-8952": {
+    "skip": "Grants for outreach services, not coverage or aid"
+  },
   "119-hr-8953": {
     "slot": "seeks",
     "text": "a bill to let regional governments choose to require proof of residency from people receiving emergency food from community food providers",
@@ -3749,11 +5095,20 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr8953ih/html/BILLS-119hr8953ih.htm"
     ]
   },
+  "119-hr-8960": {
+    "skip": "Farm programs"
+  },
   "119-hr-8961": {
     "skip": "Outreach, not a change to coverage or aid"
   },
   "119-hr-8964": {
     "skip": "Donor milk safety rules"
+  },
+  "119-hr-8970": {
+    "skip": "Research program"
+  },
+  "119-hr-8989": {
+    "skip": "Demonstration grants, not a change to aid"
   },
   "119-hr-8995": {
     "skip": "A tax on remittances, placed after the premium credit in the tax code"
@@ -3770,6 +5125,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr9031ih/html/BILLS-119hr9031ih.htm"
     ]
   },
+  "119-hr-9044": {
+    "skip": "Training grants for providers, not a change to coverage or aid"
+  },
+  "119-hr-9045": {
+    "skip": "Interventions in a preschool program, not a change to coverage or aid"
+  },
   "119-hr-9053": {
     "skip": "Farm programs"
   },
@@ -3778,6 +5139,21 @@
   },
   "119-hr-9061": {
     "skip": "Guidance on tests Medicaid may already cover; no change to coverage"
+  },
+  "119-hr-9077": {
+    "skip": "Research program"
+  },
+  "119-hr-9081": {
+    "slot": "seeks",
+    "text": "a bill to let pools run by health marketplaces be treated as employers so they can offer group health plans, including plans that cover only drugs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9081",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9081ih/html/BILLS-119hr9081ih.htm"
+    ]
+  },
+  "119-hr-9089": {
+    "skip": "A review commission, not a change to coverage or aid"
   },
   "119-hr-9094": {
     "skip": "Farm disaster aid"
@@ -3791,14 +5167,29 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr9107ih/html/BILLS-119hr9107ih.htm"
     ]
   },
+  "119-hr-9117": {
+    "skip": "Insurer and provider disclosure only; no change to coverage or cost"
+  },
   "119-hr-9180": {
     "skip": "Disaster housing assessment, not a change to housing aid"
+  },
+  "119-hr-9186": {
+    "skip": "Drug scheduling rules"
+  },
+  "119-hr-9190": {
+    "skip": "Drug approval rules"
   },
   "119-hr-9217": {
     "skip": "Climate research"
   },
+  "119-hr-9231": {
+    "skip": "Food safety rules"
+  },
   "119-hr-9251": {
     "skip": "Grants for school overdose treatment, not coverage or aid"
+  },
+  "119-hr-9285": {
+    "skip": "A surveillance program, not a change to coverage or aid"
   },
   "119-hr-9311": {
     "skip": "Housing construction contract rules, not coverage or income support"
@@ -3812,8 +5203,23 @@
   "119-hr-9344": {
     "skip": "Farm research"
   },
+  "119-hr-9346": {
+    "skip": "Farm agency offices"
+  },
+  "119-hr-9359": {
+    "slot": "seeks",
+    "text": "a bill to require national rules for regional governments to replace food assistance for low-income households stolen by identity theft or card skimming",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9359",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9359ih/html/BILLS-119hr9359ih.htm"
+    ]
+  },
   "119-hr-9387": {
     "skip": "Dairy labeling rules"
+  },
+  "119-hr-9389": {
+    "skip": "Nutrition education at health centers, not coverage or aid"
   },
   "119-hr-9392": {
     "skip": "Reporting only for private plans within public health coverage; no change to coverage or cost"
@@ -3824,6 +5230,9 @@
   "119-hr-9397": {
     "skip": "Insurer disclosure only; no change to coverage or cost"
   },
+  "119-hr-9423": {
+    "skip": "A report, not a change to coverage or aid"
+  },
   "119-hr-9432": {
     "slot": "seeks",
     "text": "a bill to restore eligibility for food assistance for low-income households, public health coverage and premium subsidies to lawfully present immigrants and to people brought to the country as children, reversing the limits in the period's budget law",
@@ -3832,6 +5241,18 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/9432",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr9432ih/html/BILLS-119hr9432ih.htm"
     ]
+  },
+  "119-hr-9456": {
+    "slot": "seeks",
+    "text": "a bill to limit food assistance for low-income households to immigrants who are lawful permanent residents and have lawfully lived in the country for at least 10 years",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9456",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9456ih/html/BILLS-119hr9456ih.htm"
+    ]
+  },
+  "119-hr-9472": {
+    "skip": "Conditions on housing development funds, not coverage or income support"
   },
   "119-hr-9486": {
     "skip": "Health plan data and contract rules"
@@ -3848,6 +5269,9 @@
   "119-hr-9551": {
     "skip": "Penalties and agency funding to enforce existing mental health parity rules; no change to what plans cover"
   },
+  "119-hr-9572": {
+    "skip": "Farm conservation programs"
+  },
   "119-hr-9581": {
     "slot": "seeks",
     "text": "a bill to fund a five-year pilot giving a monthly payment for fresh fruits and vegetables to households receiving food assistance for low-income households and to others with income up to 80 percent of the local median",
@@ -3857,14 +5281,35 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr9581ih/html/BILLS-119hr9581ih.htm"
     ]
   },
+  "119-hr-9584": {
+    "slot": "seeks",
+    "text": "a bill to take back rental voucher funds that a local housing agency did not use in the year and give them to agencies that used all of theirs",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9584",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9584ih/html/BILLS-119hr9584ih.htm"
+    ]
+  },
   "119-hr-9599": {
     "skip": "Drug discount rules"
+  },
+  "119-hr-9625": {
+    "skip": "Housing designation for localities; no change to who gets housing aid or how much"
   },
   "119-hr-9641": {
     "skip": "Visitation rules in care facilities"
   },
   "119-hr-9642": {
     "skip": "Changes what Medicare pays rural anesthesiologists, not who is covered, what is covered or what enrollees pay"
+  },
+  "119-hr-9661": {
+    "skip": "Drug approval rules"
+  },
+  "119-hr-9669": {
+    "skip": "Grants for treatment teams, not coverage or aid"
+  },
+  "119-hr-9672": {
+    "skip": "Vaccine injury liability"
   },
   "119-hr-9682": {
     "slot": "seeks",
@@ -3873,6 +5318,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/9682"
     ]
+  },
+  "119-hr-9686": {
+    "skip": "Farm research"
   },
   "119-hr-9693": {
     "skip": "Changes what Medicare pays for primary care, not who is covered, what is covered or what enrollees pay"
@@ -3906,8 +5354,24 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/9712"
     ]
   },
+  "119-hr-9737": {
+    "skip": "An assistance office for plan members, not a change to coverage or aid"
+  },
   "119-hr-9744": {
     "skip": "Meatpacking competition; no change to food aid"
+  },
+  "119-hr-9749": {
+    "skip": "Food safety rules"
+  },
+  "119-hr-9770-a4": {
+    "slot": "seeks",
+    "text": "an amendment to a stopgap funding bill to enroll everyone in public health coverage for older residents, from 2028, in its lowest-premium private plan unless they decline, to bar those who join a private plan from leaving it for three years except in hardship, to cut what the program pays its private plans to 75 percent of the benchmark, and to require those plans to cover hospice care",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/CONTINUING-APPROPRIATIONS-2027",
+      "https://amendments-rules.house.gov/amendments/SCHWEI_141_xml260720114450450.pdf"
+    ],
+    "sameAs": "119-hr-3467"
   },
   "119-hr-9816": {
     "slot": "seeks",
@@ -3941,6 +5405,18 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/9833"
     ]
   },
+  "119-hr-9837": {
+    "skip": "Lead pipe removal in housing, not coverage or income support"
+  },
+  "119-hr-9851": {
+    "skip": "A condition on providers, a provider rule"
+  },
+  "119-hr-9866": {
+    "skip": "Licensing compacts for mental health professionals, a provider rule"
+  },
+  "119-hr-9867": {
+    "skip": "Guidance on provider workforce, not coverage or aid"
+  },
   "119-hr-9884": {
     "skip": "Farm aid"
   },
@@ -3949,6 +5425,9 @@
   },
   "119-hr-9927": {
     "skip": "Farm conservation programs"
+  },
+  "119-hr-9932": {
+    "skip": "Building standards for housing, not coverage or income support"
   },
   "119-hr-9940": {
     "slot": "seeks",
@@ -3968,6 +5447,21 @@
   "119-hr-9976": {
     "skip": "Farm research"
   },
+  "119-hr-9981": {
+    "skip": "Staffing of a public health agency, not a change to coverage or aid"
+  },
+  "119-hr-9984": {
+    "slot": "seeks",
+    "text": "a bill to let public health coverage for older residents pay for services by supervised radiologist assistants",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/9984",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr9984ih/html/BILLS-119hr9984ih.htm"
+    ]
+  },
+  "119-hr-9999": {
+    "skip": "Forest pest control, not coverage or income support"
+  },
   "119-hr-10015": {
     "slot": "seeks",
     "text": "a bill to expand tax-free health savings accounts, to let pools of individuals and businesses buy coverage as employer plans, and to require hospitals and insurers to publish prices",
@@ -3979,6 +5473,12 @@
   },
   "119-hr-10024": {
     "skip": "Insurer disclosure only; no change to coverage or cost"
+  },
+  "119-hr-10038": {
+    "skip": "Grants to meal providers for vehicles, not a change to who gets food aid"
+  },
+  "119-hr-10056": {
+    "skip": "Staffing rules for nurses, a provider rule"
   },
   "119-hr-10063": {
     "slot": "seeks",
@@ -3998,6 +5498,9 @@
   "119-hr-10079": {
     "skip": "Hemp regulation"
   },
+  "119-hr-10086": {
+    "skip": "Public health program funding, not coverage or aid"
+  },
   "119-hr-10087": {
     "slot": "seeks",
     "text": "a bill to cover cancer care planning and coordination, including treatment plans and follow-up care, under public health coverage for older residents",
@@ -4005,6 +5508,21 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/10087"
     ]
+  },
+  "119-hr-10093": {
+    "skip": "Research program"
+  },
+  "119-hr-10100": {
+    "slot": "seeks",
+    "text": "a bill to require public health coverage for older residents and for low-income residents, and private health plans, to cover yearly screening mammograms from age 30 with no cost sharing",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10100",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10100ih/html/BILLS-119hr10100ih.htm"
+    ]
+  },
+  "119-hr-10110": {
+    "skip": "Rental market disclosure rules, not coverage or income support"
   },
   "119-hr-10127": {
     "skip": "Research program; social and cultural covers it"
@@ -4017,6 +5535,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/10133",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10133ih/html/BILLS-119hr10133ih.htm"
     ]
+  },
+  "119-hr-10134": {
+    "skip": "Drug discount rules for hospitals, not coverage or aid"
   },
   "119-hr-10161": {
     "skip": "A condition on mental health block grants to ban nitrous oxide sales; no change to coverage or aid"
@@ -4071,6 +5592,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/10331"
     ]
   },
+  "119-hr-10336": {
+    "skip": "Dietary supplement rules, not coverage or aid"
+  },
   "119-hr-10348": {
     "skip": "Fraud enforcement funding, not a change to coverage or aid"
   },
@@ -4083,6 +5607,14 @@
   "119-hr-10411": {
     "skip": "Farm program payments"
   },
+  "119-hr-10414": {
+    "slot": "seeks",
+    "text": "a bill to cover community health services, such as screenings and home visits by community health workers, under public health coverage for older residents, and to let regional governments cover them under public health coverage for low-income residents with a higher national share of the cost",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10414"
+    ]
+  },
   "119-hr-10415": {
     "slot": "seeks",
     "text": "a bill to fund grants for colleges to serve low-income students up to ten free meals a week",
@@ -4091,6 +5623,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/10415",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10415ih/html/BILLS-119hr10415ih.htm"
     ]
+  },
+  "119-hr-10428": {
+    "skip": "An online application portal for pension survivor benefits, not a change to coverage or aid"
   },
   "119-hr-10487": {
     "slot": "seeks",
@@ -4116,11 +5651,20 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10508ih/html/BILLS-119hr10508ih.htm"
     ]
   },
+  "119-hr-10513": {
+    "skip": "Housing developer grants, not coverage or income support"
+  },
   "119-hr-10520": {
     "skip": "Health awareness and research grants"
   },
+  "119-hr-10531": {
+    "skip": "Grants to treatment centers, not coverage or aid"
+  },
   "119-hr-10532": {
     "skip": "Research animals, not coverage or aid"
+  },
+  "119-hr-10534": {
+    "skip": "Capital grants to housing owners, not rental aid to households"
   },
   "119-hr-10544": {
     "slot": "seeks",
@@ -4130,6 +5674,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/10544",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10544ih/html/BILLS-119hr10544ih.htm"
     ]
+  },
+  "119-hr-10549": {
+    "skip": "Pharmacy network rules for health plans, not who is covered, what is covered or what enrollees pay"
   },
   "119-hr-10559": {
     "skip": "Contraception grants; social and cultural covers it"
@@ -4143,11 +5690,35 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10608ih/html/BILLS-119hr10608ih.htm"
     ]
   },
+  "119-hr-10617": {
+    "skip": "Veterinary education grants, not coverage or income support"
+  },
+  "119-hr-10625": {
+    "skip": "Fraud audits, not a change to coverage or aid"
+  },
   "119-hr-10626": {
     "skip": "Medicaid overpayment recovery shares, a fraud recovery rule"
   },
+  "119-hr-10632": {
+    "skip": "Whistleblower protections, not a change to aid"
+  },
   "119-hr-10633": {
     "skip": "Requires a named official for payment integrity in low-income public health coverage; no change to coverage or funding"
+  },
+  "119-hr-10649": {
+    "skip": "Drug disposal grants funded by a fee on opioids, not coverage or aid"
+  },
+  "119-hr-10658": {
+    "skip": "A report, not a change to coverage or aid"
+  },
+  "119-hr-10688": {
+    "slot": "seeks",
+    "text": "a bill to create a new type of rental voucher for families with a child under 6 or expecting one that are homeless, unstably housed, living in high-poverty areas or at risk of displacement",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10688",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10688ih/html/BILLS-119hr10688ih.htm"
+    ]
   },
   "119-hr-10692": {
     "slot": "seeks",
@@ -4161,11 +5732,35 @@
   "119-hr-10694": {
     "skip": "School nurse workforce grants"
   },
+  "119-hr-10706": {
+    "skip": "A payment model test, not a change to coverage or cost"
+  },
   "119-hr-10707": {
     "skip": "Health workforce grants"
   },
   "119-hr-10708": {
     "skip": "Health workforce grants and service corps eligibility"
+  },
+  "119-hr-10725": {
+    "slot": "seeks",
+    "text": "a bill to give enrollees in public health coverage for older residents a yearly enrollment period, from 2028, in which supplemental insurers may not refuse them or charge more for their health",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10725",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10725ih/html/BILLS-119hr10725ih.htm"
+    ]
+  },
+  "119-hr-10726": {
+    "slot": "seeks",
+    "text": "a bill to let people under the usual age for public health coverage for older residents enroll in it if they are diagnosed with early-onset Alzheimer's disease",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10726",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10726ih/html/BILLS-119hr10726ih.htm"
+    ]
+  },
+  "119-hr-10747": {
+    "skip": "Payment rates to private plans in one region, a provider rule"
   },
   "119-hr-10749": {
     "skip": "Farm disaster aid"
@@ -4178,6 +5773,9 @@
   },
   "119-hr-10788": {
     "skip": "Payment disputes between insurers and providers, not coverage or aid"
+  },
+  "119-hr-10806": {
+    "skip": "Home health payment rates and reporting rules"
   },
   "119-hr-10844": {
     "skip": "Hospital payment rules"
@@ -4215,6 +5813,9 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10921ih/html/BILLS-119hr10921ih.htm"
     ]
   },
+  "119-hr-10923": {
+    "skip": "Drug scheduling rules, not coverage or aid"
+  },
   "119-hr-10924": {
     "slot": "seeks",
     "text": "a bill to create, by 2028, a national public health plan covering every resident, including prescription drugs, dental care and home and community-based long-term care",
@@ -4224,8 +5825,14 @@
       "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10924.xml"
     ]
   },
+  "119-hr-10928": {
+    "skip": "Farm programs"
+  },
   "119-hr-10933": {
     "skip": "Grants for emergency medical services staffing and equipment"
+  },
+  "119-hr-10936": {
+    "skip": "Food safety rules"
   },
   "119-hr-10937": {
     "skip": "Drug discount program for providers, not coverage or aid"
@@ -4240,6 +5847,24 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/10955",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr10955ih/html/BILLS-119hr10955ih.htm"
+    ]
+  },
+  "119-hr-10959": {
+    "slot": "seeks",
+    "text": "a bill to give enrollees in individually purchased health insurance a 60-day window to switch plans when their plan drops a provider they use, and to hold their cost sharing with that provider at in-network levels during the window",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10959",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10959ih/html/BILLS-119hr10959ih.htm"
+    ]
+  },
+  "119-hr-10970": {
+    "slot": "seeks",
+    "text": "a bill to require private health plans and public health coverage for older residents and for low-income residents to cover two blood tests for cardiovascular risk without cost sharing for people with risk factors",
+    "progress": "introduced",
+    "sources": [
+      "https://www.congress.gov/bill/119th-congress/house-bill/10970",
+      "https://www.govinfo.gov/content/pkg/BILLS-119hr10970ih/html/BILLS-119hr10970ih.htm"
     ]
   },
   "119-hr-10993": {
@@ -4263,6 +5888,12 @@
       "https://www.govinfo.gov/content/pkg/BILLS-119hr11029ih/html/BILLS-119hr11029ih.htm"
     ]
   },
+  "119-hr-11045": {
+    "skip": "Grant spending rules for overdose test strips, not coverage or aid"
+  },
+  "119-hr-11065": {
+    "skip": "Research program"
+  },
   "119-hr-11099": {
     "slot": "seeks",
     "text": "a bill to bar recovering overpaid public benefits from children for payments made to a parent or payee on their behalf, and to bar recovering overpaid low-income disability and old-age benefits after six years",
@@ -4271,6 +5902,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/11099",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr11099ih/html/BILLS-119hr11099ih.htm"
     ]
+  },
+  "119-hr-11116": {
+    "skip": "Emergency department grants, not coverage or aid"
   },
   "119-hr-11138": {
     "skip": "A review of claims processing, not a change to coverage or aid"
@@ -4281,6 +5915,9 @@
   "119-hr-11152": {
     "skip": "Kickback rules for plan service providers, not coverage or aid"
   },
+  "119-hr-11153": {
+    "skip": "Emergency preparedness programs, not coverage or aid"
+  },
   "119-hr-11161": {
     "slot": "seeks",
     "text": "a bill to let people count fees for chronic condition management agreements with health practitioners as medical expenses for tax purposes",
@@ -4289,6 +5926,9 @@
       "https://www.congress.gov/bill/119th-congress/house-bill/11161",
       "https://www.govinfo.gov/content/pkg/BILLS-119hr11161ih/html/BILLS-119hr11161ih.htm"
     ]
+  },
+  "119-hr-11167": {
+    "skip": "Research funding"
   },
   "119-hr-11181": {
     "skip": "Language access program for health centers, not coverage or aid"
@@ -4855,6 +6495,15 @@
     "sources": [
       "https://rules.house.gov/bill/119/s-2",
       "https://amendments-rules.house.gov/amendments/Homeless Vets260608114248428.pdf"
+    ]
+  },
+  "119-s-2-a157": {
+    "slot": "seeks",
+    "text": "an amendment to put another bill's funding toward $10 billion each for food assistance for low-income households and household energy bill aid, along with $10 billion each for police, highways and teacher grants and $20 billion to pay down the national debt",
+    "progress": "introduced",
+    "sources": [
+      "https://rules.house.gov/bill/119/s-2",
+      "https://amendments-rules.house.gov/amendments/LANDSM_093_xml260608123807119.pdf"
     ]
   },
   "119-s-2-a158": {
@@ -12534,6 +14183,9 @@
     "sources": [
       "https://www.congress.gov/bill/119th-congress/house-bill/11194"
     ]
+  },
+  "119-s-2-a3": {
+    "skip": "Immigration enforcement, not coverage or income support"
   },
   "119-s-2-a37": {
     "skip": "Immigration enforcement, not coverage or income support"
