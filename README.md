@@ -65,6 +65,7 @@ To spend less before a full run:
 | `runs/<category-id>/panel.json` | The records every placed record is compared with, chosen on the first `place` run |
 | `runs/<category-id>/placements.jsonl` | One saved answer per line for the placed records |
 | `runs/<category-id>/rater-check.jsonl` | One answer per line from Claude Code, for the backup rater test |
+| `runs/<category-id>/label-draws-superseded.jsonl` | The labeler's answers on acts whose text has changed since, kept as a record; nothing reads them |
 | `runs/<category-id>/label-check.jsonl` | One answer per line from Claude Code, for the backup labeler test |
 | `runs/<category-id>/report.md` | Scores with names |
 | `runs/<category-id>/spot-check.md` | Ten random pairs with no names or ids, for a human to judge |

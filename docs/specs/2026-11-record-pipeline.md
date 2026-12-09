@@ -239,7 +239,7 @@ flowchart LR
 - **Act text:** `label-check` and `label-backup` build each act's title and text the way `records` does, from the Congress.gov cache and `amendments.json`, rather than taking the text in `records`' list, which can predate a change to how text is built. Fetching an expired response needs `CONGRESS_API_KEY`, which is free.
   - The text the API saw was not saved, and the API's answers date from 2 to 9 December 2026. A summary Congress.gov added since then changes what Claude Code sees.
   - Such drift works against the backup: it makes even a perfect copy disagree more. It can make the check stricter, not looser.
-  - Since 9 December 2026 a bill's text starts at its long title, leaving out the lines naming its sponsors (PR #76). The API's answers on 1,320 welfare-health acts were drawn on the older text. They are taken out of `label-draws.jsonl` before the check runs, so it compares like with like.
+  - Since 9 December 2026 a bill's text starts at its long title, leaving out the lines naming its sponsors (PR #76). The API's answers on the 1,322 welfare-health acts labeled from bill text, 1,320 of them naming a member, were drawn on the older text. On 9 December 2026 those 1,579 answers were moved to `runs/welfare-health/label-draws-superseded.jsonl` and the acts' labels removed, so the check compares like with like and the acts are labeled again on the new text.
 
 **Probe (8 December 2026, 3 acts, answers not saved):**
 

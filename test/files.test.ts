@@ -81,7 +81,10 @@ describe("label-draws.jsonl", () => {
     await expect(loadLabelDraws(await writeLines([{ ...apiAnswer, via: "claude-code", inputTokens: 3300 }]))).rejects.toThrow("is not valid")
   })
 
-  it("still reads the repo's own answers", async () => {
-    expect((await loadLabelDraws(path.join("runs", "welfare-health", "label-draws.jsonl"))).length).toBeGreaterThan(3000)
+  it("still reads the repo's own answers, the ones set aside included", async () => {
+    const [kept, setAside] = await Promise.all(
+      ["label-draws.jsonl", "label-draws-superseded.jsonl"].map((file) => loadLabelDraws(path.join("runs", "welfare-health", file))),
+    )
+    expect([kept.length > 1000, setAside.length > 1000]).toEqual([true, true])
   })
 })
