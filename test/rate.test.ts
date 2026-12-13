@@ -578,5 +578,25 @@ describe("placeRecords", () => {
       expect(backup.onRated).not.toHaveBeenCalled()
       expect(await savedRows(root, "placements.jsonl")).toEqual([])
     })
+
+    it("stops before saving when Claude Code changes during a run", async () => {
+      const root = await ratedProject()
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+      const rater = rankingRater()
+      const ranked = vi.mocked(rater.rate).getMockImplementation()!
+      vi.mocked(rater.rate)
+        .mockImplementationOnce(ranked)
+        .mockImplementationOnce(async (request) => {
+          const answer = await ranked(request)
+          return { ...answer, usage: { ...answer.usage, claudeCodeVersion: "2.1.342" } }
+        })
+      const backup = placingBackup(root, rater)
+
+      await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(
+        "Claude Code changed from 2.1.341 to 2.1.342 during this run, or its config folder changed. Nothing was saved for this call. Run rater-check test-category close again.",
+      )
+      expect(await savedRows(root, "placements.jsonl")).toHaveLength(1)
+      expect(backup.onRated).toHaveBeenCalledTimes(1)
+    })
   })
 })

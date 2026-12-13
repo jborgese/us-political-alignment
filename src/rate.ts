@@ -12,6 +12,7 @@ import {
   type Matchup,
 } from "./comparisons.ts"
 import {
+  hasIdentity,
   loadPendingBatch,
   loadRatingSet,
   pathsFor,
@@ -21,7 +22,7 @@ import {
   type RatingSet,
 } from "./files.ts"
 import { choosePanel, placementMatchups, placementRun } from "./placement.ts"
-import { createBatchRater, type CliRater, type RatedRequest } from "./rater.ts"
+import { createBatchRater, type CliIdentity, type CliRater, type RatedRequest } from "./rater.ts"
 import { clearBackup } from "./raterCheck.ts"
 import { findSetProblems } from "./ratingSet.ts"
 import { heldBackReasons, summarizeRun, type RunSummary } from "./report.ts"
@@ -39,6 +40,7 @@ export interface Admission {
   matchups: Matchup[]
   contextLimit: number
   waiting: number
+  identity: CliIdentity
 }
 
 export interface Backup {
@@ -141,10 +143,11 @@ const submit = async (
 }
 
 const askEach = async (
+  categoryId: string,
   set: RatingSet,
   files: RunFiles,
   model: string,
-  { matchups: admitted, contextLimit, waiting }: Admission,
+  { matchups: admitted, contextLimit, waiting, identity }: Admission,
   limit: number,
   remaining: number,
   backup: Backup,
@@ -156,6 +159,11 @@ const askEach = async (
     matchups.map((matchup, index) => ({ matchup, index })),
     async ({ matchup: { first, second }, index }) => {
       const { verdict, usage } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
+      if (!hasIdentity(usage, identity)) {
+        throw new Error(
+          `Claude Code changed from ${identity.claudeCodeVersion} to ${usage.claudeCodeVersion} during this run, or its config folder changed. Nothing was saved for this call. Run rater-check ${categoryId} close again.`,
+        )
+      }
       const extra = usage.inputTokens - estimateInputTokens(set, [{ first, second }])
       if (extra > contextLimit) {
         throw new Error(
@@ -199,7 +207,7 @@ const rateRun = async (run: Run, model: string, limit: number, backup?: Backup):
   const unrated = remainingMatchups(set, run.plan?.(set.comparisons))
   if (unrated.length === 0) return { status: "complete" }
   return backup
-    ? askEach(set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, unrated.length, backup)
+    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, unrated.length, backup)
     : submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
 }
 
@@ -279,6 +287,7 @@ export const placeRecords = async (
 export const admitPlacing =
   (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
   async (category, unrated) => {
-    const { contextLimit } = await clearBackup(root, categoryId, category, await rater.identity())
-    return { matchups: unrated, contextLimit, waiting: 0 }
+    const identity = await rater.identity()
+    const { contextLimit } = await clearBackup(root, categoryId, category, identity)
+    return { matchups: unrated, contextLimit, waiting: 0, identity }
   }
