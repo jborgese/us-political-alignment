@@ -139,3 +139,14 @@ export const siteData = (records: SiteRecord[]): SiteData => ({
   leftRightFrom: [],
   chambers: [],
 })
+
+export const tiedScale = (count: number): RatingSet => {
+  const ids = Array.from({ length: count }, (_, index) => `p${String(index + 1).padStart(2, "0")}`)
+  const ranking = ["anchor-high", ...ids, "anchor-low"]
+  return buildSet({
+    packets: ids.map((id) => record(id, [act(`Voted on measure ${id}.`)])),
+    comparisons: completeComparisons(ranking).map((saved) =>
+      ids.includes(saved.first) && ids.includes(saved.second) ? { ...saved, winner: saved.first } : saved,
+    ),
+  })
+}

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
 
+import { CLOSE_POINTS } from "./apiCore.ts"
 import {
   buildComparisonMessage,
   buildSystemPrompt,
@@ -16,7 +17,6 @@ import { summarizeRun } from "./report.ts"
 import { inSequence } from "./voteSources.ts"
 
 export const LINE_MARGIN = 0.05
-export const CLOSE_POINTS = 10
 
 export interface Order {
   first: string
