@@ -280,6 +280,18 @@ describe("labelWithBackup", () => {
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
   })
 
+  it("stops when a call reports another Claude Code version, saving no draw from it", async () => {
+    const root = await writeProject({ "119-hr-7-a3": "c" })
+    label.mockResolvedValueOnce(answer("a2", false)).mockResolvedValueOnce({
+      ...answer("b", false),
+      usage: { ...answer("b", false).usage, claudeCodeVersion: "2.1.342" },
+    })
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Claude Code changed from 2.1.341 to 2.1.342 during this run")
+
+    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+  })
+
   it("saves the fingerprint with each label draw", async () => {
     const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
     label.mockResolvedValue(answer("a2", false))

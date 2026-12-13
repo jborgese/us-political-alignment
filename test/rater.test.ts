@@ -246,6 +246,16 @@ describe("openCliSession", () => {
     expect(first.environment.CLAUDE_CONFIG_DIR).toBe(path.join(home, ".claude-rater"))
   })
 
+  it("writes a new folder id when the id file is blank", async () => {
+    const { home, env } = await setup()
+    await writeFile(path.join(home, ".claude-rater", "rater-id"), "  \n")
+
+    const session = await openCliSession("model-a", env)
+
+    expect(session.configFolder).toMatch(/^[0-9a-f-]{36}$/)
+    expect((await readFile(path.join(home, ".claude-rater", "rater-id"), "utf8")).trim()).toBe(session.configFolder)
+  })
+
   it("passes only the listed environment, with auto-update off", async () => {
     const { home, tmp, bin, env } = await setup()
 

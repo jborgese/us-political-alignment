@@ -141,7 +141,7 @@ flowchart LR
   3. The close check holds on the current core under the current Claude Code and folder.
 - **Limits on `rate-backup`:**
   - After the whole remaining change is rated, whatever `[limit]` is, the backup's answers would make up at most one third of the scale's current comparisons, counting backup answers from earlier runs too. On the changed welfare-health branch that is 728 of 2,450 (29.7%); on welfare-health's 50 records it allows up to 9 changed records.
-  - A record whose answers before this change came through the backup is not rated through it again: it waits for the API. Its superseded answers say which route rated it last.
+  - A record whose answers before this change came through the backup is not rated through it again: it waits for the API. Its superseded answers say which route first rated its last version.
 - `place-backup`, on a scale the API rated in full, checks the same 229 close pairs as today. After a backup re-rate, it checks the core's.
 - `label-backup` keeps its own gate, `label-check`, and counts only label-check answers under the current Claude Code and folder.
 - **Simulation method**, for Ticket 2 to run on each published category's core and record in the README:
