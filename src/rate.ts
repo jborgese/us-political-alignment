@@ -150,7 +150,6 @@ const askEach = async (
   model: string,
   { matchups: admitted, contextLimit, waiting, identity }: Admission,
   limit: number,
-  remaining: number,
   backup: Backup,
 ): Promise<RateOutcome> => {
   const hashes = fingerprintRecords(set)
@@ -188,7 +187,7 @@ const askEach = async (
       return comparison
     },
   )
-  return { status: "rated", rated: rated.length, remaining: remaining - rated.length, waiting }
+  return { status: "rated", rated: rated.length, remaining: admitted.length - rated.length, waiting }
 }
 
 interface Run {
@@ -208,7 +207,7 @@ const rateRun = async (run: Run, model: string, limit: number, backup?: Backup):
   const unrated = remainingMatchups(set, run.plan?.(set.comparisons))
   if (unrated.length === 0) return { status: "complete" }
   return backup
-    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, unrated.length, backup)
+    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, backup)
     : submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
 }
 

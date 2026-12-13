@@ -89,7 +89,8 @@ const describeOutcome = (outcome: RateOutcome): string => {
   }
   if (outcome.status === "rated") {
     const waiting = outcome.waiting > 0 ? ` ${outcome.waiting} more wait for the API.` : ""
-    return `Claude Code rated ${outcome.rated} comparisons. ${outcome.remaining} remain; run the same command again to rate them.${waiting}`
+    const remain = outcome.remaining > 0 ? ` ${outcome.remaining} remain; run the same command again to rate them.` : ""
+    return `Claude Code rated ${outcome.rated} comparisons.${remain}${waiting}`
   }
   return `Collected ${outcome.rated} answers. ${outcome.failed} failed and ${outcome.remaining} comparisons remain; run the same command again to submit them.`
 }

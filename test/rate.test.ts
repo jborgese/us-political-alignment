@@ -764,24 +764,36 @@ describe("rateStability with Claude Code as the rater", () => {
 
     const outcome = await backed(root, stabilityBackup(root))
 
-    expect(outcome).toEqual({ status: "rated", rated: 4, remaining: 2, waiting: 2 })
+    expect(outcome).toEqual({ status: "rated", rated: 4, remaining: 0, waiting: 2 })
     const saved = await savedRows(root, "stability.jsonl")
     expect(saved.every((row) => row.via === "claude-code")).toBe(true)
     expect(saved.filter((row) => [row.first, row.second].includes("s01.a"))).toHaveLength(3)
     expect(saved.filter((row) => [row.first, row.second].includes("s02.a")).map((row) => [row.first, row.second].includes("s01"))).toEqual([true])
   })
 
-  it("rates the second orders of a version that has a Claude Code answer", async () => {
-    const root = await rewordedProject()
-    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+  it("rates the second orders against records inside the core for a version with a Claude Code answer", async () => {
+    const root = await writeProject({ s01: ["Voted to widen coverage."], s02: ["Voted to hold coverage flat."] })
+    await writeRewording(root, { s02: ["Cast a vote for keeping coverage level."] })
+    collect.mockImplementation(async () => rankedAnswers(lastSubmitted()))
+    await rateFully(root)
+    collect.mockImplementation(async () => {
+      const answers = rankedAnswers(lastSubmitted())
+      return { ...answers, rated: answers.rated.filter((_, index) => !lastSubmitted()[index].message.includes("Voted to widen coverage.")) }
+    })
+    await rateRewordings(root)
+    await rateRewordings(root)
+    vi.mocked(clearBackup).mockResolvedValue(clearing(["anchor-high", "anchor-low", "s02"]))
     const backup = stabilityBackup(root)
-    await backed(root, backup)
 
-    const outcome = await backed(root, backup)
+    const changedPair = await backed(root, backup)
+    const secondOrders = await backed(root, backup)
 
-    expect(outcome).toEqual({ status: "rated", rated: 3, remaining: 2, waiting: 2 })
-    const saved = await savedRows(root, "stability.jsonl")
-    expect(saved.filter((row) => [row.first, row.second].includes("s01.a"))).toHaveLength(6)
+    expect(changedPair).toEqual({ status: "rated", rated: 1, remaining: 0, waiting: 0 })
+    expect(secondOrders).toEqual({ status: "rated", rated: 3, remaining: 0, waiting: 0 })
+    const viaBackup = (await savedRows(root, "stability.jsonl")).filter((row) => row.via === "claude-code")
+    expect(viaBackup.map(({ first, second }) => [first, second].toSorted().join("|")).toSorted()).toEqual(
+      ["anchor-high|s02.a", "anchor-low|s02.a", "s01|s02.a", "s01|s02.a"],
+    )
   })
 
   it("leaves everything for the API when every record is inside the core", async () => {
@@ -791,7 +803,7 @@ describe("rateStability with Claude Code as the rater", () => {
 
     const outcome = await backed(root, backup)
 
-    expect(outcome).toEqual({ status: "rated", rated: 0, remaining: 6, waiting: 6 })
+    expect(outcome).toEqual({ status: "rated", rated: 0, remaining: 0, waiting: 6 })
     expect(backup.rater.rate).not.toHaveBeenCalled()
   })
 
@@ -801,6 +813,7 @@ describe("rateStability with Claude Code as the rater", () => {
     const backup = stabilityBackup(root)
 
     await expect(backed(root, backup)).rejects.toThrow("before its rewordings")
+    expect(clearBackup).not.toHaveBeenCalled()
     expect(backup.rater.rate).not.toHaveBeenCalled()
   })
 

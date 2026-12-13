@@ -13,7 +13,7 @@ npm ci
 cp .env.example .env   # then set ANTHROPIC_API_KEY and RATER_MODEL, and CONGRESS_API_KEY for votes and bills
 ```
 
-Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
+Only `rate`, `stability`, `place`, `votes`, and the backup commands (`rate-backup`, `stability-backup`, `place-backup`, `rater-check`, and `label-backup`) need the `.env` file; the backup commands read `RATER_MODEL` and `CLAUDE_CONFIG_DIR` from it.
 
 ## Commands
 
@@ -226,7 +226,7 @@ How it asks:
 - To keep the version steady, set `RATER_CLAUDE` to a pinned copy of Claude Code. Claude Code prunes `~/.local/share/claude/versions/`, so copy the binary out of it to a folder of its own and point `RATER_CLAUDE` at the copy. A very old copy may stop working. With `RATER_CLAUDE` empty, the run uses `claude` on the `PATH`.
 - Answers go to `rater-check.jsonl` as they arrive, so a run stopped by a usage limit or by hand resumes where it left off. A record that has changed since its answer is asked again. It refuses a `RATER_MODEL` other than the one that rated the category.
 - Every `rater-check` mode compares with the API's answers only, never with a backup answer, and asks only for orders the API answered.
-- The gate for `place-backup`, and for the commands that will rate and test stability through Claude Code, has three parts: the category is published in `site/categories.json`, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds on that core under the current Claude Code version and config folder. The 100-pair minimum refuses economics, immigration and environment today, whose cores have 45, 57 and 52 close pairs.
+- The gate for `place-backup`, and for `rate-backup` and `stability-backup`, has three parts: the category is published in `site/categories.json`, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds on that core under the current Claude Code version and config folder. The 100-pair minimum refuses economics, immigration and environment today, whose cores have 45, 57 and 52 close pairs.
 - The context limit stops a run when a call's input tokens, less what the same request would take through the API, come to more than 1.25 times the mean of the same figure over the check's counted answers. A new `CLAUDE.md`, plugin or built-in context in the config folder shows up there.
 - Each call adds Claude Code's own context to the request: its instructions, a description of the machine, and the date. From a fresh config folder it was about 1,400 tokens per call (3,405 against 1,966 in an API request). In the cloud session where the check was built, with plugins and other tools installed, it was about 14,000.
 
@@ -282,13 +282,13 @@ Use this when you have changed a few records in a scale that is published and wa
 
 The limits:
 
-- Both commands refuse until the backup gate holds: the category is published, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds under the current Claude Code version and config folder.
+- Both commands run with the same `CLAUDE_CONFIG_DIR` as [the close check](#testing-a-backup-rater), and refuse until the backup gate holds: the category is published, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds under the current Claude Code version and config folder.
 - `rate-backup` refuses a change that would leave more than a third of the scale's comparisons from Claude Code, counting earlier backup answers.
-- A record is rated through Claude Code once. If a backup run first rated its previous version, it waits for the API.
+- `rate-backup` rates a record through Claude Code once. If a backup run first rated a record's previous version, `rate-backup` refuses the run: that record waits for the API.
 
-`stability-backup` rates the reworded versions of the records the change touched, and any reworded version compared with a changed record. It also rates the other order of a version that has a Claude Code answer and moves more than 6 points. Everything else waits for the API: the output says how many comparisons wait, and `stability` rates them later.
+`stability-backup` rates the reworded versions of the changed records, and the comparisons of any other reworded version with a changed record. It also rates the other order of a version that has a Claude Code answer and moves more than 6 points. Everything else waits for the API: the output says how many comparisons wait, and `stability` rates them later. Until it does, `report` and `site` refuse the category (see below).
 
-After a backup run, a second check compares the rescored scale with the API's answers, and `report` and `site` refuse a category until that check passes.
+After a backup run, `report` runs a second check on the pairs with a changed record: the backup's agreement across orders must be at least the API's expected agreement at the same distances (2-point bins) less 5 points. `report` and `site` refuse a published category whose backup answers fail that check, and also while its stability test has unrated matchups, so the matchups left for the API must be rated before the category can be published.
 
 Each command uses your Claude plan's limits, so ask before running one. Neither uses API credit.
 
