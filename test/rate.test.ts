@@ -4,13 +4,13 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { placeRecords, rateCategory, rateStability } from "../src/rate.ts"
+import { admitPlacing, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
 import { createBatchRater, type BatchProgress, type CliRater, type RatingRequest } from "../src/rater.ts"
-import { closeCheckHolds } from "../src/raterCheck.ts"
+import { clearBackup, type BackupClearance } from "../src/raterCheck.ts"
 import { cliIdentity, cliUsage } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchRater: vi.fn() }))
-vi.mock("../src/raterCheck.ts", () => ({ closeCheckHolds: vi.fn() }))
+vi.mock("../src/raterCheck.ts", () => ({ clearBackup: vi.fn() }))
 
 const CATEGORY_ID = "test-category"
 
@@ -508,58 +508,75 @@ describe("placeRecords", () => {
   })
 
   describe("with Claude Code as the rater", () => {
-    const rankingRater = (): CliRater => ({
+    const rankingRater = (inputTokens = cliUsage.inputTokens): CliRater => ({
       rate: vi.fn(async ({ message }) => {
         const [recordA, recordB] = message.split("<record_b>")
         return {
           verdict: { choice: strengthOf(recordA) < strengthOf(recordB) ? ("A" as const) : ("B" as const), reason: "The chosen record did more." },
-          usage: cliUsage,
+          usage: { ...cliUsage, inputTokens },
         }
       }),
       identity: vi.fn(async () => cliIdentity),
     })
 
+    const placingBackup = (root: string, rater = rankingRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitPlacing(root, CATEGORY_ID, rater) })
+
+    const clearance = (contextLimit: number): BackupClearance => ({ core: { ids: [], scores: {}, closePairs: [] }, contextLimit })
+
     it("saves each answer as it arrives, marked as Claude Code's, and stops at the limit", async () => {
       const root = await ratedProject()
-      vi.mocked(closeCheckHolds).mockReturnValue(true)
-      const backup = { rater: rankingRater(), onRated: vi.fn() }
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+      const backup = placingBackup(root)
       const batchesBefore = submit.mock.calls.length
 
       const first = await placeRecords(root, CATEGORY_ID, "model-a", 4, backup)
       const rest = await placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)
 
-      expect(first).toEqual({ status: "rated", rated: 4, remaining: 2 })
-      expect(rest).toEqual({ status: "rated", rated: 2, remaining: 0 })
+      expect(first).toEqual({ status: "rated", rated: 4, remaining: 2, waiting: 0 })
+      expect(rest).toEqual({ status: "rated", rated: 2, remaining: 0, waiting: 0 })
       expect(await placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).toEqual({ status: "complete" })
       const saved = await savedRows(root, "placements.jsonl")
       expect(saved).toHaveLength(6)
       expect(saved.every((row) => row.via === "claude-code" && row.model === "model-a")).toBe(true)
       expect(saved.filter((row) => [row.first, row.second].includes("anchor-high")).map((row) => row.winner)).toEqual(["s03", "s03"])
-      expect(backup.onRated.mock.calls.map(([, done, total]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4", "1/2", "2/2"])
+      expect(vi.mocked(backup.onRated).mock.calls.map(([, done, total]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4", "1/2", "2/2"])
       expect(vi.mocked(backup.rater.rate).mock.calls.map(([{ message }]) => message).join("\n")).not.toContain("s03")
       expect(submit.mock.calls.length).toBe(batchesBefore)
     })
 
     it("saves the fingerprint and token counts with each answer", async () => {
       const root = await ratedProject()
-      vi.mocked(closeCheckHolds).mockReturnValue(true)
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
 
-      await placeRecords(root, CATEGORY_ID, "model-a", undefined, { rater: rankingRater(), onRated: vi.fn() })
+      await placeRecords(root, CATEGORY_ID, "model-a", undefined, placingBackup(root))
 
       const saved = await savedRows(root, "placements.jsonl")
       expect(saved).toHaveLength(6)
       saved.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
     })
 
-    it("refuses before asking anything when Claude Code has not passed the close-pair check", async () => {
+    it("refuses before asking anything when the gate refuses, gating on the category's own set", async () => {
       const root = await ratedProject()
-      vi.mocked(closeCheckHolds).mockReturnValue(false)
-      const backup = { rater: rankingRater(), onRated: vi.fn() }
+      const refusal = "Claude Code 2.1.341 has not passed the close-pair check on test-category in this config folder. Run rater-check test-category close first."
+      vi.mocked(clearBackup).mockRejectedValue(new Error(refusal))
+      const backup = placingBackup(root)
+
+      await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(refusal)
+      expect(backup.rater.rate).not.toHaveBeenCalled()
+      expect(clearBackup).toHaveBeenCalledWith(root, CATEGORY_ID, expect.objectContaining({ comparisons: await savedRows(root, "comparisons.jsonl") }), cliIdentity)
+    })
+
+    it("stops before saving when a call uses more context than the limit", async () => {
+      const root = await ratedProject()
+      vi.mocked(clearBackup).mockResolvedValue(clearance(10))
+      const backup = placingBackup(root, rankingRater(50000))
 
       await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(
-        "Claude Code has not passed the close-pair check on test-category. Run rater-check test-category close first.",
+        /^Claude Code used \d+ input tokens beyond the request on this call, more than the 10 its close check allows\. Its config folder or built-in context changed\. Nothing was saved for this call\.$/,
       )
-      expect(backup.rater.rate).not.toHaveBeenCalled()
+      expect(backup.rater.rate).toHaveBeenCalledTimes(1)
+      expect(backup.onRated).not.toHaveBeenCalled()
+      expect(await savedRows(root, "placements.jsonl")).toEqual([])
     })
   })
 })

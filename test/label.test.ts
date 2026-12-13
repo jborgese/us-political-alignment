@@ -262,7 +262,7 @@ describe("labelWithBackup", () => {
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-check.jsonl"), `${JSON.stringify(checkAnswer)}\n`)
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(`Run label-check ${CATEGORY_ID} first.`)
-    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL)
+    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL, cliIdentity)
     expect(label).not.toHaveBeenCalled()
   })
 

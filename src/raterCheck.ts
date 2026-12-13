@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
+import path from "node:path"
 
 import { apiAnswers, apiCore, CLOSE_PAIRS_NEEDED, CLOSE_POINTS, type ApiCore } from "./apiCore.ts"
 import {
@@ -9,12 +10,23 @@ import {
   fingerprintRecords,
   type Matchup,
 } from "./comparisons.ts"
-import { hasIdentity, loadCheckedAnswers, loadRatingSet, pathsFor, type CheckedAnswer, type Comparison, type RatingSet } from "./files.ts"
+import {
+  hasIdentity,
+  loadCheckedAnswers,
+  loadPlannedCategories,
+  loadRatingSet,
+  pathsFor,
+  type CheckedAnswer,
+  type Comparison,
+  type RatingSet,
+} from "./files.ts"
 import type { CliIdentity, CliRater } from "./rater.ts"
 import { findSetProblems, ratedPackets } from "./ratingSet.ts"
 import { inSequence } from "./voteSources.ts"
 
 export const LINE_MARGIN = 0.05
+
+const CONTEXT_MARGIN = 1.25
 
 export interface Order {
   first: string
@@ -44,6 +56,11 @@ export interface CheckProgress {
 export interface CheckResult extends CheckSummary {
   estimatedInputTokens: number
   file: string
+}
+
+export interface BackupClearance {
+  core: ApiCore
+  contextLimit: number
 }
 
 const orderKey = ({ first, second }: Order): string => `${first}|${second}`
@@ -93,8 +110,7 @@ const closeCoreOf = (set: RatingSet): ApiCore | null => {
   return core !== null && core.closePairs.length >= CLOSE_PAIRS_NEEDED ? core : null
 }
 
-const planFor = (set: RatingSet, categoryId: string, sample: CheckSample): Order[] => {
-  if (sample !== "close") return samplePairs(apiAnswers(set), sample.pairs)
+const closeCore = (set: RatingSet, categoryId: string): ApiCore => {
   const core = apiCore(set)
   if (core === null) {
     throw new Error(
@@ -107,7 +123,15 @@ const planFor = (set: RatingSet, categoryId: string, sample: CheckSample): Order
       `${categoryId}'s API core has ${count} ${count === 1 ? "pair" : "pairs"} less than ${CLOSE_POINTS} points apart, fewer than the ${CLOSE_PAIRS_NEEDED} the backup needs. It waits for the API.`,
     )
   }
-  return closePlan(core)
+  return core
+}
+
+const planFor = (set: RatingSet, categoryId: string, sample: CheckSample): Order[] =>
+  sample === "close" ? closePlan(closeCore(set, categoryId)) : samplePairs(apiAnswers(set), sample.pairs)
+
+const matchupFor = (set: RatingSet): ((order: Order) => Matchup) => {
+  const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
+  return ({ first, second }) => ({ first: packets[first], second: packets[second] })
 }
 
 const share = (count: number, total: number): number => (total === 0 ? 0 : count / total)
@@ -160,14 +184,13 @@ export const checkRater = async (
   if (otherModel !== undefined) throw new Error(`runs/${categoryId} holds ratings from ${otherModel}. Set RATER_MODEL to it.`)
   const savedWinner = new Map(saved.map((answer) => [orderKey(answer), answer.winner]))
   const hashes = fingerprintRecords(set)
-  const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
   const file = pathsFor(root, categoryId).raterCheck
   const plan = planFor(set, categoryId, sample)
   const earlier = countedAnswers(set, await loadCheckedAnswers(file), plan, identity)
   const answered = new Set(earlier.map(orderKey))
   const unanswered = plan.filter((order) => !answered.has(orderKey(order)))
   const system = buildSystemPrompt(set.category)
-  const matchup = ({ first, second }: Order): Matchup => ({ first: packets[first], second: packets[second] })
+  const matchup = matchupFor(set)
   const fresh = await inSequence(unanswered.map((order, index) => ({ order, index })), async ({ order, index }) => {
     const { verdict, usage } = await rater.rate({ system, message: buildComparisonMessage(matchup(order), set.category.slots) })
     const answer: CheckedAnswer = {
@@ -201,4 +224,25 @@ export const closeCheckHolds = (set: RatingSet, checked: CheckedAnswer[], identi
   const plan = closePlan(core)
   const answered = countedAnswers(set, checked, plan, identity)
   return answered.length === plan.length && summarizeCheck(apiAnswers(set), answered).holds
+}
+
+const meanOverhead = (set: RatingSet, answers: CheckedAnswer[]): number => {
+  const matchup = matchupFor(set)
+  const overheads = answers.map((answer) => answer.inputTokens - estimateInputTokens(set, [matchup(answer)]))
+  return share(overheads.reduce((sum, overhead) => sum + overhead, 0), overheads.length)
+}
+
+export const clearBackup = async (root: string, categoryId: string, set: RatingSet, identity: CliIdentity): Promise<BackupClearance> => {
+  const planned = await loadPlannedCategories(path.join(root, "site", "categories.json"))
+  if (!planned.some(({ id, published }) => id === categoryId && published)) {
+    throw new Error(`${categoryId} is not published, so the backup cannot rate it. It waits for the API.`)
+  }
+  const core = closeCore(set, categoryId)
+  const checked = await loadCheckedAnswers(pathsFor(root, categoryId).raterCheck)
+  if (!closeCheckHolds(set, checked, identity)) {
+    throw new Error(
+      `Claude Code ${identity.claudeCodeVersion} has not passed the close-pair check on ${categoryId} in this config folder. Run rater-check ${categoryId} close first.`,
+    )
+  }
+  return { core, contextLimit: Math.round(CONTEXT_MARGIN * meanOverhead(set, countedAnswers(set, checked, closePlan(core), identity))) }
 }

@@ -152,7 +152,7 @@ export const labelWithBackup = async (
   if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it first.`)
   const apiDraws = draws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, apiDraws, model)
-  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model)) {
+  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, await labeler.identity())) {
     throw new Error(
       `Claude Code has not passed the label check on ${categoryId} with the current instructions and model. Run label-check ${categoryId} first.`,
     )

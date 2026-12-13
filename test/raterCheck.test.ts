@@ -4,11 +4,12 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { fingerprintRecords } from "../src/comparisons.ts"
+import { estimateInputTokens, fingerprintRecords } from "../src/comparisons.ts"
 import { apiAnswers, apiCore } from "../src/apiCore.ts"
 import { loadRatingSet, type CheckedAnswer, type Comparison, type RatingSet } from "../src/files.ts"
 import type { CliRater } from "../src/rater.ts"
-import { checkRater, closePlan, closeCheckHolds, countedAnswers, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
+import { checkRater, clearBackup, closePlan, closeCheckHolds, countedAnswers, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
+import { ratedPackets } from "../src/ratingSet.ts"
 import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record, tiedScale } from "./fixtures.ts"
 
 vi.mock("../src/files.ts", async (importOriginal) => ({
@@ -245,16 +246,16 @@ const tiedSet = () => {
   })
 }
 
-describe("closeCheckHolds", () => {
-  const sameAsApi = (set: RatingSet): CheckedAnswer[] => {
-    const hashes = fingerprintRecords(set)
-    const core = apiCore(set)
-    return closePlan(core!).map(({ first, second }) => {
-      const saved = apiAnswers(set).find((answer) => answer.first === first && answer.second === second)!
-      return { ...checked(first, second, saved.winner), firstHash: hashes[first], secondHash: hashes[second] }
-    })
-  }
+const sameAsApi = (set: RatingSet): CheckedAnswer[] => {
+  const hashes = fingerprintRecords(set)
+  const core = apiCore(set)
+  return closePlan(core!).map(({ first, second }) => {
+    const saved = apiAnswers(set).find((answer) => answer.first === first && answer.second === second)!
+    return { ...checked(first, second, saved.winner), firstHash: hashes[first], secondHash: hashes[second] }
+  })
+}
 
+describe("closeCheckHolds", () => {
   it("holds once both orders of every close pair have a current answer and the answers pass", () => {
     const set = tiedScale(16)
 
@@ -287,5 +288,57 @@ describe("closeCheckHolds", () => {
 
   it("does not hold, and does not throw, on a scale with no API core", () => {
     expect(closeCheckHolds(buildSet({ comparisons: [] }), [], cliIdentity)).toBe(false)
+  })
+})
+
+describe("clearBackup", () => {
+  const gateRoot = async (published: boolean, answers: CheckedAnswer[] = []): Promise<string> => {
+    const root = await projectRoot()
+    await mkdir(path.join(root, "site"))
+    await writeFile(path.join(root, "site", "categories.json"), JSON.stringify([{ id: CATEGORY_ID, label: "Test category", published }]))
+    await writeFile(path.join(root, "runs", CATEGORY_ID, "rater-check.jsonl"), answers.map((answer) => `${JSON.stringify(answer)}\n`).join(""))
+    return root
+  }
+
+  const withOverhead = (set: RatingSet, answers: CheckedAnswer[], overhead: (index: number) => number): CheckedAnswer[] => {
+    const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
+    return answers.map((answer, index) => ({
+      ...answer,
+      inputTokens: estimateInputTokens(set, [{ first: packets[answer.first], second: packets[answer.second] }]) + overhead(index),
+    }))
+  }
+
+  it("refuses an unpublished category", async () => {
+    const set = tiedScale(16)
+
+    await expect(clearBackup(await gateRoot(false, sameAsApi(set)), CATEGORY_ID, set, cliIdentity)).rejects.toThrow(
+      "test-category is not published, so the backup cannot rate it. It waits for the API.",
+    )
+  })
+
+  it("refuses a scale with no API core", async () => {
+    await expect(clearBackup(await gateRoot(true), CATEGORY_ID, buildSet({ comparisons: [] }), cliIdentity)).rejects.toThrow("has no API core")
+  })
+
+  it("refuses a core with fewer than 100 close pairs", async () => {
+    await expect(clearBackup(await gateRoot(true), CATEGORY_ID, tiedSet(), cliIdentity)).rejects.toThrow("fewer than the 100")
+  })
+
+  it("refuses until the close check holds under the current Claude Code and folder", async () => {
+    const set = tiedScale(16)
+    const root = await gateRoot(true, sameAsApi(set).map((answer) => ({ ...answer, claudeCodeVersion: "2.1.337" })))
+
+    await expect(clearBackup(root, CATEGORY_ID, set, cliIdentity)).rejects.toThrow(
+      "Claude Code 2.1.341 has not passed the close-pair check on test-category in this config folder. Run rater-check test-category close first.",
+    )
+  })
+
+  it("clears once it holds, with a context limit 25% above the check's mean overhead", async () => {
+    const set = tiedScale(16)
+    const counted = withOverhead(set, sameAsApi(set), (index) => (index % 2 === 0 ? 900 : 1100))
+    const otherVersion = withOverhead(set, sameAsApi(set), () => 50000).map((answer) => ({ ...answer, claudeCodeVersion: "2.1.337" }))
+    const root = await gateRoot(true, [...otherVersion, ...counted])
+
+    expect(await clearBackup(root, CATEGORY_ID, set, cliIdentity)).toEqual({ core: apiCore(set), contextLimit: 1250 })
   })
 })

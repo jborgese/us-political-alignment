@@ -11,7 +11,7 @@ import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
-import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
+import { admitPlacing, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliLabeler, createCliRater, openCliSession } from "./rater.ts"
 import { CLOSE_POINTS } from "./apiCore.ts"
 import { checkRater, type CheckProgress } from "./raterCheck.ts"
@@ -118,7 +118,8 @@ const describeRated = ({ first, second }: Comparison, done: number, total: numbe
 
 const placeBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
-  const outcome = await placeRecords(root, categoryId, run.model, run.limit, { rater: createCliRater(await openCliSession(run.model)), onRated: describeRated })
+  const rater = createCliRater(await openCliSession(run.model))
+  const outcome = await placeRecords(root, categoryId, run.model, run.limit, { rater, onRated: describeRated, admit: admitPlacing(root, categoryId, rater) })
   console.log(describeOutcome(outcome))
 }
 
