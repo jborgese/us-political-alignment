@@ -154,7 +154,7 @@ export const labelWithBackup = async (
   refuseOtherLabelModel(categoryId, apiDraws, model)
   if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, await labeler.identity())) {
     throw new Error(
-      `Claude Code has not passed the label check on ${categoryId} with the current instructions and model. Run label-check ${categoryId} first.`,
+      `Claude Code has not passed the label check on ${categoryId} with the current instructions and model, under the current Claude Code version and config folder. Run label-check ${categoryId} first.`,
     )
   }
   const settled = settledLabels(toLabel, labels, draws)
