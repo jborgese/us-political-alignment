@@ -253,6 +253,16 @@ describe("backupCounts", () => {
     expect(backupCounts({ ...set, comparisons: [...set.comparisons, stale] }).scale).toEqual({ backup: 8, total: 20 })
   })
 
+  it("leaves a superseded wording-test answer out of the count", () => {
+    const set = scaleWith((answers) => answers)
+    const rewording = reworded(set.packets[0], "a", ["Cast a vote on a reworded measure."])
+    const stale = { ...viaCode(comparison("a1.a", "anchor-low", "a1.a")), firstHash: "old" }
+
+    expect(
+      backupCounts({ ...set, rewordings: [rewording], stability: [comparison("a1.a", "anchor-high", "a1.a"), stale] }).stability,
+    ).toEqual({ backup: 0, total: 1 })
+  })
+
   it("is all zeros for a category with no Claude Code answers", () => {
     const set = buildSet({ packets: packetsFor(CORE), comparisons: completeComparisons(CORE) })
 

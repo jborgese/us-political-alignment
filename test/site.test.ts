@@ -483,6 +483,15 @@ describe("placeChambers", () => {
     expect(body).toContain('<button type="button" role="tab" id="tab-us-house"')
     expect(body).toContain('aria-label="Sample Caucus, 70')
   })
+
+  it("marks a chamber's tab when another issue its seats are ordered by is partly backup-rated", () => {
+    const note = "Partly rated through Claude Code instead of the API: economics"
+    const marked = placeChambers({ ...data, leftRightFrom: ["Economics"], leftRightBackup: ["Economics"] }, subjects, [house])
+    const panel = (body: string): string => body.slice(body.indexOf('id="panel-us-house"'))
+
+    expect(panel(buildSitePage(marked, { css: "", js: "" }, []).body)).toContain(backupMark(note))
+    expect(buildSitePage(placeChambers(data, subjects, [house]), { css: "", js: "" }, []).body).not.toContain("backup-mark")
+  })
 })
 
 describe("buildSitePage with Claude Code answers", () => {

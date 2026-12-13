@@ -1,7 +1,7 @@
 import { apiAnswers, apiCore } from "./apiCore.ts"
 import { currentComparisons, estimateInputTokens, remainingMatchups, stabilityRun } from "./comparisons.ts"
 import type { CheckedAnswer, Comparison, RatingSet } from "./files.ts"
-import { closePlan, countedAnswers, LINE_MARGIN, summarizeCheck } from "./raterCheck.ts"
+import { closeCheckHolds, closePlan, countedAnswers, LINE_MARGIN, summarizeCheck } from "./raterCheck.ts"
 import { previousScores, summarizeRun } from "./report.ts"
 import { placementRun } from "./placement.ts"
 import { ratedPackets } from "./ratingSet.ts"
@@ -238,15 +238,20 @@ const closeCheckLines = (set: RatingSet, checked: CheckedAnswer[], answers: Comp
     if (core === null) return `${label} no API core, so no close pairs to check`
     if (version === undefined || folder === undefined) return `${label} no fingerprint to check against`
     const plan = closePlan(core)
-    const counted = countedAnswers(set, checked, plan, { claudeCodeVersion: version, configFolder: folder })
+    const identity = { claudeCodeVersion: version, configFolder: folder }
+    const counted = countedAnswers(set, checked, plan, identity)
     if (counted.length === 0) return `${label} no answers saved`
     const summary = summarizeCheck(apiAnswers(set), counted)
-    return `${label} ${summary.answers} answers of ${plan.length} planned, agreement with the API ${percent(summary.agreement)}, consistency across orders ${percent(summary.consistency)} against ${percent(summary.needed)} needed, holds: ${summary.holds ? "yes" : "no"}`
+    const incomplete = counted.length < plan.length ? ", incomplete" : ""
+    return `${label} ${summary.answers} answers of ${plan.length} planned${incomplete}, agreement with the API ${percent(summary.agreement)}, consistency across orders ${percent(summary.consistency)}, each needing ${percent(summary.needed)}, holds: ${closeCheckHolds(set, checked, identity) ? "yes" : "no"}`
   })
 }
 
-const afterRunLines = (set: RatingSet): string[] => {
+const afterRunLines = (set: RatingSet, counts: BackupCounts): string[] => {
   const check = afterRunCheck(set)
+  if (counts.scale.backup === 0) {
+    return ["- After-run check: does not apply, because no scale comparison came through Claude Code"]
+  }
   if (check === null) return ["- After-run check: not available until the scale is fully rated"]
   const old = check.sameAsOldApi.map(({ band, answers, same }) => `${band}: ${same} of ${answers}`).join(", ")
   const largestMove = Math.max(0, ...check.moves.map(({ move }) => Math.abs(move)))
@@ -286,7 +291,7 @@ export const backupReportLines = (set: RatingSet, checked: CheckedAnswer[]): str
     ...countLines(counts),
     ...versionLines(answers),
     ...closeCheckLines(set, checked, answers),
-    ...afterRunLines(set),
+    ...afterRunLines(set, counts),
     ...tokenLines(set),
     "",
   ]
