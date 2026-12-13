@@ -10,6 +10,16 @@ const without = (comparisons: Comparison[], ...pair: string[]) =>
   comparisons.filter((saved) => !(pair.includes(saved.first) && pair.includes(saved.second)))
 const viaClaudeCode = (saved: Comparison): Comparison => ({ ...saved, via: "claude-code" })
 
+const rated = (ranking: string[], packets: string[]) => {
+  const set = buildSet({ packets: ids(...packets) })
+  const hashes = fingerprintRecords(set)
+  return completeComparisons(ranking).map((saved) => ({
+    ...saved,
+    firstHash: hashes[saved.first],
+    secondHash: hashes[saved.second],
+  }))
+}
+
 describe("apiCore", () => {
   it("is the whole scale when the API answered every pair in both orders", () => {
     const set = buildSet({
@@ -23,10 +33,10 @@ describe("apiCore", () => {
   it("drops the packet missing the most API pairs, then the lower id on a tie", () => {
     const all = completeComparisons(["anchor-high", "s01", "s02", "s03", "anchor-low"])
     const unanswered = buildSet({ packets: ids("s01", "s02", "s03"), comparisons: all.filter((saved) => saved.first !== "s03" && saved.second !== "s03") })
-    const tied = buildSet({ packets: ids("s01", "s02", "s03"), comparisons: without(all, "s02", "s03") })
+    const tied = buildSet({ packets: ids("s03", "s02", "s01"), comparisons: without(all, "s02", "s03") })
 
     expect(apiCore(unanswered)?.ids).toEqual(["anchor-high", "anchor-low", "s01", "s02"])
-    expect(apiCore(tied)?.ids).toEqual(["anchor-high", "anchor-low", "s01", "s03"])
+    expect(apiCore(tied)?.ids).toEqual(["anchor-high", "anchor-low", "s03", "s01"])
   })
 
   it("counts a pair answered by the API in one order and Claude Code in the other as missing", () => {
@@ -78,5 +88,30 @@ describe("apiCore", () => {
 
     expect(apiCore(set)?.closePairs).toEqual([{ first: "s01", second: "s02" }])
     expect(apiCore(tiedScale(16))?.closePairs).toHaveLength(120)
+  })
+
+  it("leaves a packet changed after rating out of the core and keeps the others", () => {
+    const comparisons = rated(["anchor-high", "s01", "s02", "anchor-low"], ["s01", "s02"])
+    const changed = buildSet({
+      packets: [record("s01", [act("Voted on s01.")]), record("s02", [act("Voted on something else.")])],
+      comparisons,
+    })
+
+    expect(apiCore(changed)?.ids).toEqual(["anchor-high", "anchor-low", "s01"])
+  })
+
+  it("leaves no core when an anchor changed after rating", () => {
+    const comparisons = rated(["anchor-high", "s01", "anchor-low"], ["s01"])
+    const base = buildSet({ comparisons })
+    const changed = buildSet({
+      comparisons,
+      category: {
+        ...base.category,
+        anchors: [record("anchor-high", [act("Voted to expand coverage somewhat.")]), base.category.anchors[1]],
+      },
+    })
+
+    expect(apiCore(base)).not.toBeNull()
+    expect(apiCore(changed)).toBeNull()
   })
 })
