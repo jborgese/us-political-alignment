@@ -134,7 +134,7 @@ const rewordingSection = (set: RatingSet, { scores, reworded }: RunSummary): str
   ]
 }
 
-const nameOf = (set: RatingSet, id: string): string =>
+export const nameOf = (set: RatingSet, id: string): string =>
   set.key.subjects.find((subject) => subject.id === id)?.name ?? id
 
 const copyLabel = (id: string): string => id.slice(subjectIdOf(id).length + 1)

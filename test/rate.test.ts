@@ -796,6 +796,19 @@ describe("rateStability with Claude Code as the rater", () => {
     )
   })
 
+  it("keeps the first orders of an unchanged record's version waiting for the API on a second run, though the first run gave it a Claude Code answer", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+    const backup = stabilityBackup(root)
+    await backed(root, backup)
+
+    const again = await backed(root, backup)
+
+    expect(again).toEqual({ status: "rated", rated: 3, remaining: 0, waiting: 2 })
+    const fromS02 = (await savedRows(root, "stability.jsonl")).filter((row) => [row.first, row.second].includes("s02.a"))
+    expect(fromS02.filter((row) => ["anchor-high", "anchor-low"].some((id) => [row.first, row.second].includes(id)))).toEqual([])
+  })
+
   it("leaves everything for the API when every record is inside the core", async () => {
     const root = await rewordedProject()
     vi.mocked(clearBackup).mockResolvedValue(clearing([...withoutS01, "s01"]))

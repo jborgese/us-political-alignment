@@ -2,7 +2,7 @@ import { apiAnswers, apiCore } from "./apiCore.ts"
 import { currentComparisons, estimateInputTokens, remainingMatchups, stabilityRun } from "./comparisons.ts"
 import type { CheckedAnswer, Comparison, RatingSet } from "./files.ts"
 import { closeCheckHolds, closePlan, countedAnswers, LINE_MARGIN, summarizeCheck } from "./raterCheck.ts"
-import { previousScores, summarizeRun } from "./report.ts"
+import { nameOf, previousScores, summarizeRun } from "./report.ts"
 import { placementRun } from "./placement.ts"
 import { ratedPackets } from "./ratingSet.ts"
 import { remainingStabilityMatchups } from "./stability.ts"
@@ -254,12 +254,12 @@ const afterRunLines = (set: RatingSet, counts: BackupCounts): string[] => {
   }
   if (check === null) return ["- After-run check: not available until the scale is fully rated"]
   const old = check.sameAsOldApi.map(({ band, answers, same }) => `${band}: ${same} of ${answers}`).join(", ")
-  const largestMove = Math.max(0, ...check.moves.map(({ move }) => Math.abs(move)))
+  const moves = check.moves.toSorted((a, b) => Math.abs(b.move) - Math.abs(a.move)).map(({ id, move }) => `${nameOf(set, id)} ${move.toFixed(1)}`)
   return [
     `- After-run check: ${check.changedPairs} changed pairs, agreement across orders ${percent(check.agreement)}, needed ${percent(check.needed)} (the API's ${percent(check.expected)} at the same distances, less ${percent(LINE_MARGIN)}), holds: ${check.holds ? "yes" : "no"}`,
     `- Won by the record listed first: Claude Code ${percent(check.firstListed.backup)}, API ${percent(check.firstListed.api)}`,
     `- Same winner as the old API answer, by distance apart: ${old}`,
-    ...(check.moves.length > 0 ? [`- Largest move of a changed record's score: ${largestMove.toFixed(1)} points`] : []),
+    ...(moves.length > 0 ? [`- Move of each changed record's score, largest first: ${moves.join(", ")} points`] : []),
   ]
 }
 

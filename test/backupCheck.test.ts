@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   afterRunCheck,
   backupCounts,
+  backupReportLines,
   binOf,
   expectedAgreement,
   hasBackup,
@@ -102,6 +103,40 @@ describe("afterRunCheck", () => {
 
     expect(check?.moves.map(({ id }) => id)).toEqual(["c1"])
     expect(check?.moves[0].move).toBeLessThan(0)
+  })
+})
+
+describe("backupReportLines", () => {
+  it("prints the move of every changed record, largest first, under the names the report uses", () => {
+    const changed = ["c1", "c2"]
+    const ranking = [...CORE.slice(0, 2), "c1", ...CORE.slice(2, 3), "c2", ...CORE.slice(3)]
+    const now = completeComparisons([...CORE, ...changed])
+    const base = scaleWith((answers) => answers, now)
+    const set: RatingSet = {
+      ...base,
+      packets: packetsFor([...CORE, ...changed]),
+      comparisons: now.map((saved) => (changed.some((id) => saved.first === id || saved.second === id) ? viaCode(saved) : saved)),
+      key: {
+        ...base.key,
+        subjects: [
+          ...base.key.subjects,
+          ...changed.map((id) => ({ ...base.key.subjects[0], id, name: `Member ${id}`, aliases: [] })),
+        ],
+      },
+    }
+    const fingerprints = fingerprintRecords(set)
+    const stale = completeComparisons(ranking).map((saved) => ({
+      ...saved,
+      firstHash: changed.includes(saved.first) ? "old" : fingerprints[saved.first],
+      secondHash: changed.includes(saved.second) ? "old" : fingerprints[saved.second],
+    }))
+
+    const moves = afterRunCheck({ ...set, superseded: stale })?.moves ?? []
+    const ordered = moves.toSorted((a, b) => Math.abs(b.move) - Math.abs(a.move))
+    const line = backupReportLines({ ...set, superseded: stale }, []).find((entry) => entry.startsWith("- Move of each changed record"))
+
+    expect(moves).toHaveLength(2)
+    expect(line).toBe(`- Move of each changed record's score, largest first: ${ordered.map(({ id, move }) => `Member ${id} ${move.toFixed(1)}`).join(", ")} points`)
   })
 })
 
