@@ -193,6 +193,11 @@ export const checkRater = async (
   const matchup = matchupFor(set)
   const fresh = await inSequence(unanswered.map((order, index) => ({ order, index })), async ({ order, index }) => {
     const { verdict, usage } = await rater.rate({ system, message: buildComparisonMessage(matchup(order), set.category.slots) })
+    if (!hasIdentity(usage, identity)) {
+      throw new Error(
+        `Claude Code changed from ${identity.claudeCodeVersion} to ${usage.claudeCodeVersion} during this check, or its config folder changed. Nothing was saved for this call. Run the check again.`,
+      )
+    }
     const answer: CheckedAnswer = {
       first: order.first,
       second: order.second,
@@ -204,8 +209,6 @@ export const checkRater = async (
       secondHash: hashes[order.second],
       via: "claude-code",
       ...usage,
-      claudeCodeVersion: identity.claudeCodeVersion,
-      configFolder: identity.configFolder,
     }
     await appendFile(file, `${JSON.stringify(answer)}\n`)
     onAnswer({ answer, agrees: savedWinner.get(orderKey(order)) === answer.winner, done: earlier.length + index + 1, total: plan.length })

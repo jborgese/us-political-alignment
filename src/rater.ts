@@ -282,7 +282,8 @@ const findClaude = async (environment: NodeJS.ProcessEnv): Promise<string> => {
 
 const readFolderId = async (folder: string): Promise<string> => {
   const file = path.join(folder, FOLDER_ID_FILE)
-  if (await exists(file)) return (await readFile(file, "utf8")).trim()
+  const existing = (await exists(file)) ? (await readFile(file, "utf8")).trim() : ""
+  if (existing !== "") return existing
   const id = randomUUID()
   await writeFile(file, `${id}\n`)
   return id

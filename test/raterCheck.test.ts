@@ -130,6 +130,22 @@ describe("checkRater", () => {
     rows.forEach((row) => expect(row).toMatchObject({ ...cliUsage, inputTokens: 15000 }))
   })
 
+  it("stops when a call reports another Claude Code version, saving nothing from it", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+    vi.mocked(rater.rate)
+      .mockResolvedValueOnce({ verdict: { choice: "A", reason: "Record A did more." }, usage: { ...cliUsage, inputTokens: 15000 } })
+      .mockResolvedValueOnce({ verdict: { choice: "A", reason: "Record A did more." }, usage: { ...cliUsage, claudeCodeVersion: "2.1.342", inputTokens: 15000 } })
+
+    await expect(checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, rater, vi.fn())).rejects.toThrow(
+      "Claude Code changed from 2.1.341 to 2.1.342 during this check",
+    )
+
+    const rows = (await readFile(path.join(root, "runs", CATEGORY_ID, "rater-check.jsonl"), "utf8")).trim().split("\n").map((line) => JSON.parse(line))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ claudeCodeVersion: "2.1.341", configFolder: "folder-1" })
+  })
+
   it("samples only pairs the API answered in both orders, never a Claude Code answer", async () => {
     const root = await projectRoot()
     const rater = firstListedRater()
