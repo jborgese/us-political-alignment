@@ -4,7 +4,7 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { admitPlacing, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
+import { admitPlacing, admitRating, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
 import { createBatchRater, type BatchProgress, type CliRater, type RatingRequest } from "../src/rater.ts"
 import { clearBackup, type BackupClearance } from "../src/raterCheck.ts"
 import { cliIdentity, cliUsage } from "./fixtures.ts"
@@ -598,5 +598,113 @@ describe("placeRecords", () => {
       expect(await savedRows(root, "placements.jsonl")).toHaveLength(1)
       expect(backup.onRated).toHaveBeenCalledTimes(1)
     })
+  })
+})
+
+describe("rateCategory with Claude Code as the rater", () => {
+  const PACKET_TEXTS = [
+    "Voted to hold coverage flat.",
+    "Voted to widen coverage.",
+    "Cast a vote for keeping coverage level.",
+    "Voted to cut public coverage in half.",
+  ]
+
+  const clearance = (contextLimit: number): BackupClearance => ({ core: { ids: [], scores: {}, closePairs: [] }, contextLimit })
+
+  const answeringRater = (): CliRater => ({
+    rate: vi.fn(async () => ({ verdict: { choice: "A" as const, reason: "The first record did more." }, usage: cliUsage })),
+    identity: vi.fn(async () => cliIdentity),
+  })
+
+  const ratingBackup = (root: string, rater = answeringRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitRating(root, CATEGORY_ID, rater) })
+
+  const rateBacked = (root: string, backup: Backup, limit?: number) => rateCategory(root, CATEGORY_ID, "model-a", limit, backup)
+
+  const apiRatedProject = async (packetCount: number): Promise<string> => {
+    const ids = PACKET_TEXTS.slice(0, packetCount).map((_, index) => `s0${index + 1}`)
+    const root = await writeProject(Object.fromEntries(ids.map((id, index) => [id, [PACKET_TEXTS[index]]])))
+    await writeFile(
+      path.join(root, "key.json"),
+      JSON.stringify({ ...key, subjects: ids.map((id) => ({ ...key.subjects[0], id, name: `Subject ${id}` })) }),
+    )
+    await rateFully(root)
+    vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+    return root
+  }
+
+  const changePacket = (root: string, id: string, text: string): Promise<void> =>
+    writeFile(packetFile(root, id), JSON.stringify({ items: [{ slot: "acts", tier: "official_act", text, sources: [source] }] }))
+
+  it("rates the unrated pairs once the gate clears, saving each as it arrives and resuming after a limit", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    const backup = ratingBackup(root)
+
+    const first = await rateBacked(root, backup, 4)
+    const rest = await rateBacked(root, backup)
+
+    expect(first).toEqual({ status: "rated", rated: 4, remaining: 6, waiting: 0 })
+    expect(rest).toEqual({ status: "rated", rated: 6, remaining: 0, waiting: 0 })
+    expect(await rateBacked(root, backup)).toEqual({ status: "complete" })
+    const viaBackup = (await savedRows(root, "comparisons.jsonl")).filter((row) => row.via === "claude-code")
+    expect(viaBackup).toHaveLength(10)
+    expect(viaBackup.every((row) => row.model === "model-a" && [row.first, row.second].includes("s01"))).toBe(true)
+    expect(submit).toHaveBeenCalledTimes(1)
+  })
+
+  it("collects a pending batch before the gate", async () => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."] })
+    await rate(root)
+    const backup = ratingBackup(root)
+
+    const outcome = await rateBacked(root, backup)
+
+    expect(outcome).toEqual({ status: "collected", rated: 6, failed: 0, remaining: 0 })
+    expect(clearBackup).not.toHaveBeenCalled()
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("allows a change that leaves the backup exactly a third of the scale", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+
+    const outcome = await rateBacked(root, ratingBackup(root))
+
+    expect(outcome).toEqual({ status: "rated", rated: 10, remaining: 0, waiting: 0 })
+  })
+
+  it("refuses a change that would leave the backup more than a third, whatever the limit", async () => {
+    const root = await apiRatedProject(3)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    const backup = ratingBackup(root)
+
+    await expect(rateBacked(root, backup, 1)).rejects.toThrow(
+      "Rating the rest of test-category through Claude Code would leave 8 of 20 comparisons (40%) from the backup, more than a third. It waits for the API.",
+    )
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("counts earlier backup answers toward the third", async () => {
+    const root = await apiRatedProject(4)
+    const file = path.join(root, "runs", CATEGORY_ID, "comparisons.jsonl")
+    const rows = (await readFile(file, "utf8")).split("\n").filter((line) => line !== "")
+    const marked = rows.map((line, index) => (index === 0 ? JSON.stringify({ ...JSON.parse(line), via: "claude-code" }) : line))
+    await writeFile(file, `${marked.join("\n")}\n`)
+    const untouched = JSON.parse(rows[0])
+    const changed = ["s01", "s02", "s03", "s04"].find((id) => id !== untouched.first && id !== untouched.second)!
+    await changePacket(root, changed, "Voted to widen coverage a great deal.")
+
+    await expect(rateBacked(root, ratingBackup(root))).rejects.toThrow("11 of 30 comparisons (37%)")
+  })
+
+  it("refuses a record whose previous version was rated through Claude Code", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s01", "Voted to widen coverage a very great deal.")
+    const backup = ratingBackup(root)
+
+    await expect(rateBacked(root, backup)).rejects.toThrow("s01 was rated through Claude Code last time, so it waits for the API.")
+    expect(backup.rater.rate).not.toHaveBeenCalled()
   })
 })

@@ -59,7 +59,7 @@ const setAsideSuperseded = async (set: RatingSet, files: RunFiles): Promise<Rati
   const current = currentComparisons(set)
   await appendFile(files.superseded, asLines(superseded))
   await writeFile(files.comparisons, asLines(current))
-  return { ...set, comparisons: current }
+  return { ...set, comparisons: current, superseded: [...set.superseded, ...superseded] }
 }
 
 const assertFullyRated = (set: RatingSet, categoryId: string, before: string): void => {
@@ -225,9 +225,10 @@ export const rateCategory = async (
   categoryId: string,
   model: string,
   limit = Number.POSITIVE_INFINITY,
+  backup?: Backup,
 ): Promise<RateOutcome> => {
   const { set, paths } = await loadForRating(root, categoryId)
-  return rateRun({ categoryId, set, files: paths }, model, limit)
+  return rateRun({ categoryId, set, files: paths }, model, limit, backup)
 }
 
 export const rateStability = async (
@@ -289,5 +290,48 @@ export const admitPlacing =
   async (category, unrated) => {
     const identity = await rater.identity()
     const { contextLimit } = await clearBackup(root, categoryId, category, identity)
+    return { matchups: unrated, contextLimit, waiting: 0, identity }
+  }
+
+const percent = (share: number): string => `${Math.round(share * 100)}%`
+
+const latestBy = (answers: Comparison[]): Comparison | undefined =>
+  answers.reduce<Comparison | undefined>((latest, answer) => (latest === undefined || answer.ratedAt >= latest.ratedAt ? answer : latest), undefined)
+
+const previouslyRatedByBackup = (category: RatingSet, id: string): boolean => {
+  const today = fingerprintRecords(category)
+  const earlier = category.superseded.filter((answer) => {
+    const saved = answer.first === id ? answer.firstHash : answer.second === id ? answer.secondHash : undefined
+    return saved !== undefined && saved !== today[id]
+  })
+  return latestBy(earlier)?.via !== undefined
+}
+
+const assertWithinThird = (categoryId: string, category: RatingSet, unrated: Matchup[]): void => {
+  const backup = category.comparisons.filter((answer) => answer.via !== undefined).length + unrated.length
+  const total = category.comparisons.length + unrated.length
+  if (3 * backup > total) {
+    throw new Error(
+      `Rating the rest of ${categoryId} through Claude Code would leave ${backup} of ${total} comparisons (${percent(backup / total)}) from the backup, more than a third. It waits for the API.`,
+    )
+  }
+}
+
+const assertNotRatedByBackupBefore = (category: RatingSet, unrated: Matchup[]): void => {
+  const ids = [...new Set(unrated.flatMap(({ first, second }) => [first.id, second.id]))].filter((id) => previouslyRatedByBackup(category, id))
+  if (ids.length > 0) {
+    throw new Error(
+      `${ids.join(", ")} ${ids.length === 1 ? "was" : "were"} rated through Claude Code last time, so ${ids.length === 1 ? "it waits" : "they wait"} for the API.`,
+    )
+  }
+}
+
+export const admitRating =
+  (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
+  async (category, unrated) => {
+    const identity = await rater.identity()
+    const { contextLimit } = await clearBackup(root, categoryId, category, identity)
+    assertWithinThird(categoryId, category, unrated)
+    assertNotRatedByBackupBefore(category, unrated)
     return { matchups: unrated, contextLimit, waiting: 0, identity }
   }

@@ -11,7 +11,7 @@ import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
-import { admitPlacing, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
+import { admitPlacing, admitRating, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliLabeler, createCliRater, openCliSession } from "./rater.ts"
 import { CLOSE_POINTS } from "./apiCore.ts"
 import { checkRater, type CheckProgress } from "./raterCheck.ts"
@@ -33,6 +33,7 @@ const USAGE = [
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
   "       node src/cli.ts label-check <category-id>",
   "       node src/cli.ts label-backup <category-id> [limit]",
+  "       node src/cli.ts rate-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
 ].join("\n")
 
@@ -86,7 +87,8 @@ const describeOutcome = (outcome: RateOutcome): string => {
     return `Batch ${outcome.batchId} is still running: ${outcome.total} comparisons, submitted ${minutes} ${minutes === 1 ? "minute" : "minutes"} ago. Their answers arrive together when the batch ends, usually within an hour. Run the same command again later.`
   }
   if (outcome.status === "rated") {
-    return `Claude Code rated ${outcome.rated} comparisons. ${outcome.remaining} remain; run the same command again to rate them.`
+    const waiting = outcome.waiting > 0 ? ` ${outcome.waiting} more wait for the API.` : ""
+    return `Claude Code rated ${outcome.rated} comparisons. ${outcome.remaining} remain; run the same command again to rate them.${waiting}`
   }
   return `Collected ${outcome.rated} answers. ${outcome.failed} failed and ${outcome.remaining} comparisons remain; run the same command again to submit them.`
 }
@@ -115,6 +117,13 @@ const rateWith =
   }
 
 const describeRated = ({ first, second }: Comparison, done: number, total: number): void => console.log(`${done}/${total} ${first} vs ${second}`)
+
+const rateBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  const rater = createCliRater(await openCliSession(run.model))
+  const outcome = await rateCategory(root, categoryId, run.model, run.limit, { rater, onRated: describeRated, admit: admitRating(root, categoryId, rater) })
+  console.log(describeOutcome(outcome))
+}
 
 const placeBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
@@ -313,6 +322,7 @@ const COMMANDS = [
   { name: "rate", run: rateWith(rateCategory) },
   { name: "stability", run: rateWith(rateStability) },
   { name: "place", run: rateWith(placeRecords) },
+  { name: "rate-backup", run: rateBackup },
   { name: "place-backup", run: placeBackup },
   { name: "report", run: report },
   { name: "bills", run: bills },
