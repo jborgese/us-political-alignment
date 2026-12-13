@@ -621,8 +621,8 @@ describe("rateCategory with Claude Code as the rater", () => {
   const rateBacked = (root: string, backup: Backup, limit?: number) => rateCategory(root, CATEGORY_ID, "model-a", limit, backup)
 
   const apiRatedProject = async (packetCount: number): Promise<string> => {
-    const ids = PACKET_TEXTS.slice(0, packetCount).map((_, index) => `s0${index + 1}`)
-    const root = await writeProject(Object.fromEntries(ids.map((id, index) => [id, [PACKET_TEXTS[index]]])))
+    const ids = Array.from({ length: packetCount }, (_, index) => `s${String(index + 1).padStart(2, "0")}`)
+    const root = await writeProject(Object.fromEntries(ids.map((id, index) => [id, [PACKET_TEXTS[index] ?? `Voted for amendment number ${index}.`]])))
     await writeFile(
       path.join(root, "key.json"),
       JSON.stringify({ ...key, subjects: ids.map((id) => ({ ...key.subjects[0], id, name: `Subject ${id}` })) }),
@@ -706,5 +706,26 @@ describe("rateCategory with Claude Code as the rater", () => {
 
     await expect(rateBacked(root, backup)).rejects.toThrow("s01 was rated through Claude Code last time, so it waits for the API.")
     expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("rates a record changed for the first time after a partner's change went through Claude Code", async () => {
+    const root = await apiRatedProject(10)
+    await changePacket(root, "s02", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s01", "Voted to widen coverage a very great deal.")
+
+    expect(await rateBacked(root, ratingBackup(root))).toEqual({ status: "rated", rated: 22, remaining: 0, waiting: 0 })
+  })
+
+  it("does not hold a backup run for an unchanged partner whose earlier version was rated through Claude Code", async () => {
+    const root = await apiRatedProject(10)
+    await changePacket(root, "s02", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s02", "Voted to widen coverage a very great deal.")
+    await rate(root)
+    await rate(root)
+    await changePacket(root, "s03", "Voted to hold coverage level.")
+
+    expect(await rateBacked(root, ratingBackup(root))).toEqual({ status: "rated", rated: 22, remaining: 0, waiting: 0 })
   })
 })

@@ -295,17 +295,25 @@ export const admitPlacing =
 
 const percent = (share: number): string => `${Math.round(share * 100)}%`
 
-const latestBy = (answers: Comparison[]): Comparison | undefined =>
-  answers.reduce<Comparison | undefined>((latest, answer) => (latest === undefined || answer.ratedAt >= latest.ratedAt ? answer : latest), undefined)
+const hashFor = (answer: Comparison, id: string): string | undefined =>
+  answer.first === id ? answer.firstHash : answer.second === id ? answer.secondHash : undefined
 
-const previouslyRatedByBackup = (category: RatingSet, id: string): boolean => {
-  const today = fingerprintRecords(category)
-  const earlier = category.superseded.filter((answer) => {
-    const saved = answer.first === id ? answer.firstHash : answer.second === id ? answer.secondHash : undefined
+const byRatedAt = (earlier: Comparison, later: Comparison): number => earlier.ratedAt.localeCompare(later.ratedAt)
+
+const previousVersionRatedByBackup = (category: RatingSet, today: Record<string, string>, id: string): boolean => {
+  const older = category.superseded.filter((answer) => {
+    const saved = hashFor(answer, id)
     return saved !== undefined && saved !== today[id]
   })
-  return latestBy(earlier)?.via !== undefined
+  const previous = older.toSorted(byRatedAt).at(-1)
+  if (previous === undefined) return false
+  const previousHash = hashFor(previous, id)
+  const first = older.filter((answer) => hashFor(answer, id) === previousHash).toSorted(byRatedAt)[0]
+  return first.via !== undefined
 }
+
+const hasCurrentApiAnswer = (category: RatingSet, id: string): boolean =>
+  category.comparisons.some((answer) => answer.via === undefined && (answer.first === id || answer.second === id))
 
 const assertWithinThird = (categoryId: string, category: RatingSet, unrated: Matchup[]): void => {
   const backup = category.comparisons.filter((answer) => answer.via !== undefined).length + unrated.length
@@ -318,7 +326,10 @@ const assertWithinThird = (categoryId: string, category: RatingSet, unrated: Mat
 }
 
 const assertNotRatedByBackupBefore = (category: RatingSet, unrated: Matchup[]): void => {
-  const ids = [...new Set(unrated.flatMap(({ first, second }) => [first.id, second.id]))].filter((id) => previouslyRatedByBackup(category, id))
+  const today = fingerprintRecords(category)
+  const ids = [...new Set(unrated.flatMap(({ first, second }) => [first.id, second.id]))]
+    .filter((id) => !hasCurrentApiAnswer(category, id))
+    .filter((id) => previousVersionRatedByBackup(category, today, id))
   if (ids.length > 0) {
     throw new Error(
       `${ids.join(", ")} ${ids.length === 1 ? "was" : "were"} rated through Claude Code last time, so ${ids.length === 1 ? "it waits" : "they wait"} for the API.`,
