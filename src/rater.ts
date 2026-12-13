@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process"
-import { mkdtemp, rm } from "node:fs/promises"
+import { randomUUID } from "node:crypto"
+import { access, constants, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 
@@ -12,7 +13,8 @@ import { REACH } from "./files.ts"
 const MAX_TOKENS = 4096
 const CLI_EFFORT = "medium"
 const CLI_TIMEOUT_MS = 300_000
-const CLI_HIDDEN_VARIABLES = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]
+const CLI_ENVIRONMENT_NAMES = ["PATH", "HOME", "USER", "LANG", "TMPDIR"]
+const FOLDER_ID_FILE = "rater-id"
 
 const verdictSchema = z.object({
   choice: z.enum(["A", "B"]),
@@ -156,8 +158,21 @@ export interface CliAnswer {
   inputTokens: number
 }
 
+export interface CliIdentity {
+  claudeCodeVersion: string
+  configFolder: string
+}
+
+export interface CliSession {
+  model: string
+  binary: string
+  environment: NodeJS.ProcessEnv
+  configFolder: string
+}
+
 export interface CliRater {
   rate: (request: Omit<RatingRequest, "id">) => Promise<CliAnswer>
+  identity: () => Promise<CliIdentity>
 }
 
 export interface CliLabel {
@@ -169,6 +184,7 @@ export interface CliLabel {
 
 export interface CliLabeler {
   label: (request: Omit<RatingRequest, "id">) => Promise<CliLabel>
+  identity: () => Promise<CliIdentity>
 }
 
 interface CliOutput {
@@ -212,12 +228,69 @@ const readCliOutput = (stdout: string): CliOutput => {
   }
 }
 
-const cliEnvironment = (): NodeJS.ProcessEnv =>
-  Object.fromEntries(Object.entries(process.env).filter(([name]) => !CLI_HIDDEN_VARIABLES.includes(name)))
+const expandHome = (value: string, home: string | undefined): string =>
+  value === "~" || value.startsWith("~/") ? path.join(home ?? "", value.slice(1)) : value
 
-const runCli = (args: string[], input: string, cwd: string): Promise<string> =>
+const exists = (file: string, mode = constants.F_OK): Promise<boolean> =>
+  access(file, mode).then(
+    () => true,
+    () => false,
+  )
+
+const findClaude = async (environment: NodeJS.ProcessEnv): Promise<string> => {
+  const pinned = environment.RATER_CLAUDE
+  if (pinned !== undefined && pinned !== "") return realpath(expandHome(pinned, environment.HOME))
+  const candidates = (environment.PATH ?? "")
+    .split(path.delimiter)
+    .filter((directory) => directory !== "")
+    .map((directory) => path.join(directory, "claude"))
+  const found = (await Promise.all(candidates.map((file) => exists(file, constants.X_OK)))).indexOf(true)
+  if (found === -1) throw new Error("Claude Code was not found. Install it, or set RATER_CLAUDE to its path.")
+  return realpath(candidates[found])
+}
+
+const readFolderId = async (folder: string): Promise<string> => {
+  const file = path.join(folder, FOLDER_ID_FILE)
+  if (await exists(file)) return (await readFile(file, "utf8")).trim()
+  const id = randomUUID()
+  await writeFile(file, `${id}\n`)
+  return id
+}
+
+export const openCliSession = async (model: string, environment: NodeJS.ProcessEnv = process.env): Promise<CliSession> => {
+  const given = environment.CLAUDE_CONFIG_DIR
+  if (given === undefined || given === "") throw new Error("Set CLAUDE_CONFIG_DIR to the config folder the backup rater signs in with.")
+  const expanded = expandHome(given, environment.HOME)
+  const folder = await realpath(expanded).catch(() => {
+    throw new Error(`CLAUDE_CONFIG_DIR names ${given}, which does not exist. Sign in there first: see README, "Testing a backup rater".`)
+  })
+  const defaultFolder = path.join(environment.HOME ?? "", ".claude")
+  if (folder === (await realpath(defaultFolder).catch(() => defaultFolder))) {
+    throw new Error("CLAUDE_CONFIG_DIR is ~/.claude, your own login. Give the backup a config folder of its own.")
+  }
+  const configFolder = await readFolderId(folder)
+  const binary = await findClaude(environment)
+  return {
+    model,
+    binary,
+    configFolder,
+    environment: {
+      ...Object.fromEntries(CLI_ENVIRONMENT_NAMES.flatMap((name) => (environment[name] === undefined ? [] : [[name, environment[name]]]))),
+      CLAUDE_CONFIG_DIR: folder,
+      DISABLE_AUTOUPDATER: "1",
+    },
+  }
+}
+
+export const claudeCodeVersionOf = (stdout: string): string => {
+  const version = /\d+\.\d+\.\d+/.exec(stdout)?.[0]
+  if (version === undefined) throw new Error(`Claude Code's version could not be read from "${stdout.trim()}".`)
+  return version
+}
+
+const runCli = (session: CliSession, args: string[], input: string, cwd: string): Promise<string> =>
   new Promise((resolve, reject) => {
-    const child = spawn("claude", args, { cwd, env: cliEnvironment(), timeout: CLI_TIMEOUT_MS })
+    const child = spawn(session.binary, args, { cwd, env: session.environment, timeout: CLI_TIMEOUT_MS })
     const stdout: Buffer[] = []
     const stderr: Buffer[] = []
     child.stdout.on("data", (chunk: Buffer) => stdout.push(chunk))
@@ -231,26 +304,43 @@ const runCli = (args: string[], input: string, cwd: string): Promise<string> =>
     child.stdin.end(input)
   })
 
-const askCli = async (model: string, schema: string, { system, message }: Omit<RatingRequest, "id">): Promise<CliOutput> => {
+const readVersion = async (session: CliSession): Promise<string> => {
   const emptyDir = await mkdtemp(path.join(os.tmpdir(), "rater-"))
   try {
-    return readCliOutput(await runCli(cliArguments(model, system, schema), message, emptyDir))
+    return claudeCodeVersionOf(await runCli(session, ["--version"], "", emptyDir))
   } finally {
     await rm(emptyDir, { recursive: true, force: true })
   }
 }
 
-export const createCliRater = (model: string): CliRater => ({
-  rate: async (request) => {
-    const { answer, inputTokens } = await askCli(model, VERDICT_OUTPUT_SCHEMA, request)
-    return { verdict: verdictSchema.parse(answer), inputTokens }
-  },
+const identityOf = (session: CliSession) => async (): Promise<CliIdentity> => ({
+  claudeCodeVersion: await readVersion(session),
+  configFolder: session.configFolder,
 })
 
-export const createCliLabeler = (model: string): CliLabeler => ({
+const askCli = async (session: CliSession, schema: string, { system, message }: Omit<RatingRequest, "id">): Promise<CliOutput> => {
+  await readVersion(session)
+  const emptyDir = await mkdtemp(path.join(os.tmpdir(), "rater-"))
+  try {
+    return readCliOutput(await runCli(session, cliArguments(session.model, system, schema), message, emptyDir))
+  } finally {
+    await rm(emptyDir, { recursive: true, force: true })
+  }
+}
+
+export const createCliRater = (session: CliSession): CliRater => ({
+  rate: async (request) => {
+    const { answer, inputTokens } = await askCli(session, VERDICT_OUTPUT_SCHEMA, request)
+    return { verdict: verdictSchema.parse(answer), inputTokens }
+  },
+  identity: identityOf(session),
+})
+
+export const createCliLabeler = (session: CliSession): CliLabeler => ({
   label: async (request) => {
-    const { answer, inputTokens, thinkingTokens } = await askCli(model, LABEL_OUTPUT_SCHEMA, request)
+    const { answer, inputTokens, thinkingTokens } = await askCli(session, LABEL_OUTPUT_SCHEMA, request)
     if (thinkingTokens === undefined) throw new Error("Claude Code reported no thinking token count, so whether it deliberated is unknown.")
     return { label: labelSchema.parse(answer), deliberated: thinkingTokens > 0, thinkingTokens, inputTokens }
   },
+  identity: identityOf(session),
 })
