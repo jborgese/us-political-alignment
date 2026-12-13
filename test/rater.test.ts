@@ -29,7 +29,8 @@ const cliOutput = (overrides: Record<string, unknown> = {}): string =>
     is_error: false,
     result: "",
     structured_output: { choice: "B", reason: "Record B did more." },
-    usage: { input_tokens: 2, cache_creation_input_tokens: 900, cache_read_input_tokens: 14000, output_tokens: 300 },
+    usage: { input_tokens: 2, cache_creation_input_tokens: 900, cache_read_input_tokens: 14000, output_tokens: 300, output_tokens_details: { thinking_tokens: 120 } },
+    modelUsage: { "model-a": { inputTokens: 2, outputTokens: 300 }, "helper-model": { inputTokens: 40, outputTokens: 0 } },
     ...overrides,
   })
 
@@ -90,7 +91,7 @@ describe("createCliRater", () => {
     vi.stubEnv("RATER_MODEL", "model-a")
     const stdin = answerWith(cliOutput())
 
-    expect(await rate()).toEqual({ verdict: { choice: "B", reason: "Record B did more." }, inputTokens: 14902 })
+    expect((await rate()).verdict).toEqual({ choice: "B", reason: "Record B did more." })
 
     const [command, args, options] = vi.mocked(spawn).mock.calls[1] as unknown as [string, string[], { cwd: string; env: NodeJS.ProcessEnv }]
     expect(command).toBe(session.binary)
@@ -118,6 +119,51 @@ describe("createCliRater", () => {
       [session.binary, "-p"],
     ])
     expect(vi.mocked(spawn).mock.calls.every(([, , options]) => (options as { env: unknown }).env === session.environment)).toBe(true)
+  })
+
+  it("returns the verdict with the fingerprint and token counts", async () => {
+    answerWith(cliOutput())
+
+    expect(await rate()).toEqual({
+      verdict: { choice: "B", reason: "Record B did more." },
+      usage: {
+        claudeCodeVersion: "2.1.341",
+        configFolder: session.configFolder,
+        servedModels: { "model-a": 300, "helper-model": 0 },
+        inputTokens: 14902,
+        thinkingTokens: 120,
+      },
+    })
+  })
+
+  it("accepts a dated name of RATER_MODEL", async () => {
+    answerWith(cliOutput({ modelUsage: { "model-a-20261101": { outputTokens: 300 } } }))
+
+    expect((await rate()).usage.servedModels).toEqual({ "model-a-20261101": 300 })
+  })
+
+  it("stops when another model wrote output", async () => {
+    answerWith(cliOutput({ modelUsage: { "model-a": { outputTokens: 300 }, "model-b": { outputTokens: 12 } } }))
+
+    await expect(rate()).rejects.toThrow("model-b")
+  })
+
+  it("does not take model-a-beta for a dated model-a", async () => {
+    answerWith(cliOutput({ modelUsage: { "model-a-beta": { outputTokens: 300 } } }))
+
+    await expect(rate()).rejects.toThrow("model-a-beta")
+  })
+
+  it("stops when RATER_MODEL wrote nothing", async () => {
+    answerWith(cliOutput({ modelUsage: { "helper-model": { outputTokens: 0 } } }))
+
+    await expect(rate()).rejects.toThrow("model-a gave no output")
+  })
+
+  it("stops when the result has no modelUsage", async () => {
+    answerWith(cliOutput({ modelUsage: undefined }))
+
+    await expect(rate()).rejects.toThrow("modelUsage")
   })
 
   it("reports its identity: the version now and the folder id, never the path", async () => {
@@ -250,7 +296,17 @@ describe("createCliLabeler", () => {
   it("reads the label and deliberation from Claude Code's answer", async () => {
     const stdin = answerWith(labelOutput({ thinking_tokens: 316 }))
 
-    expect(await label()).toEqual({ label: { reach: "a2", reason }, deliberated: true, thinkingTokens: 316, inputTokens: 14902 })
+    expect(await label()).toEqual({
+      label: { reach: "a2", reason },
+      deliberated: true,
+      usage: {
+        claudeCodeVersion: "2.1.341",
+        configFolder: session.configFolder,
+        servedModels: { "model-a": 300, "helper-model": 0 },
+        inputTokens: 14902,
+        thinkingTokens: 316,
+      },
+    })
 
     const [, args] = vi.mocked(spawn).mock.calls[1] as unknown as [string, string[]]
     expect(args[args.indexOf("--json-schema") + 1]).toBe(LABEL_OUTPUT_SCHEMA)
@@ -262,7 +318,7 @@ describe("createCliLabeler", () => {
   it("an answer with no thinking tokens is not deliberated", async () => {
     answerWith(labelOutput({ thinking_tokens: 0 }))
 
-    expect(await label()).toMatchObject({ deliberated: false, thinkingTokens: 0 })
+    expect(await label()).toMatchObject({ deliberated: false, usage: { thinkingTokens: 0 } })
   })
 
   it("refuses an answer without a thinking token count", async () => {
