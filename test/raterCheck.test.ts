@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { fingerprintRecords } from "../src/comparisons.ts"
 import { apiAnswers, apiCore } from "../src/apiCore.ts"
-import { loadRatingSet, type CheckedAnswer, type RatingSet } from "../src/files.ts"
+import { loadRatingSet, type CheckedAnswer, type Comparison, type RatingSet } from "../src/files.ts"
 import type { CliRater } from "../src/rater.ts"
 import { checkRater, closePlan, closeCheckHolds, countedAnswers, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
 import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record, tiedScale } from "./fixtures.ts"
@@ -34,6 +34,9 @@ const keyed = (set: RatingSet): RatingSet => ({
     subjects: set.packets.map((packet) => ({ ...set.key.subjects[0], id: packet.id, name: `Member ${packet.id}`, aliases: [] })),
   },
 })
+
+const agreeingClaudeCodeRows = (set: RatingSet): Comparison[] =>
+  closePlan(apiCore(set)!).map(({ first, second }) => ({ ...comparison(first, second, first < second ? first : second), via: "claude-code" as const }))
 
 const projectRoot = async (): Promise<string> => {
   const root = await mkdtemp(path.join(tmpdir(), "alignment-rater-"))
@@ -143,19 +146,16 @@ describe("checkRater", () => {
   })
 
   it("measures agreement against API answers only, in close mode too", async () => {
-    const root = await projectRoot()
     const set = tiedScale(16)
-    const viaAnswers = [comparison("p01", "p02", "p02"), comparison("p02", "p01", "p01")].map((saved) => ({ ...saved, via: "claude-code" as const }))
     const rater = firstListedRater()
     vi.mocked(loadRatingSet).mockResolvedValue(keyed(set))
-    const plain = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 3 }, rater, vi.fn())
-    vi.mocked(loadRatingSet).mockResolvedValue(keyed({ ...set, comparisons: [...set.comparisons, ...viaAnswers] }))
-    const root2 = await projectRoot()
+    const plain = await checkRater(await projectRoot(), CATEGORY_ID, "model-a", "close", rater, vi.fn())
+    vi.mocked(loadRatingSet).mockResolvedValue(keyed({ ...set, comparisons: [...set.comparisons, ...agreeingClaudeCodeRows(set)] }))
 
-    const withVia = await checkRater(root2, CATEGORY_ID, "model-a", { pairs: 3 }, rater, vi.fn())
+    const withVia = await checkRater(await projectRoot(), CATEGORY_ID, "model-a", "close", rater, vi.fn())
 
-    expect(withVia.agreement).toBe(plain.agreement)
-    expect(withVia.savedConsistency).toBe(plain.savedConsistency)
+    expect(plain).toMatchObject({ answers: 240, savedConsistency: 0, holds: true })
+    expect({ ...withVia, file: "" }).toEqual({ ...plain, file: "" })
   })
 
   it("close mode asks both orders of every close pair of the API core, while the scale is unfinished", async () => {
@@ -267,6 +267,14 @@ describe("closeCheckHolds", () => {
 
     expect(closeCheckHolds(set, answers.slice(1), cliIdentity)).toBe(false)
     expect(closeCheckHolds(set, [{ ...answers[0], firstHash: "older" }, ...answers.slice(1)], cliIdentity)).toBe(false)
+  })
+
+  it("judges the answers against the API's, not against Claude Code's own saved answers", () => {
+    const set = tiedScale(16)
+    const answers = sameAsApi(set)
+    const withOwn = { ...set, comparisons: [...set.comparisons, ...agreeingClaudeCodeRows(set)] }
+
+    expect(closeCheckHolds(withOwn, answers, cliIdentity)).toBe(true)
   })
 
   it("does not hold on answers from another Claude Code version or folder", () => {
