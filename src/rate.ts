@@ -4,6 +4,7 @@ import {
   buildComparisonMessage,
   buildSystemPrompt,
   currentComparisons,
+  estimateInputTokens,
   fingerprintRecords,
   remainingMatchups,
   stabilityRun,
@@ -11,7 +12,7 @@ import {
   type Matchup,
 } from "./comparisons.ts"
 import {
-  loadCheckedAnswers,
+  hasIdentity,
   loadPendingBatch,
   loadRatingSet,
   pathsFor,
@@ -21,8 +22,8 @@ import {
   type RatingSet,
 } from "./files.ts"
 import { choosePanel, placementMatchups, placementRun } from "./placement.ts"
-import { createBatchRater, type CliRater, type RatedRequest } from "./rater.ts"
-import { closeCheckHolds } from "./raterCheck.ts"
+import { createBatchRater, type CliIdentity, type CliRater, type RatedRequest } from "./rater.ts"
+import { clearBackup } from "./raterCheck.ts"
 import { findSetProblems } from "./ratingSet.ts"
 import { heldBackReasons, summarizeRun, type RunSummary } from "./report.ts"
 import { plannedStabilityMatchups } from "./stability.ts"
@@ -33,11 +34,19 @@ export type RateOutcome =
   | { status: "submitted"; batchId: string; count: number; remaining: number }
   | { status: "waiting"; batchId: string; total: number; submittedAt: string }
   | { status: "collected"; rated: number; failed: number; remaining: number }
-  | { status: "rated"; rated: number; remaining: number }
+  | { status: "rated"; rated: number; remaining: number; waiting: number }
+
+export interface Admission {
+  matchups: Matchup[]
+  contextLimit: number
+  waiting: number
+  identity: CliIdentity
+}
 
 export interface Backup {
   rater: CliRater
   onRated: (rated: Comparison, done: number, total: number) => void
+  admit: (category: RatingSet, unrated: Matchup[]) => Promise<Admission>
 }
 
 type RunFiles = Pick<CategoryPaths, "comparisons" | "superseded" | "pendingBatch">
@@ -133,13 +142,34 @@ const submit = async (
   return { status: "submitted", batchId, count: matchups.length, remaining: remaining - matchups.length }
 }
 
-const askEach = async (set: RatingSet, files: RunFiles, model: string, matchups: Matchup[], remaining: number, backup: Backup): Promise<RateOutcome> => {
+const askEach = async (
+  categoryId: string,
+  set: RatingSet,
+  files: RunFiles,
+  model: string,
+  { matchups: admitted, contextLimit, waiting, identity }: Admission,
+  limit: number,
+  remaining: number,
+  backup: Backup,
+): Promise<RateOutcome> => {
   const hashes = fingerprintRecords(set)
   const system = buildSystemPrompt(set.category)
+  const matchups = admitted.slice(0, limit)
   const rated = await inSequence(
     matchups.map((matchup, index) => ({ matchup, index })),
     async ({ matchup: { first, second }, index }) => {
-      const { verdict } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
+      const { verdict, usage } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
+      if (!hasIdentity(usage, identity)) {
+        throw new Error(
+          `Claude Code changed from ${identity.claudeCodeVersion} to ${usage.claudeCodeVersion} during this run, or its config folder changed. Nothing was saved for this call. Run rater-check ${categoryId} close again.`,
+        )
+      }
+      const extra = usage.inputTokens - estimateInputTokens(set, [{ first, second }])
+      if (extra > contextLimit) {
+        throw new Error(
+          `Claude Code used ${extra} input tokens beyond the request on this call, more than the ${contextLimit} its close check allows. Its config folder or built-in context changed. Nothing was saved for this call.`,
+        )
+      }
       const comparison: Comparison = {
         first: first.id,
         second: second.id,
@@ -150,18 +180,20 @@ const askEach = async (set: RatingSet, files: RunFiles, model: string, matchups:
         firstHash: hashes[first.id],
         secondHash: hashes[second.id],
         via: "claude-code",
+        ...usage,
       }
       await appendFile(files.comparisons, asLines([comparison]))
       backup.onRated(comparison, index + 1, matchups.length)
       return comparison
     },
   )
-  return { status: "rated", rated: rated.length, remaining: remaining - rated.length }
+  return { status: "rated", rated: rated.length, remaining: remaining - rated.length, waiting }
 }
 
 interface Run {
   categoryId: string
   set: RatingSet
+  category?: RatingSet
   files: RunFiles
   plan?: Plan
 }
@@ -175,7 +207,7 @@ const rateRun = async (run: Run, model: string, limit: number, backup?: Backup):
   const unrated = remainingMatchups(set, run.plan?.(set.comparisons))
   if (unrated.length === 0) return { status: "complete" }
   return backup
-    ? askEach(set, run.files, model, unrated.slice(0, limit), unrated.length, backup)
+    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, unrated.length, backup)
     : submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
 }
 
@@ -213,7 +245,7 @@ export const rateStability = async (
     pendingBatch: paths.stabilityBatch,
   }
   const plan = (stability: Comparison[]): Matchup[] => plannedStabilityMatchups({ ...set, stability })
-  return rateRun({ categoryId, set: stabilityRun(set), files, plan }, model, limit)
+  return rateRun({ categoryId, set: stabilityRun(set), category: set, files, plan }, model, limit)
 }
 
 const panelCandidates = (set: RatingSet, run: RunSummary): string[] => [
@@ -243,14 +275,19 @@ export const placeRecords = async (
   }
   assertFullyRated(set, categoryId, "placing records on it")
   assertOneModel(set, categoryId, model)
-  if (backup && !closeCheckHolds(set, await loadCheckedAnswers(paths.raterCheck))) {
-    throw new Error(`Claude Code has not passed the close-pair check on ${categoryId}. Run rater-check ${categoryId} close first.`)
-  }
   const panel = panelFor(set)
   if (!panel) throw new Error(`The anchors of ${categoryId} came out of order, so it has no scale to place records on.`)
   if (!set.panel) {
     await writeFile(paths.panel, `${JSON.stringify({ chosenAt: new Date().toISOString(), ids: panel }, null, 2)}\n`)
   }
   const files = { comparisons: paths.placed, superseded: paths.placedSuperseded, pendingBatch: paths.placedBatch }
-  return rateRun({ categoryId, set: placementRun(set, panel), files, plan: () => placementMatchups(set, panel) }, model, limit, backup)
+  return rateRun({ categoryId, set: placementRun(set, panel), category: set, files, plan: () => placementMatchups(set, panel) }, model, limit, backup)
 }
+
+export const admitPlacing =
+  (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
+  async (category, unrated) => {
+    const identity = await rater.identity()
+    const { contextLimit } = await clearBackup(root, categoryId, category, identity)
+    return { matchups: unrated, contextLimit, waiting: 0, identity }
+  }

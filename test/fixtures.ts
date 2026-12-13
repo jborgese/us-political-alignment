@@ -1,5 +1,19 @@
 import type { Comparison, Evidence, Packet, RatingSet, Rewording } from "../src/files.ts"
+import type { CliIdentity, CliUsage } from "../src/rater.ts"
 import type { SiteData, SiteRecord } from "../src/site.ts"
+
+export const cliUsage: CliUsage = {
+  claudeCodeVersion: "2.1.341",
+  configFolder: "folder-1",
+  servedModels: { "model-a": 300 },
+  inputTokens: 3000,
+  thinkingTokens: 0,
+}
+
+export const cliIdentity: CliIdentity = {
+  claudeCodeVersion: cliUsage.claudeCodeVersion,
+  configFolder: cliUsage.configFolder,
+}
 
 export const act = (text: string, slot = "acts"): Evidence => ({ slot, tier: "official_act", text })
 
@@ -125,3 +139,14 @@ export const siteData = (records: SiteRecord[]): SiteData => ({
   leftRightFrom: [],
   chambers: [],
 })
+
+export const tiedScale = (count: number): RatingSet => {
+  const ids = Array.from({ length: count }, (_, index) => `p${String(index + 1).padStart(2, "0")}`)
+  const ranking = ["anchor-high", ...ids, "anchor-low"]
+  return buildSet({
+    packets: ids.map((id) => record(id, [act(`Voted on measure ${id}.`)])),
+    comparisons: completeComparisons(ranking).map((saved) =>
+      ids.includes(saved.first) && ids.includes(saved.second) ? { ...saved, winner: saved.first } : saved,
+    ),
+  })
+}

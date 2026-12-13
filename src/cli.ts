@@ -11,9 +11,10 @@ import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
-import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
-import { createCliLabeler, createCliRater } from "./rater.ts"
-import { checkRater, CLOSE_POINTS, CLOSE_SAMPLE, type CheckProgress } from "./raterCheck.ts"
+import { admitPlacing, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
+import { createCliLabeler, createCliRater, openCliSession } from "./rater.ts"
+import { CLOSE_POINTS } from "./apiCore.ts"
+import { checkRater, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
@@ -117,7 +118,8 @@ const describeRated = ({ first, second }: Comparison, done: number, total: numbe
 
 const placeBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
-  const outcome = await placeRecords(root, categoryId, run.model, run.limit, { rater: createCliRater(run.model), onRated: describeRated })
+  const rater = createCliRater(await openCliSession(run.model))
+  const outcome = await placeRecords(root, categoryId, run.model, run.limit, { rater, onRated: describeRated, admit: admitPlacing(root, categoryId, rater) })
   console.log(describeOutcome(outcome))
 }
 
@@ -131,7 +133,7 @@ const describeBackupLabel = (draw: LabelDraw, done: number): void =>
 
 const labelBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
   const run = modelAndLimit(limit)
-  const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(run.model), { limit: run.limit, onLabeled: describeBackupLabel })
+  const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(await openCliSession(run.model)), { limit: run.limit, onLabeled: describeBackupLabel })
   const said = `Claude Code gave ${outcome.answered} answers, which changed the label of ${outcome.changed} acts.`
   console.log(outcome.status === "limited" ? `${said} ${outcome.remaining} acts still need an answer; run the same command again.` : said)
 }
@@ -266,8 +268,8 @@ const describeCheckedAnswer = ({ answer, agrees, done, total }: CheckProgress): 
 const raterCheck = async (root: string, categoryId: string, sample?: string): Promise<void> => {
   const close = sample === CLOSE_WORD
   const run = modelAndLimit(close ? undefined : sample)
-  const rater = createCliRater(run.model)
-  const checkSample = close ? CLOSE_SAMPLE : { pairs: run.limit ?? CHECKED_PAIRS }
+  const rater = createCliRater(await openCliSession(run.model))
+  const checkSample = close ? "close" as const : { pairs: run.limit ?? CHECKED_PAIRS }
   const result = await checkRater(root, categoryId, run.model, checkSample, rater, describeCheckedAnswer)
   console.log(
     [
@@ -290,7 +292,7 @@ const describeLabelCheckAnswer = ({ answer, agrees, done, total }: LabelCheckPro
 const labelCheck = async (root: string, categoryId: string, extra?: string): Promise<void> => {
   if (extra !== undefined) throw new Error(USAGE)
   const run = modelAndLimit()
-  const result = await checkLabeler(root, categoryId, run.model, createCliLabeler(run.model), describeLabelCheckAnswer)
+  const result = await checkLabeler(root, categoryId, run.model, createCliLabeler(await openCliSession(run.model)), describeLabelCheckAnswer)
   console.log(
     [
       `Claude Code as the labeler of ${categoryId}: ${result.answers} answers, saved in ${path.relative(root, result.file)}`,

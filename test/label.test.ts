@@ -9,6 +9,7 @@ import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
 import { labelCategory, labelWithBackup } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
 vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
@@ -168,12 +169,11 @@ describe("labelWithBackup", () => {
     summary: `Summary of bill ${bill.number}.`,
     costEstimates: [],
   })
-  const labeler: CliLabeler = { label }
+  const labeler: CliLabeler = { label, identity: vi.fn(async () => cliIdentity) }
   const answer = (reach: "a1" | "a2" | "b" | "c", deliberated: boolean) => ({
     label: { reach, reason: "A reason." },
     deliberated,
-    thinkingTokens: deliberated ? 300 : 0,
-    inputTokens: 3300,
+    usage: { ...cliUsage, thinkingTokens: deliberated ? 300 : 0 },
   })
   const claudeCodeDraw = (key: string, reach: string, deliberated: boolean) => ({
     key,
@@ -183,7 +183,8 @@ describe("labelWithBackup", () => {
     model: MODEL,
     via: "claude-code",
     drawnAt: expect.any(String),
-    inputTokens: 3300,
+    ...cliUsage,
+    thinkingTokens: deliberated ? 300 : 0,
   })
   const checkAnswer = {
     key: "119-hr-9",
@@ -261,7 +262,7 @@ describe("labelWithBackup", () => {
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-check.jsonl"), `${JSON.stringify(checkAnswer)}\n`)
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(`Run label-check ${CATEGORY_ID} first.`)
-    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL)
+    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL, cliIdentity)
     expect(label).not.toHaveBeenCalled()
   })
 
@@ -277,6 +278,29 @@ describe("labelWithBackup", () => {
     expect(seen).toEqual([["119-hr-1", 1]])
     expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
+  })
+
+  it("stops when a call reports another Claude Code version, saving no draw from it", async () => {
+    const root = await writeProject({ "119-hr-7-a3": "c" })
+    label.mockResolvedValueOnce(answer("a2", false)).mockResolvedValueOnce({
+      ...answer("b", false),
+      usage: { ...answer("b", false).usage, claudeCodeVersion: "2.1.342" },
+    })
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Claude Code changed from 2.1.341 to 2.1.342 during this run")
+
+    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+  })
+
+  it("saves the fingerprint with each label draw", async () => {
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    label.mockResolvedValue(answer("a2", false))
+
+    await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
+
+    const rows = await readDraws(root)
+    expect(rows).toHaveLength(1)
+    rows.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
   })
 
   it("asks a deliberated act again until two answers match", async () => {

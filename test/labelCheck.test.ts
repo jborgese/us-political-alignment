@@ -20,6 +20,7 @@ import {
   type LabelSample,
 } from "../src/labelCheck.ts"
 import type { CliLabeler } from "../src/rater.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 import type { BillRef } from "../src/votes.ts"
 
 vi.mock("../src/billSources.ts", async (importOriginal) => ({
@@ -62,6 +63,8 @@ const checkAnswer = (key: string, reach: LabelCheckAnswer["reach"], deliberated:
   textHash: labelTextHash(requestFor(Number(key.split("-")[2]))),
   via: "claude-code",
   inputTokens: 3300,
+  claudeCodeVersion: cliIdentity.claudeCodeVersion,
+  configFolder: cliIdentity.configFolder,
   ...changes,
 })
 
@@ -106,19 +109,23 @@ describe("currentCheckAnswers", () => {
     const older = checkAnswer(keyOf(1), "a2", true)
     const newer = checkAnswer(keyOf(1), "c", true, { checkedAt: "2026-12-10T08:00:00.000Z" })
 
-    expect(currentCheckAnswers([older, newer], sample, MODEL)).toEqual([newer])
+    expect(currentCheckAnswers([older, newer], sample, MODEL, cliIdentity)).toEqual([newer])
   })
 
-  it("drops answers for acts no longer sampled, and answers from another model or prompt", () => {
+  it("drops answers for acts no longer sampled, and answers from another model, prompt, Claude Code version or folder", () => {
     const kept = checkAnswer(keyOf(2), "c", false)
+    const { claudeCodeVersion: _v, configFolder: _f, ...unmarked } = checkAnswer(keyOf(1), "a2", true)
     const answers = [
       checkAnswer(keyOf(3), "c", false),
       checkAnswer(keyOf(1), "a2", true, { model: "other-model" }),
       checkAnswer(keyOf(1), "a2", true, { promptHash: "earlier-prompt" }),
+      checkAnswer(keyOf(1), "a2", true, { claudeCodeVersion: "2.1.337" }),
+      checkAnswer(keyOf(1), "a2", true, { configFolder: "folder-2" }),
+      unmarked,
       kept,
     ]
 
-    expect(currentCheckAnswers(answers, sample, MODEL)).toEqual([kept])
+    expect(currentCheckAnswers(answers, sample, MODEL, cliIdentity)).toEqual([kept])
   })
 })
 
@@ -179,7 +186,7 @@ describe("checkLabeler", () => {
   })
   const billDetails = vi.fn<BillSources["billDetails"]>()
   const label = vi.fn<CliLabeler["label"]>()
-  const labeler: CliLabeler = { label }
+  const labeler: CliLabeler = { label, identity: vi.fn(async () => cliIdentity) }
   const progress: LabelCheckProgress[] = []
   const onAnswer = (step: LabelCheckProgress): void => {
     progress.push(step)
@@ -190,7 +197,7 @@ describe("checkLabeler", () => {
     async ({ message }) => {
       const number = Number(/Care Act (\d+)/.exec(message)?.[1])
       const deliberated = number <= 2
-      return { label: { reach: reachOf(number), reason: "A reason." }, deliberated, thinkingTokens: deliberated ? 300 : 0, inputTokens: 3300 }
+      return { label: { reach: reachOf(number), reason: "A reason." }, deliberated, usage: { ...cliUsage, thinkingTokens: deliberated ? 300 : 0 } }
     }
   const agreeing = answerAs((number) => (number <= 2 ? "a2" : "c"))
 
@@ -244,14 +251,14 @@ describe("checkLabeler", () => {
           key,
           reach: number <= 2 ? "a2" : "c",
           deliberated: number <= 2,
-          thinkingTokens: number <= 2 ? 300 : 0,
           reason: "A reason.",
           model: MODEL,
           checkedAt: expect.any(String),
           promptHash: labelPromptHash(),
           textHash: labelTextHash(requestFor(number)),
           via: "claude-code",
-          inputTokens: 3300,
+          ...cliUsage,
+          thinkingTokens: number <= 2 ? 300 : 0,
         }
       }),
     )
@@ -262,6 +269,16 @@ describe("checkLabeler", () => {
       [true, 4, 4],
     ])
     expect(result).toMatchObject({ answers: 4, holds: true, file: checkFile(root) })
+  })
+
+  it("saves the fingerprint with each label-check answer", async () => {
+    const root = await writeProject()
+
+    await checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)
+
+    const rows = await readAnswers(root)
+    expect(rows).toHaveLength(4)
+    rows.forEach((row) => expect(row).toMatchObject({ claudeCodeVersion: cliUsage.claudeCodeVersion, configFolder: cliUsage.configFolder, servedModels: cliUsage.servedModels, inputTokens: cliUsage.inputTokens }))
   })
 
   it("leaves Claude Code answers in label-draws.jsonl out of the sample, the comparison and the model check", async () => {
@@ -335,22 +352,32 @@ describe("labelCheckHolds", () => {
   const passing = agreeingAnswers(sample)
 
   it("fails until every sampled act has an answer", () => {
-    expect([labelCheckHolds(draws, passing.slice(1), MODEL), labelCheckHolds(draws, passing, MODEL)]).toEqual([false, true])
+    expect([labelCheckHolds(draws, passing.slice(1), MODEL, cliIdentity), labelCheckHolds(draws, passing, MODEL, cliIdentity)]).toEqual([false, true])
   })
 
   it("follows the latest answer, so a failed rerun fails the gate", () => {
     const rerun = sample.twice.slice(0, 2).map((key) => checkAnswer(key, "b", true, { checkedAt: "2026-12-10T08:00:00.000Z" }))
 
-    expect(labelCheckHolds(draws, [...passing, ...rerun], MODEL)).toBe(false)
+    expect(labelCheckHolds(draws, [...passing, ...rerun], MODEL, cliIdentity)).toBe(false)
   })
 
   it("ignores changed act texts but not a changed prompt or model", () => {
     const withChange = (changes: Partial<LabelCheckAnswer>): LabelCheckAnswer[] => passing.map((answer) => ({ ...answer, ...changes }))
 
     expect([
-      labelCheckHolds(draws, withChange({ textHash: "an-older-text" }), MODEL),
-      labelCheckHolds(draws, withChange({ promptHash: "an-older-prompt" }), MODEL),
-      labelCheckHolds(draws, passing, "other-model"),
+      labelCheckHolds(draws, withChange({ textHash: "an-older-text" }), MODEL, cliIdentity),
+      labelCheckHolds(draws, withChange({ promptHash: "an-older-prompt" }), MODEL, cliIdentity),
+      labelCheckHolds(draws, passing, "other-model", cliIdentity),
     ]).toEqual([true, false, false])
+  })
+
+  it("does not hold on label-check answers from another Claude Code version or folder", () => {
+    const unmarked = passing.map(({ claudeCodeVersion: _v, configFolder: _f, ...answer }) => answer)
+
+    expect([
+      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, claudeCodeVersion: "2.1.342" }),
+      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, configFolder: "folder-2" }),
+      labelCheckHolds(draws, unmarked, MODEL, cliIdentity),
+    ]).toEqual([false, false, false])
   })
 })

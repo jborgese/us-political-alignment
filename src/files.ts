@@ -3,6 +3,8 @@ import path from "node:path"
 
 import { z } from "zod"
 
+import type { CliIdentity } from "./rater.ts"
+
 export const TIERS = ["official_act", "influence", "statement"] as const
 export const CATEGORY_ID_PATTERN = /^[a-z0-9-]+$/
 export const MAX_ITEMS_PER_PACKET = 12
@@ -98,6 +100,13 @@ const keySchema = z.strictObject({
   ),
 })
 
+const fingerprintShape = {
+  claudeCodeVersion: z.string().min(1).optional(),
+  configFolder: z.string().min(1).optional(),
+  servedModels: z.record(z.string().min(1), z.number().int().nonnegative()).optional(),
+  thinkingTokens: z.number().int().nonnegative().optional(),
+}
+
 const comparisonSchema = z.strictObject({
   first: z.string().min(1),
   second: z.string().min(1),
@@ -108,6 +117,8 @@ const comparisonSchema = z.strictObject({
   firstHash: z.string().min(1).optional(),
   secondHash: z.string().min(1).optional(),
   via: z.literal("claude-code").optional(),
+  inputTokens: z.number().int().nonnegative().optional(),
+  ...fingerprintShape,
 })
 
 const checkedAnswerSchema = comparisonSchema.extend({
@@ -256,6 +267,7 @@ const cliLabelDrawSchema = z.strictObject({
   via: z.literal("claude-code"),
   drawnAt: z.iso.datetime({ offset: true }),
   inputTokens: z.number().int().nonnegative(),
+  ...fingerprintShape,
 })
 
 const labelDrawSchema = z.union([apiLabelDrawSchema, cliLabelDrawSchema])
@@ -272,6 +284,9 @@ const labelCheckAnswerSchema = z.strictObject({
   textHash: z.string().min(1),
   via: z.literal("claude-code"),
   inputTokens: z.number().int().nonnegative(),
+  claudeCodeVersion: fingerprintShape.claudeCodeVersion,
+  configFolder: fingerprintShape.configFolder,
+  servedModels: fingerprintShape.servedModels,
 })
 
 const pendingLabelsSchema = z.strictObject({
@@ -287,6 +302,9 @@ const billsSchema = z.record(
 )
 
 type PacketItem = z.infer<typeof packetSchema>["items"][number]
+
+export const hasIdentity = (row: { claudeCodeVersion?: string; configFolder?: string }, identity: CliIdentity): boolean =>
+  row.claudeCodeVersion === identity.claudeCodeVersion && row.configFolder === identity.configFolder
 
 export type Tier = (typeof TIERS)[number]
 export type Category = z.infer<typeof categorySchema>

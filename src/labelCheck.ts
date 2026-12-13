@@ -3,6 +3,7 @@ import { appendFile } from "node:fs/promises"
 
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
 import {
+  hasIdentity,
   isApiDraw,
   loadLabelCheckAnswers,
   loadLabelDraws,
@@ -11,7 +12,7 @@ import {
   type ApiLabelDraw,
   type LabelCheckAnswer,
 } from "./files.ts"
-import { LABEL_OUTPUT_SCHEMA, type CliLabeler } from "./rater.ts"
+import { LABEL_OUTPUT_SCHEMA, type CliIdentity, type CliLabeler } from "./rater.ts"
 import { LINE_MARGIN } from "./raterCheck.ts"
 import { buildLabelRequests } from "./recordBuilder.ts"
 import { inSequence } from "./voteSources.ts"
@@ -73,10 +74,12 @@ export const labelPromptHash = (): string => shortHash(`${LABEL_SYSTEM_PROMPT}\n
 
 export const labelTextHash = (request: { title: string; text: string | null }): string => shortHash(buildLabelMessage(request))
 
-export const currentCheckAnswers = (answers: LabelCheckAnswer[], sample: LabelSample, model: string): LabelCheckAnswer[] => {
+export const currentCheckAnswers = (answers: LabelCheckAnswer[], sample: LabelSample, model: string, identity: CliIdentity): LabelCheckAnswer[] => {
   const sampled = new Set([...sample.twice, ...sample.once])
   const promptHash = labelPromptHash()
-  const counted = answers.filter((answer) => sampled.has(answer.key) && answer.model === model && answer.promptHash === promptHash)
+  const counted = answers.filter(
+    (answer) => sampled.has(answer.key) && answer.model === model && answer.promptHash === promptHash && hasIdentity(answer, identity),
+  )
   return [...new Map(counted.map((answer) => [answer.key, answer])).values()]
 }
 
@@ -123,7 +126,7 @@ export const checkLabeler = async (
   const sample = sampleActs(draws, CHECKED_ACTS)
   const requests = await buildLabelRequests(root, [...sample.twice, ...sample.once])
   const textHashes = new Map(requests.map((request) => [request.key, labelTextHash(request)]))
-  const earlier = currentCheckAnswers(await loadLabelCheckAnswers(paths.labelCheck), sample, model).filter(
+  const earlier = currentCheckAnswers(await loadLabelCheckAnswers(paths.labelCheck), sample, model, await labeler.identity()).filter(
     (answer) => answer.textHash === textHashes.get(answer.key),
   )
   const answered = new Set(earlier.map(({ key }) => key))
@@ -133,19 +136,18 @@ export const checkLabeler = async (
   const fresh = await inSequence(
     unanswered.map((request, index) => ({ request, index })),
     async ({ request, index }) => {
-      const { label, deliberated, thinkingTokens, inputTokens } = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(request) })
+      const { label, deliberated, usage } = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(request) })
       const answer: LabelCheckAnswer = {
         key: request.key,
         reach: label.reach,
         deliberated,
-        thinkingTokens,
         reason: label.reason,
         model,
         checkedAt: new Date().toISOString(),
         promptHash,
         textHash: labelTextHash(request),
         via: "claude-code",
-        inputTokens,
+        ...usage,
       }
       await appendFile(paths.labelCheck, `${JSON.stringify(answer)}\n`)
       onAnswer({ answer, agrees: answer.reach === firstReach.get(request.key), done: earlier.length + index + 1, total: requests.length })
@@ -157,8 +159,8 @@ export const checkLabeler = async (
   return { ...summary, holds: summary.holds && answers.length === requests.length, file: paths.labelCheck }
 }
 
-export const labelCheckHolds = (draws: ApiLabelDraw[], answers: LabelCheckAnswer[], model: string): boolean => {
+export const labelCheckHolds = (draws: ApiLabelDraw[], answers: LabelCheckAnswer[], model: string, identity: CliIdentity): boolean => {
   const sample = sampleActs(draws, CHECKED_ACTS)
-  const current = currentCheckAnswers(answers, sample, model)
+  const current = currentCheckAnswers(answers, sample, model, identity)
   return current.length === sample.twice.length + sample.once.length && summarizeLabelCheck(draws, sample, current).holds
 }
