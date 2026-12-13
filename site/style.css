@@ -749,6 +749,15 @@ a.column-head:hover .full {
   font-size: 12px;
   color: var(--ink-3);
 }
+.backup-mark {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.backup-mark .icon {
+  width: 12px;
+  height: 12px;
+}
 .plot[data-highlight] .records .lit .name {
   color: var(--ink);
 }

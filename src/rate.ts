@@ -7,6 +7,7 @@ import {
   estimateInputTokens,
   fingerprintRecords,
   remainingMatchups,
+  stabilityMatchups,
   stabilityRun,
   supersededComparisons,
   type Matchup,
@@ -59,7 +60,7 @@ const setAsideSuperseded = async (set: RatingSet, files: RunFiles): Promise<Rati
   const current = currentComparisons(set)
   await appendFile(files.superseded, asLines(superseded))
   await writeFile(files.comparisons, asLines(current))
-  return { ...set, comparisons: current }
+  return { ...set, comparisons: current, superseded: [...set.superseded, ...superseded] }
 }
 
 const assertFullyRated = (set: RatingSet, categoryId: string, before: string): void => {
@@ -149,7 +150,6 @@ const askEach = async (
   model: string,
   { matchups: admitted, contextLimit, waiting, identity }: Admission,
   limit: number,
-  remaining: number,
   backup: Backup,
 ): Promise<RateOutcome> => {
   const hashes = fingerprintRecords(set)
@@ -187,7 +187,7 @@ const askEach = async (
       return comparison
     },
   )
-  return { status: "rated", rated: rated.length, remaining: remaining - rated.length, waiting }
+  return { status: "rated", rated: rated.length, remaining: admitted.length - rated.length, waiting }
 }
 
 interface Run {
@@ -207,7 +207,7 @@ const rateRun = async (run: Run, model: string, limit: number, backup?: Backup):
   const unrated = remainingMatchups(set, run.plan?.(set.comparisons))
   if (unrated.length === 0) return { status: "complete" }
   return backup
-    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, unrated.length, backup)
+    ? askEach(run.categoryId, set, run.files, model, await backup.admit(run.category ?? set, unrated), limit, backup)
     : submit(set, run.files, model, unrated.slice(0, limit), unrated.length)
 }
 
@@ -225,9 +225,10 @@ export const rateCategory = async (
   categoryId: string,
   model: string,
   limit = Number.POSITIVE_INFINITY,
+  backup?: Backup,
 ): Promise<RateOutcome> => {
   const { set, paths } = await loadForRating(root, categoryId)
-  return rateRun({ categoryId, set, files: paths }, model, limit)
+  return rateRun({ categoryId, set, files: paths }, model, limit, backup)
 }
 
 export const rateStability = async (
@@ -235,6 +236,7 @@ export const rateStability = async (
   categoryId: string,
   model: string,
   limit = Number.POSITIVE_INFINITY,
+  backup?: Backup,
 ): Promise<RateOutcome> => {
   const { set, paths } = await loadForRating(root, categoryId)
   assertFullyRated(set, categoryId, "its rewordings")
@@ -245,7 +247,7 @@ export const rateStability = async (
     pendingBatch: paths.stabilityBatch,
   }
   const plan = (stability: Comparison[]): Matchup[] => plannedStabilityMatchups({ ...set, stability })
-  return rateRun({ categoryId, set: stabilityRun(set), category: set, files, plan }, model, limit)
+  return rateRun({ categoryId, set: stabilityRun(set), category: set, files, plan }, model, limit, backup)
 }
 
 const panelCandidates = (set: RatingSet, run: RunSummary): string[] => [
@@ -290,4 +292,79 @@ export const admitPlacing =
     const identity = await rater.identity()
     const { contextLimit } = await clearBackup(root, categoryId, category, identity)
     return { matchups: unrated, contextLimit, waiting: 0, identity }
+  }
+
+const percent = (share: number): string => `${Math.round(share * 100)}%`
+
+const hashFor = (answer: Comparison, id: string): string | undefined =>
+  answer.first === id ? answer.firstHash : answer.second === id ? answer.secondHash : undefined
+
+const byRatedAt = (earlier: Comparison, later: Comparison): number => earlier.ratedAt.localeCompare(later.ratedAt)
+
+const previousVersionRatedByBackup = (category: RatingSet, today: Record<string, string>, id: string): boolean => {
+  const older = category.superseded.filter((answer) => {
+    const saved = hashFor(answer, id)
+    return saved !== undefined && saved !== today[id]
+  })
+  const previous = older.toSorted(byRatedAt).at(-1)
+  if (previous === undefined) return false
+  const previousHash = hashFor(previous, id)
+  const first = older.filter((answer) => hashFor(answer, id) === previousHash).toSorted(byRatedAt)[0]
+  return first.via !== undefined
+}
+
+const hasCurrentApiAnswer = (category: RatingSet, id: string): boolean =>
+  category.comparisons.some((answer) => answer.via === undefined && (answer.first === id || answer.second === id))
+
+const assertWithinThird = (categoryId: string, category: RatingSet, unrated: Matchup[]): void => {
+  const backup = category.comparisons.filter((answer) => answer.via !== undefined).length + unrated.length
+  const total = category.comparisons.length + unrated.length
+  if (3 * backup > total) {
+    throw new Error(
+      `Rating the rest of ${categoryId} through Claude Code would leave ${backup} of ${total} comparisons (${percent(backup / total)}) from the backup, more than a third. It waits for the API.`,
+    )
+  }
+}
+
+const assertNotRatedByBackupBefore = (category: RatingSet, unrated: Matchup[]): void => {
+  const today = fingerprintRecords(category)
+  const ids = [...new Set(unrated.flatMap(({ first, second }) => [first.id, second.id]))]
+    .filter((id) => !hasCurrentApiAnswer(category, id))
+    .filter((id) => previousVersionRatedByBackup(category, today, id))
+  if (ids.length > 0) {
+    throw new Error(
+      `${ids.join(", ")} ${ids.length === 1 ? "was" : "were"} rated through Claude Code last time, so ${ids.length === 1 ? "it waits" : "they wait"} for the API.`,
+    )
+  }
+}
+
+export const admitRating =
+  (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
+  async (category, unrated) => {
+    const identity = await rater.identity()
+    const { contextLimit } = await clearBackup(root, categoryId, category, identity)
+    assertWithinThird(categoryId, category, unrated)
+    assertNotRatedByBackupBefore(category, unrated)
+    return { matchups: unrated, contextLimit, waiting: 0, identity }
+  }
+
+const sameOrder = (matchup: Matchup) => (other: Matchup): boolean => other.first.id === matchup.first.id && other.second.id === matchup.second.id
+
+export const admitStability =
+  (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
+  async (category, unrated) => {
+    const identity = await rater.identity()
+    const { core, contextLimit } = await clearBackup(root, categoryId, category, identity)
+    const inCore = new Set(core.ids)
+    const baseOf = (id: string): string => category.rewordings.find((rewording) => rewording.id === id)?.baseId ?? id
+    const firstOrders = stabilityMatchups(category)
+    const backupAnswered = currentComparisons(stabilityRun(category)).filter((answer) => answer.via !== undefined)
+    const touchesChange = ({ first, second }: Matchup): boolean => !inCore.has(baseOf(first.id)) || !inCore.has(baseOf(second.id))
+    const secondOrderOfBackupVersion = (matchup: Matchup): boolean =>
+      !firstOrders.some(sameOrder(matchup)) &&
+      [matchup.first.id, matchup.second.id]
+        .filter((id) => baseOf(id) !== id)
+        .some((id) => backupAnswered.some((answer) => answer.first === id || answer.second === id))
+    const admitted = unrated.filter((matchup) => touchesChange(matchup) || secondOrderOfBackupVersion(matchup))
+    return { matchups: admitted, contextLimit, waiting: unrated.length - admitted.length, identity }
   }
