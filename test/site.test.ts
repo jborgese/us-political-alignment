@@ -78,8 +78,8 @@ describe("buildSiteData", () => {
     const set = rankedSet(IN_ORDER)
     const bare = set.comparisons.map((saved) => (saved.first === "s01" ? { ...saved, via: "claude-code" as const } : saved))
 
-    expect(() => buildSiteData({ ...set, comparisons: bare })).toThrow(
-      "A Claude Code answer in comparisons.jsonl has no fingerprint.",
+    expect(() => buildSiteData({ ...set, comparisons: bare }, "test-category")).toThrow(
+      "test-category cannot be published:\n- A Claude Code answer in comparisons.jsonl has no fingerprint.",
     )
   })
 

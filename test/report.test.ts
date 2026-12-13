@@ -191,5 +191,6 @@ describe("writeReports", () => {
     )
 
     expect(await readFile(path.join(root, "runs", "test-category", "report.md"), "utf8")).toContain("| Jane Sample |")
+    expect(await readFile(path.join(root, "runs", "test-category", "spot-check.md"), "utf8")).toContain("## Pair 1")
   })
 })

@@ -51,28 +51,41 @@ const agrees = ({ first, second }: Pair): boolean => first.winner === second.win
 
 const distanceOf = (scores: Scores, { first }: Pair): number => Math.abs(scores[first.first] - scores[first.second])
 
-const binOf = (distance: number): number => Math.floor(distance / BIN_POINTS)
+export interface Measured {
+  distance: number
+  agrees: boolean
+}
+
+export const binOf = (distance: number): number => Math.floor(distance / BIN_POINTS)
 
 const nearestBin = (bins: number[], bin: number): number =>
   bins.toSorted((a, b) => Math.abs(a - bin) - Math.abs(b - bin) || a - b)[0]
 
-const apiAgreementByBin = (corePairs: Pair[], scores: Scores): Map<number, number> => {
-  const binned = corePairs.map((pair) => ({ pair, bin: binOf(distanceOf(scores, pair)) }))
+const apiAgreementByBin = (core: Measured[]): Map<number, number> => {
+  const binned = core.map(({ distance, agrees }) => ({ bin: binOf(distance), agrees }))
   return new Map(
     [...new Set(binned.map(({ bin }) => bin))].map((bin) => {
       const inBin = binned.filter((entry) => entry.bin === bin)
-      return [bin, share(inBin.filter(({ pair }) => agrees(pair)).length, inBin.length)]
+      return [bin, share(inBin.filter((entry) => entry.agrees).length, inBin.length)]
     }),
   )
 }
 
-const expectedAgreement = (changed: Pair[], corePairs: Pair[], scores: Scores): number => {
-  const byBin = apiAgreementByBin(corePairs, scores)
+export const expectedAgreement = (changedDistances: number[], core: Measured[]): number => {
+  const byBin = apiAgreementByBin(core)
   const bins = [...byBin.keys()]
-  if (changed.length === 0 || bins.length === 0) return 1
-  const expected = changed.map((pair) => byBin.get(nearestBin(bins, binOf(distanceOf(scores, pair)))) ?? 1)
+  if (changedDistances.length === 0 || bins.length === 0) return 1
+  const expected = changedDistances.map((distance) => byBin.get(nearestBin(bins, binOf(distance))) ?? 1)
   return expected.reduce((sum, value) => sum + value, 0) / expected.length
 }
+
+export const lineVerdict = (agreement: number, expected: number, hasCore: boolean): { needed: number; holds: boolean } => {
+  const needed = expected - LINE_MARGIN
+  return { needed, holds: hasCore && agreement >= needed }
+}
+
+const measured = (scores: Scores, pairs: Pair[]): Measured[] =>
+  pairs.map((pair) => ({ distance: distanceOf(scores, pair), agrees: agrees(pair) }))
 
 const firstListedShare = (answers: Comparison[]): number =>
   share(answers.filter((saved) => saved.winner === saved.first).length, answers.length)
@@ -113,14 +126,19 @@ export const afterRunCheck = (set: RatingSet): AfterRunCheck | null => {
     ({ first }) => !outsideCore(first.first) && !outsideCore(first.second),
   )
   const agreement = share(changed.filter(agrees).length, changed.length)
-  const expected = core ? expectedAgreement(changed, corePairs, scores) : 1
-  const needed = expected - LINE_MARGIN
+  const expected = core
+    ? expectedAgreement(
+        changed.map((pair) => distanceOf(scores, pair)),
+        measured(scores, corePairs),
+      )
+    : 1
+  const { needed, holds } = lineVerdict(agreement, expected, core !== null)
   return {
     changedPairs: changed.length,
     agreement,
     expected,
     needed,
-    holds: agreement >= needed,
+    holds,
     firstListed: {
       backup: firstListedShare(changedAnswers),
       api: firstListedShare(corePairs.flatMap(({ first, second }) => [first, second])),
@@ -137,7 +155,7 @@ export const afterRunCheck = (set: RatingSet): AfterRunCheck | null => {
 }
 
 const unfingerprinted = (answers: Comparison[]): boolean =>
-  answers.some((saved) => isBackup(saved) && (!saved.claudeCodeVersion || !saved.configFolder))
+  answers.some((saved) => isBackup(saved) && (!saved.claudeCodeVersion || !saved.configFolder || !saved.servedModels))
 
 export const publicationProblems = (set: RatingSet): string[] => {
   const scale = currentComparisons(set)

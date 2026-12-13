@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 
-import { afterRunCheck, publicationProblems } from "../src/backupCheck.ts"
+import { afterRunCheck, binOf, expectedAgreement, lineVerdict, publicationProblems } from "../src/backupCheck.ts"
 import { fingerprintRecords } from "../src/comparisons.ts"
 import type { Comparison, RatingSet } from "../src/files.ts"
-import { act, buildSet, cliIdentity, comparison, completeComparisons, record, reworded } from "./fixtures.ts"
+import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record, reworded } from "./fixtures.ts"
 
 const CORE = ["anchor-high", "a1", "a2", "anchor-low"]
 const WITH_CHANGED = [...CORE, "c1"]
@@ -16,6 +16,7 @@ const viaCode = (saved: Comparison): Comparison => ({
   via: "claude-code",
   claudeCodeVersion: cliIdentity.claudeCodeVersion,
   configFolder: cliIdentity.configFolder,
+  servedModels: cliUsage.servedModels,
 })
 
 const involving = (id: string, answers: Comparison[]): Comparison[] =>
@@ -96,6 +97,46 @@ describe("afterRunCheck", () => {
   })
 })
 
+describe("binOf", () => {
+  it("puts distances in 2-point bins", () => {
+    expect([binOf(0), binOf(1.9), binOf(2), binOf(3.9), binOf(4)]).toEqual([0, 0, 1, 1, 2])
+  })
+})
+
+describe("expectedAgreement", () => {
+  const core = [
+    { distance: 1, agrees: true },
+    { distance: 1.5, agrees: false },
+    { distance: 5, agrees: false },
+  ]
+
+  it("averages the API's agreement in each changed pair's own bin", () => {
+    expect(expectedAgreement([0.5, 5.5], core)).toBeCloseTo((0.5 + 0) / 2)
+  })
+
+  it("takes the nearest bin that has core pairs when the changed pair's bin has none", () => {
+    expect(expectedAgreement([9], core)).toBe(0)
+  })
+
+  it("takes the closer-distance bin on a tie", () => {
+    expect(expectedAgreement([3], [{ distance: 1, agrees: true }, { distance: 5, agrees: false }])).toBe(1)
+  })
+})
+
+describe("lineVerdict", () => {
+  it("holds from the expected agreement less 5 points up, and fails below", () => {
+    const { needed } = lineVerdict(0, 0.5, true)
+
+    expect(needed).toBeCloseTo(0.45)
+    expect([0.5, 0.46, needed].map((agreement) => lineVerdict(agreement, 0.5, true).holds)).toEqual([true, true, true])
+    expect(lineVerdict(needed - 0.01, 0.5, true).holds).toBe(false)
+  })
+
+  it("fails without an API core", () => {
+    expect(lineVerdict(1, 1, false).holds).toBe(false)
+  })
+})
+
 describe("publicationProblems", () => {
   const stabilitySet = (set: RatingSet): RatingSet => ({
     ...set,
@@ -108,16 +149,17 @@ describe("publicationProblems", () => {
     expect(publicationProblems(set)).toEqual([])
   })
 
-  it("refuses a current Claude Code answer with no fingerprint", () => {
-    const set = scaleWith((answers) => answers)
-    const bare = set.comparisons.map((saved) =>
-      saved.via ? { ...saved, claudeCodeVersion: undefined } : saved,
-    )
+  it.each(["claudeCodeVersion", "configFolder", "servedModels"])(
+    "refuses a current Claude Code answer with no %s",
+    (field) => {
+      const set = scaleWith((answers) => answers)
+      const bare = set.comparisons.map((saved) => (saved.via ? { ...saved, [field]: undefined } : saved))
 
-    expect(publicationProblems({ ...set, comparisons: bare })).toEqual([
-      "A Claude Code answer in comparisons.jsonl has no fingerprint.",
-    ])
-  })
+      expect(publicationProblems({ ...set, comparisons: bare })).toEqual([
+        "A Claude Code answer in comparisons.jsonl has no fingerprint.",
+      ])
+    },
+  )
 
   it("refuses a current stability answer with no fingerprint", () => {
     const set = scaleWith((answers) => answers)
@@ -135,6 +177,31 @@ describe("publicationProblems", () => {
     expect(publicationProblems(set)).toEqual([
       expect.stringMatching(/^\d+ wording-test comparisons are unrated, and the scale has Claude Code answers\.$/),
     ])
+  })
+
+  it("refuses Claude Code answers that exist only in the wording test while it has unrated matchups", () => {
+    const set = stabilitySet(buildSet({ packets: packetsFor(CORE), comparisons: completeComparisons(CORE) }))
+    const answered = viaCode(comparison("a1.a", "anchor-high", "a1.a"))
+
+    expect(publicationProblems({ ...set, stability: [answered] })).toEqual([
+      expect.stringMatching(/^\d+ wording-test comparisons are unrated, and the scale has Claude Code answers\.$/),
+    ])
+  })
+
+  it("fails the after-run check when the API has no core, even if every changed pair agrees", () => {
+    const reversedApi = completeComparisons(["anchor-low", "a1", "anchor-high"])
+    const set = buildSet({
+      packets: packetsFor(["a1", "c1"]),
+      comparisons: [
+        ...reversedApi,
+        ...completeComparisons(["anchor-low", "a1", "anchor-high", "c1"])
+          .filter((saved) => saved.first === "c1" || saved.second === "c1")
+          .map(viaCode),
+      ],
+    })
+
+    expect(afterRunCheck(set)).toMatchObject({ expected: 1, agreement: 1, holds: false })
+    expect(publicationProblems(set)).toEqual([expect.stringContaining("The after-run check failed")])
   })
 
   it("refuses when the after-run check fails", () => {
