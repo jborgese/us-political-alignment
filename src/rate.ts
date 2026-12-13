@@ -7,6 +7,7 @@ import {
   estimateInputTokens,
   fingerprintRecords,
   remainingMatchups,
+  stabilityMatchups,
   stabilityRun,
   supersededComparisons,
   type Matchup,
@@ -236,6 +237,7 @@ export const rateStability = async (
   categoryId: string,
   model: string,
   limit = Number.POSITIVE_INFINITY,
+  backup?: Backup,
 ): Promise<RateOutcome> => {
   const { set, paths } = await loadForRating(root, categoryId)
   assertFullyRated(set, categoryId, "its rewordings")
@@ -246,7 +248,7 @@ export const rateStability = async (
     pendingBatch: paths.stabilityBatch,
   }
   const plan = (stability: Comparison[]): Matchup[] => plannedStabilityMatchups({ ...set, stability })
-  return rateRun({ categoryId, set: stabilityRun(set), category: set, files, plan }, model, limit)
+  return rateRun({ categoryId, set: stabilityRun(set), category: set, files, plan }, model, limit, backup)
 }
 
 const panelCandidates = (set: RatingSet, run: RunSummary): string[] => [
@@ -345,4 +347,25 @@ export const admitRating =
     assertWithinThird(categoryId, category, unrated)
     assertNotRatedByBackupBefore(category, unrated)
     return { matchups: unrated, contextLimit, waiting: 0, identity }
+  }
+
+const sameOrder = (matchup: Matchup) => (other: Matchup): boolean => other.first.id === matchup.first.id && other.second.id === matchup.second.id
+
+export const admitStability =
+  (root: string, categoryId: string, rater: CliRater): Backup["admit"] =>
+  async (category, unrated) => {
+    const identity = await rater.identity()
+    const { core, contextLimit } = await clearBackup(root, categoryId, category, identity)
+    const inCore = new Set(core.ids)
+    const baseOf = (id: string): string => category.rewordings.find((rewording) => rewording.id === id)?.baseId ?? id
+    const firstOrders = stabilityMatchups(category)
+    const backupAnswered = currentComparisons(stabilityRun(category)).filter((answer) => answer.via !== undefined)
+    const touchesChange = ({ first, second }: Matchup): boolean => !inCore.has(baseOf(first.id)) || !inCore.has(baseOf(second.id))
+    const secondOrderOfBackupVersion = (matchup: Matchup): boolean =>
+      !firstOrders.some(sameOrder(matchup)) &&
+      [matchup.first.id, matchup.second.id]
+        .filter((id) => baseOf(id) !== id)
+        .some((id) => backupAnswered.some((answer) => answer.first === id || answer.second === id))
+    const admitted = unrated.filter((matchup) => touchesChange(matchup) || secondOrderOfBackupVersion(matchup))
+    return { matchups: admitted, contextLimit, waiting: unrated.length - admitted.length, identity }
   }

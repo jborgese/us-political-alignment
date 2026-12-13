@@ -14,6 +14,7 @@
     "stability": "node --env-file-if-exists=.env src/cli.ts stability",
     "place": "node --env-file-if-exists=.env src/cli.ts place",
     "rate-backup": "node --env-file-if-exists=.env src/cli.ts rate-backup",
+    "stability-backup": "node --env-file-if-exists=.env src/cli.ts stability-backup",
     "place-backup": "node --env-file-if-exists=.env src/cli.ts place-backup",
     "report": "node src/cli.ts report",
     "site": "node src/cli.ts site",

@@ -11,7 +11,7 @@ import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
 import { buildRecords } from "./recordBuilder.ts"
 import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
-import { admitPlacing, admitRating, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
+import { admitPlacing, admitRating, admitStability, panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliLabeler, createCliRater, openCliSession } from "./rater.ts"
 import { CLOSE_POINTS } from "./apiCore.ts"
 import { checkRater, type CheckProgress } from "./raterCheck.ts"
@@ -34,6 +34,7 @@ const USAGE = [
   "       node src/cli.ts label-check <category-id>",
   "       node src/cli.ts label-backup <category-id> [limit]",
   "       node src/cli.ts rate-backup <category-id> [limit]",
+  "       node src/cli.ts stability-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
 ].join("\n")
 
@@ -122,6 +123,13 @@ const rateBackup = async (root: string, categoryId: string, limit?: string): Pro
   const run = modelAndLimit(limit)
   const rater = createCliRater(await openCliSession(run.model))
   const outcome = await rateCategory(root, categoryId, run.model, run.limit, { rater, onRated: describeRated, admit: admitRating(root, categoryId, rater) })
+  console.log(describeOutcome(outcome))
+}
+
+const stabilityBackup = async (root: string, categoryId: string, limit?: string): Promise<void> => {
+  const run = modelAndLimit(limit)
+  const rater = createCliRater(await openCliSession(run.model))
+  const outcome = await rateStability(root, categoryId, run.model, run.limit, { rater, onRated: describeRated, admit: admitStability(root, categoryId, rater) })
   console.log(describeOutcome(outcome))
 }
 
@@ -323,6 +331,7 @@ const COMMANDS = [
   { name: "stability", run: rateWith(rateStability) },
   { name: "place", run: rateWith(placeRecords) },
   { name: "rate-backup", run: rateBackup },
+  { name: "stability-backup", run: stabilityBackup },
   { name: "place-backup", run: placeBackup },
   { name: "report", run: report },
   { name: "bills", run: bills },

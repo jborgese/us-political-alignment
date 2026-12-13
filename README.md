@@ -24,6 +24,8 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run stability -- welfare-health` | Does the same for the reworded versions of the category's records. See [Testing the wording](#testing-the-wording). | Yes, paid |
 | `npm run place -- welfare-health` | Does the same for records placed on the finished scale. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, paid |
 | `npm run place-backup -- welfare-health` | Places records through Claude Code on your Claude plan once it has passed the close-pair check. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, Claude plan |
+| `npm run rate-backup -- welfare-health` | Rates the pairs a small change left unrated through Claude Code on your Claude plan. See [Re-rating a change through Claude Code](#re-rating-a-change-through-claude-code). | Yes, Claude plan |
+| `npm run stability-backup -- welfare-health` | Rates the reworded versions the change touched through Claude Code on your Claude plan. See [Re-rating a change through Claude Code](#re-rating-a-change-through-claude-code). | Yes, Claude plan |
 | `npm run report -- welfare-health` | Writes `report.md` and `spot-check.md` under `runs/welfare-health/`. | No |
 | `npm run site` | Writes the public pages to `dist/` from the saved runs: an overview and one page per published category. | No |
 | `npm run votes -- preview` | Reads the House and Senate roll calls that events name, and recent passage votes, and prints what it would change. `write [dir]` changes the records and writes `pr.md` and `issue.md` to `dir`. See [Listening for roll calls](#listening-for-roll-calls). | Yes, free key |
@@ -269,6 +271,26 @@ The close-pair run, on welfare-health on 5 and 6 December 2026, held too:
 - It showed no lean:
   - It chose the first-listed record 52.0% of the time, against the API rater's 51.1% on the same orders.
   - The scale was refitted with its answers in place of the API rater's on every close pair. Records moved 0.8 points on average and 3.0 at most, and the average signed move was −0.05 points.
+
+## Re-rating a change through Claude Code
+
+Use this when you have changed a few records in a scale that is published and was rated by the API, and the API is not available to re-rate them. For a large change, or a category that was never rated by the API, wait for the API.
+
+1. Run `npm run rater-check -- <category-id> close`, and continue only if it holds. See [Testing a backup rater](#testing-a-backup-rater).
+2. Run `npm run rate-backup -- <category-id>`. It rates the pairs the change left unrated, one at a time, and saves each answer as it arrives, marked `"via": "claude-code"` in `comparisons.jsonl`.
+3. Run `npm run stability-backup -- <category-id>`. It needs the scale fully rated first.
+
+The limits:
+
+- Both commands refuse until the backup gate holds: the category is published, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds under the current Claude Code version and config folder.
+- `rate-backup` refuses a change that would leave more than a third of the scale's comparisons from Claude Code, counting earlier backup answers.
+- A record is rated through Claude Code once. If a backup run first rated its previous version, it waits for the API.
+
+`stability-backup` rates the reworded versions of the records the change touched, and any reworded version compared with a changed record. It also rates the other order of a version that has a Claude Code answer and moves more than 6 points. Everything else waits for the API: the output says how many comparisons wait, and `stability` rates them later.
+
+After a backup run, a second check compares the rescored scale with the API's answers, and `report` and `site` refuse a category until that check passes.
+
+Each command uses your Claude plan's limits, so ask before running one. Neither uses API credit.
 
 ## Testing a backup labeler
 

@@ -4,7 +4,7 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { admitPlacing, admitRating, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
+import { admitPlacing, admitRating, admitStability, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
 import { createBatchRater, type BatchProgress, type CliRater, type RatingRequest } from "../src/rater.ts"
 import { clearBackup, type BackupClearance } from "../src/raterCheck.ts"
 import { cliIdentity, cliUsage } from "./fixtures.ts"
@@ -727,5 +727,90 @@ describe("rateCategory with Claude Code as the rater", () => {
     await changePacket(root, "s03", "Voted to hold coverage level.")
 
     expect(await rateBacked(root, ratingBackup(root))).toEqual({ status: "rated", rated: 22, remaining: 0, waiting: 0 })
+  })
+})
+
+describe("rateStability with Claude Code as the rater", () => {
+  const rankingRater = (): CliRater => ({
+    rate: vi.fn(async ({ message }) => {
+      const [recordA, recordB] = message.split("<record_b>")
+      return {
+        verdict: { choice: strengthOf(recordA) < strengthOf(recordB) ? ("A" as const) : ("B" as const), reason: "The chosen record did more." },
+        usage: cliUsage,
+      }
+    }),
+    identity: vi.fn(async () => cliIdentity),
+  })
+
+  const stabilityBackup = (root: string, rater = rankingRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitStability(root, CATEGORY_ID, rater) })
+
+  const clearing = (ids: string[]): BackupClearance => ({ core: { ids, scores: {}, closePairs: [] }, contextLimit: cliUsage.inputTokens })
+
+  const withoutS01 = ["anchor-high", "anchor-low", "s02"]
+
+  const rewordedProject = async (): Promise<string> => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."], s02: ["Voted to widen coverage."] })
+    await writeRewording(root, { s01: ["Cast a vote for keeping coverage level."], s02: ["Voted to widen coverage broadly."] })
+    collect.mockImplementation(async () => rankedAnswers(lastSubmitted()))
+    await rateFully(root)
+    return root
+  }
+
+  const backed = (root: string, backup: Backup, limit?: number) => rateStability(root, CATEGORY_ID, "model-a", limit, backup)
+
+  it("rates only matchups with a record outside the API core, and says how many wait for the API", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+
+    const outcome = await backed(root, stabilityBackup(root))
+
+    expect(outcome).toEqual({ status: "rated", rated: 4, remaining: 2, waiting: 2 })
+    const saved = await savedRows(root, "stability.jsonl")
+    expect(saved.every((row) => row.via === "claude-code")).toBe(true)
+    expect(saved.filter((row) => [row.first, row.second].includes("s01.a"))).toHaveLength(3)
+    expect(saved.filter((row) => [row.first, row.second].includes("s02.a")).map((row) => [row.first, row.second].includes("s01"))).toEqual([true])
+  })
+
+  it("rates the second orders of a version that has a Claude Code answer", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+    const backup = stabilityBackup(root)
+    await backed(root, backup)
+
+    const outcome = await backed(root, backup)
+
+    expect(outcome).toEqual({ status: "rated", rated: 3, remaining: 2, waiting: 2 })
+    const saved = await savedRows(root, "stability.jsonl")
+    expect(saved.filter((row) => [row.first, row.second].includes("s01.a"))).toHaveLength(6)
+  })
+
+  it("leaves everything for the API when every record is inside the core", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing([...withoutS01, "s01"]))
+    const backup = stabilityBackup(root)
+
+    const outcome = await backed(root, backup)
+
+    expect(outcome).toEqual({ status: "rated", rated: 0, remaining: 6, waiting: 6 })
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("refuses until the scale is fully rated", async () => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."] })
+    await writeRewording(root, { s01: ["Cast a vote for keeping coverage level."] })
+    const backup = stabilityBackup(root)
+
+    await expect(backed(root, backup)).rejects.toThrow("before its rewordings")
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("refuses before asking anything when the gate refuses", async () => {
+    const root = await rewordedProject()
+    const refusal = "Run rater-check test-category close first."
+    vi.mocked(clearBackup).mockRejectedValue(new Error(refusal))
+    const backup = stabilityBackup(root)
+
+    await expect(backed(root, backup)).rejects.toThrow(refusal)
+    expect(backup.rater.rate).not.toHaveBeenCalled()
   })
 })
