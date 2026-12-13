@@ -37,6 +37,7 @@ import {
   type SiteAssets,
   type SitePage,
 } from "./markup.ts"
+import { publicationProblems } from "./backupCheck.ts"
 import { itemsInSlot, ratedPackets } from "./ratingSet.ts"
 import { heldBackReasons, previousScores, summarizeRun } from "./report.ts"
 import { wordingRange, type WordingRange } from "./stability.ts"
@@ -210,6 +211,8 @@ const formatDay = (isoTime: string): string =>
   new Date(isoTime).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
 export const buildSiteData = (set: RatingSet): SiteData => {
+  const problems = publicationProblems(set)
+  if (problems.length > 0) throw new Error(`${set.category.title} cannot be published:\n- ${problems.join("\n- ")}`)
   const run = summarizeRun(set)
   if (!run.scaleIsValid) {
     throw new Error("The anchors did not come out in their intended order, so there is no valid scale to show.")

@@ -74,6 +74,15 @@ describe("buildSiteData", () => {
     expect(data.selected).toBe(1)
   })
 
+  it("refuses to build a category that cannot publish", () => {
+    const set = rankedSet(IN_ORDER)
+    const bare = set.comparisons.map((saved) => (saved.first === "s01" ? { ...saved, via: "claude-code" as const } : saved))
+
+    expect(() => buildSiteData({ ...set, comparisons: bare })).toThrow(
+      "A Claude Code answer in comparisons.jsonl has no fingerprint.",
+    )
+  })
+
   it("selects the first party or caucus when a member scores above them", () => {
     expect(buildSiteData(rankedSet(MEMBER_ABOVE_PARTY("s01"))).selected).toBe(2)
   })

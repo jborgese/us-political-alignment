@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises"
 
+import { publicationProblems } from "./backupCheck.ts"
 import { describeEvidence, fingerprintRecords, remainingMatchups, type Matchup } from "./comparisons.ts"
 import {
   loadRatingSet,
@@ -364,5 +365,7 @@ export const writeReports = async (root: string, categoryId: string, random: () 
   const paths = pathsFor(root, categoryId)
   await writeFile(paths.report, buildReport(set))
   await writeFile(paths.spotCheck, buildSpotCheck(set, random))
+  const problems = publicationProblems(set)
+  if (problems.length > 0) throw new Error(`${categoryId} cannot be published:\n- ${problems.join("\n- ")}`)
   return { report: paths.report, spotCheck: paths.spotCheck }
 }

@@ -1,8 +1,17 @@
-import { describe, expect, it } from "vitest"
+import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
 
-import type { Comparison, Packet } from "../src/files.ts"
-import { buildReport, buildSpotCheck } from "../src/report.ts"
+import { describe, expect, it, onTestFinished, vi } from "vitest"
+
+import { loadRatingSet, type Comparison, type Packet } from "../src/files.ts"
+import { buildReport, buildSpotCheck, writeReports } from "../src/report.ts"
 import { act, buildSet, comparison, comparisonsOf, completeComparisons, record, reworded } from "./fixtures.ts"
+
+vi.mock("../src/files.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../src/files.ts")>()),
+  loadRatingSet: vi.fn(),
+}))
 
 describe("buildReport", () => {
   it("names each subject and scores it against the anchors", () => {
@@ -164,5 +173,23 @@ describe("buildSpotCheck", () => {
 
   it("keeps the rater's answer folded away", () => {
     expect(spotCheck).toContain("<details><summary>Rater's answer</summary>")
+  })
+})
+
+describe("writeReports", () => {
+  it("writes the report, then refuses a category that cannot publish", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "alignment-report-"))
+    onTestFinished(() => rm(root, { recursive: true, force: true }))
+    await mkdir(path.join(root, "runs", "test-category"), { recursive: true })
+    const unfingerprinted = completeComparisons(["anchor-high", "s01", "anchor-low"]).map((saved) =>
+      saved.first === "s01" ? { ...saved, via: "claude-code" as const } : saved,
+    )
+    vi.mocked(loadRatingSet).mockResolvedValue(buildSet({ comparisons: unfingerprinted }))
+
+    await expect(writeReports(root, "test-category", () => 0.5)).rejects.toThrow(
+      "test-category cannot be published:\n- A Claude Code answer in comparisons.jsonl has no fingerprint.",
+    )
+
+    expect(await readFile(path.join(root, "runs", "test-category", "report.md"), "utf8")).toContain("| Jane Sample |")
   })
 })
