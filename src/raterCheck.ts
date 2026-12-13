@@ -1,19 +1,17 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
 
-import { CLOSE_POINTS } from "./apiCore.ts"
+import { apiAnswers, apiCore, CLOSE_PAIRS_NEEDED, CLOSE_POINTS, type ApiCore } from "./apiCore.ts"
 import {
   buildComparisonMessage,
   buildSystemPrompt,
-  currentComparisons,
   estimateInputTokens,
   fingerprintRecords,
   type Matchup,
 } from "./comparisons.ts"
-import { loadCheckedAnswers, loadRatingSet, pathsFor, type CheckedAnswer, type Comparison, type RatingSet } from "./files.ts"
-import type { CliRater } from "./rater.ts"
+import { hasIdentity, loadCheckedAnswers, loadRatingSet, pathsFor, type CheckedAnswer, type Comparison, type RatingSet } from "./files.ts"
+import type { CliIdentity, CliRater } from "./rater.ts"
 import { findSetProblems, ratedPackets } from "./ratingSet.ts"
-import { summarizeRun } from "./report.ts"
 import { inSequence } from "./voteSources.ts"
 
 export const LINE_MARGIN = 0.05
@@ -23,12 +21,7 @@ export interface Order {
   second: string
 }
 
-export interface CheckSample {
-  pairs: number
-  withinPoints?: number
-}
-
-export const CLOSE_SAMPLE: CheckSample = { pairs: Number.POSITIVE_INFINITY, withinPoints: CLOSE_POINTS }
+export type CheckSample = { pairs: number } | "close"
 
 export interface CheckSummary {
   answers: number
@@ -71,18 +64,50 @@ export const samplePairs = (saved: Comparison[], count: number, isWanted: (pair:
     ])
 }
 
-const isWithin = (set: RatingSet, points: number): ((pair: Order) => boolean) => {
-  const { scores } = summarizeRun(set)
-  return ({ first, second }) => Math.abs(scores[first] - scores[second]) < points
-}
+export const closePlan = (core: ApiCore): Order[] =>
+  core.closePairs.flatMap(({ first, second }) => [
+    { first, second },
+    { first: second, second: first },
+  ])
 
-const planFor = (set: RatingSet, saved: Comparison[], sample: CheckSample): Order[] =>
-  samplePairs(saved, sample.pairs, sample.withinPoints === undefined ? undefined : isWithin(set, sample.withinPoints))
-
-const isCurrentFor = (set: RatingSet, plan: Order[]): ((answer: CheckedAnswer) => boolean) => {
+export const countedAnswers = (set: RatingSet, checked: CheckedAnswer[], plan: Order[], identity: CliIdentity): CheckedAnswer[] => {
   const planned = new Set(plan.map(orderKey))
   const hashes = fingerprintRecords(set)
-  return (answer) => planned.has(orderKey(answer)) && answer.firstHash === hashes[answer.first] && answer.secondHash === hashes[answer.second]
+  const latest = checked
+    .filter(
+      (answer) =>
+        planned.has(orderKey(answer)) &&
+        answer.firstHash === hashes[answer.first] &&
+        answer.secondHash === hashes[answer.second] &&
+        hasIdentity(answer, identity),
+    )
+    .reduce((byOrder, answer) => {
+      const kept = byOrder.get(orderKey(answer))
+      return kept !== undefined && kept.ratedAt > answer.ratedAt ? byOrder : new Map(byOrder).set(orderKey(answer), answer)
+    }, new Map<string, CheckedAnswer>())
+  return [...latest.values()]
+}
+
+const closeCoreOf = (set: RatingSet): ApiCore | null => {
+  const core = apiCore(set)
+  return core !== null && core.closePairs.length >= CLOSE_PAIRS_NEEDED ? core : null
+}
+
+const planFor = (set: RatingSet, categoryId: string, sample: CheckSample): Order[] => {
+  if (sample !== "close") return samplePairs(apiAnswers(set), sample.pairs)
+  const core = apiCore(set)
+  if (core === null) {
+    throw new Error(
+      `${categoryId} has no API core: no set of records the API rated in every pair, in both orders, that keeps the anchors in order. It waits for the API.`,
+    )
+  }
+  if (core.closePairs.length < CLOSE_PAIRS_NEEDED) {
+    const count = core.closePairs.length
+    throw new Error(
+      `${categoryId}'s API core has ${count} ${count === 1 ? "pair" : "pairs"} less than ${CLOSE_POINTS} points apart, fewer than the ${CLOSE_PAIRS_NEEDED} the backup needs. It waits for the API.`,
+    )
+  }
+  return closePlan(core)
 }
 
 const share = (count: number, total: number): number => (total === 0 ? 0 : count / total)
@@ -129,15 +154,16 @@ export const checkRater = async (
   const set = await loadRatingSet(root, categoryId)
   const problems = findSetProblems(set)
   if (problems.length > 0) throw new Error(`Fix these before rating:\n${problems.join("\n")}`)
-  const saved = currentComparisons(set)
+  const identity = await rater.identity()
+  const saved = apiAnswers(set)
   const otherModel = saved.find((answer) => answer.model !== model)?.model
   if (otherModel !== undefined) throw new Error(`runs/${categoryId} holds ratings from ${otherModel}. Set RATER_MODEL to it.`)
   const savedWinner = new Map(saved.map((answer) => [orderKey(answer), answer.winner]))
   const hashes = fingerprintRecords(set)
   const packets = Object.fromEntries(ratedPackets(set).map((packet) => [packet.id, packet]))
   const file = pathsFor(root, categoryId).raterCheck
-  const plan = planFor(set, saved, sample)
-  const earlier = (await loadCheckedAnswers(file)).filter(isCurrentFor(set, plan))
+  const plan = planFor(set, categoryId, sample)
+  const earlier = countedAnswers(set, await loadCheckedAnswers(file), plan, identity)
   const answered = new Set(earlier.map(orderKey))
   const unanswered = plan.filter((order) => !answered.has(orderKey(order)))
   const system = buildSystemPrompt(set.category)
@@ -155,6 +181,8 @@ export const checkRater = async (
       secondHash: hashes[order.second],
       via: "claude-code",
       ...usage,
+      claudeCodeVersion: identity.claudeCodeVersion,
+      configFolder: identity.configFolder,
     }
     await appendFile(file, `${JSON.stringify(answer)}\n`)
     onAnswer({ answer, agrees: savedWinner.get(orderKey(order)) === answer.winner, done: earlier.length + index + 1, total: plan.length })
@@ -167,9 +195,10 @@ export const checkRater = async (
   }
 }
 
-export const closeCheckHolds = (set: RatingSet, checked: CheckedAnswer[]): boolean => {
-  const saved = currentComparisons(set)
-  const plan = planFor(set, saved, CLOSE_SAMPLE)
-  const answered = checked.filter(isCurrentFor(set, plan))
-  return new Set(answered.map(orderKey)).size === plan.length && summarizeCheck(saved, answered).holds
+export const closeCheckHolds = (set: RatingSet, checked: CheckedAnswer[], identity: CliIdentity): boolean => {
+  const core = closeCoreOf(set)
+  if (core === null) return false
+  const plan = closePlan(core)
+  const answered = countedAnswers(set, checked, plan, identity)
+  return answered.length === plan.length && summarizeCheck(apiAnswers(set), answered).holds
 }

@@ -244,7 +244,7 @@ export const placeRecords = async (
   }
   assertFullyRated(set, categoryId, "placing records on it")
   assertOneModel(set, categoryId, model)
-  if (backup && !closeCheckHolds(set, await loadCheckedAnswers(paths.raterCheck))) {
+  if (backup && !closeCheckHolds(set, await loadCheckedAnswers(paths.raterCheck), await backup.rater.identity())) {
     throw new Error(`Claude Code has not passed the close-pair check on ${categoryId}. Run rater-check ${categoryId} close first.`)
   }
   const panel = panelFor(set)

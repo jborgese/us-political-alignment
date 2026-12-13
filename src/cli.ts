@@ -14,7 +14,7 @@ import { PANEL_SIZE, remainingPlacementMatchups } from "./placement.ts"
 import { panelFor, placeRecords, rateCategory, rateStability, type RateOutcome } from "./rate.ts"
 import { createCliLabeler, createCliRater, openCliSession } from "./rater.ts"
 import { CLOSE_POINTS } from "./apiCore.ts"
-import { checkRater, CLOSE_SAMPLE, type CheckProgress } from "./raterCheck.ts"
+import { checkRater, type CheckProgress } from "./raterCheck.ts"
 import { findSetProblems, packetsWithoutEvidence, ratedPackets, subjectsWithoutPackets } from "./ratingSet.ts"
 import { writeReports } from "./report.ts"
 import { writeSite } from "./site.ts"
@@ -268,7 +268,7 @@ const raterCheck = async (root: string, categoryId: string, sample?: string): Pr
   const close = sample === CLOSE_WORD
   const run = modelAndLimit(close ? undefined : sample)
   const rater = createCliRater(await openCliSession(run.model))
-  const checkSample = close ? CLOSE_SAMPLE : { pairs: run.limit ?? CHECKED_PAIRS }
+  const checkSample = close ? "close" as const : { pairs: run.limit ?? CHECKED_PAIRS }
   const result = await checkRater(root, categoryId, run.model, checkSample, rater, describeCheckedAnswer)
   console.log(
     [

@@ -1,14 +1,15 @@
-import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises"
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { fingerprintRecords } from "../src/comparisons.ts"
-import { loadRatingSet, type CheckedAnswer } from "../src/files.ts"
+import { apiAnswers, apiCore } from "../src/apiCore.ts"
+import { loadRatingSet, type CheckedAnswer, type RatingSet } from "../src/files.ts"
 import type { CliRater } from "../src/rater.ts"
-import { checkRater, closeCheckHolds, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
-import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record } from "./fixtures.ts"
+import { checkRater, closePlan, closeCheckHolds, countedAnswers, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
+import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record, tiedScale } from "./fixtures.ts"
 
 vi.mock("../src/files.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/files.ts")>()),
@@ -22,6 +23,16 @@ const checked = (first: string, second: string, winner: string, inputTokens = 10
   ...comparison(first, second, winner),
   via: "claude-code",
   inputTokens,
+  claudeCodeVersion: cliIdentity.claudeCodeVersion,
+  configFolder: cliIdentity.configFolder,
+})
+
+const keyed = (set: RatingSet): RatingSet => ({
+  ...set,
+  key: {
+    ...set.key,
+    subjects: set.packets.map((packet) => ({ ...set.key.subjects[0], id: packet.id, name: `Member ${packet.id}`, aliases: [] })),
+  },
 })
 
 const projectRoot = async (): Promise<string> => {
@@ -115,15 +126,86 @@ describe("checkRater", () => {
     rows.forEach((row) => expect(row).toMatchObject({ ...cliUsage, inputTokens: 15000 }))
   })
 
-  it("asks only about pairs closer on the scale than the points given", async () => {
+  it("samples only pairs the API answered in both orders, never a Claude Code answer", async () => {
     const root = await projectRoot()
     const rater = firstListedRater()
+    const viaAnswers = [comparison("anchor-high", "s01", "s01"), comparison("s01", "anchor-high", "s01")].map((saved) => ({ ...saved, via: "claude-code" as const }))
+    const withVia = buildSet({
+      comparisons: [...completeComparisons(RANKING).filter((saved) => ![saved.first, saved.second].every((id) => ["anchor-high", "s01"].includes(id))), ...viaAnswers],
+    })
+    vi.mocked(loadRatingSet).mockResolvedValue(withVia)
 
-    const result = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 10, withinPoints: 60 }, rater, vi.fn())
+    const result = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 10 }, rater, vi.fn())
 
     const asked = (await readFile(result.file, "utf8")).trim().split("\n").map((line) => JSON.parse(line) as CheckedAnswer)
     expect(asked).toHaveLength(4)
-    expect(asked.every(({ first, second }) => [first, second].includes("s01"))).toBe(true)
+    expect(asked.some(({ first, second }) => [first, second].every((id) => ["anchor-high", "s01"].includes(id)))).toBe(false)
+  })
+
+  it("measures agreement against API answers only, in close mode too", async () => {
+    const root = await projectRoot()
+    const set = tiedScale(16)
+    const viaAnswers = [comparison("p01", "p02", "p02"), comparison("p02", "p01", "p01")].map((saved) => ({ ...saved, via: "claude-code" as const }))
+    const rater = firstListedRater()
+    vi.mocked(loadRatingSet).mockResolvedValue(keyed(set))
+    const plain = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 3 }, rater, vi.fn())
+    vi.mocked(loadRatingSet).mockResolvedValue(keyed({ ...set, comparisons: [...set.comparisons, ...viaAnswers] }))
+    const root2 = await projectRoot()
+
+    const withVia = await checkRater(root2, CATEGORY_ID, "model-a", { pairs: 3 }, rater, vi.fn())
+
+    expect(withVia.agreement).toBe(plain.agreement)
+    expect(withVia.savedConsistency).toBe(plain.savedConsistency)
+  })
+
+  it("close mode asks both orders of every close pair of the API core, while the scale is unfinished", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+    const set = tiedScale(16)
+    vi.mocked(loadRatingSet).mockResolvedValue(keyed({ ...set, packets: [...set.packets, record("p99", [act("Voted on measure p99.")])] }))
+
+    const result = await checkRater(root, CATEGORY_ID, "model-a", "close", rater, vi.fn())
+
+    const asked = (await readFile(result.file, "utf8")).trim().split("\n").map((line) => JSON.parse(line) as CheckedAnswer)
+    expect(asked).toHaveLength(240)
+    expect(asked.some(({ first, second }) => [first, second].includes("p99"))).toBe(false)
+  })
+
+  it("close mode refuses a scale with no API core", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+    vi.mocked(loadRatingSet).mockResolvedValue(buildSet({ comparisons: [] }))
+
+    await expect(checkRater(root, CATEGORY_ID, "model-a", "close", rater, vi.fn())).rejects.toThrow("has no API core")
+    expect(rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("close mode refuses a core with fewer than 100 close pairs", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+    vi.mocked(loadRatingSet).mockResolvedValue(keyed(tiedSet()))
+
+    await expect(checkRater(root, CATEGORY_ID, "model-a", "close", rater, vi.fn())).rejects.toThrow(
+      "1 pair less than 10 points apart, fewer than the 100",
+    )
+    expect(rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("asks again an answer from another Claude Code version or folder, or with no fingerprint", async () => {
+    const root = await projectRoot()
+    const rater = firstListedRater()
+    const first = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, rater, vi.fn())
+    const rows = (await readFile(first.file, "utf8")).trim().split("\n").map((line) => JSON.parse(line) as CheckedAnswer)
+    const { claudeCodeVersion: _v, configFolder: _f, ...unmarked } = rows[3]
+    await writeFile(
+      first.file,
+      [{ ...rows[0], claudeCodeVersion: "2.1.337" }, { ...rows[1], configFolder: "folder-2" }, rows[2], unmarked].map((row) => `${JSON.stringify(row)}\n`).join(""),
+    )
+    vi.mocked(rater.rate).mockClear()
+
+    await checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, rater, vi.fn())
+
+    expect(rater.rate).toHaveBeenCalledTimes(3)
   })
 
   it("refuses before asking anything when the saved answers come from another model", async () => {
@@ -135,33 +217,67 @@ describe("checkRater", () => {
   })
 })
 
+describe("countedAnswers", () => {
+  it("counts only the latest answer for each order", () => {
+    const set = buildSet({ comparisons: completeComparisons(RANKING) })
+    const hashes = fingerprintRecords(set)
+    const answer = (winner: string, ratedAt: string): CheckedAnswer => ({
+      ...checked("s01", "anchor-high", winner),
+      firstHash: hashes["s01"],
+      secondHash: hashes["anchor-high"],
+      ratedAt,
+    })
+    const plan = [{ first: "s01", second: "anchor-high" }]
+
+    const counted = countedAnswers(set, [answer("s01", "2026-12-02T00:00:00.000Z"), answer("anchor-high", "2026-12-01T00:00:00.000Z")], plan, cliIdentity)
+
+    expect(counted).toEqual([answer("s01", "2026-12-02T00:00:00.000Z")])
+  })
+})
+
+const tiedSet = () => {
+  const comparisons = completeComparisons(["anchor-high", "s01", "s02", "anchor-low"]).map((saved) =>
+    saved.first === "s02" && saved.second === "s01" ? { ...saved, winner: "s02" } : saved,
+  )
+  return buildSet({
+    packets: [record("s01", [act("Voted to hold public coverage at current levels.")]), record("s02", [act("Voted to keep public coverage level.")])],
+    comparisons,
+  })
+}
+
 describe("closeCheckHolds", () => {
-  const tiedSet = () => {
-    const comparisons = completeComparisons(["anchor-high", "s01", "s02", "anchor-low"]).map((saved) =>
-      saved.first === "s02" && saved.second === "s01" ? { ...saved, winner: "s02" } : saved,
-    )
-    return buildSet({
-      packets: [record("s01", [act("Voted to hold public coverage at current levels.")]), record("s02", [act("Voted to keep public coverage level.")])],
-      comparisons,
+  const sameAsApi = (set: RatingSet): CheckedAnswer[] => {
+    const hashes = fingerprintRecords(set)
+    const core = apiCore(set)
+    return closePlan(core!).map(({ first, second }) => {
+      const saved = apiAnswers(set).find((answer) => answer.first === first && answer.second === second)!
+      return { ...checked(first, second, saved.winner), firstHash: hashes[first], secondHash: hashes[second] }
     })
   }
 
-  const currentAnswer = (set: ReturnType<typeof tiedSet>, first: string, second: string, winner: string): CheckedAnswer => {
-    const hashes = fingerprintRecords(set)
-    return { ...checked(first, second, winner), firstHash: hashes[first], secondHash: hashes[second] }
-  }
-
   it("holds once both orders of every close pair have a current answer and the answers pass", () => {
-    const set = tiedSet()
+    const set = tiedScale(16)
 
-    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01"), currentAnswer(set, "s02", "s01", "s02")])).toBe(true)
+    expect(closeCheckHolds(set, sameAsApi(set), cliIdentity)).toBe(true)
   })
 
   it("does not hold while an order is unanswered or answered about an older version of a record", () => {
-    const set = tiedSet()
-    const stale = { ...currentAnswer(set, "s02", "s01", "s02"), firstHash: "older" }
+    const set = tiedScale(16)
+    const answers = sameAsApi(set)
 
-    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01")])).toBe(false)
-    expect(closeCheckHolds(set, [currentAnswer(set, "s01", "s02", "s01"), stale])).toBe(false)
+    expect(closeCheckHolds(set, answers.slice(1), cliIdentity)).toBe(false)
+    expect(closeCheckHolds(set, [{ ...answers[0], firstHash: "older" }, ...answers.slice(1)], cliIdentity)).toBe(false)
+  })
+
+  it("does not hold on answers from another Claude Code version or folder", () => {
+    const set = tiedScale(16)
+    const answers = sameAsApi(set)
+
+    expect(closeCheckHolds(set, answers, { ...cliIdentity, claudeCodeVersion: "2.1.342" })).toBe(false)
+    expect(closeCheckHolds(set, answers, { ...cliIdentity, configFolder: "folder-2" })).toBe(false)
+  })
+
+  it("does not hold, and does not throw, on a scale with no API core", () => {
+    expect(closeCheckHolds(buildSet({ comparisons: [] }), [], cliIdentity)).toBe(false)
   })
 })
