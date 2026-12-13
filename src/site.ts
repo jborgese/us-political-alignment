@@ -22,12 +22,14 @@ import {
   UNPUBLISHED,
   asDocument,
   axisFor,
+  backupMark,
   embedJson,
   escapeHtml,
   glyph,
   gridLines,
   icon,
   isOnScale,
+  listed,
   pageHead,
   partyKey,
   tickLabels,
@@ -37,6 +39,7 @@ import {
   type SiteAssets,
   type SitePage,
 } from "./markup.ts"
+import { backupCounts, hasBackup, publicationProblems, type BackupCounts } from "./backupCheck.ts"
 import { itemsInSlot, ratedPackets } from "./ratingSet.ts"
 import { heldBackReasons, previousScores, summarizeRun } from "./report.ts"
 import { wordingRange, type WordingRange } from "./stability.ts"
@@ -101,6 +104,8 @@ export interface SiteData {
   heldBack: HeldBack[]
   systems: SiteSystems | null
   leftRightFrom: string[]
+  leftRightBackup: string[]
+  backup: BackupCounts
   chambers: SiteChamber[]
 }
 
@@ -209,7 +214,9 @@ const roundedSystems = (systems: RatingSet["systems"]): SiteSystems | null =>
 const formatDay = (isoTime: string): string =>
   new Date(isoTime).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
-export const buildSiteData = (set: RatingSet): SiteData => {
+export const buildSiteData = (set: RatingSet, categoryId = set.category.title): SiteData => {
+  const problems = publicationProblems(set)
+  if (problems.length > 0) throw new Error(`${categoryId} cannot be published:\n- ${problems.join("\n- ")}`)
   const run = summarizeRun(set)
   if (!run.scaleIsValid) {
     throw new Error("The anchors did not come out in their intended order, so there is no valid scale to show.")
@@ -274,6 +281,8 @@ export const buildSiteData = (set: RatingSet): SiteData => {
       .map(({ subject, reasons }) => ({ name: subject.name, reasons })),
     systems: roundedSystems(set.systems),
     leftRightFrom: [],
+    leftRightBackup: [],
+    backup: backupCounts(set),
     chambers: [],
   }
 }
@@ -310,6 +319,7 @@ export const placeLeftRight = (
           ...data,
           records: data.records.map((record) => ({ ...record, leftRight: leftRightOf(record) })),
           leftRightFrom: otherIssues.map((other) => labels[other] ?? other),
+          leftRightBackup: otherIssues.filter((other) => hasBackup(published[other].backup)).map((other) => labels[other] ?? other),
         },
       ]
     }),
@@ -416,8 +426,28 @@ const column = (
   return `<div class="column ${className}">${gridLines(axis)}${extra}${markers}</div>`
 }
 
-const listed = (names: string[]): string =>
-  names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+const backupNoteFor = (labels: string[]): string | null =>
+  labels.length === 0
+    ? null
+    : `Partly rated through Claude Code instead of the API: ${listed(labels.map((label) => label.toLowerCase()))}`
+
+const leftRightTitle = (data: SiteData): string => {
+  const note = backupNoteFor(data.leftRightBackup)
+  return `<div class="x-title">Average score on ${escapeHtml(listed(data.leftRightFrom.map((label) => label.toLowerCase())))}${note === null ? "" : backupMark(note)}</div>`
+}
+
+const backupSegments: { key: keyof BackupCounts; noun: string }[] = [
+  { key: "scale", noun: "comparisons" },
+  { key: "stability", noun: "wording-test comparisons" },
+  { key: "placements", noun: "placement comparisons" },
+]
+
+const footerBackup = (counts: BackupCounts): string => {
+  const parts = backupSegments
+    .filter(({ key }) => counts[key].backup > 0)
+    .map(({ key, noun }) => `${counts[key].backup} of ${counts[key].total} ${noun}`)
+  return parts.length === 0 ? "" : ` · ${parts.join(", ")} through Claude Code`
+}
 
 const leftRightAxis = (data: SiteData): string =>
   [
@@ -426,7 +456,7 @@ const leftRightAxis = (data: SiteData): string =>
     ...LEFT_RIGHT_TICKS.map((tick) => `<span class="x-tick" style="--x:${100 - tick}">${tick}</span>`),
     `</div>`,
     `<div class="x-poles"><span>${icon("arrow-left")}Left</span><span>Right${icon("arrow-right")}</span></div>`,
-    `<div class="x-title">Average score on ${escapeHtml(listed(data.leftRightFrom.map((label) => label.toLowerCase())))}</div>`,
+    leftRightTitle(data),
   ].join("")
 
 const plotClasses = (data: SiteData): string =>
@@ -533,7 +563,7 @@ const chartCard = (data: SiteData, scaleView: string[]): string[] => {
     `</div>`,
     ...data.chambers.map(
       (chamber, index) =>
-        `<div class="tab-panel" role="tabpanel" id="panel-${chamber.id}" aria-labelledby="tab-${chamber.id}" hidden>${chamberView(chamber, index, basis)}</div>`,
+        `<div class="tab-panel" role="tabpanel" id="panel-${chamber.id}" aria-labelledby="tab-${chamber.id}" hidden>${chamberView(chamber, index, basis, backupNoteFor(data.leftRightBackup))}</div>`,
     ),
   ]
 }
@@ -588,7 +618,7 @@ export const buildSitePage = (data: SiteData, assets: SiteAssets, issues: SiteIs
       `<div class="sections" id="evidence-sections"></div>`,
       `</section>`,
       `<details class="table"><summary>All records as a table</summary><div class="table-scroll"><table><thead><tr><th class="num">Rank</th><th>Record</th><th>Group</th><th class="num">Score</th><th class="num">Previous run</th>${isReworded(data.records) ? `<th class="num">When reworded</th>` : ""}${hasLeftRight(data) ? `<th class="num">Left-right</th>` : ""}</tr></thead><tbody>${tableRows(data)}</tbody></table></div></details>`,
-      `<footer><span>${data.comparisons} blinded comparisons, rated by ${escapeHtml(data.model)} on ${escapeHtml(data.ratedOn)}</span><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Method and data</a></footer>`,
+      `<footer><span>${data.comparisons} blinded comparisons, rated by ${escapeHtml(data.model)} on ${escapeHtml(data.ratedOn)}${footerBackup(data.backup)}</span><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Method and data</a></footer>`,
       `</main>`,
       `<div class="tooltip" id="tooltip" hidden></div>`,
       `<script type="application/json" id="site-data">${embedJson(data)}</script>`,
@@ -619,7 +649,7 @@ export const writeSite = async (root: string): Promise<string[]> => {
   const ids = planned.filter((category) => category.published).map(({ id }) => id)
   const sets = await Promise.all(ids.map((id) => loadRatingSet(root, id)))
   const placed = placeLeftRight(
-    Object.fromEntries(ids.map((id, index) => [id, buildSiteData(sets[index])])),
+    Object.fromEntries(ids.map((id, index) => [id, buildSiteData(sets[index], id)])),
     Object.fromEntries(planned.map(({ id, label }) => [id, label])),
   )
   const published = Object.fromEntries(

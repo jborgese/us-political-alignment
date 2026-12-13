@@ -1,4 +1,4 @@
-import { escapeHtml, icon } from "./markup.ts"
+import { backupMark, escapeHtml, icon } from "./markup.ts"
 
 export const INNER_RADIUS = 0.4
 const SEAT_SHARE_OF_PITCH = 0.4
@@ -195,7 +195,12 @@ const unplacedSeats = (chamber: SiteChamber, chamberIndex: number): string =>
         `</div>`,
       ].join("")
 
-export const chamberView = (chamber: SiteChamber, chamberIndex: number, basis: string): string => {
+export const chamberView = (
+  chamber: SiteChamber,
+  chamberIndex: number,
+  basis: string,
+  backupNote: string | null,
+): string => {
   const layout = hemicycle(chamber.placed.length)
   const ticks = chamber.placed.length > 0 ? arcTicks(chamber.placed, layout) : { lines: "", labels: "" }
   const summary = `${chamber.label}: ${chamber.placed.length} of ${chamber.seats} members placed, ordered from left to right. Use the search to find a member.`
@@ -212,7 +217,7 @@ export const chamberView = (chamber: SiteChamber, chamberIndex: number, basis: s
     ticks.labels,
     `</div>`,
     `<div class="chamber-poles"><span>${icon("arrow-left")}Left</span><span>Right${icon("arrow-right")}</span></div>`,
-    `<p class="scale-note">${icon("move")}${escapeHtml(`Seats run from left to right by ${basis}. They show order, not distance: ticks on the arc mark where ${LEFT_RIGHT_TICKS.slice(0, -1).join(", ")} and ${LEFT_RIGHT_TICKS.at(-1)} fall.`)}</p>`,
+    `<p class="scale-note">${icon("move")}${escapeHtml(`Seats run from left to right by ${basis}. They show order, not distance: ticks on the arc mark where ${LEFT_RIGHT_TICKS.slice(0, -1).join(", ")} and ${LEFT_RIGHT_TICKS.at(-1)} fall.`)}${backupNote === null ? "" : backupMark(backupNote)}</p>`,
     unplacedSeats(chamber, chamberIndex),
     `</div>`,
   ].join("")

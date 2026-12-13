@@ -3,6 +3,7 @@ import path from "node:path"
 
 import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
 import {
+  hasIdentity,
   isApiDraw,
   isSettled,
   labelOf,
@@ -152,9 +153,10 @@ export const labelWithBackup = async (
   if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it first.`)
   const apiDraws = draws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, apiDraws, model)
-  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model)) {
+  const identity = await labeler.identity()
+  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, identity)) {
     throw new Error(
-      `Claude Code has not passed the label check on ${categoryId} with the current instructions and model. Run label-check ${categoryId} first.`,
+      `Claude Code has not passed the label check on ${categoryId} with the current instructions and model, under the current Claude Code version and config folder. Run label-check ${categoryId} first.`,
     )
   }
   const settled = settledLabels(toLabel, labels, draws)
@@ -162,6 +164,11 @@ export const labelWithBackup = async (
 
   const answerOnce = async (item: BillToLabel, state: BackupState): Promise<BackupState> => {
     const answer = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(item) })
+    if (!hasIdentity(answer.usage, identity)) {
+      throw new Error(
+        `Claude Code changed from ${identity.claudeCodeVersion} to ${answer.usage.claudeCodeVersion} during this run, or its config folder changed. Nothing was saved for this call. Run label-check ${categoryId} again.`,
+      )
+    }
     const draw: LabelDraw = {
       key: item.key,
       reach: answer.label.reach,
@@ -170,7 +177,7 @@ export const labelWithBackup = async (
       model,
       via: "claude-code",
       drawnAt: new Date().toISOString(),
-      inputTokens: answer.inputTokens,
+      ...answer.usage,
     }
     await appendFile(paths.labelDraws, `${JSON.stringify(draw)}\n`)
     const next = [...state.draws, draw]

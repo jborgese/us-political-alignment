@@ -1,3 +1,4 @@
+import { hasBackup } from "./backupCheck.ts"
 import type { PlannedCategory } from "./files.ts"
 import {
   REPO_URL,
@@ -5,6 +6,7 @@ import {
   SYMBOLS,
   UNPUBLISHED,
   axisFor,
+  backupMark,
   escapeHtml,
   glyph,
   gridLines,
@@ -27,6 +29,7 @@ export interface HomeIssue {
   id: string
   label: string
   href: string | null
+  backup: boolean
   records: HomeRecord[]
 }
 
@@ -42,6 +45,7 @@ export const buildHomeData = (
     id,
     label,
     href: id in published ? `${id}/` : null,
+    backup: id in published && hasBackup(published[id].backup),
     records: (published[id]?.records ?? [])
       .filter(isOnScale)
       .map(({ name, kind, party, symbol, flag, glyph: initials, detail, score }) => ({
@@ -94,8 +98,12 @@ const column = (issue: HomeIssue, axis: Axis): string => {
 
 const columnHead = (issue: HomeIssue): string => {
   const content = `${icon(`issue-${issue.id}`)}<span class="full">${escapeHtml(issue.label)}</span>`
-  return issue.href === null
-    ? `<div class="column-head unpublished" title="${escapeHtml(`${issue.label}: ${UNPUBLISHED.toLowerCase()}`)}">${content}</div>`
+  if (issue.href === null) {
+    return `<div class="column-head unpublished" title="${escapeHtml(`${issue.label}: ${UNPUBLISHED.toLowerCase()}`)}">${content}</div>`
+  }
+  const note = `${issue.label}: partly rated through Claude Code instead of the API`
+  return issue.backup
+    ? `<a class="column-head" href="${escapeHtml(issue.href)}" title="${escapeHtml(note)}">${content}${backupMark(note)}</a>`
     : `<a class="column-head" href="${escapeHtml(issue.href)}" title="${escapeHtml(issue.label)}">${content}</a>`
 }
 

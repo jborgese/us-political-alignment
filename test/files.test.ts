@@ -1,10 +1,11 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises"
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
 import { describe, expect, it, onTestFinished } from "vitest"
 
-import { isSettled, labelOf, loadLabelDraws, loadPlannedCategories, unsettledKeys, type LabelDraw } from "../src/files.ts"
+import { hasIdentity, isSettled, labelOf, loadLabelDraws, loadPlannedCategories, loadRatingSet, unsettledKeys, type LabelDraw } from "../src/files.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 
 const writeTemp = async (content: unknown): Promise<string> => {
   const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
@@ -86,5 +87,65 @@ describe("label-draws.jsonl", () => {
       ["label-draws.jsonl", "label-draws-superseded.jsonl"].map((file) => loadLabelDraws(path.join("runs", "welfare-health", file))),
     )
     expect([kept.length > 1000, setAside.length > 1000]).toEqual([true, true])
+  })
+})
+
+describe("loadRatingSet", () => {
+  const writeJson = async (file: string, content: unknown): Promise<void> => {
+    await mkdir(path.dirname(file), { recursive: true })
+    await writeFile(file, typeof content === "string" ? content : JSON.stringify(content))
+  }
+
+  const projectWith = async (comparisonLines: unknown[]): Promise<string> => {
+    const root = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
+    onTestFinished(() => rm(root, { recursive: true, force: true }))
+    const evidence = { slot: "acts", tier: "official_act", text: "Voted for it." }
+    await writeJson(path.join(root, "categories", "c.json"), {
+      title: "C",
+      question: "Which?",
+      highPole: "High",
+      lowPole: "Low",
+      slots: [{ id: "acts", heading: "Acts" }],
+      anchors: [
+        { id: "anchor-high", items: [evidence] },
+        { id: "anchor-low", items: [evidence] },
+      ],
+    })
+    await writeJson(path.join(root, "events", "c.json"), { legislatures: [] })
+    await writeJson(path.join(root, "key.json"), { revealingTerms: [], subjects: [] })
+    await mkdir(path.join(root, "packets", "c"), { recursive: true })
+    await writeJson(
+      path.join(root, "runs", "c", "comparisons.jsonl"),
+      comparisonLines.map((line) => `${JSON.stringify(line)}\n`).join(""),
+    )
+    return root
+  }
+
+  const today = {
+    first: "anchor-high",
+    second: "anchor-low",
+    winner: "anchor-high",
+    reason: "More.",
+    model: "model-a",
+    ratedAt: "2026-12-01T00:00:00.000Z",
+  }
+
+  it("loads comparison lines with a fingerprint, and older lines without one as before", async () => {
+    const root = await projectWith([today, { ...today, first: "anchor-low", second: "anchor-high", via: "claude-code", ...cliUsage }])
+
+    const { comparisons } = await loadRatingSet(root, "c")
+
+    expect(comparisons).toHaveLength(2)
+    expect(comparisons[0]).toEqual(today)
+    expect(comparisons[1]).toMatchObject({ via: "claude-code", ...cliUsage })
+  })
+})
+
+describe("hasIdentity", () => {
+  it("is true only when both the version and the folder id match", () => {
+    expect(hasIdentity(cliUsage, cliIdentity)).toBe(true)
+    expect(hasIdentity({ ...cliUsage, claudeCodeVersion: "2.1.342" }, cliIdentity)).toBe(false)
+    expect(hasIdentity({ ...cliUsage, configFolder: "folder-2" }, cliIdentity)).toBe(false)
+    expect(hasIdentity({}, cliIdentity)).toBe(false)
   })
 })

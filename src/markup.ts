@@ -24,6 +24,12 @@ export const embedJson = (value: unknown): string => JSON.stringify(value).repla
 export const icon = (name: string, className = "icon"): string =>
   `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"/></svg>`
 
+export const backupMark = (note: string): string =>
+  `<span class="backup-mark" title="${escapeHtml(note)}">${icon("backup")}<span class="visually-hidden"> ${escapeHtml(note)}</span></span>`
+
+export const listed = (names: string[]): string =>
+  names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+
 export const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-official_act" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></symbol>
 <symbol id="i-influence" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
@@ -47,6 +53,7 @@ export const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria
 <symbol id="i-record" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
 <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4.5 19.5l15-15"/></symbol>
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M8 3v18M8 4h3M8 8h2M8 12h3M8 16h2M8 20h3"/><circle cx="16" cy="9" r="2.5"/></symbol>
+<symbol id="i-backup" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6z"/><path d="M12 9v6M9 12h6"/></symbol>
 <symbol id="i-issue-welfare-health" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6z"/><path d="M12 9v6M9 12h6"/></symbol>
 <symbol id="i-issue-economics" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/></symbol>

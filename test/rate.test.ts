@@ -4,12 +4,13 @@ import path from "node:path"
 
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { placeRecords, rateCategory, rateStability } from "../src/rate.ts"
+import { admitPlacing, admitRating, admitStability, placeRecords, rateCategory, rateStability, type Backup } from "../src/rate.ts"
 import { createBatchRater, type BatchProgress, type CliRater, type RatingRequest } from "../src/rater.ts"
-import { closeCheckHolds } from "../src/raterCheck.ts"
+import { clearBackup, type BackupClearance } from "../src/raterCheck.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchRater: vi.fn() }))
-vi.mock("../src/raterCheck.ts", () => ({ closeCheckHolds: vi.fn() }))
+vi.mock("../src/raterCheck.ts", () => ({ clearBackup: vi.fn() }))
 
 const CATEGORY_ID = "test-category"
 
@@ -507,46 +508,335 @@ describe("placeRecords", () => {
   })
 
   describe("with Claude Code as the rater", () => {
-    const rankingRater = (): CliRater => ({
+    const rankingRater = (inputTokens = cliUsage.inputTokens): CliRater => ({
       rate: vi.fn(async ({ message }) => {
         const [recordA, recordB] = message.split("<record_b>")
         return {
           verdict: { choice: strengthOf(recordA) < strengthOf(recordB) ? ("A" as const) : ("B" as const), reason: "The chosen record did more." },
-          inputTokens: 3000,
+          usage: { ...cliUsage, inputTokens },
         }
       }),
+      identity: vi.fn(async () => cliIdentity),
     })
+
+    const placingBackup = (root: string, rater = rankingRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitPlacing(root, CATEGORY_ID, rater) })
+
+    const clearance = (contextLimit: number): BackupClearance => ({ core: { ids: [], scores: {}, closePairs: [] }, contextLimit })
 
     it("saves each answer as it arrives, marked as Claude Code's, and stops at the limit", async () => {
       const root = await ratedProject()
-      vi.mocked(closeCheckHolds).mockReturnValue(true)
-      const backup = { rater: rankingRater(), onRated: vi.fn() }
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+      const backup = placingBackup(root)
       const batchesBefore = submit.mock.calls.length
 
       const first = await placeRecords(root, CATEGORY_ID, "model-a", 4, backup)
       const rest = await placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)
 
-      expect(first).toEqual({ status: "rated", rated: 4, remaining: 2 })
-      expect(rest).toEqual({ status: "rated", rated: 2, remaining: 0 })
+      expect(first).toEqual({ status: "rated", rated: 4, remaining: 2, waiting: 0 })
+      expect(rest).toEqual({ status: "rated", rated: 2, remaining: 0, waiting: 0 })
       expect(await placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).toEqual({ status: "complete" })
       const saved = await savedRows(root, "placements.jsonl")
       expect(saved).toHaveLength(6)
       expect(saved.every((row) => row.via === "claude-code" && row.model === "model-a")).toBe(true)
       expect(saved.filter((row) => [row.first, row.second].includes("anchor-high")).map((row) => row.winner)).toEqual(["s03", "s03"])
-      expect(backup.onRated.mock.calls.map(([, done, total]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4", "1/2", "2/2"])
+      expect(vi.mocked(backup.onRated).mock.calls.map(([, done, total]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4", "1/2", "2/2"])
       expect(vi.mocked(backup.rater.rate).mock.calls.map(([{ message }]) => message).join("\n")).not.toContain("s03")
       expect(submit.mock.calls.length).toBe(batchesBefore)
     })
 
-    it("refuses before asking anything when Claude Code has not passed the close-pair check", async () => {
+    it("saves the fingerprint and token counts with each answer", async () => {
       const root = await ratedProject()
-      vi.mocked(closeCheckHolds).mockReturnValue(false)
-      const backup = { rater: rankingRater(), onRated: vi.fn() }
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+
+      await placeRecords(root, CATEGORY_ID, "model-a", undefined, placingBackup(root))
+
+      const saved = await savedRows(root, "placements.jsonl")
+      expect(saved).toHaveLength(6)
+      saved.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
+    })
+
+    it("refuses before asking anything when the gate refuses, gating on the category's own set", async () => {
+      const root = await ratedProject()
+      const refusal = "Claude Code 2.1.341 has not passed the close-pair check on test-category in this config folder. Run rater-check test-category close first."
+      vi.mocked(clearBackup).mockRejectedValue(new Error(refusal))
+      const backup = placingBackup(root)
+
+      await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(refusal)
+      expect(backup.rater.rate).not.toHaveBeenCalled()
+      expect(clearBackup).toHaveBeenCalledWith(root, CATEGORY_ID, expect.objectContaining({ comparisons: await savedRows(root, "comparisons.jsonl") }), cliIdentity)
+    })
+
+    it("stops before saving when a call uses more context than the limit", async () => {
+      const root = await ratedProject()
+      vi.mocked(clearBackup).mockResolvedValue(clearance(10))
+      const backup = placingBackup(root, rankingRater(50000))
 
       await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(
-        "Claude Code has not passed the close-pair check on test-category. Run rater-check test-category close first.",
+        /^Claude Code used \d+ input tokens beyond the request on this call, more than the 10 its close check allows\. Its config folder or built-in context changed\. Nothing was saved for this call\.$/,
       )
-      expect(backup.rater.rate).not.toHaveBeenCalled()
+      expect(backup.rater.rate).toHaveBeenCalledTimes(1)
+      expect(backup.onRated).not.toHaveBeenCalled()
+      expect(await savedRows(root, "placements.jsonl")).toEqual([])
     })
+
+    it("stops before saving when Claude Code changes during a run", async () => {
+      const root = await ratedProject()
+      vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+      const rater = rankingRater()
+      const ranked = vi.mocked(rater.rate).getMockImplementation()!
+      vi.mocked(rater.rate)
+        .mockImplementationOnce(ranked)
+        .mockImplementationOnce(async (request) => {
+          const answer = await ranked(request)
+          return { ...answer, usage: { ...answer.usage, claudeCodeVersion: "2.1.342" } }
+        })
+      const backup = placingBackup(root, rater)
+
+      await expect(placeRecords(root, CATEGORY_ID, "model-a", undefined, backup)).rejects.toThrow(
+        "Claude Code changed from 2.1.341 to 2.1.342 during this run, or its config folder changed. Nothing was saved for this call. Run rater-check test-category close again.",
+      )
+      expect(await savedRows(root, "placements.jsonl")).toHaveLength(1)
+      expect(backup.onRated).toHaveBeenCalledTimes(1)
+    })
+  })
+})
+
+describe("rateCategory with Claude Code as the rater", () => {
+  const PACKET_TEXTS = [
+    "Voted to hold coverage flat.",
+    "Voted to widen coverage.",
+    "Cast a vote for keeping coverage level.",
+    "Voted to cut public coverage in half.",
+  ]
+
+  const clearance = (contextLimit: number): BackupClearance => ({ core: { ids: [], scores: {}, closePairs: [] }, contextLimit })
+
+  const answeringRater = (): CliRater => ({
+    rate: vi.fn(async () => ({ verdict: { choice: "A" as const, reason: "The first record did more." }, usage: cliUsage })),
+    identity: vi.fn(async () => cliIdentity),
+  })
+
+  const ratingBackup = (root: string, rater = answeringRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitRating(root, CATEGORY_ID, rater) })
+
+  const rateBacked = (root: string, backup: Backup, limit?: number) => rateCategory(root, CATEGORY_ID, "model-a", limit, backup)
+
+  const apiRatedProject = async (packetCount: number): Promise<string> => {
+    const ids = Array.from({ length: packetCount }, (_, index) => `s${String(index + 1).padStart(2, "0")}`)
+    const root = await writeProject(Object.fromEntries(ids.map((id, index) => [id, [PACKET_TEXTS[index] ?? `Voted for amendment number ${index}.`]])))
+    await writeFile(
+      path.join(root, "key.json"),
+      JSON.stringify({ ...key, subjects: ids.map((id) => ({ ...key.subjects[0], id, name: `Subject ${id}` })) }),
+    )
+    await rateFully(root)
+    vi.mocked(clearBackup).mockResolvedValue(clearance(cliUsage.inputTokens))
+    return root
+  }
+
+  const changePacket = (root: string, id: string, text: string): Promise<void> =>
+    writeFile(packetFile(root, id), JSON.stringify({ items: [{ slot: "acts", tier: "official_act", text, sources: [source] }] }))
+
+  it("rates the unrated pairs once the gate clears, saving each as it arrives and resuming after a limit", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    const backup = ratingBackup(root)
+
+    const first = await rateBacked(root, backup, 4)
+    const rest = await rateBacked(root, backup)
+
+    expect(first).toEqual({ status: "rated", rated: 4, remaining: 6, waiting: 0 })
+    expect(rest).toEqual({ status: "rated", rated: 6, remaining: 0, waiting: 0 })
+    expect(await rateBacked(root, backup)).toEqual({ status: "complete" })
+    const viaBackup = (await savedRows(root, "comparisons.jsonl")).filter((row) => row.via === "claude-code")
+    expect(viaBackup).toHaveLength(10)
+    expect(viaBackup.every((row) => row.model === "model-a" && [row.first, row.second].includes("s01"))).toBe(true)
+    expect(submit).toHaveBeenCalledTimes(1)
+  })
+
+  it("collects a pending batch before the gate", async () => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."] })
+    await rate(root)
+    const backup = ratingBackup(root)
+
+    const outcome = await rateBacked(root, backup)
+
+    expect(outcome).toEqual({ status: "collected", rated: 6, failed: 0, remaining: 0 })
+    expect(clearBackup).not.toHaveBeenCalled()
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("allows a change that leaves the backup exactly a third of the scale", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+
+    const outcome = await rateBacked(root, ratingBackup(root))
+
+    expect(outcome).toEqual({ status: "rated", rated: 10, remaining: 0, waiting: 0 })
+  })
+
+  it("refuses a change that would leave the backup more than a third, whatever the limit", async () => {
+    const root = await apiRatedProject(3)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    const backup = ratingBackup(root)
+
+    await expect(rateBacked(root, backup, 1)).rejects.toThrow(
+      "Rating the rest of test-category through Claude Code would leave 8 of 20 comparisons (40%) from the backup, more than a third. It waits for the API.",
+    )
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("counts earlier backup answers toward the third", async () => {
+    const root = await apiRatedProject(4)
+    const file = path.join(root, "runs", CATEGORY_ID, "comparisons.jsonl")
+    const rows = (await readFile(file, "utf8")).split("\n").filter((line) => line !== "")
+    const marked = rows.map((line, index) => (index === 0 ? JSON.stringify({ ...JSON.parse(line), via: "claude-code" }) : line))
+    await writeFile(file, `${marked.join("\n")}\n`)
+    const untouched = JSON.parse(rows[0])
+    const changed = ["s01", "s02", "s03", "s04"].find((id) => id !== untouched.first && id !== untouched.second)!
+    await changePacket(root, changed, "Voted to widen coverage a great deal.")
+
+    await expect(rateBacked(root, ratingBackup(root))).rejects.toThrow("11 of 30 comparisons (37%)")
+  })
+
+  it("refuses a record whose previous version was rated through Claude Code", async () => {
+    const root = await apiRatedProject(4)
+    await changePacket(root, "s01", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s01", "Voted to widen coverage a very great deal.")
+    const backup = ratingBackup(root)
+
+    await expect(rateBacked(root, backup)).rejects.toThrow("s01 was rated through Claude Code last time, so it waits for the API.")
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("rates a record changed for the first time after a partner's change went through Claude Code", async () => {
+    const root = await apiRatedProject(10)
+    await changePacket(root, "s02", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s01", "Voted to widen coverage a very great deal.")
+
+    expect(await rateBacked(root, ratingBackup(root))).toEqual({ status: "rated", rated: 22, remaining: 0, waiting: 0 })
+  })
+
+  it("does not hold a backup run for an unchanged partner whose earlier version was rated through Claude Code", async () => {
+    const root = await apiRatedProject(10)
+    await changePacket(root, "s02", "Voted to widen coverage a great deal.")
+    await rateBacked(root, ratingBackup(root))
+    await changePacket(root, "s02", "Voted to widen coverage a very great deal.")
+    await rate(root)
+    await rate(root)
+    await changePacket(root, "s03", "Voted to hold coverage level.")
+
+    expect(await rateBacked(root, ratingBackup(root))).toEqual({ status: "rated", rated: 22, remaining: 0, waiting: 0 })
+  })
+})
+
+describe("rateStability with Claude Code as the rater", () => {
+  const rankingRater = (): CliRater => ({
+    rate: vi.fn(async ({ message }) => {
+      const [recordA, recordB] = message.split("<record_b>")
+      return {
+        verdict: { choice: strengthOf(recordA) < strengthOf(recordB) ? ("A" as const) : ("B" as const), reason: "The chosen record did more." },
+        usage: cliUsage,
+      }
+    }),
+    identity: vi.fn(async () => cliIdentity),
+  })
+
+  const stabilityBackup = (root: string, rater = rankingRater()): Backup => ({ rater, onRated: vi.fn(), admit: admitStability(root, CATEGORY_ID, rater) })
+
+  const clearing = (ids: string[]): BackupClearance => ({ core: { ids, scores: {}, closePairs: [] }, contextLimit: cliUsage.inputTokens })
+
+  const withoutS01 = ["anchor-high", "anchor-low", "s02"]
+
+  const rewordedProject = async (): Promise<string> => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."], s02: ["Voted to widen coverage."] })
+    await writeRewording(root, { s01: ["Cast a vote for keeping coverage level."], s02: ["Voted to widen coverage broadly."] })
+    collect.mockImplementation(async () => rankedAnswers(lastSubmitted()))
+    await rateFully(root)
+    return root
+  }
+
+  const backed = (root: string, backup: Backup, limit?: number) => rateStability(root, CATEGORY_ID, "model-a", limit, backup)
+
+  it("rates only matchups with a record outside the API core, and says how many wait for the API", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+
+    const outcome = await backed(root, stabilityBackup(root))
+
+    expect(outcome).toEqual({ status: "rated", rated: 4, remaining: 0, waiting: 2 })
+    const saved = await savedRows(root, "stability.jsonl")
+    expect(saved.every((row) => row.via === "claude-code")).toBe(true)
+    expect(saved.filter((row) => [row.first, row.second].includes("s01.a"))).toHaveLength(3)
+    expect(saved.filter((row) => [row.first, row.second].includes("s02.a")).map((row) => [row.first, row.second].includes("s01"))).toEqual([true])
+  })
+
+  it("rates the second orders against records inside the core for a version with a Claude Code answer", async () => {
+    const root = await writeProject({ s01: ["Voted to widen coverage."], s02: ["Voted to hold coverage flat."] })
+    await writeRewording(root, { s02: ["Cast a vote for keeping coverage level."] })
+    collect.mockImplementation(async () => rankedAnswers(lastSubmitted()))
+    await rateFully(root)
+    collect.mockImplementation(async () => {
+      const answers = rankedAnswers(lastSubmitted())
+      return { ...answers, rated: answers.rated.filter((_, index) => !lastSubmitted()[index].message.includes("Voted to widen coverage.")) }
+    })
+    await rateRewordings(root)
+    await rateRewordings(root)
+    vi.mocked(clearBackup).mockResolvedValue(clearing(["anchor-high", "anchor-low", "s02"]))
+    const backup = stabilityBackup(root)
+
+    const changedPair = await backed(root, backup)
+    const secondOrders = await backed(root, backup)
+
+    expect(changedPair).toEqual({ status: "rated", rated: 1, remaining: 0, waiting: 0 })
+    expect(secondOrders).toEqual({ status: "rated", rated: 3, remaining: 0, waiting: 0 })
+    const viaBackup = (await savedRows(root, "stability.jsonl")).filter((row) => row.via === "claude-code")
+    expect(viaBackup.map(({ first, second }) => [first, second].toSorted().join("|")).toSorted()).toEqual(
+      ["anchor-high|s02.a", "anchor-low|s02.a", "s01|s02.a", "s01|s02.a"],
+    )
+  })
+
+  it("keeps the first orders of an unchanged record's version waiting for the API on a second run, though the first run gave it a Claude Code answer", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing(withoutS01))
+    const backup = stabilityBackup(root)
+    await backed(root, backup)
+
+    const again = await backed(root, backup)
+
+    expect(again).toEqual({ status: "rated", rated: 3, remaining: 0, waiting: 2 })
+    const fromS02 = (await savedRows(root, "stability.jsonl")).filter((row) => [row.first, row.second].includes("s02.a"))
+    expect(fromS02.filter((row) => ["anchor-high", "anchor-low"].some((id) => [row.first, row.second].includes(id)))).toEqual([])
+  })
+
+  it("leaves everything for the API when every record is inside the core", async () => {
+    const root = await rewordedProject()
+    vi.mocked(clearBackup).mockResolvedValue(clearing([...withoutS01, "s01"]))
+    const backup = stabilityBackup(root)
+
+    const outcome = await backed(root, backup)
+
+    expect(outcome).toEqual({ status: "rated", rated: 0, remaining: 0, waiting: 6 })
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("refuses until the scale is fully rated", async () => {
+    const root = await writeProject({ s01: ["Voted to hold coverage flat."] })
+    await writeRewording(root, { s01: ["Cast a vote for keeping coverage level."] })
+    const backup = stabilityBackup(root)
+
+    await expect(backed(root, backup)).rejects.toThrow("before its rewordings")
+    expect(clearBackup).not.toHaveBeenCalled()
+    expect(backup.rater.rate).not.toHaveBeenCalled()
+  })
+
+  it("refuses before asking anything when the gate refuses", async () => {
+    const root = await rewordedProject()
+    const refusal = "Run rater-check test-category close first."
+    vi.mocked(clearBackup).mockRejectedValue(new Error(refusal))
+    const backup = stabilityBackup(root)
+
+    await expect(backed(root, backup)).rejects.toThrow(refusal)
+    expect(backup.rater.rate).not.toHaveBeenCalled()
   })
 })

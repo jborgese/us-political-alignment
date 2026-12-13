@@ -13,7 +13,7 @@ npm ci
 cp .env.example .env   # then set ANTHROPIC_API_KEY and RATER_MODEL, and CONGRESS_API_KEY for votes and bills
 ```
 
-Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
+Only `rate`, `stability`, `place`, `votes`, and the backup commands (`rate-backup`, `stability-backup`, `place-backup`, `rater-check`, and `label-backup`) need the `.env` file; the backup commands read `RATER_MODEL` and `CLAUDE_CONFIG_DIR` from it.
 
 ## Commands
 
@@ -24,6 +24,8 @@ Only `rate`, `stability`, `place`, and `votes` need the `.env` file.
 | `npm run stability -- welfare-health` | Does the same for the reworded versions of the category's records. See [Testing the wording](#testing-the-wording). | Yes, paid |
 | `npm run place -- welfare-health` | Does the same for records placed on the finished scale. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, paid |
 | `npm run place-backup -- welfare-health` | Places records through Claude Code on your Claude plan once it has passed the close-pair check. See [Placing records on a finished scale](#placing-records-on-a-finished-scale). | Yes, Claude plan |
+| `npm run rate-backup -- welfare-health` | Rates the pairs a small change left unrated through Claude Code on your Claude plan. See [Re-rating a change through Claude Code](#re-rating-a-change-through-claude-code). | Yes, Claude plan |
+| `npm run stability-backup -- welfare-health` | Rates the reworded versions the change touched through Claude Code on your Claude plan. See [Re-rating a change through Claude Code](#re-rating-a-change-through-claude-code). | Yes, Claude plan |
 | `npm run report -- welfare-health` | Writes `report.md` and `spot-check.md` under `runs/welfare-health/`. | No |
 | `npm run site` | Writes the public pages to `dist/` from the saved runs: an overview and one page per published category. | No |
 | `npm run votes -- preview` | Reads the House and Senate roll calls that events name, and recent passage votes, and prints what it would change. `write [dir]` changes the records and writes `pr.md` and `issue.md` to `dir`. See [Listening for roll calls](#listening-for-roll-calls). | Yes, free key |
@@ -175,6 +177,8 @@ A member-elect has no record in the legislature yet. Give their subject `"provis
 
 Then compare the foreign parties' order with the Chapel Hill expert survey on the matching variable, such as `immigrate_policy` for immigration or `lrecon` for economics. The survey measures stated positions and the scale measures acts in the period, so single disagreements can be real. A run of reversals, especially between parties in and out of government, means the rater is scoring power to act rather than position: check the weighing and the opposition records before publishing.
 
+When some of a category's answers came from Claude Code instead of the API, `report.md` adds a section, "Claude Code as a stand-in": how many comparisons in the scale, the wording test and the placements it answered, the Claude Code version and config folder id behind them, the close-pair check under each, the after-run check on the changed pairs with the figures it reports, and the mean input tokens per answer and how far they run beyond the request. A category with no Claude Code answers has no such section.
+
 Scores run from 0 at the low anchor to 100 at the high anchor. A subject can score outside that range.
 
 Give `spot-check.md` to someone who has not opened `report.md` or `key.json`. They judge each pair, then open the rater's answer under it.
@@ -202,7 +206,7 @@ Rating every pair costs more with each record added, so records beyond a categor
 - Each placed record is rated against each panel member in both orders, which is 20 comparisons per placed record, with the model that rated the category. Placed records are never compared with each other, and the category's own run is not touched. It refuses to start until the category is fully rated with its anchors in order.
 - A panel member with more items than the placed record is cut to as many: official acts first, then influence, then statements, with its own items before its stances on shared events, in file order. The placed record is still scored against the member's full score. A record with few items drifts toward the middle when it faces fuller ones, so it faces records as thin as itself. In `placements.jsonl` a cut member's id ends in `~` and its item count, such as `s03~3`.
 - `npm run place-backup -- <category-id> [limit]` does the same through Claude Code on your Claude plan instead of the batch API. Run it with the same `CLAUDE_CONFIG_DIR` as [the backup rater check](#testing-a-backup-rater).
-  - It refuses until Claude Code has passed `rater-check <category-id> close` on that category with its current records, and it collects any batch `place` submitted before rating anything.
+  - It refuses until the backup gate holds (see [Testing a backup rater](#testing-a-backup-rater)), and it collects any batch `place` submitted before rating anything.
   - It asks one comparison at a time and saves each answer as it arrives, marked `"via": "claude-code"` in `placements.jsonl`. A run stopped by a usage limit or by hand picks up where it left off.
 - The report shows each placed record's score, and each calibration copy's gap from its subject's score.
 
@@ -210,16 +214,22 @@ Rating every pair costs more with each record added, so records beyond a categor
 
 The API rater costs money. Claude Code, signed in to a Claude plan, can rate without API credit, but it adds context of its own to every call, so its answers have to be checked against the API rater's before any of them count.
 
-1. Install Claude Code. Sign in to the plan you want the check to use in a config folder of its own, so no other login on the machine is used by mistake: `CLAUDE_CONFIG_DIR=~/.claude-rater claude auth login`, with the browser signed in to that account.
-2. Start `CLAUDE_CONFIG_DIR=~/.claude-rater claude` and type `/usage`. Its meters should match that account's usage in the Claude app. `claude auth status` is not enough: on the first run it printed one account's email while `/usage` showed another account's meters. If your shell sets `ANTHROPIC_API_KEY`, unset it for this step, or Claude Code uses that key instead of the login. The check itself always removes it.
-3. Run `CLAUDE_CONFIG_DIR=~/.claude-rater npm run rater-check -- <category-id>`. It takes 100 pairs that the category's run rated in both orders, chosen by a fixed hash so every run takes the same ones, and asks Claude Code for both orders of each: 200 answers. A number after the category id, such as `25`, takes that many pairs instead.
+1. Install Claude Code. Sign in to the plan you want the check to use in a config folder of its own, so no other login on the machine is used by mistake: `CLAUDE_CONFIG_DIR=~/.claude-rater claude auth login`, with the browser signed in to that account. The config folder is required, and it may not be `~/.claude`, your own login: the commands refuse to run without `CLAUDE_CONFIG_DIR` (set it in `.env`, as `.env.example` shows) or with it pointing at `~/.claude`. The first run writes a random id to a file named `rater-id` in that folder. Run files record that id, never the folder's path.
+2. Start `CLAUDE_CONFIG_DIR=~/.claude-rater claude` and type `/usage`. Its meters should match that account's usage in the Claude app. `claude auth status` is not enough: on the first run it printed one account's email while `/usage` showed another account's meters.
+3. Run `CLAUDE_CONFIG_DIR=~/.claude-rater npm run rater-check -- <category-id>`. It takes 100 pairs that the API rated in both orders, chosen by a fixed hash so every run takes the same ones, and asks Claude Code for both orders of each: 200 answers. A number after the category id, such as `25`, takes that many pairs instead.
 4. Each line it prints says whether that answer matches the API rater's and how many input tokens Claude Code used. Stop it if the first lines look wrong. Answers took about 5 seconds each on the first run.
 
 How it asks:
 
-- It sends the same instructions and records as `rate`, one call at a time, at `medium` effort (the API's default for Claude Opus 5.5), with no tools, no plugins, hooks or MCP servers, and no `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in its environment.
+- It sends the same instructions and records as `rate`, one call at a time, at `medium` effort (the API's default for Claude Opus 5.5), with no tools and no plugins, hooks or MCP servers.
+- It passes Claude Code only `PATH`, `HOME`, `USER`, `LANG`, `TMPDIR` and `CLAUDE_CONFIG_DIR`, plus `DISABLE_AUTOUPDATER=1`. Nothing else reaches it, so an `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in your shell or `.env` never does.
 - Each call runs in a new empty folder. Claude Code tells the model its working folder, and the repo's folder name would tell the rater the records are about US politics.
+- Every answer carries a fingerprint: the Claude Code version, the config folder's id, the models that wrote it with their output tokens, and its token counts. The run stops, saving nothing, when a model other than `RATER_MODEL` writes part of an answer. The fingerprint is how the gate tells whether the current Claude Code and config folder took an answer. Answers saved before it existed still load and still count as answers, but no gate counts them.
+- To keep the version steady, set `RATER_CLAUDE` to a pinned copy of Claude Code. Claude Code prunes `~/.local/share/claude/versions/`, so copy the binary out of it to a folder of its own and point `RATER_CLAUDE` at the copy. A very old copy may stop working. With `RATER_CLAUDE` empty, the run uses `claude` on the `PATH`.
 - Answers go to `rater-check.jsonl` as they arrive, so a run stopped by a usage limit or by hand resumes where it left off. A record that has changed since its answer is asked again. It refuses a `RATER_MODEL` other than the one that rated the category.
+- Every `rater-check` mode compares with the API's answers only, never with a backup answer, and asks only for orders the API answered.
+- The gate for `place-backup`, and for `rate-backup` and `stability-backup`, has three parts: the category is published in `site/categories.json`, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds on that core under the current Claude Code version and config folder. The 100-pair minimum refuses economics, immigration and environment today, whose cores have 45, 57 and 52 close pairs.
+- The context limit stops a run when a call's input tokens, less what the same request would take through the API, come to more than 1.25 times the mean of the same figure over the check's counted answers. A new `CLAUDE.md`, plugin or built-in context in the config folder shows up there.
 - Each call adds Claude Code's own context to the request: its instructions, a description of the machine, and the date. From a fresh config folder it was about 1,400 tokens per call (3,405 against 1,966 in an API request). In the cloud session where the check was built, with plugins and other tools installed, it was about 14,000.
 
 The backup holds when both of these come within 5 points of how often the API rater chose the same record in both orders on the same pairs:
@@ -229,12 +239,26 @@ The backup holds when both of these come within 5 points of how often the API ra
 
 The line follows the API rater because a rater exactly as steady as the API rater should match it about as often as the API rater matches itself across orders: both compare two separate answers about the same pair. How often the API rater agrees with itself depends on how close the pair is. Across welfare-health's pairs it chose the same record in both orders for 98.6% (1,208 of 1,225). For pairs less than 10 points apart the figure was 92.6% (212 of 229), and for pairs less than 3 points apart 72.7% (40 of 55). A fixed line of 95% would fail even a perfect copy on close pairs.
 
-`npm run rater-check -- <category-id> close` checks every pair less than 10 points apart on the category's scale that was rated in both orders. For welfare-health that is 229 pairs and 458 answers, and the 28 answers the first run already gave on those pairs count toward it. Close pairs matter most for placement, because a placed record's score rests mostly on the panel records nearest to it.
+`npm run rater-check -- <category-id> close` asks both orders of every close pair of the category's API core. The core is the part of the scale the API rated in full: every pair of its records has an API answer in both orders, and its anchors come out in order when it is fitted on those answers alone. A close pair is two core records less than 10 points apart on the core's own 0 to 100 scale. On a scale the API rated in full, the core is the whole scale: for welfare-health that is 229 pairs and 458 answers. On the changed welfare-health branch the core is 42 of 50 records with 157 close pairs, and the check needs about 314 answers (about 1.1 million input tokens). Only answers under the current Claude Code version and config folder count, so the answers of the 5 and 6 December runs, which carry no fingerprint, no longer count and the first backup run needs a fresh close check. Close pairs matter most for placement, because a placed record's score rests mostly on the panel records nearest to it.
 
-How often the check gets it wrong was simulated, treating each answer as a separate draw on the pair. It ignores any lean toward the first-listed record.
+How often the check gets it wrong was simulated on 12 December 2026, treating each answer as a separate draw on its pair, 3,000 trials per rater. It ignores any lean toward the first-listed record. Each simulated rater answers the core's close pairs in both orders, and the trial passes when the check's line holds. On each pair, the rater picks the record the core scores higher with probability p.
 
-- **A rater as good as the API rater:** fails by bad luck about 0.3% of the time on the 229 close pairs, under 0.1% on 100 random pairs, and about 2% on 25 random pairs.
-- **A worse rater on the close pairs:** if it treats twice as many pairs as toss-ups, it fails about 95% of the time. If it reverses 1 pair in 10, it fails about 93% of the time.
+- **A rater as good as the API rater:** p² + (1 − p)² equals how often the API chose the same record in both orders among core pairs that far apart, in 2-point bins. Where that share is below 0.5, p is 0.5.
+- **A coin flip within 5 points:** p is 0.5 on pairs less than 5 points apart, and as good as the API rater elsewhere.
+- **Twice the toss-ups:** p is 0.5 on the closest pairs until pairs at 0.5 are twice the share on which the API split across orders, and as good as the API rater elsewhere.
+- **Mid-scale 10 points higher:** a rater as steady as the API rater, except that records scoring 40 to 70 count as 10 points higher: p is taken from the API's bins as for the first rater, but the preferred record is the one with the higher shifted score. The spec's literal version, with p from the Bradley-Terry odds of the shifted scores, fails every trial even with no shift, so it measures noise and not the shift.
+
+| Core | Pairs checked | As good as the API rater | Coin flip within 5 points | Twice the toss-ups | Mid-scale 10 points higher, as steady as the API rater |
+|---|---|---|---|---|---|
+| Welfare-health, changed branch (42 records) | 157 | 100% | 0% | 97.6% | 59.6% |
+| Welfare-health, full scale (50 records) | 229 | 100% | 0% | 99.8% | 31.5% |
+| Economics | 100 | 99.1% | 31.7% | 85.4% | 51.8% |
+| Immigration | 100 | 98.9% | 45.0% | 91.0% | 77.1% |
+| Environment | 100 | 99.6% | 18.8% | 92.7% | 83.0% |
+
+- On welfare-health the check catches a gross failure on close pairs, such as a coin flip within 5 points, but not a modestly noisier one: a rater with twice the toss-ups still passes nearly every time. By this definition that rater adds few toss-ups on welfare-health (about 1.45 times the API's expected splits on the changed branch), so it is only modestly noisier. The check also often misses a 10-point mid-scale bias on these cores: it passes it 59.6% and 31.5% on welfare-health, 51.8% on economics, and 77.1% and 83.0% on immigration and environment.
+- Economics, immigration and environment have only 45, 57 and 52 close pairs, so the simulation used each core's closest 100 pairs, which reach about 17 to 18 points apart. Their figures show why the gate refuses them: a coin flip within 5 points still passes 19% to 45% of the time.
+- The 5 December simulation put twice the toss-ups at about a 5% pass on welfare-health because it counted 4 times the split pairs as toss-ups at 0.5. Its other figures stand: a rater as good as the API rater failed by bad luck under 0.1% of the time on 100 random pairs and about 2% on 25, and a rater that reverses 1 pair in 10 failed about 93% of the time.
 
 The first run, on welfare-health on 5 December 2026, held. It was judged by the earlier fixed line of 95%; by the line above it would have needed 94%.
 
@@ -249,6 +273,26 @@ The close-pair run, on welfare-health on 5 and 6 December 2026, held too:
 - It showed no lean:
   - It chose the first-listed record 52.0% of the time, against the API rater's 51.1% on the same orders.
   - The scale was refitted with its answers in place of the API rater's on every close pair. Records moved 0.8 points on average and 3.0 at most, and the average signed move was −0.05 points.
+
+## Re-rating a change through Claude Code
+
+Use this when you have changed a few records in a scale that is published and was rated by the API, and the API is not available to re-rate them. For a large change, or a category that was never rated by the API, wait for the API.
+
+1. Run `npm run rater-check -- <category-id> close`, and continue only if it holds. See [Testing a backup rater](#testing-a-backup-rater).
+2. Run `npm run rate-backup -- <category-id>`. It rates the pairs the change left unrated, one at a time, and saves each answer as it arrives, marked `"via": "claude-code"` in `comparisons.jsonl`.
+3. Run `npm run stability-backup -- <category-id>`. It needs the scale fully rated first.
+
+The limits:
+
+- Both commands run with the same `CLAUDE_CONFIG_DIR` as [the close check](#testing-a-backup-rater), and refuse until the backup gate holds: the category is published, its API core has at least 100 close pairs, and `rater-check <category-id> close` holds under the current Claude Code version and config folder.
+- `rate-backup` refuses a change that would leave more than a third of the scale's comparisons from Claude Code, counting earlier backup answers.
+- `rate-backup` rates a record through Claude Code once. If a backup run first rated a record's previous version, `rate-backup` refuses the run: that record waits for the API.
+
+`stability-backup` rates the reworded versions of the changed records, and the comparisons of any other reworded version with a changed record. It also rates the other order of a version that has a Claude Code answer and moves more than 6 points. Everything else waits for the API: the output says how many comparisons wait, and `stability` rates them later. Until it does, `report` and `site` refuse the category (see below).
+
+After a backup run, `report` runs a second check on the pairs with a changed record: the backup's agreement across orders must be at least the API's expected agreement at the same distances (2-point bins) less 5 points. `report` and `site` refuse a published category whose backup answers fail that check, and also while its stability test has unrated matchups, so the matchups left for the API must be rated before the category can be published.
+
+Each command uses your Claude plan's limits, so ask before running one. Neither uses API credit.
 
 ## Testing a backup labeler
 
@@ -274,7 +318,7 @@ The backup holds when all three of these pass:
 
 Once the check holds, `CLAUDE_CONFIG_DIR=~/.claude-rater npm run label-backup -- <category-id> [limit]` labels the acts `records` listed through Claude Code instead of the batch API:
 
-- It refuses until the check holds with the current instructions and model, and while a `label` batch is still pending.
+- It refuses until the check holds with the current instructions and model, under the current Claude Code version and config folder, and while a `label` batch is still pending.
 - It builds each act's text as `label-check` does, rather than taking the text in the list, so a list written before a change to how text is built cannot send the old text.
 - It asks each act in turn, and asks a deliberated act again until one class has two answers, counting the API labeler's answers and its own alike. An act whose saved answers already settle it gets its label without a call.
 - Each answer goes to `label-draws.jsonl` as it arrives, marked `"via": "claude-code"`, and the labels file is rewritten after each one, so a stopped run resumes where it left off.
@@ -346,6 +390,7 @@ Run the same command again to fetch only what is missing, and keep going until n
 
 - `site/categories.json` lists the issues the site plans to cover, in the order shown, and says which are published. Saving a run publishes nothing: a category reaches the site when its `published` is set to `true`. The others are dimmed in the overview and in each page's list of issues.
 - `site/chambers.json` lists the chamber diagrams, each with its `seats` and a `published` switch. When a chamber is published, each category page gets tabs above its chart: the issue scale, then one per chamber. A chamber's tab draws its members as seats in a half circle, filled by angle in left-right order (the page's own left-right axis), coloured by party, with ticks on the outer arc where 75, 50 and 25 fall. Seats show order, not distance. An independent's seat is the same size in a neutral colour, with a core in the colour of the party it caucuses with, from `caucusesWith` in `key.json`. A party leader, named by `leadership` in `key.json`, has a ring around the seat in its party's colour. A member with no position (no record on the issue, held back, a member-elect, or shown on fewer than 3 issues) gets a slashed seat in a row below, with the reason. Tapping a seat shows its record; a member search does the same and is the way in on a phone, where seats are small. The code is `src/chambers.ts`.
+- Wherever a score rests partly on Claude Code's answers, the page says so with a half-filled circle. A category page's footer adds how many of its comparisons, wording-test comparisons and placement comparisons came from Claude Code. The left-right axis and a chamber's half circle, which average other issues' scores, carry the circle with the names of the issues that are partly Claude Code rated, and the overview marks that issue's column head. A category with no Claude Code answers adds nothing to its own footer or column head.
 - The overview has one column per issue and marks each record's score in it. It leaves out House members and the reference records.
 - A page is built from the current packets and the saved run, so build it only when the two match.
 - The build fails when the rating of a published category is unfinished or its anchors came out of order, for the same reason the report withholds scores.

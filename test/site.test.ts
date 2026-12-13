@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { Key } from "../src/files.ts"
+import { backupMark } from "../src/markup.ts"
 import { buildSiteData, buildSitePage, placeChambers, placeLeftRight } from "../src/site.ts"
 import {
   act,
@@ -72,6 +73,15 @@ describe("buildSiteData", () => {
     expect(data.records[0].score).toBe(100)
     expect(data.records[4].score).toBe(0)
     expect(data.selected).toBe(1)
+  })
+
+  it("refuses to build a category that cannot publish", () => {
+    const set = rankedSet(IN_ORDER)
+    const bare = set.comparisons.map((saved) => (saved.first === "s01" ? { ...saved, via: "claude-code" as const } : saved))
+
+    expect(() => buildSiteData({ ...set, comparisons: bare }, "test-category")).toThrow(
+      "test-category cannot be published:\n- A Claude Code answer in comparisons.jsonl has no fingerprint.",
+    )
   })
 
   it("selects the first party or caucus when a member scores above them", () => {
@@ -472,5 +482,82 @@ describe("placeChambers", () => {
 
     expect(body).toContain('<button type="button" role="tab" id="tab-us-house"')
     expect(body).toContain('aria-label="Sample Caucus, 70')
+  })
+
+  it("marks a chamber's tab when another issue its seats are ordered by is partly backup-rated", () => {
+    const note = "Partly rated through Claude Code instead of the API: economics"
+    const marked = placeChambers({ ...data, leftRightFrom: ["Economics"], leftRightBackup: ["Economics"] }, subjects, [house])
+    const panel = (body: string): string => body.slice(body.indexOf('id="panel-us-house"'))
+
+    expect(panel(buildSitePage(marked, { css: "", js: "" }, []).body)).toContain(backupMark(note))
+    expect(buildSitePage(placeChambers(data, subjects, [house]), { css: "", js: "" }, []).body).not.toContain("backup-mark")
+  })
+})
+
+describe("buildSitePage with Claude Code answers", () => {
+  const records = [siteRecord("High", "anchor", 100), siteRecord("Sample Caucus", "caucus", 60), siteRecord("Low", "anchor", 0)]
+  const build = (extra: Partial<ReturnType<typeof siteData>> = {}): string =>
+    buildSitePage({ ...siteData(records), ...extra }, { css: "", js: "" }, []).body
+
+  it("renders a category with no Claude Code answers exactly as before", () => {
+    const body = build()
+
+    expect(body).toContain("<span>20 blinded comparisons, rated by model-a on 22 November 2026</span>")
+    expect(body).not.toContain("backup-mark")
+  })
+
+  it("adds the counts to the footer of a partly backup-rated category", () => {
+    const body = build({
+      backup: {
+        scale: { backup: 10, total: 30 },
+        stability: { backup: 4, total: 24 },
+        placements: { backup: 0, total: 6 },
+      },
+    })
+
+    expect(body).toContain(
+      "rated by model-a on 22 November 2026 · 10 of 30 comparisons, 4 of 24 wording-test comparisons through Claude Code",
+    )
+  })
+
+  it("names the placement comparisons when only they are backup answers", () => {
+    const body = build({
+      backup: {
+        scale: { backup: 0, total: 30 },
+        stability: { backup: 0, total: 24 },
+        placements: { backup: 2, total: 6 },
+      },
+    })
+
+    expect(body).toContain("· 2 of 6 placement comparisons through Claude Code")
+  })
+
+  it("marks the left-right figure when another issue it averages is partly backup-rated", () => {
+    const placed = placeLeftRight(
+      {
+        a: siteData([siteRecord("High", "anchor", 100), siteRecord("Low", "anchor", 0)]),
+        b: {
+          ...siteData([siteRecord("High", "anchor", 100), siteRecord("Low", "anchor", 0)]),
+          backup: { scale: { backup: 3, total: 9 }, stability: { backup: 0, total: 0 }, placements: { backup: 0, total: 0 } },
+        },
+        c: siteData([siteRecord("High", "anchor", 100), siteRecord("Low", "anchor", 0)]),
+      },
+      { a: "Welfare", b: "Economics", c: "Immigration" },
+    )
+
+    expect(placed.a.leftRightBackup).toEqual(["Economics"])
+    expect(placed.b.leftRightBackup).toEqual([])
+  })
+
+  it("draws the mark on the left-right figure", () => {
+    const note = "Partly rated through Claude Code instead of the API: economics"
+    const body = build({
+      records: records.map((entry) => (entry.kind === "caucus" ? { ...entry, leftRight: 40 } : entry)),
+      leftRightFrom: ["Economics", "Immigration"],
+      leftRightBackup: ["Economics"],
+    })
+
+    expect(body).toContain(backupMark(note))
+    expect(build({ leftRightFrom: ["Economics"], leftRightBackup: [] })).not.toContain("backup-mark")
   })
 })

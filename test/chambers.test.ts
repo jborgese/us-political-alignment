@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 
+import { backupMark } from "../src/markup.ts"
 import { angleBetween, chamberView, hemicycle, type SiteChamber, type SiteSeat } from "../src/chambers.ts"
 
 describe("hemicycle", () => {
@@ -64,7 +65,7 @@ describe("chamberView", () => {
       seat("Cy New", "Republican", null, { index: null, note: "Member-elect: placed once they have a voting record" }),
     ],
   }
-  const view = chamberView(chamber, 1, "the average score on issue B")
+  const view = chamberView(chamber, 1, "the average score on issue B", null)
   const seatTags = [...view.matchAll(/<circle class="seat"[^>]*>/g)].map((match) => match[0])
   const attribute = (tag: string, name: string): string | undefined => tag.match(new RegExp(`${name}="([^"]+)"`))?.[1]
   const arcLabels = (markup: string): string[] =>
@@ -95,7 +96,7 @@ describe("chamberView", () => {
       seat("Bob Right", "Republican", 10),
     ]
 
-    expect(arcLabels(chamberView({ ...chamber, placed: spread }, 0, "issue B"))).toEqual(["75", "50", "25"])
+    expect(arcLabels(chamberView({ ...chamber, placed: spread }, 0, "issue B", null))).toEqual(["75", "50", "25"])
   })
 
   it("merges ticks that fall at the same place", () => {
@@ -107,6 +108,7 @@ describe("chamberView", () => {
       { ...chamber, placed: [seat("Ann Left", "Democratic", 90, { role: "Minority Leader" })], unplaced: [] },
       0,
       "issue B",
+      null,
     )
     const ring = led.match(/<circle class="leader-ring"[^>]*>/)?.[0] ?? ""
     const leaderSeat = led.match(/<circle class="seat"[^>]*>/)?.[0] ?? ""
@@ -115,6 +117,13 @@ describe("chamberView", () => {
     expect(attribute(ring, "data-party")).toBe("democratic")
     expect(led).toContain("Party leader</li>")
     expect(view).not.toContain("leader-ring")
+  })
+
+  it("marks the note with a Claude Code note, and draws no mark without one", () => {
+    const note = "Partly rated through Claude Code instead of the API: issue B"
+
+    expect(chamberView(chamber, 1, "issue B", note)).toContain(backupMark(note))
+    expect(view).not.toContain("backup-mark")
   })
 
   it("offers every member's name to the search", () => {
