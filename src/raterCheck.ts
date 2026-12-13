@@ -143,7 +143,7 @@ export const checkRater = async (
   const system = buildSystemPrompt(set.category)
   const matchup = ({ first, second }: Order): Matchup => ({ first: packets[first], second: packets[second] })
   const fresh = await inSequence(unanswered.map((order, index) => ({ order, index })), async ({ order, index }) => {
-    const { verdict, inputTokens } = await rater.rate({ system, message: buildComparisonMessage(matchup(order), set.category.slots) })
+    const { verdict, usage } = await rater.rate({ system, message: buildComparisonMessage(matchup(order), set.category.slots) })
     const answer: CheckedAnswer = {
       first: order.first,
       second: order.second,
@@ -154,7 +154,7 @@ export const checkRater = async (
       firstHash: hashes[order.first],
       secondHash: hashes[order.second],
       via: "claude-code",
-      inputTokens,
+      ...usage,
     }
     await appendFile(file, `${JSON.stringify(answer)}\n`)
     onAnswer({ answer, agrees: savedWinner.get(orderKey(order)) === answer.winner, done: earlier.length + index + 1, total: plan.length })

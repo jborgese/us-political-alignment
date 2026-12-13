@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { placeRecords, rateCategory, rateStability } from "../src/rate.ts"
 import { createBatchRater, type BatchProgress, type CliRater, type RatingRequest } from "../src/rater.ts"
 import { closeCheckHolds } from "../src/raterCheck.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchRater: vi.fn() }))
 vi.mock("../src/raterCheck.ts", () => ({ closeCheckHolds: vi.fn() }))
@@ -512,9 +513,10 @@ describe("placeRecords", () => {
         const [recordA, recordB] = message.split("<record_b>")
         return {
           verdict: { choice: strengthOf(recordA) < strengthOf(recordB) ? ("A" as const) : ("B" as const), reason: "The chosen record did more." },
-          inputTokens: 3000,
+          usage: cliUsage,
         }
       }),
+      identity: vi.fn(async () => cliIdentity),
     })
 
     it("saves each answer as it arrives, marked as Claude Code's, and stops at the limit", async () => {
@@ -536,6 +538,17 @@ describe("placeRecords", () => {
       expect(backup.onRated.mock.calls.map(([, done, total]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4", "1/2", "2/2"])
       expect(vi.mocked(backup.rater.rate).mock.calls.map(([{ message }]) => message).join("\n")).not.toContain("s03")
       expect(submit.mock.calls.length).toBe(batchesBefore)
+    })
+
+    it("saves the fingerprint and token counts with each answer", async () => {
+      const root = await ratedProject()
+      vi.mocked(closeCheckHolds).mockReturnValue(true)
+
+      await placeRecords(root, CATEGORY_ID, "model-a", undefined, { rater: rankingRater(), onRated: vi.fn() })
+
+      const saved = await savedRows(root, "placements.jsonl")
+      expect(saved).toHaveLength(6)
+      saved.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
     })
 
     it("refuses before asking anything when Claude Code has not passed the close-pair check", async () => {

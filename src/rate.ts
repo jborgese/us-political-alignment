@@ -139,7 +139,7 @@ const askEach = async (set: RatingSet, files: RunFiles, model: string, matchups:
   const rated = await inSequence(
     matchups.map((matchup, index) => ({ matchup, index })),
     async ({ matchup: { first, second }, index }) => {
-      const { verdict } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
+      const { verdict, usage } = await backup.rater.rate({ system, message: buildComparisonMessage({ first, second }, set.category.slots) })
       const comparison: Comparison = {
         first: first.id,
         second: second.id,
@@ -150,6 +150,7 @@ const askEach = async (set: RatingSet, files: RunFiles, model: string, matchups:
         firstHash: hashes[first.id],
         secondHash: hashes[second.id],
         via: "claude-code",
+        ...usage,
       }
       await appendFile(files.comparisons, asLines([comparison]))
       backup.onRated(comparison, index + 1, matchups.length)

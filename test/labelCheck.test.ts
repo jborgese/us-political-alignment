@@ -20,6 +20,7 @@ import {
   type LabelSample,
 } from "../src/labelCheck.ts"
 import type { CliLabeler } from "../src/rater.ts"
+import { cliIdentity, cliUsage } from "./fixtures.ts"
 import type { BillRef } from "../src/votes.ts"
 
 vi.mock("../src/billSources.ts", async (importOriginal) => ({
@@ -179,7 +180,7 @@ describe("checkLabeler", () => {
   })
   const billDetails = vi.fn<BillSources["billDetails"]>()
   const label = vi.fn<CliLabeler["label"]>()
-  const labeler: CliLabeler = { label }
+  const labeler: CliLabeler = { label, identity: vi.fn(async () => cliIdentity) }
   const progress: LabelCheckProgress[] = []
   const onAnswer = (step: LabelCheckProgress): void => {
     progress.push(step)
@@ -190,7 +191,7 @@ describe("checkLabeler", () => {
     async ({ message }) => {
       const number = Number(/Care Act (\d+)/.exec(message)?.[1])
       const deliberated = number <= 2
-      return { label: { reach: reachOf(number), reason: "A reason." }, deliberated, thinkingTokens: deliberated ? 300 : 0, inputTokens: 3300 }
+      return { label: { reach: reachOf(number), reason: "A reason." }, deliberated, usage: { ...cliUsage, thinkingTokens: deliberated ? 300 : 0 } }
     }
   const agreeing = answerAs((number) => (number <= 2 ? "a2" : "c"))
 
@@ -244,14 +245,14 @@ describe("checkLabeler", () => {
           key,
           reach: number <= 2 ? "a2" : "c",
           deliberated: number <= 2,
-          thinkingTokens: number <= 2 ? 300 : 0,
           reason: "A reason.",
           model: MODEL,
           checkedAt: expect.any(String),
           promptHash: labelPromptHash(),
           textHash: labelTextHash(requestFor(number)),
           via: "claude-code",
-          inputTokens: 3300,
+          ...cliUsage,
+          thinkingTokens: number <= 2 ? 300 : 0,
         }
       }),
     )
@@ -262,6 +263,16 @@ describe("checkLabeler", () => {
       [true, 4, 4],
     ])
     expect(result).toMatchObject({ answers: 4, holds: true, file: checkFile(root) })
+  })
+
+  it("saves the fingerprint with each label-check answer", async () => {
+    const root = await writeProject()
+
+    await checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)
+
+    const rows = await readAnswers(root)
+    expect(rows).toHaveLength(4)
+    rows.forEach((row) => expect(row).toMatchObject({ claudeCodeVersion: cliUsage.claudeCodeVersion, configFolder: cliUsage.configFolder, servedModels: cliUsage.servedModels, inputTokens: cliUsage.inputTokens }))
   })
 
   it("leaves Claude Code answers in label-draws.jsonl out of the sample, the comparison and the model check", async () => {

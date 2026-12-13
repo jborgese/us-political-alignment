@@ -133,19 +133,18 @@ export const checkLabeler = async (
   const fresh = await inSequence(
     unanswered.map((request, index) => ({ request, index })),
     async ({ request, index }) => {
-      const { label, deliberated, thinkingTokens, inputTokens } = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(request) })
+      const { label, deliberated, usage } = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(request) })
       const answer: LabelCheckAnswer = {
         key: request.key,
         reach: label.reach,
         deliberated,
-        thinkingTokens,
         reason: label.reason,
         model,
         checkedAt: new Date().toISOString(),
         promptHash,
         textHash: labelTextHash(request),
         via: "claude-code",
-        inputTokens,
+        ...usage,
       }
       await appendFile(paths.labelCheck, `${JSON.stringify(answer)}\n`)
       onAnswer({ answer, agrees: answer.reach === firstReach.get(request.key), done: earlier.length + index + 1, total: requests.length })

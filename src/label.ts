@@ -170,7 +170,7 @@ export const labelWithBackup = async (
       model,
       via: "claude-code",
       drawnAt: new Date().toISOString(),
-      inputTokens: answer.inputTokens,
+      ...answer.usage,
     }
     await appendFile(paths.labelDraws, `${JSON.stringify(draw)}\n`)
     const next = [...state.draws, draw]

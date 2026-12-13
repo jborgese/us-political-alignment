@@ -8,7 +8,7 @@ import { fingerprintRecords } from "../src/comparisons.ts"
 import { loadRatingSet, type CheckedAnswer } from "../src/files.ts"
 import type { CliRater } from "../src/rater.ts"
 import { checkRater, closeCheckHolds, samplePairs, summarizeCheck } from "../src/raterCheck.ts"
-import { act, buildSet, comparison, completeComparisons, record } from "./fixtures.ts"
+import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record } from "./fixtures.ts"
 
 vi.mock("../src/files.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/files.ts")>()),
@@ -32,7 +32,8 @@ const projectRoot = async (): Promise<string> => {
 }
 
 const firstListedRater = (): CliRater => ({
-  rate: vi.fn(async () => ({ verdict: { choice: "A" as const, reason: "Record A did more." }, inputTokens: 15000 })),
+  rate: vi.fn(async () => ({ verdict: { choice: "A" as const, reason: "Record A did more." }, usage: { ...cliUsage, inputTokens: 15000 } })),
+  identity: vi.fn(async () => cliIdentity),
 })
 
 beforeEach(() => {
@@ -102,6 +103,16 @@ describe("checkRater", () => {
     expect(onAnswer.mock.calls.map(([{ done, total }]) => `${done}/${total}`)).toEqual(["1/4", "2/4", "3/4", "4/4"])
     expect(result).toMatchObject({ answers: 4, pairs: 2, agreement: 0.5, consistency: 0, savedConsistency: 1, holds: false })
     expect(again).toEqual(result)
+  })
+
+  it("saves the fingerprint with each check answer", async () => {
+    const root = await projectRoot()
+
+    const result = await checkRater(root, CATEGORY_ID, "model-a", { pairs: 2 }, firstListedRater(), vi.fn())
+
+    const rows = (await readFile(result.file, "utf8")).trim().split("\n").map((line) => JSON.parse(line))
+    expect(rows).toHaveLength(4)
+    rows.forEach((row) => expect(row).toMatchObject({ ...cliUsage, inputTokens: 15000 }))
   })
 
   it("asks only about pairs closer on the scale than the points given", async () => {
