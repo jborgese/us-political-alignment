@@ -1,8 +1,9 @@
 import { apiAnswers, apiCore } from "./apiCore.ts"
-import { currentComparisons, remainingMatchups, stabilityRun } from "./comparisons.ts"
-import type { Comparison, RatingSet } from "./files.ts"
-import { LINE_MARGIN } from "./raterCheck.ts"
+import { currentComparisons, estimateInputTokens, remainingMatchups, stabilityRun } from "./comparisons.ts"
+import type { CheckedAnswer, Comparison, RatingSet } from "./files.ts"
+import { closePlan, countedAnswers, LINE_MARGIN, summarizeCheck } from "./raterCheck.ts"
 import { previousScores, summarizeRun } from "./report.ts"
+import { placementRun } from "./placement.ts"
 import { ratedPackets } from "./ratingSet.ts"
 import { remainingStabilityMatchups } from "./stability.ts"
 import type { Scores } from "./scoring.ts"
@@ -25,6 +26,17 @@ export interface AfterRunCheck {
   firstListed: { backup: number; api: number }
   sameAsOldApi: { band: string; answers: number; same: number }[]
   moves: { id: string; move: number }[]
+}
+
+export interface BackupCount {
+  backup: number
+  total: number
+}
+
+export interface BackupCounts {
+  scale: BackupCount
+  stability: BackupCount
+  placements: BackupCount
 }
 
 interface Pair {
@@ -174,5 +186,108 @@ export const publicationProblems = (set: RatingSet): string[] => {
           `The after-run check failed: Claude Code agreed across orders on ${percent(check.agreement)} of changed pairs, needing ${percent(check.needed)}.`,
         ]
       : []),
+  ]
+}
+
+const countOf = (answers: Comparison[]): BackupCount => ({ backup: answers.filter(isBackup).length, total: answers.length })
+
+export const backupCounts = (set: RatingSet): BackupCounts => ({
+  scale: countOf(currentComparisons(set)),
+  stability: countOf(currentComparisons(stabilityRun(set))),
+  placements: countOf(set.panel ? currentComparisons(placementRun(set, set.panel)) : []),
+})
+
+export const hasBackup = (counts: BackupCounts): boolean =>
+  [counts.scale, counts.stability, counts.placements].some(({ backup }) => backup > 0)
+
+const runsOf = (set: RatingSet): RatingSet[] => [
+  set,
+  stabilityRun(set),
+  ...(set.panel ? [placementRun(set, set.panel)] : []),
+]
+
+const mean = (values: number[]): number => (values.length === 0 ? 0 : values.reduce((sum, value) => sum + value, 0) / values.length)
+
+const identityLabel = (version: string | undefined, folder: string | undefined): string =>
+  `Claude Code ${version ?? "unknown"}, config folder ${folder ?? "unknown"}`
+
+const countLines = (counts: BackupCounts): string[] =>
+  [
+    { label: "Comparisons", count: counts.scale },
+    { label: "Wording-test comparisons", count: counts.stability },
+    { label: "Placement comparisons", count: counts.placements },
+  ]
+    .filter(({ count }) => count.backup > 0)
+    .map(({ label, count }) => `- ${label}: ${count.backup} of ${count.total} through Claude Code`)
+
+const identitiesOf = (answers: Comparison[]): { version: string | undefined; folder: string | undefined }[] =>
+  answers
+    .map(({ claudeCodeVersion, configFolder }) => ({ version: claudeCodeVersion, folder: configFolder }))
+    .filter((identity, index, all) => all.findIndex((other) => other.version === identity.version && other.folder === identity.folder) === index)
+
+const versionLines = (answers: Comparison[]): string[] =>
+  identitiesOf(answers).map(({ version, folder }) => {
+    const count = answers.filter((saved) => saved.claudeCodeVersion === version && saved.configFolder === folder).length
+    return `- ${identityLabel(version, folder)}: ${count} answers`
+  })
+
+const closeCheckLines = (set: RatingSet, checked: CheckedAnswer[], answers: Comparison[]): string[] => {
+  const core = apiCore(set)
+  return identitiesOf(answers).map(({ version, folder }) => {
+    const label = `- Close check, ${identityLabel(version, folder)}:`
+    if (core === null) return `${label} no API core, so no close pairs to check`
+    if (version === undefined || folder === undefined) return `${label} no fingerprint to check against`
+    const plan = closePlan(core)
+    const counted = countedAnswers(set, checked, plan, { claudeCodeVersion: version, configFolder: folder })
+    if (counted.length === 0) return `${label} no answers saved`
+    const summary = summarizeCheck(apiAnswers(set), counted)
+    return `${label} ${summary.answers} answers of ${plan.length} planned, agreement with the API ${percent(summary.agreement)}, consistency across orders ${percent(summary.consistency)} against ${percent(summary.needed)} needed, holds: ${summary.holds ? "yes" : "no"}`
+  })
+}
+
+const afterRunLines = (set: RatingSet): string[] => {
+  const check = afterRunCheck(set)
+  if (check === null) return ["- After-run check: not available until the scale is fully rated"]
+  const old = check.sameAsOldApi.map(({ band, answers, same }) => `${band}: ${same} of ${answers}`).join(", ")
+  const largestMove = Math.max(0, ...check.moves.map(({ move }) => Math.abs(move)))
+  return [
+    `- After-run check: ${check.changedPairs} changed pairs, agreement across orders ${percent(check.agreement)}, needed ${percent(check.needed)} (the API's ${percent(check.expected)} at the same distances, less ${percent(LINE_MARGIN)}), holds: ${check.holds ? "yes" : "no"}`,
+    `- Won by the record listed first: Claude Code ${percent(check.firstListed.backup)}, API ${percent(check.firstListed.api)}`,
+    `- Same winner as the old API answer, by distance apart: ${old}`,
+    ...(check.moves.length > 0 ? [`- Largest move of a changed record's score: ${largestMove.toFixed(1)} points`] : []),
+  ]
+}
+
+const tokenLines = (set: RatingSet): string[] => {
+  const measured = runsOf(set).flatMap((run) => {
+    const packets = Object.fromEntries(ratedPackets(run).map((packet) => [packet.id, packet]))
+    return currentComparisons(run)
+      .filter(isBackup)
+      .flatMap(({ first, second, inputTokens }) =>
+        inputTokens === undefined || !(first in packets) || !(second in packets)
+          ? []
+          : [{ inputTokens, extra: inputTokens - estimateInputTokens(run, [{ first: packets[first], second: packets[second] }]) }],
+      )
+  })
+  return measured.length === 0
+    ? []
+    : [
+        `- Input tokens per Claude Code answer: mean ${Math.round(mean(measured.map(({ inputTokens }) => inputTokens)))}, mean extra beyond the request ${Math.round(mean(measured.map(({ extra }) => extra)))}`,
+      ]
+}
+
+export const backupReportLines = (set: RatingSet, checked: CheckedAnswer[]): string[] => {
+  const counts = backupCounts(set)
+  if (!hasBackup(counts)) return []
+  const answers = runsOf(set).flatMap((run) => currentComparisons(run).filter(isBackup))
+  return [
+    "## Claude Code as a stand-in",
+    "",
+    ...countLines(counts),
+    ...versionLines(answers),
+    ...closeCheckLines(set, checked, answers),
+    ...afterRunLines(set),
+    ...tokenLines(set),
+    "",
   ]
 }

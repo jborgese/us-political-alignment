@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest"
 
-import { afterRunCheck, binOf, expectedAgreement, lineVerdict, publicationProblems } from "../src/backupCheck.ts"
+import {
+  afterRunCheck,
+  backupCounts,
+  binOf,
+  expectedAgreement,
+  hasBackup,
+  lineVerdict,
+  publicationProblems,
+} from "../src/backupCheck.ts"
 import { fingerprintRecords } from "../src/comparisons.ts"
 import type { Comparison, RatingSet } from "../src/files.ts"
 import { act, buildSet, cliIdentity, cliUsage, comparison, completeComparisons, record, reworded } from "./fixtures.ts"
@@ -208,5 +216,59 @@ describe("publicationProblems", () => {
     expect(publicationProblems(scaleWith(firstListed))).toEqual([
       "The after-run check failed: Claude Code agreed across orders on 0% of changed pairs, needing 95%.",
     ])
+  })
+})
+
+describe("backupCounts", () => {
+  const ZERO = { backup: 0, total: 0 }
+
+  it("counts Claude Code answers in the scale, the wording test and the placements", () => {
+    const set = scaleWith((answers) => answers)
+    const rewording = reworded(set.packets[0], "a", ["Cast a vote on a reworded measure."])
+    const placing = record("p1", [act("Voted on measure p1.")])
+    const counted = {
+      ...set,
+      rewordings: [rewording],
+      stability: [comparison("a1.a", "anchor-high", "a1.a"), viaCode(comparison("a1.a", "anchor-low", "a1.a"))],
+      placements: [placing],
+      panel: ["anchor-high", "anchor-low"],
+      placed: [comparison("p1", "anchor-high", "p1"), viaCode(comparison("anchor-low", "p1", "p1"))],
+    }
+
+    expect(backupCounts(counted)).toEqual({
+      scale: { backup: 8, total: 20 },
+      stability: { backup: 1, total: 2 },
+      placements: { backup: 1, total: 2 },
+    })
+  })
+
+  it("counts placements only when a panel is saved, and counts current answers only", () => {
+    const set = scaleWith((answers) => answers)
+    const placing = record("p1", [act("Voted on measure p1.")])
+    const stale = { ...viaCode(comparison("a1", "anchor-high", "a1")), firstHash: "old" }
+
+    expect(
+      backupCounts({ ...set, placements: [placing], placed: [viaCode(comparison("p1", "anchor-high", "p1"))] }).placements,
+    ).toEqual(ZERO)
+    expect(backupCounts({ ...set, comparisons: [...set.comparisons, stale] }).scale).toEqual({ backup: 8, total: 20 })
+  })
+
+  it("is all zeros for a category with no Claude Code answers", () => {
+    const set = buildSet({ packets: packetsFor(CORE), comparisons: completeComparisons(CORE) })
+
+    expect(backupCounts(set)).toEqual({
+      scale: { backup: 0, total: 12 },
+      stability: ZERO,
+      placements: ZERO,
+    })
+  })
+})
+
+describe("hasBackup", () => {
+  it("is true when any count has a Claude Code answer", () => {
+    const none = { backup: 0, total: 5 }
+
+    expect(hasBackup({ scale: none, stability: none, placements: none })).toBe(false)
+    expect(hasBackup({ scale: none, stability: { backup: 1, total: 5 }, placements: none })).toBe(true)
   })
 })

@@ -106,4 +106,16 @@ describe("buildHomePage", () => {
     expect(body).toContain('data-name="Caucus &quot;C&quot; &lt;b&gt;"')
     expect(body).not.toContain('"C" <b>')
   })
+
+  it("marks the column head of an issue that is partly rated through Claude Code, and no other", () => {
+    const issues = buildHomeData(PLANNED, {
+      "welfare-health": welfare,
+      economics: { ...economics, backup: { ...economics.backup, scale: { backup: 4, total: 20 } } },
+    }).issues
+    const body = buildHomePage({ issues }, { css: "", js: "" }).body
+
+    expect(issues.map(({ backup }) => backup)).toEqual([false, true, false])
+    expect(body).toContain('title="Economics: partly rated through Claude Code instead of the API"')
+    expect(body.match(/class="backup-mark"/g)).toHaveLength(1)
+  })
 })

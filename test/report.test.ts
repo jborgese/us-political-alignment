@@ -4,9 +4,20 @@ import path from "node:path"
 
 import { describe, expect, it, onTestFinished, vi } from "vitest"
 
-import { loadRatingSet, type Comparison, type Packet } from "../src/files.ts"
+import { fingerprintRecords } from "../src/comparisons.ts"
+import { loadRatingSet, type CheckedAnswer, type Comparison, type Packet, type RatingSet } from "../src/files.ts"
 import { buildReport, buildSpotCheck, writeReports } from "../src/report.ts"
-import { act, buildSet, comparison, comparisonsOf, completeComparisons, record, reworded } from "./fixtures.ts"
+import {
+  act,
+  buildSet,
+  cliUsage,
+  comparison,
+  comparisonsOf,
+  completeComparisons,
+  record,
+  reworded,
+  tiedScale,
+} from "./fixtures.ts"
 
 vi.mock("../src/files.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/files.ts")>()),
@@ -83,6 +94,58 @@ describe("buildReport", () => {
     })
 
     expect(() => buildReport(set)).toThrow("no longer rated: s02")
+  })
+})
+
+describe("buildReport with Claude Code answers", () => {
+  const fingerprint = {
+    claudeCodeVersion: cliUsage.claudeCodeVersion,
+    configFolder: cliUsage.configFolder,
+    servedModels: cliUsage.servedModels,
+    inputTokens: 3000,
+  }
+  const backedUp = (): RatingSet => {
+    const set = tiedScale(4)
+    return {
+      ...set,
+      comparisons: set.comparisons.map((saved) =>
+        saved.first === "p04" || saved.second === "p04" ? { ...saved, via: "claude-code" as const, ...fingerprint } : saved,
+      ),
+    }
+  }
+  const checkedFor = (set: RatingSet): CheckedAnswer[] => {
+    const hashes = fingerprintRecords(set)
+    return set.comparisons
+      .filter((saved) => saved.first !== "p04" && saved.second !== "p04" && saved.first.startsWith("p") && saved.second.startsWith("p"))
+      .map((saved) => ({
+        ...saved,
+        via: "claude-code" as const,
+        ...fingerprint,
+        firstHash: hashes[saved.first],
+        secondHash: hashes[saved.second],
+      }))
+  }
+
+  it("adds nothing for a category with no Claude Code answers", () => {
+    expect(buildReport(tiedScale(4))).not.toContain("Claude Code")
+  })
+
+  it("adds a section with counts, versions, the close check, the after-run check and the token overhead", () => {
+    const set = backedUp()
+
+    const report = buildReport(set, checkedFor(set))
+
+    expect(report).toContain("## Claude Code as a stand-in")
+    expect(report).toContain("- Comparisons: 10 of 30 through Claude Code")
+    expect(report).toContain("- Claude Code 2.1.341, config folder folder-1: 10 answers")
+    expect(report).toContain("- Close check, Claude Code 2.1.341, config folder folder-1: 6 answers")
+    expect(report).toContain("holds: yes")
+    expect(report).toContain("- After-run check: 5 changed pairs, agreement across orders 40%, needed 35%")
+    expect(report).toContain("- Input tokens per Claude Code answer: mean 3000, mean extra beyond the request")
+  })
+
+  it("says the close check has not been run when no answers are saved", () => {
+    expect(buildReport(backedUp())).toContain("- Close check, Claude Code 2.1.341, config folder folder-1: no answers saved")
   })
 })
 

@@ -137,6 +137,12 @@ export const siteData = (records: SiteRecord[]): SiteData => ({
   heldBack: [],
   systems: null,
   leftRightFrom: [],
+  leftRightBackup: [],
+  backup: {
+    scale: { backup: 0, total: 0 },
+    stability: { backup: 0, total: 0 },
+    placements: { backup: 0, total: 0 },
+  },
   chambers: [],
 })
 

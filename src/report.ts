@@ -1,11 +1,13 @@
 import { writeFile } from "node:fs/promises"
 
-import { publicationProblems } from "./backupCheck.ts"
+import { backupReportLines, publicationProblems } from "./backupCheck.ts"
 import { describeEvidence, fingerprintRecords, remainingMatchups, type Matchup } from "./comparisons.ts"
 import {
+  loadCheckedAnswers,
   loadRatingSet,
   pathsFor,
   subjectIdOf,
+  type CheckedAnswer,
   type Comparison,
   type Packet,
   type RatingSet,
@@ -279,7 +281,7 @@ export const previousScores = (set: RatingSet): Scores | undefined => {
   )
 }
 
-export const buildReport = (set: RatingSet): string => {
+export const buildReport = (set: RatingSet, checked: CheckedAnswer[] = []): string => {
   const run = summarizeRun(set)
   const { highAnchorId, lowAnchorId, scaleIsValid, scores, agreementAcrossOrders, wonByFirstListed } = run
   return [
@@ -305,6 +307,7 @@ export const buildReport = (set: RatingSet): string => {
     "",
     ...rewordingSection(set, run),
     ...placementSections(set, run),
+    ...backupReportLines(set, checked),
     "## Held back from the site",
     "",
     ...heldBackLines(set, run),
@@ -363,7 +366,7 @@ export const buildSpotCheck = (set: RatingSet, random: () => number): string => 
 export const writeReports = async (root: string, categoryId: string, random: () => number): Promise<ReportPaths> => {
   const set = await loadRatingSet(root, categoryId)
   const paths = pathsFor(root, categoryId)
-  await writeFile(paths.report, buildReport(set))
+  await writeFile(paths.report, buildReport(set, await loadCheckedAnswers(paths.raterCheck)))
   await writeFile(paths.spotCheck, buildSpotCheck(set, random))
   const problems = publicationProblems(set)
   if (problems.length > 0) throw new Error(`${categoryId} cannot be published:\n- ${problems.join("\n- ")}`)
