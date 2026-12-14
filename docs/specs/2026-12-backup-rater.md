@@ -187,7 +187,7 @@ flowchart LR
 - **Reported, not gating:**
   - the backup's first-listed share on the changed pairs, against the API's
   - how often the backup's answers on the changed pairs choose the same record as the superseded API answers on the old versions of the same records, by distance
-  - each changed record's move from its score before the change (`previousScores`)
+  - each changed record's move from its score before the change: the scale refitted with each changed pair answered as the API last answered it on the record's old version, with the other record as it is now. Answers from before an earlier change, such as an older set of anchors, are left out.
 - `report` shows the line, its result, and the reported figures.
 
 #### 4.3.6 Publication rule

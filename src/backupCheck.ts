@@ -1,12 +1,12 @@
 import { apiAnswers, apiCore } from "./apiCore.ts"
-import { currentComparisons, estimateInputTokens, remainingMatchups, stabilityRun } from "./comparisons.ts"
+import { currentComparisons, estimateInputTokens, fingerprintRecords, remainingMatchups, stabilityRun } from "./comparisons.ts"
 import type { CheckedAnswer, Comparison, RatingSet } from "./files.ts"
 import { closeCheckHolds, closePlan, countedAnswers, LINE_MARGIN, summarizeCheck } from "./raterCheck.ts"
-import { nameOf, previousScores, summarizeRun } from "./report.ts"
+import { nameOf, summarizeRun } from "./report.ts"
 import { placementRun } from "./placement.ts"
 import { ratedPackets } from "./ratingSet.ts"
 import { remainingStabilityMatchups } from "./stability.ts"
-import type { Scores } from "./scoring.ts"
+import { fitBradleyTerry, toAnchoredScale, toOutcomes, type Scores } from "./scoring.ts"
 
 const BIN_POINTS = 2
 
@@ -119,8 +119,28 @@ const sameAsOldApi = (set: RatingSet, changed: Pair[], scores: Scores): AfterRun
   })
 }
 
+const scoresBeforeChange = (set: RatingSet, changedIds: string[]): Scores | undefined => {
+  const hashes = fingerprintRecords(set)
+  const asBeforeChange = (id: string, hash: string | undefined): boolean =>
+    hash !== undefined && (changedIds.includes(id) ? hash !== hashes[id] : hash === hashes[id])
+  const earlier = set.superseded
+    .filter((saved) => !isBackup(saved) && (changedIds.includes(saved.first) || changedIds.includes(saved.second)))
+    .filter((saved) => asBeforeChange(saved.first, saved.firstHash) && asBeforeChange(saved.second, saved.secondHash))
+    .toSorted((a, b) => b.ratedAt.localeCompare(a.ratedAt))
+  if (earlier.length === 0) return undefined
+  const answers = set.comparisons.map(
+    (current) => earlier.find((saved) => saved.first === current.first && saved.second === current.second) ?? current,
+  )
+  const anchorIds = set.category.anchors.map(({ id }) => id)
+  return toAnchoredScale(
+    fitBradleyTerry(ratedPackets(set).map(({ id }) => id), toOutcomes(answers)),
+    anchorIds[0],
+    anchorIds[anchorIds.length - 1],
+  )
+}
+
 const movesOf = (set: RatingSet, changedIds: string[], scores: Scores): AfterRunCheck["moves"] => {
-  const earlier = previousScores(set)
+  const earlier = scoresBeforeChange(set, changedIds)
   return earlier ? changedIds.map((id) => ({ id, move: scores[id] - earlier[id] })) : []
 }
 
