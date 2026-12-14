@@ -104,6 +104,26 @@ describe("afterRunCheck", () => {
     expect(check?.moves.map(({ id }) => id)).toEqual(["c1"])
     expect(check?.moves[0].move).toBeLessThan(0)
   })
+
+  it("gives each changed record's move when older answers predate a change to the anchors", () => {
+    const fingerprints = fingerprintRecords(scaleWith((answers) => answers))
+    const stale = involving("c1", completeComparisons([...CORE.slice(0, 2), "c1", ...CORE.slice(2)])).map((saved) => ({
+      ...saved,
+      firstHash: saved.first === "c1" ? "old" : fingerprints[saved.first],
+      secondHash: saved.second === "c1" ? "old" : fingerprints[saved.second],
+    }))
+    const beforeAnchorsChanged = completeComparisons(CORE).map((saved) => ({
+      ...saved,
+      ratedAt: "2026-11-01T00:00:00.000Z",
+      firstHash: "older anchors",
+      secondHash: "older anchors",
+    }))
+
+    const check = afterRunCheck({ ...scaleWith((answers) => answers), superseded: [...beforeAnchorsChanged, ...stale] })
+
+    expect(check?.moves.map(({ id }) => id)).toEqual(["c1"])
+    expect(check?.moves[0].move).toBeLessThan(0)
+  })
 })
 
 describe("backupReportLines", () => {
