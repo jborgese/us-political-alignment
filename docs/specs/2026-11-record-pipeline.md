@@ -266,7 +266,7 @@ Each call used 2,415 to 3,978 input tokens and 143 to 492 output tokens.
 - Once the check holds, answers from both routes count alike under the asking-again rule, and one act's answers may mix them. Every saved answer keeps its route.
 - After the check, labeling costs about 4,000 input tokens an act: the API run averaged 1.26 answers an act (3,333 for 2,637).
 - H.R. 2763 is settled this way: one more answer, after the check holds.
-- The label instructions are welfare's. An issue with label instructions of its own needs API labels before its own check can run.
+- Each issue's label instructions come from the `labels` block of its category file, so each issue needs API labels under its own instructions before its own check can run.
 
 **Open questions:**
 - None.
