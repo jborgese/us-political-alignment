@@ -232,7 +232,7 @@ flowchart LR
 **Access and data:** Claude plan usage, no API credit; asks first. Both run with `CLAUDE_CONFIG_DIR` set to the backup rater's config folder, signed in to the plan that pays.
 
 **How it asks:**
-- The same instructions and act text as `label` (`LABEL_SYSTEM_PROMPT`, `buildLabelMessage`), with the label schema passed as `--json-schema`.
+- The same instructions and act text as `label` (`buildLabelSystemPrompt` from the issue's `labels` block, `buildLabelMessage`), with the label schema passed as `--json-schema`.
 - `RATER_MODEL` at `medium` effort, with the backup rater's other settings: no tools, plugins, hooks or MCP servers, a new empty folder for each call, and no API key in the environment.
 - **Deliberation:** an answer counts as deliberated when Claude Code reports thinking tokens for it (`usage.output_tokens_details.thinking_tokens` above 0). The API labeler reads deliberation from a thinking block in the response. In Claude Code's streamed output a thinking block came back exactly when that count was above 0.
   - The count is read from the result `--output-format json` prints, the format the Claude Code caller already uses. In the probe the stream's final result line carried it, as 0 when nothing was thought. A missing count is an error, never read as 0. The first 5 answers of Ticket 7's run confirm the field before the run goes on.

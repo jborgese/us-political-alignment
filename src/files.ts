@@ -55,6 +55,13 @@ const categorySchema = z.strictObject({
       }),
     )
     .min(2),
+  labels: z
+    .strictObject({
+      sort: z.string().min(1),
+      classes: z.strictObject({ a1: z.string().min(1), a2: z.string().min(1), b: z.string().min(1), c: z.string().min(1) }),
+      rule: z.string().min(1),
+    })
+    .optional(),
 })
 
 const eventsSchema = z.strictObject({
@@ -578,6 +585,8 @@ export const unsettledKeys = (draws: LabelDraw[]): string[] =>
 
 export const loadResearch = async (file: string): Promise<Research> => parseAs(researchSchema, await readJson(file), file)
 
+export const loadCategory = async (file: string): Promise<Category> => parseAs(categorySchema, await readJson(file), file)
+
 export const loadPendingLabels = async (file: string): Promise<PendingLabels | undefined> => {
   const [text] = await readLinesIfPresent(file)
   return text === undefined ? undefined : parseAs(pendingLabelsSchema, JSON.parse(text), file)
@@ -602,7 +611,7 @@ export const loadRatingSet = async (root: string, categoryId: string): Promise<R
     panel,
     bills,
   ] = await Promise.all([
-    readJson(paths.category).then((value) => parseAs(categorySchema, value, paths.category)),
+    loadCategory(paths.category),
     readJson(paths.events).then((value) => parseAs(eventsSchema, value, paths.events)),
     readdir(paths.packets).then((names) => loadJsonFiles(paths.packets, names, packetSchema)),
     readdir(paths.rewordings)

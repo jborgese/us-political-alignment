@@ -6,7 +6,7 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
 import type { ApiLabelDraw, LabelCheckAnswer } from "../src/files.ts"
 import {
   checkLabeler,
@@ -20,7 +20,7 @@ import {
   type LabelSample,
 } from "../src/labelCheck.ts"
 import type { CliLabeler } from "../src/rater.ts"
-import { cliIdentity, cliUsage } from "./fixtures.ts"
+import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 import type { BillRef } from "../src/votes.ts"
 
 vi.mock("../src/billSources.ts", async (importOriginal) => ({
@@ -30,6 +30,7 @@ vi.mock("../src/billSources.ts", async (importOriginal) => ({
 
 const CATEGORY_ID = "welfare-health"
 const MODEL = "test-model"
+const SYSTEM = buildLabelSystemPrompt(CATEGORY_ID, { labels: TEST_LABELS })
 
 const apiDraw = (key: string, reach: ApiLabelDraw["reach"], deliberated: boolean): ApiLabelDraw => ({
   key,
@@ -59,7 +60,7 @@ const checkAnswer = (key: string, reach: LabelCheckAnswer["reach"], deliberated:
   reason: "A reason.",
   model: MODEL,
   checkedAt: "2026-12-09T08:00:00.000Z",
-  promptHash: labelPromptHash(),
+  promptHash: labelPromptHash(SYSTEM),
   textHash: labelTextHash(requestFor(Number(key.split("-")[2]))),
   via: "claude-code",
   inputTokens: 3300,
@@ -109,7 +110,7 @@ describe("currentCheckAnswers", () => {
     const older = checkAnswer(keyOf(1), "a2", true)
     const newer = checkAnswer(keyOf(1), "c", true, { checkedAt: "2026-12-10T08:00:00.000Z" })
 
-    expect(currentCheckAnswers([older, newer], sample, MODEL, cliIdentity)).toEqual([newer])
+    expect(currentCheckAnswers([older, newer], sample, MODEL, cliIdentity, SYSTEM)).toEqual([newer])
   })
 
   it("drops answers for acts no longer sampled, and answers from another model, prompt, Claude Code version or folder", () => {
@@ -125,7 +126,7 @@ describe("currentCheckAnswers", () => {
       kept,
     ]
 
-    expect(currentCheckAnswers(answers, sample, MODEL, cliIdentity)).toEqual([kept])
+    expect(currentCheckAnswers(answers, sample, MODEL, cliIdentity, SYSTEM)).toEqual([kept])
   })
 })
 
@@ -206,6 +207,8 @@ describe("checkLabeler", () => {
     onTestFinished(() => rm(root, { recursive: true, force: true }))
     await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), lines.map((line) => `${JSON.stringify(line)}\n`).join(""))
+    await mkdir(path.join(root, "categories"), { recursive: true })
+    await writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile(TEST_LABELS)))
     return root
   }
 
@@ -241,7 +244,7 @@ describe("checkLabeler", () => {
     })
 
     expect(label.mock.calls.map(([request]) => request)).toEqual(
-      keys.map((key) => ({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(requestFor(Number(key.split("-")[2]))) })),
+      keys.map((key) => ({ system: SYSTEM, message: buildLabelMessage(requestFor(Number(key.split("-")[2]))) })),
     )
     expect(linesWhenAnswered).toEqual([1, 2, 3, 4])
     expect(await readAnswers(root)).toEqual(
@@ -254,7 +257,7 @@ describe("checkLabeler", () => {
           reason: "A reason.",
           model: MODEL,
           checkedAt: expect.any(String),
-          promptHash: labelPromptHash(),
+          promptHash: labelPromptHash(SYSTEM),
           textHash: labelTextHash(requestFor(number)),
           via: "claude-code",
           ...cliUsage,
@@ -344,6 +347,15 @@ describe("checkLabeler", () => {
     await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow("Could not build the text of: 119-hr-3")
     expect(label).not.toHaveBeenCalled()
   })
+
+  it("refuses an issue with no label classes before asking", async () => {
+    const root = await writeProject()
+    await writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile()))
+
+    await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow(`categories/${CATEGORY_ID}.json has no "labels" block`)
+    expect(label).not.toHaveBeenCalled()
+    await expect(readFile(checkFile(root))).rejects.toThrow("ENOENT")
+  })
 })
 
 describe("labelCheckHolds", () => {
@@ -352,32 +364,46 @@ describe("labelCheckHolds", () => {
   const passing = agreeingAnswers(sample)
 
   it("fails until every sampled act has an answer", () => {
-    expect([labelCheckHolds(draws, passing.slice(1), MODEL, cliIdentity), labelCheckHolds(draws, passing, MODEL, cliIdentity)]).toEqual([false, true])
+    expect([labelCheckHolds(draws, passing.slice(1), MODEL, cliIdentity, SYSTEM), labelCheckHolds(draws, passing, MODEL, cliIdentity, SYSTEM)]).toEqual([false, true])
   })
 
   it("follows the latest answer, so a failed rerun fails the gate", () => {
     const rerun = sample.twice.slice(0, 2).map((key) => checkAnswer(key, "b", true, { checkedAt: "2026-12-10T08:00:00.000Z" }))
 
-    expect(labelCheckHolds(draws, [...passing, ...rerun], MODEL, cliIdentity)).toBe(false)
+    expect(labelCheckHolds(draws, [...passing, ...rerun], MODEL, cliIdentity, SYSTEM)).toBe(false)
   })
 
   it("ignores changed act texts but not a changed prompt or model", () => {
     const withChange = (changes: Partial<LabelCheckAnswer>): LabelCheckAnswer[] => passing.map((answer) => ({ ...answer, ...changes }))
 
     expect([
-      labelCheckHolds(draws, withChange({ textHash: "an-older-text" }), MODEL, cliIdentity),
-      labelCheckHolds(draws, withChange({ promptHash: "an-older-prompt" }), MODEL, cliIdentity),
-      labelCheckHolds(draws, passing, "other-model", cliIdentity),
+      labelCheckHolds(draws, withChange({ textHash: "an-older-text" }), MODEL, cliIdentity, SYSTEM),
+      labelCheckHolds(draws, withChange({ promptHash: "an-older-prompt" }), MODEL, cliIdentity, SYSTEM),
+      labelCheckHolds(draws, passing, "other-model", cliIdentity, SYSTEM),
     ]).toEqual([true, false, false])
+  })
+
+  it("does not count a check taken under other classes", () => {
+    const otherClasses = buildLabelSystemPrompt(CATEGORY_ID, { labels: { ...TEST_LABELS, rule: "Another rule." } })
+
+    expect([labelCheckHolds(draws, passing, MODEL, cliIdentity, otherClasses), labelCheckHolds(draws, passing, MODEL, cliIdentity, SYSTEM)]).toEqual([false, true])
   })
 
   it("does not hold on label-check answers from another Claude Code version or folder", () => {
     const unmarked = passing.map(({ claudeCodeVersion: _v, configFolder: _f, ...answer }) => answer)
 
     expect([
-      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, claudeCodeVersion: "2.1.342" }),
-      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, configFolder: "folder-2" }),
-      labelCheckHolds(draws, unmarked, MODEL, cliIdentity),
+      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, claudeCodeVersion: "2.1.342" }, SYSTEM),
+      labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, configFolder: "folder-2" }, SYSTEM),
+      labelCheckHolds(draws, unmarked, MODEL, cliIdentity, SYSTEM),
     ]).toEqual([false, false, false])
+  })
+})
+
+describe("labelPromptHash", () => {
+  it("keeps welfare-health's hash, so its saved label check still counts", () => {
+    const category = JSON.parse(readFileSync(new URL("../categories/welfare-health.json", import.meta.url), "utf8"))
+
+    expect(labelPromptHash(buildLabelSystemPrompt("welfare-health", category))).toBe("ed1fec97142af3f0")
   })
 })

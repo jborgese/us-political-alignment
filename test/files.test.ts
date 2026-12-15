@@ -4,8 +4,8 @@ import path from "node:path"
 
 import { describe, expect, it, onTestFinished } from "vitest"
 
-import { hasIdentity, isSettled, labelOf, loadLabelDraws, loadPlannedCategories, loadRatingSet, unsettledKeys, type LabelDraw } from "../src/files.ts"
-import { cliIdentity, cliUsage } from "./fixtures.ts"
+import { hasIdentity, isSettled, labelOf, loadCategory, loadLabelDraws, loadPlannedCategories, loadRatingSet, unsettledKeys, type LabelDraw } from "../src/files.ts"
+import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 
 const writeTemp = async (content: unknown): Promise<string> => {
   const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
@@ -147,5 +147,21 @@ describe("hasIdentity", () => {
     expect(hasIdentity({ ...cliUsage, claudeCodeVersion: "2.1.342" }, cliIdentity)).toBe(false)
     expect(hasIdentity({ ...cliUsage, configFolder: "folder-2" }, cliIdentity)).toBe(false)
     expect(hasIdentity({}, cliIdentity)).toBe(false)
+  })
+})
+
+describe("loadCategory", () => {
+  it("loads a category's label classes", async () => {
+    expect((await loadCategory(await writeTemp(categoryFile(TEST_LABELS)))).labels).toEqual(TEST_LABELS)
+  })
+
+  it("refuses a labels block that leaves out a class", async () => {
+    const file = await writeTemp({ ...categoryFile(), labels: { ...TEST_LABELS, classes: { a1: "widest", a2: "wide", b: "broad" } } })
+    await expect(loadCategory(file)).rejects.toThrow("labels.classes.c")
+  })
+
+  it("refuses a class name outside a1, a2, b and c", async () => {
+    const file = await writeTemp({ ...categoryFile(), labels: { ...TEST_LABELS, classes: { ...TEST_LABELS.classes, A1: "widest" } } })
+    await expect(loadCategory(file)).rejects.toThrow('"A1"')
   })
 })

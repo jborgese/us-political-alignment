@@ -1,4 +1,4 @@
-import type { Comparison, Evidence, Packet, RatingSet, Rewording } from "../src/files.ts"
+import type { Category, Comparison, Evidence, Packet, RatingSet, Rewording } from "../src/files.ts"
 import type { CliIdentity, CliUsage } from "../src/rater.ts"
 import type { SiteData, SiteRecord } from "../src/site.ts"
 
@@ -21,6 +21,25 @@ const RULE = "_".repeat(71)
 
 export const introducedBillText = (body: string, heading = "A BILL"): string =>
   `[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 1 Introduced in House (IH)] <DOC> 119th CONGRESS 1st Session H. R. 1 To extend public coverage. ${RULE} IN THE HOUSE OF REPRESENTATIVES April 9, 2025 Ms. Sitting (for herself and Mr. Newcomer of Ohio) introduced the following bill; which was referred to the Committee on Ways and Means ${RULE} ${heading} To extend public coverage. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, ${body}`
+
+export const TEST_LABELS: NonNullable<Category["labels"]> = {
+  sort: "Sort them.",
+  classes: { a1: "widest", a2: "wide", b: "broad", c: "narrow" },
+  rule: "Narrow is c.",
+}
+
+export const categoryFile = (labels?: Category["labels"]): object => ({
+  title: "Test category",
+  question: "Which record shows more support for public coverage?",
+  highPole: "More support",
+  lowPole: "Less support",
+  slots: [{ id: "acts", heading: "Recorded acts" }],
+  anchors: [
+    { id: "anchor-high", items: [act("Voted to expand public coverage to every resident.")], emptySlots: [] },
+    { id: "anchor-low", items: [act("Voted to cut public coverage.")], emptySlots: [] },
+  ],
+  ...(labels === undefined ? {} : { labels }),
+})
 
 export const record = (id: string, items: Evidence[], emptySlots: string[] = []): Packet => ({
   id,

@@ -1,12 +1,13 @@
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt } from "./comparisons.ts"
 import {
   hasIdentity,
   isApiDraw,
   isSettled,
   labelOf,
+  loadCategory,
   loadLabelCheckAnswers,
   loadLabelDraws,
   loadLabels,
@@ -109,6 +110,7 @@ const collect = async (
 
 export const labelCategory = async (root: string, categoryId: string, model: string, limit?: number): Promise<LabelOutcome> => {
   const paths = pathsFor(root, categoryId)
+  const system = buildLabelSystemPrompt(categoryId, await loadCategory(paths.category))
   const [labels, draws, pending, toLabel] = await Promise.all([
     loadLabels(paths.labels),
     loadLabelDraws(paths.labelDraws),
@@ -121,7 +123,7 @@ export const labelCategory = async (root: string, categoryId: string, model: str
   if (batch.length === 0) return { status: "complete" }
   const requests = batch.map(({ key }, index) => ({ id: `label-${index}`, key }))
   const batchId = await createBatchLabeler(model).submit(
-    batch.map((item, index) => ({ id: requests[index].id, system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(item) })),
+    batch.map((item, index) => ({ id: requests[index].id, system, message: buildLabelMessage(item) })),
   )
   const saved: PendingLabels = { batchId, model, submittedAt: new Date().toISOString(), requests }
   await mkdir(paths.runDir, { recursive: true })
@@ -144,6 +146,7 @@ export const labelWithBackup = async (
   { limit, onLabeled }: BackupOptions,
 ): Promise<BackupOutcome> => {
   const paths = pathsFor(root, categoryId)
+  const system = buildLabelSystemPrompt(categoryId, await loadCategory(paths.category))
   const [labels, draws, pending, toLabel] = await Promise.all([
     loadLabels(paths.labels),
     loadLabelDraws(paths.labelDraws),
@@ -154,7 +157,7 @@ export const labelWithBackup = async (
   const apiDraws = draws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, apiDraws, model)
   const identity = await labeler.identity()
-  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, identity)) {
+  if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, identity, system)) {
     throw new Error(
       `Claude Code has not passed the label check on ${categoryId} with the current instructions and model, under the current Claude Code version and config folder. Run label-check ${categoryId} first.`,
     )
@@ -163,7 +166,7 @@ export const labelWithBackup = async (
   if (toLabel.some(({ key }) => settled[key] !== labels[key])) await writeLabels(paths.labels, settled)
 
   const answerOnce = async (item: BillToLabel, state: BackupState): Promise<BackupState> => {
-    const answer = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(item) })
+    const answer = await labeler.label({ system, message: buildLabelMessage(item) })
     if (!hasIdentity(answer.usage, identity)) {
       throw new Error(
         `Claude Code changed from ${identity.claudeCodeVersion} to ${answer.usage.claudeCodeVersion} during this run, or its config folder changed. Nothing was saved for this call. Run label-check ${categoryId} again.`,
