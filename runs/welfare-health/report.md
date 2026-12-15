@@ -126,18 +126,415 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 ## Placed on the scale
 
 - Panel: anchor-expansive, Congressional Progressive Caucus, New Democrat Coalition, Brad Schneider, Marie Gluesenkamp Perez, Rassemblement National, Reform UK, Republican Party, Andy Harris, anchor-retrenching
-- Still to rate: Tom Cole (0 of 20), Ed Case (0 of 20), Jim Costa (0 of 20), Emanuel Cleaver (0 of 20), Kathy Castor (0 of 20), Yvette D. Clarke (0 of 20), Steve Cohen (0 of 20), Joe Courtney (0 of 20), André Carson (0 of 20), Judy Chu (0 of 20), Eric A. "Rick" Crawford (0 of 20), Joaquin Castro (0 of 20), Katherine M. Clark (0 of 20), Earl L. "Buddy" Carter (0 of 20), James Comer (0 of 20), J. Luis Correa (0 of 20), Michael Cloud (0 of 20), Sean Casten (0 of 20), Dan Crenshaw (0 of 20), Jason Crow (0 of 20), Gilbert Ray Cisneros (0 of 20), Troy A. Carter (0 of 20), Mike Carey (0 of 20), Mike Collins (0 of 20), Jasmine Crockett (0 of 20), Greg Casar (0 of 20), Elijah Crane (0 of 20), Juan Ciscomani (0 of 20), Herbert C. Conaway (0 of 20), Jeff Crank (0 of 20), Danny K. Davis (0 of 20), Diana DeGette (0 of 20), Lloyd Doggett (0 of 20), Christopher R. Deluzio (0 of 20), Monica De La Cruz (0 of 20), Mario Diaz-Balart (0 of 20), Scott DesJarlais (0 of 20), Suzan K. DelBene (0 of 20), Mark DeSaulnier (0 of 20), Debbie Dingell (0 of 20), Warren Davidson (0 of 20), Neal P. Dunn (0 of 20), Sharice Davids (0 of 20), Madeleine Dean (0 of 20), Troy Downing (0 of 20), Maxine Dexter (0 of 20), Jake Ellzey (0 of 20), Mike Ezell (0 of 20), Chuck Edwards (0 of 20), Tom Emmer (0 of 20), Dwight Evans (0 of 20), Adriano Espaillat (0 of 20), Ron Estes (0 of 20), Veronica Escobar (0 of 20), Gabe Evans (0 of 20), Sarah Elfreth (0 of 20), Cleo Fields (0 of 20), Pat Fallon (0 of 20), Randy Feenstra (0 of 20), Virginia Foxx (0 of 20), Bill Foster (0 of 20), Charles J. "Chuck" Fleischmann (0 of 20), Lois Frankel (0 of 20), Lizzie Fletcher (0 of 20), Russ Fulcher (0 of 20), Michelle Fischbach (0 of 20), Scott Fitzgerald (0 of 20), Scott Franklin (0 of 20), Mike Flood (0 of 20), Brad Finstad (0 of 20), Maxwell Frost (0 of 20), Valerie P. Foushee (0 of 20), Russell Fry (0 of 20), Vince Fong (0 of 20), Shomari Figures (0 of 20), Julie Fedorchak (0 of 20), Laura Friedman (0 of 20), Randy Fine (0 of 20), Clay Fuller (0 of 20), Sam Graves (0 of 20), Al Green (0 of 20), Brett Guthrie (0 of 20), John Garamendi (0 of 20), Paul A. Gosar (0 of 20), H. Morgan Griffith (0 of 20), Glenn Grothman (0 of 20), Vicente Gonzalez (0 of 20), Josh Gottheimer (0 of 20), Jesús G. "Chuy" García (0 of 20), Sylvia R. Garcia (0 of 20), Lance Gooden (0 of 20), Michael Guest (0 of 20), Carlos A. Gimenez (0 of 20), Robert Garcia (0 of 20), Daniel S. Goldman (0 of 20), Craig A. Goldman (0 of 20), Laura Gillen (0 of 20), Brandon Gill (0 of 20), Maggie Goodlander (0 of 20), Adelita S. Grijalva (0 of 20), James Gallagher (0 of 20), Steny H. Hoyer (0 of 20), James A. Himes (0 of 20), Bill Huizenga (0 of 20), Steven Horsford (0 of 20), Richard Hudson (0 of 20), Jared Huffman (0 of 20), J. French Hill (0 of 20), Clay Higgins (0 of 20), Jahana Hayes (0 of 20), Chrissy Houlahan (0 of 20), Diana Harshbarger (0 of 20), Ashley Hinson (0 of 20), Erin Houchin (0 of 20), Val T. Hoyle (0 of 20), Wesley Hunt (0 of 20), Harriet M. Hageman (0 of 20), Abraham J. Hamadeh (0 of 20), Mike Haridopolos (0 of 20), Pat Harrigan (0 of 20), Mark Harris (0 of 20), Darrell Issa (0 of 20), Glenn Ivey (0 of 20), Henry C. "Hank" Johnson (0 of 20), Jim Jordan (0 of 20), Hakeem S. Jeffries (0 of 20), Mike Johnson (0 of 20), Dusty Johnson (0 of 20), John Joyce (0 of 20), Ronny Jackson (0 of 20), Sara Jacobs (0 of 20), John James (0 of 20), Jonathan L. Jackson (0 of 20), Julie Johnson (0 of 20), Brian Jack (0 of 20), Marcy Kaptur (0 of 20), William R. Keating (0 of 20), Mike Kelly (0 of 20), Robin L. Kelly (0 of 20), Trent Kelly (0 of 20), Ro Khanna (0 of 20), Raja Krishnamoorthi (0 of 20), David Kustoff (0 of 20), Young Kim (0 of 20), Sydney Kamlager-Dove (0 of 20), Kevin Kiley (0 of 20), Timothy M. Kennedy (0 of 20), Mike Kennedy (0 of 20), Brad Knott (0 of 20), Teresa Leger Fernandez (0 of 20), Zoe Lofgren (0 of 20), Frank D. Lucas (0 of 20), John B. Larson (0 of 20), Rick Larsen (0 of 20), Stephen F. Lynch (0 of 20), Robert E. Latta (0 of 20), Ted Lieu (0 of 20), Barry Loudermilk (0 of 20), Darin LaHood (0 of 20), Susie Lee (0 of 20), Mike Levin (0 of 20), Julia Letlow (0 of 20), Anna Paulina Luna (0 of 20), Laurel M. Lee (0 of 20), Nick LaLota (0 of 20), Michael Lawler (0 of 20), Nicholas A. Langworthy (0 of 20), Greg Landsman (0 of 20), Summer L. Lee (0 of 20), Morgan Luttrell (0 of 20), George Latimer (0 of 20), Sam T. Liccardo (0 of 20), Nancy Mace (0 of 20), James P. McGovern (0 of 20), Nicole Malliotakis (0 of 20), Kweisi Mfume (0 of 20), Tracey Mann (0 of 20), Lisa C. McClain (0 of 20), Gregory W. Meeks (0 of 20), Betty McCollum (0 of 20), Michael T. McCaul (0 of 20), Gwen Moore (0 of 20), Doris O. Matsui (0 of 20), Tom McClintock (0 of 20), Thomas Massie (0 of 20), Grace Meng (0 of 20), John R. Moolenaar (0 of 20), Seth Moulton (0 of 20), Brian J. Mast (0 of 20), Daniel Meuser (0 of 20), Carol D. Miller (0 of 20), Joseph D. Morelle (0 of 20), Lucy McBath (0 of 20), Gregory F. Murphy (0 of 20), Mary E. Miller (0 of 20), Barry Moore (0 of 20), Blake D. Moore (0 of 20), Frank J. Mrvan (0 of 20), Mariannette Miller-Meeks (0 of 20), Cory Mills (0 of 20), Jared Moskowitz (0 of 20), Richard McCormick (0 of 20), Morgan McGarvey (0 of 20), Max L. Miller (0 of 20), Seth Magaziner (0 of 20), Nathaniel Moran (0 of 20), Kevin Mullin (0 of 20), Robert Menendez (0 of 20), Jennifer L. McClellan (0 of 20), Celeste Maloy (0 of 20), LaMonica McIver (0 of 20), Ryan Mackenzie (0 of 20), John W. Mannion (0 of 20), April McClain Delaney (0 of 20), Mark B. Messmer (0 of 20), Kelly Morrison (0 of 20), Riley M. Moore (0 of 20), Tim Moore (0 of 20), Kristen McDonald Rivet (0 of 20), Sarah McBride (0 of 20), John J. McGuire (0 of 20), Addison P. McDowell (0 of 20), Dave Min (0 of 20), Christian D. Menefee (0 of 20), Analilia Mejia (0 of 20), Jerrold Nadler (0 of 20), Richard E. Neal (0 of 20), Troy E. Nehls (0 of 20), Donald Norcross (0 of 20), Dan Newhouse (0 of 20), Ralph Norman (0 of 20), Joe Neguse (0 of 20), Zachary Nunn (0 of 20), Jay Obernolte (0 of 20), Burgess Owens (0 of 20), Ilhan Omar (0 of 20), Andrew Ogles (0 of 20), Johnny Olszewski (0 of 20), Robert F. Onder (0 of 20), Frank Pallone (0 of 20), Nancy Pelosi (0 of 20), Chellie Pingree (0 of 20), Mark Pocan (0 of 20), Gary J. Palmer (0 of 20), Jimmy Panetta (0 of 20), Chris Pappas (0 of 20), Ayanna Pressley (0 of 20), Brittany Pettersen (0 of 20), Nellie Pou (0 of 20), Jimmy Patronis (0 of 20), Mike Quigley (0 of 20), Deborah K. Ross (0 of 20), Harold Rogers (0 of 20), Mike D. Rogers (0 of 20), Patrick Ryan (0 of 20), Raul Ruiz (0 of 20), David Rouzer (0 of 20), Jamie Raskin (0 of 20), John H. Rutherford (0 of 20), Guy Reschenthaler (0 of 20), John W. Rose (0 of 20), Delia C. Ramirez (0 of 20), Michael A. Rulli (0 of 20), Luz M. Rivas (0 of 20), Emily Randall (0 of 20), Josh Riley (0 of 20), Maria Elvira Salazar (0 of 20), Robert C. "Bobby" Scott (0 of 20), Pete Sessions (0 of 20), Brad Sherman (0 of 20), Christopher H. Smith (0 of 20), Victoria Spartz (0 of 20), Janice D. Schakowsky (0 of 20), Michael K. Simpson (0 of 20), Linda T. Sánchez (0 of 20), Marilyn Strickland (0 of 20), Adrian Smith (0 of 20), Steve Scalise (0 of 20), David Schweikert (0 of 20), Terri A. Sewell (0 of 20), Marlin A. Stutzman (0 of 20), Austin Scott (0 of 20), Jason Smith (0 of 20), Elise M. Stefanik (0 of 20), Lloyd Smucker (0 of 20), Darren Soto (0 of 20), Mary Gay Scanlon (0 of 20), Greg Stanton (0 of 20), Pete Stauber (0 of 20), W. Gregory Steube (0 of 20), Haley M. Stevens (0 of 20), Kim Schrier (0 of 20), Melanie A. Stansbury (0 of 20), Dale W. Strong (0 of 20), Hillary J. Scholten (0 of 20), Emilia Strong Sykes (0 of 20), Keith Self (0 of 20), Eric Sorensen (0 of 20), Andrea Salinas (0 of 20), Derek Schmidt (0 of 20), Jefferson Shreve (0 of 20), Suhas Subramanyam (0 of 20), Lateefah Simon (0 of 20), Thomas P. Tiffany (0 of 20), Bennie G. Thompson (0 of 20), Mike Thompson (0 of 20), Michael R. Turner (0 of 20), Glenn Thompson (0 of 20), Dina Titus (0 of 20), Paul Tonko (0 of 20), Norma J. Torres (0 of 20), Claudia Tenney (0 of 20), William R. Timmons (0 of 20), Rashida Tlaib (0 of 20), Lori Trahan (0 of 20), Ritchie Torres (0 of 20), Jill N. Tokuda (0 of 20), Shri Thanedar (0 of 20), David J. Taylor (0 of 20), Derek Tran (0 of 20), Lauren Underwood (0 of 20), Nydia M. Velázquez (0 of 20), David G. Valadao (0 of 20), Juan Vargas (0 of 20), Marc A. Veasey (0 of 20), Jefferson Van Drew (0 of 20), Beth Van Duyne (0 of 20), Derrick Van Orden (0 of 20), Gabe Vasquez (0 of 20), Eugene Simon Vindman (0 of 20), Matt Van Epps (0 of 20), Maxine Waters (0 of 20), Nikema Williams (0 of 20), Joe Wilson (0 of 20), Debbie Wasserman Schultz (0 of 20), Tim Walberg (0 of 20), Robert J. Wittman (0 of 20), Daniel Webster (0 of 20), Frederica S. Wilson (0 of 20), Steve Womack (0 of 20), Ann Wagner (0 of 20), Randy K. Weber Sr. (0 of 20), Roger Williams (0 of 20), Bruce Westerman (0 of 20), Bonnie Watson Coleman (0 of 20), Tony Wied (0 of 20), George Whitesides (0 of 20), James R. Walkinshaw (0 of 20), Aisha Wahab (0 of 20), Rudy Yakym (0 of 20), Ryan K. Zinke (0 of 20), Robert B. Aderholt (0 of 20), Jake Auchincloss (0 of 20), Mark E. Amodei (0 of 20), Alma S. Adams (0 of 20), Rick W. Allen (0 of 20), Jodey C. Arrington (0 of 20), Mark Alford (0 of 20), Gabe Amo (0 of 20), Yassamin Ansari (0 of 20), Sanford D. Bishop (0 of 20), Cliff Bentz (0 of 20), Stephanie I. Bice (0 of 20), Lauren Boebert (0 of 20), Gus M. Bilirakis (0 of 20), Vern Buchanan (0 of 20), Suzanne Bonamici (0 of 20), Joyce Beatty (0 of 20), Andy Barr (0 of 20), Julia Brownley (0 of 20), Ami Bera (0 of 20), Brian Babin (0 of 20), Donald S. Beyer (0 of 20), Mike Bost (0 of 20), Brendan F. Boyle (0 of 20), Don Bacon (0 of 20), Jack Bergman (0 of 20), Andy Biggs (0 of 20), Troy Balderson (0 of 20), James R. Baird (0 of 20), Tim Burchett (0 of 20), Shontel M. Brown (0 of 20), Aaron Bean (0 of 20), Nikki Budzinski (0 of 20), Josh Brecheen (0 of 20), Becca Balint (0 of 20), Tom Barrett (0 of 20), Michael Baumgartner (0 of 20), Nicholas J. Begich (0 of 20), Wesley Bell (0 of 20), Sheri Biggs (0 of 20), Janelle S. Bynum (0 of 20), Everton Blair (0 of 20), Ken Calvert (0 of 20), James E. Clyburn (0 of 20), Kat Cammack (0 of 20), John R. Carter (0 of 20)
 
 | Record | Score | Held back |
 |---|---|---|
+| Aisha Wahab | 107 | 1 official act, fewer than 3 |
+| Everton Blair | 97 | no |
+| Greg Casar | 89 | no |
+| Diana DeGette | 89 | no |
+| Adriano Espaillat | 89 | no |
+| Sarah Elfreth | 89 | no |
+| Jesús G. "Chuy" García | 89 | no |
+| Sara Jacobs | 89 | no |
 | Claire Valdez | 89 | no |
+| Gregory W. Meeks | 89 | no |
+| Christian D. Menefee | 89 | no |
+| Frank Pallone | 89 | no |
+| Delia C. Ramirez | 89 | no |
+| Luz M. Rivas | 89 | no |
+| Robert C. "Bobby" Scott | 89 | no |
+| Yassamin Ansari | 89 | no |
+| Donald S. Beyer | 89 | no |
+| Joaquin Castro | 76 | no |
+| Katherine M. Clark | 76 | no |
+| Sean Casten | 76 | no |
+| Jasmine Crockett | 76 | no |
+| Herbert C. Conaway | 76 | no |
+| Danny K. Davis | 76 | no |
+| Lloyd Doggett | 76 | no |
+| Suzan K. DelBene | 76 | no |
+| Debbie Dingell | 76 | no |
+| Sharice Davids | 76 | no |
+| Laura Friedman | 76 | no |
+| Robert Garcia | 76 | no |
+| Adelita S. Grijalva | 76 | no |
+| Steny H. Hoyer | 76 | no |
+| Steven Horsford | 76 | no |
+| Jared Huffman | 76 | no |
+| Val T. Hoyle | 76 | no |
+| Glenn Ivey | 76 | no |
+| Henry C. "Hank" Johnson | 76 | no |
+| Hakeem S. Jeffries | 76 | no |
+| Ro Khanna | 76 | no |
+| Raja Krishnamoorthi | 76 | no |
+| John B. Larson | 76 | no |
+| Greg Landsman | 76 | no |
+| Summer L. Lee | 76 | no |
+| Gwen Moore | 76 | no |
+| Lucy McBath | 76 | no |
+| Morgan McGarvey | 76 | no |
+| Kevin Mullin | 76 | no |
+| LaMonica McIver | 76 | no |
+| Jerrold Nadler | 76 | no |
+| Richard E. Neal | 76 | no |
+| Joe Neguse | 76 | no |
+| Ilhan Omar | 76 | no |
+| Johnny Olszewski | 76 | no |
+| Nancy Pelosi | 76 | no |
+| Emily Randall | 76 | no |
+| Janice D. Schakowsky | 76 | no |
+| Greg Stanton | 76 | no |
+| Kim Schrier | 76 | no |
+| Emilia Strong Sykes | 76 | no |
+| Mike Thompson | 76 | no |
+| Norma J. Torres | 76 | no |
+| Rashida Tlaib | 76 | no |
+| Jill N. Tokuda | 76 | no |
+| Derek Tran | 76 | no |
+| Nydia M. Velázquez | 76 | no |
+| Juan Vargas | 76 | no |
+| Bonnie Watson Coleman | 76 | no |
+| Alma S. Adams | 76 | no |
+| Brendan F. Boyle | 76 | no |
+| Wesley Bell | 76 | no |
+| James E. Clyburn | 76 | no |
+| Josh Gottheimer | 71 | no |
+| Maxine Waters | 71 | no |
+| Gabe Amo | 71 | no |
+| Maxine Dexter | 66 | no |
+| Jahana Hayes | 66 | no |
+| Ted Lieu | 66 | no |
+| James P. McGovern | 66 | 20% of its pairs changed winner with the order shown |
+| Analilia Mejia | 66 | no |
+| Jimmy Panetta | 66 | 20% of its pairs changed winner with the order shown |
+| Linda T. Sánchez | 66 | 20% of its pairs changed winner with the order shown |
+| Lauren Underwood | 66 | no |
+| Nikki Budzinski | 66 | 20% of its pairs changed winner with the order shown |
+| Cleo Fields | 61 | no |
+| Shomari Figures | 61 | no |
+| Robin L. Kelly | 61 | no |
+| Grace Meng | 61 | no |
+| Haley M. Stevens | 61 | no |
+| Gabe Vasquez | 61 | no |
+| Ed Case | 57 | no |
+| Jim Costa | 57 | no |
+| Emanuel Cleaver | 57 | no |
+| Kathy Castor | 57 | no |
+| Yvette D. Clarke | 57 | no |
+| Steve Cohen | 57 | no |
+| Joe Courtney | 57 | no |
+| André Carson | 57 | no |
+| Judy Chu | 57 | no |
+| J. Luis Correa | 57 | no |
+| Jason Crow | 57 | no |
+| Gilbert Ray Cisneros | 57 | no |
+| Troy A. Carter | 57 | no |
+| Christopher R. Deluzio | 57 | no |
+| Mark DeSaulnier | 57 | no |
+| Madeleine Dean | 57 | no |
+| Dwight Evans | 57 | no |
+| Bill Foster | 57 | no |
+| Lois Frankel | 57 | no |
+| Lizzie Fletcher | 57 | no |
+| Maxwell Frost | 57 | no |
+| Valerie P. Foushee | 57 | no |
+| Al Green | 57 | no |
+| Sylvia R. Garcia | 57 | no |
+| Daniel S. Goldman | 57 | no |
+| Laura Gillen | 57 | no |
+| Maggie Goodlander | 57 | no |
+| James Gallagher | 57 | no |
+| James A. Himes | 57 | no |
+| Chrissy Houlahan | 57 | no |
+| Jonathan L. Jackson | 57 | no |
+| Julie Johnson | 57 | no |
+| Marcy Kaptur | 57 | no |
+| William R. Keating | 57 | no |
+| Sydney Kamlager-Dove | 57 | no |
+| Timothy M. Kennedy | 57 | no |
+| Teresa Leger Fernandez | 57 | no |
+| Rick Larsen | 57 | no |
+| Stephen F. Lynch | 57 | no |
+| Susie Lee | 57 | no |
 | Janelle Stelson | 57 | no |
+| Mike Levin | 57 | no |
+| George Latimer | 57 | no |
+| Sam T. Liccardo | 57 | no |
+| Kweisi Mfume | 57 | no |
+| Betty McCollum | 57 | no |
+| Doris O. Matsui | 57 | no |
+| Seth Moulton | 57 | no |
+| Joseph D. Morelle | 57 | no |
+| Frank J. Mrvan | 57 | no |
+| Jared Moskowitz | 57 | no |
+| Seth Magaziner | 57 | no |
+| Robert Menendez | 57 | no |
+| Jennifer L. McClellan | 57 | no |
+| John W. Mannion | 57 | no |
+| April McClain Delaney | 57 | no |
+| Kelly Morrison | 57 | no |
+| Kristen McDonald Rivet | 57 | no |
+| Sarah McBride | 57 | no |
+| Dave Min | 57 | no |
+| Mark Pocan | 57 | no |
+| Chris Pappas | 57 | no |
+| Ayanna Pressley | 57 | no |
+| Brittany Pettersen | 57 | no |
+| Nellie Pou | 57 | no |
+| Mike Quigley | 57 | no |
+| Deborah K. Ross | 57 | no |
+| Patrick Ryan | 57 | no |
+| Raul Ruiz | 57 | no |
+| Jamie Raskin | 57 | no |
+| Josh Riley | 57 | no |
+| Brad Sherman | 57 | no |
+| Marilyn Strickland | 57 | no |
+| Terri A. Sewell | 57 | no |
+| Darren Soto | 57 | no |
+| Mary Gay Scanlon | 57 | no |
+| Melanie A. Stansbury | 57 | no |
+| Hillary J. Scholten | 57 | no |
+| Eric Sorensen | 57 | no |
+| Andrea Salinas | 57 | no |
+| Suhas Subramanyam | 57 | no |
+| Lateefah Simon | 57 | no |
+| Bennie G. Thompson | 57 | no |
+| Dina Titus | 57 | no |
+| Paul Tonko | 57 | no |
+| Lori Trahan | 57 | no |
+| Ritchie Torres | 57 | no |
+| Shri Thanedar | 57 | no |
+| Marc A. Veasey | 57 | no |
+| Eugene Simon Vindman | 57 | no |
+| Nikema Williams | 57 | no |
+| Debbie Wasserman Schultz | 57 | no |
+| Frederica S. Wilson | 57 | no |
+| George Whitesides | 57 | no |
+| James R. Walkinshaw | 57 | no |
+| Jake Auchincloss | 57 | no |
+| Sanford D. Bishop | 57 | no |
+| Suzanne Bonamici | 57 | no |
+| Joyce Beatty | 57 | no |
+| Julia Brownley | 57 | no |
+| Ami Bera | 57 | no |
+| Shontel M. Brown | 57 | no |
+| Becca Balint | 57 | no |
+| Janelle S. Bynum | 57 | no |
+| Vicente Gonzalez | 52 | no |
+| Donald Norcross | 52 | no |
+| Veronica Escobar | 48 | no |
+| John Garamendi | 48 | no |
+| Zoe Lofgren | 48 | no |
+| Chellie Pingree | 48 | no |
 | Houston Gaines | 44 | no |
+| Mike Carey | 39 | no |
+| Monica De La Cruz | 39 | no |
+| Clay Fuller | 39 | no |
+| Nick LaLota | 39 | no |
+| Michael Lawler | 39 | no |
 | Steve Toth | 39 | no |
+| Thomas Massie | 39 | no |
+| Gregory F. Murphy | 39 | no |
+| Max L. Miller | 39 | no |
+| Ryan Mackenzie | 39 | no |
+| Zachary Nunn | 39 | no |
+| Maria Elvira Salazar | 39 | no |
+| David G. Valadao | 39 | no |
+| Derrick Van Orden | 39 | no |
+| Robert J. Wittman | 39 | no |
+| Carlos A. Gimenez | 35 | no |
+| J. French Hill | 35 | no |
+| John James | 35 | no |
+| Jefferson Shreve | 35 | no |
+| Jefferson Van Drew | 35 | no |
+| Matt Van Epps | 35 | no |
+| Don Bacon | 35 | no |
+| Tom Cole | 31 | no |
+| Eric A. "Rick" Crawford | 31 | no |
+| Earl L. "Buddy" Carter | 31 | no |
+| James Comer | 31 | no |
+| Mike Collins | 31 | no |
+| Juan Ciscomani | 31 | no |
+| Jeff Crank | 31 | no |
+| Mario Diaz-Balart | 31 | no |
+| Scott DesJarlais | 31 | no |
+| Neal P. Dunn | 31 | no |
+| Troy Downing | 31 | no |
+| Jake Ellzey | 31 | no |
+| Mike Ezell | 31 | no |
+| Chuck Edwards | 31 | no |
+| Tom Emmer | 31 | no |
+| Ron Estes | 31 | no |
+| Gabe Evans | 31 | no |
+| Pat Fallon | 31 | no |
+| Charles J. "Chuck" Fleischmann | 31 | no |
+| Michelle Fischbach | 31 | no |
+| Scott Fitzgerald | 31 | no |
+| Scott Franklin | 31 | no |
+| Mike Flood | 31 | no |
+| Brad Finstad | 31 | no |
+| Russell Fry | 31 | no |
+| Vince Fong | 31 | no |
+| Julie Fedorchak | 31 | no |
+| Sam Graves | 31 | no |
+| Brett Guthrie | 31 | no |
+| H. Morgan Griffith | 31 | no |
+| Lance Gooden | 31 | no |
+| Michael Guest | 31 | no |
+| Craig A. Goldman | 31 | no |
+| Bill Huizenga | 31 | no |
+| Richard Hudson | 31 | no |
+| Diana Harshbarger | 31 | no |
+| Ashley Hinson | 31 | no |
+| Erin Houchin | 31 | no |
+| Wesley Hunt | 31 | no |
+| Abraham J. Hamadeh | 31 | no |
+| Mike Haridopolos | 31 | no |
+| Pat Harrigan | 31 | no |
+| Darrell Issa | 31 | no |
+| Jim Jordan | 31 | no |
+| Mike Johnson | 31 | no |
+| Dusty Johnson | 31 | no |
+| John Joyce | 31 | no |
+| Ronny Jackson | 31 | no |
+| Brian Jack | 31 | no |
+| Mike Kelly | 31 | no |
+| Trent Kelly | 31 | no |
+| David Kustoff | 31 | no |
+| Young Kim | 31 | no |
+| Kevin Kiley | 31 | no |
+| Brad Knott | 31 | no |
+| Frank D. Lucas | 31 | no |
+| Robert E. Latta | 31 | no |
+| Barry Loudermilk | 31 | no |
+| Darin LaHood | 31 | no |
+| Julia Letlow | 31 | no |
+| Anna Paulina Luna | 31 | no |
+| Laurel M. Lee | 31 | no |
+| Nicholas A. Langworthy | 31 | no |
+| Morgan Luttrell | 31 | no |
+| Nancy Mace | 31 | no |
+| Nicole Malliotakis | 31 | no |
+| Tracey Mann | 31 | no |
+| Lisa C. McClain | 31 | no |
+| Michael T. McCaul | 31 | no |
+| Tom McClintock | 31 | no |
+| John R. Moolenaar | 31 | no |
+| Brian J. Mast | 31 | no |
+| Daniel Meuser | 31 | no |
+| Carol D. Miller | 31 | no |
+| Blake D. Moore | 31 | no |
+| Mariannette Miller-Meeks | 31 | no |
+| Cory Mills | 31 | no |
+| Richard McCormick | 31 | no |
+| Nathaniel Moran | 31 | no |
+| Celeste Maloy | 31 | no |
+| Mark B. Messmer | 31 | no |
+| Riley M. Moore | 31 | no |
+| Tim Moore | 31 | no |
+| John J. McGuire | 31 | no |
+| Addison P. McDowell | 31 | no |
+| Troy E. Nehls | 31 | no |
+| Dan Newhouse | 31 | no |
+| Jay Obernolte | 31 | no |
+| Burgess Owens | 31 | no |
+| Gary J. Palmer | 31 | no |
+| Jimmy Patronis | 31 | no |
+| Harold Rogers | 31 | no |
+| Mike D. Rogers | 31 | no |
+| John H. Rutherford | 31 | no |
+| Guy Reschenthaler | 31 | no |
+| John W. Rose | 31 | no |
+| Michael A. Rulli | 31 | no |
+| Christopher H. Smith | 31 | no |
+| Michael K. Simpson | 31 | no |
+| Adrian Smith | 31 | no |
+| Marlin A. Stutzman | 31 | no |
+| Austin Scott | 31 | no |
+| Elise M. Stefanik | 31 | no |
+| Lloyd Smucker | 31 | no |
+| Pete Stauber | 31 | no |
+| Dale W. Strong | 31 | no |
+| Michael R. Turner | 31 | no |
+| Glenn Thompson | 31 | no |
+| Claudia Tenney | 31 | no |
+| David J. Taylor | 31 | no |
+| Beth Van Duyne | 31 | no |
+| Joe Wilson | 31 | no |
+| Tim Walberg | 31 | no |
+| Daniel Webster | 31 | no |
+| Steve Womack | 31 | no |
+| Ann Wagner | 31 | no |
+| Randy K. Weber Sr. | 31 | no |
+| Roger Williams | 31 | no |
+| Bruce Westerman | 31 | no |
+| Tony Wied | 31 | no |
+| Rudy Yakym | 31 | no |
+| Robert B. Aderholt | 31 | no |
+| Mark E. Amodei | 31 | no |
+| Rick W. Allen | 31 | no |
+| Jodey C. Arrington | 31 | no |
+| Mark Alford | 31 | no |
+| Cliff Bentz | 31 | no |
+| Stephanie I. Bice | 31 | no |
+| Gus M. Bilirakis | 31 | no |
+| Vern Buchanan | 31 | no |
+| Andy Barr | 31 | no |
+| Brian Babin | 31 | no |
+| Mike Bost | 31 | no |
+| Jack Bergman | 31 | no |
+| Troy Balderson | 31 | no |
+| James R. Baird | 31 | no |
+| Tim Burchett | 31 | no |
+| Michael Baumgartner | 31 | no |
+| Nicholas J. Begich | 31 | no |
+| Sheri Biggs | 31 | no |
+| Ken Calvert | 31 | no |
+| John R. Carter | 31 | no |
+| Steve Scalise | 26 | no |
+| Jason Smith | 26 | no |
+| Warren Davidson | 26 | no |
+| Randy Feenstra | 26 | no |
+| Russ Fulcher | 26 | no |
+| David Rouzer | 26 | no |
+| Derek Schmidt | 26 | no |
+| Aaron Bean | 26 | no |
+| Michael Cloud | 21 | no |
+| Dan Crenshaw | 21 | no |
+| Virginia Foxx | 21 | no |
+| Glenn Grothman | 21 | no |
+| Mark Harris | 21 | no |
+| Mike Kennedy | 21 | no |
+| Barry Moore | 21 | no |
+| Ralph Norman | 21 | no |
+| Robert F. Onder | 21 | no |
+| Pete Sessions | 21 | no |
+| David Schweikert | 21 | no |
+| W. Gregory Steube | 21 | no |
+| William R. Timmons | 21 | no |
+| Ryan K. Zinke | 21 | no |
+| Tom Barrett | 21 | no |
+| Kat Cammack | 21 | no |
+| Clay Higgins | 16 | no |
+| Andrew Ogles | 16 | no |
+| Elijah Crane | 10 | no |
+| Randy Fine | 10 | no |
+| Paul A. Gosar | 10 | no |
+| Brandon Gill | 10 | no |
+| Harriet M. Hageman | 10 | no |
+| Mary E. Miller | 10 | no |
+| Victoria Spartz | 10 | no |
+| Keith Self | 10 | no |
+| Thomas P. Tiffany | 10 | no |
+| Lauren Boebert | 10 | no |
+| Andy Biggs | 10 | no |
+| Josh Brecheen | 10 | no |
 
 ## Calibration
 
-- Still to rate: Alexandria Ocasio-Cortez (built) (0 of 20), Alexandria Ocasio-Cortez (exact) (0 of 20), Jared Golden (built) (0 of 20), Jared Golden (exact) (0 of 20), Pete Aguilar (built) (0 of 20), Pete Aguilar (exact) (0 of 20), Rosa DeLauro (built) (0 of 20), Mark Takano (built) (0 of 20), Josh Harder (built) (0 of 20), Byron Donalds (built) (0 of 20), Adam Smith (built) (0 of 20)
+- Mean gap: 6.2 points. Largest: 39 points.
+- The calibration line (mean gap of 5 points or less, none more than 10) holds: no
 
 | Subject | Copy | Subject's score | Copy's score | Gap |
 |---|---|---|---|---|
@@ -156,6 +553,8 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Brad Schneider | petitions | 64 | 57 | -8 |
 | Brad Schneider | reach | 64 | 57 | -8 |
 | Brad Schneider | votes | 64 | 76 | 12 |
+| Alexandria Ocasio-Cortez | built | 96 | 89 | -7 |
+| Alexandria Ocasio-Cortez | exact | 96 | 89 | -7 |
 | Alexandria Ocasio-Cortez | petitions | 96 | 57 | -39 |
 | Alexandria Ocasio-Cortez | reach | 96 | 89 | -7 |
 | Alexandria Ocasio-Cortez | statements | 96 | 76 | -20 |
@@ -178,12 +577,17 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | August Pfluger | exact | 24 | 26 | 2 |
 | August Pfluger | reach | 24 | 31 | 7 |
 | August Pfluger | votes | 24 | 10 | -14 |
+| Jared Golden | built | 77 | 76 | 0 |
+| Jared Golden | exact | 77 | 76 | 0 |
 | Jared Golden | petitions | 77 | 57 | -20 |
 | Jared Golden | reach | 77 | 61 | -16 |
 | Jared Golden | votes | 77 | 71 | -6 |
+| Pete Aguilar | built | 80 | 76 | -4 |
+| Pete Aguilar | exact | 80 | 76 | -4 |
 | Pete Aguilar | petitions | 80 | 57 | -23 |
 | Pete Aguilar | reach | 80 | 61 | -19 |
 | Pete Aguilar | votes | 80 | 76 | -4 |
+| Rosa DeLauro | built | 90 | 89 | -1 |
 | Angie Craig | built | 76 | 76 | 0 |
 | Don Davis | built | 54 | 57 | 3 |
 | Don Davis | petitions | 54 | 57 | 3 |
@@ -194,8 +598,10 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Henry Cuellar | built | 57 | 57 | 0 |
 | Henry Cuellar | petitions | 57 | 57 | 0 |
 | Henry Cuellar | reach | 57 | 57 | 0 |
+| Mark Takano | built | 93 | 89 | -4 |
 | Mark Takano | petitions | 93 | 76 | -16 |
 | Mark Takano | reach | 93 | 89 | -4 |
+| Josh Harder | built | 59 | 57 | -2 |
 | Josh Harder | petitions | 59 | 57 | -2 |
 | Josh Harder | reach | 59 | 48 | -11 |
 | Rob Bresnahan | built | 42 | 39 | -3 |
@@ -205,8 +611,10 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 | Nanette Barragán | built | 69 | 76 | 8 |
 | Salud Carbajal | built | 61 | 57 | -4 |
 | Tom Kean Jr. | built | 40 | 39 | 0 |
+| Byron Donalds | built | 21 | 21 | 0 |
 | David Joyce | built | 36 | 39 | 3 |
 | Tom Suozzi | built | 61 | 57 | -4 |
+| Adam Smith | built | 75 | 76 | 1 |
 | Scott Peters | built | 56 | 57 | 1 |
 | Brian Fitzpatrick | built | 48 | 57 | 9 |
 | Eric Burlison | built | 7 | 10 | 3 |
@@ -216,13 +624,14 @@ Question put to the rater: Which record's position, as its evidence shows it, is
 
 - Comparisons: 728 of 2450 through Claude Code
 - Wording-test comparisons: 1416 of 4655 through Claude Code
-- Claude Code 2.1.341, config folder 35a7dde3-cb65-483c-a0d7-9ef172504fc3: 2144 answers
+- Placement comparisons: 8160 of 9640 through Claude Code
+- Claude Code 2.1.341, config folder 35a7dde3-cb65-483c-a0d7-9ef172504fc3: 10304 answers
 - Close check, Claude Code 2.1.341, config folder 35a7dde3-cb65-483c-a0d7-9ef172504fc3: 314 answers of 314 planned, agreement with the API 93%, consistency across orders 94%, each needing 87%, holds: yes
 - After-run check: 364 changed pairs, agreement across orders 99%, needed 94% (the API's 99% at the same distances, less 5%), holds: yes
 - Won by the record listed first: Claude Code 50%, API 50%
 - Same winner as the old API answer, by distance apart: under 3: 14 of 22, 3 to 5: 17 of 22, 5 to 10: 54 of 66, 10 or more: 611 of 618
 - Move of each changed record's score, largest first: Jared Golden 14.1, Adam Smith -6.2, Pete Aguilar 4.9, Rosa DeLauro 3.8, Alexandria Ocasio-Cortez 3.3, Byron Donalds -1.1, Josh Harder 0.7, Mark Takano -0.1 points
-- Input tokens per Claude Code answer: mean 3559, mean extra beyond the request 1468
+- Input tokens per Claude Code answer: mean 3270, mean extra beyond the request 1419
 
 ## Held back from the site
 
