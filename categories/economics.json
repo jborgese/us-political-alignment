@@ -112,5 +112,15 @@
         }
       ]
     }
-  ]
+  ],
+  "labels": {
+    "sort": "You sort proposed laws, amendments and petitions by how broadly they would change taxes or the rules that govern markets and work, such as rules on wages, hours, unions, competition, lending or consumer protection.",
+    "classes": {
+      "a1": "it creates a new tax or body of rules that reaches the general population or a whole kind of income, trade or work, repeals a whole tax or body of rules outright, or replaces one with another, such as a tax on wealth, a national sales tax in place of the income tax, or ending the estate tax.",
+      "a2": "it changes the rates of a broad tax, or the level a rule sets for most workers or firms, across the board, such as income tax brackets or the national minimum wage; or it changes who or what a whole existing tax or body of rules covers, such as who is owed overtime pay; or it creates a national tax or rule with a narrower purpose, such as a tax on share buybacks.",
+      "b": "it changes what a whole tax counts as income or allows as a deduction or credit across a broad category, such as the tax on capital gains or the deduction for state and local taxes, or what a whole body of rules requires of all the firms or workers it covers, such as the notice every employer must give before layoffs.",
+      "c": "it is aimed at a subgroup or a single item: people defined by one condition or by occupation; one industry, product or kind of firm; one place or community; a single tax break with a narrow base; a pilot; or a rule on how agencies collect taxes or enforce rules that changes no tax or rule directly."
+    },
+    "rule": "A change for a subgroup is c even when it changes a tax rate or who a rule covers. If it changes no tax or rule on markets or work, answer c."
+  }
 }

@@ -111,5 +111,15 @@
         }
       ]
     }
-  ]
+  ],
+  "labels": {
+    "sort": "You sort proposed laws, amendments and petitions by how broadly they would change who may come to and stay in the country, how immigration law is enforced, or the rights of migrants and their path to citizenship.",
+    "classes": {
+      "a1": "it creates a new route to admission, legal status or citizenship open to most people in a whole category, ends a whole route outright, or replaces one with another, such as legal status for most people without it, ending birthright citizenship, or a points system in place of family-based visas.",
+      "a2": "it changes who is eligible for a whole existing route to admission or status, how many it admits, or how immigration law is enforced or funded across the board, such as the yearly refugee ceiling, requiring every employer to verify work eligibility, or the enforcement budget as a whole; or it creates a national program with a narrower purpose. A state option to take part in enforcing immigration law is a2.",
+      "b": "it changes the rights, benefits, procedures or fees that apply to everyone in a broad category, such as all asylum seekers, all visa holders, or all noncitizens facing removal.",
+      "c": "it is aimed at a subgroup or a single item: people from one country, of one occupation or with one condition; one place, border section or facility; one offense; one form or procedure; a pilot; or a rule on how agencies act that changes no admission, status or right directly."
+    },
+    "rule": "A change for a subgroup is c even when it changes eligibility or status. If it changes no immigration rule, answer c."
+  }
 }
