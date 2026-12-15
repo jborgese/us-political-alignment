@@ -100,7 +100,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 
 **Navigation hints:**
 
-- New issue category? Add `categories/<id>.json`, `events/<id>.json`, and `packets/<id>/`, plus its policy areas in `votes.json` so the vote listener sorts votes under it. No code changes. It reaches the site only when `site/categories.json` marks it published; an id that file does not list also needs an entry there and an `issue-<id>` icon in `src/markup.ts`.
+- New issue category? Add `categories/<id>.json`, `events/<id>.json`, and `packets/<id>/`, plus its policy areas in `votes.json` so the vote listener sorts votes under it, and a `labels` block in its category file before its acts are labeled. No code changes. It reaches the site only when `site/categories.json` marks it published; an id that file does not list also needs an entry there and an `issue-<id>` icon in `src/markup.ts`.
 - New check on what a record may contain? `src/ratingSet.ts`. The rules for writing evidence are in `README.md`.
 - Anything that changes what the rater is sent, label requests included? `src/comparisons.ts`, and nowhere else.
 - Anything a reader of the site sees? `src/site.ts` builds each category page's data and markup, `src/chambers.ts` its chamber diagrams, `src/home.ts` the overview, and `src/markup.ts` what they share; `site/` styles them and handles selection.

@@ -5,11 +5,11 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "../src/comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
 import { labelCategory, labelWithBackup } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
-import { cliIdentity, cliUsage } from "./fixtures.ts"
+import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
 vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
@@ -20,6 +20,7 @@ vi.mock("../src/billSources.ts", async (importOriginal) => ({
 
 const CATEGORY_ID = "welfare-health"
 const MODEL = "test-model"
+const SYSTEM = buildLabelSystemPrompt(CATEGORY_ID, { labels: TEST_LABELS })
 
 const toLabel = [
   { key: "119-hr-1", title: "Care Act 1", text: "Summary of bill 1." },
@@ -51,6 +52,8 @@ const readDraws = async (root: string): Promise<unknown[]> =>
 const writeProject = async (labels?: Record<string, string>): Promise<string> => {
   const root = await mkdtemp(path.join(tmpdir(), "label-"))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
+  await mkdir(path.join(root, "categories"), { recursive: true })
+  await writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile(TEST_LABELS)))
   await mkdir(path.join(root, ".cache", "to-label"), { recursive: true })
   await writeFile(path.join(root, ".cache", "to-label", `${CATEGORY_ID}.json`), JSON.stringify(toLabel))
   if (labels) {
@@ -59,6 +62,9 @@ const writeProject = async (labels?: Record<string, string>): Promise<string> =>
   }
   return root
 }
+
+const dropClasses = (root: string): Promise<void> =>
+  writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile()))
 
 const readJsonAt = async (root: string, file: string): Promise<unknown> => JSON.parse(await readFile(path.join(root, file), "utf8"))
 
@@ -81,7 +87,7 @@ describe("labelCategory", () => {
     expect(submit).toHaveBeenCalledWith([
       {
         id: "label-0",
-        system: LABEL_SYSTEM_PROMPT,
+        system: SYSTEM,
         message: "<title>\nCare Act 2\n</title>\n\n<text>\nNo summary or text is available.\n</text>",
       },
     ])
@@ -149,10 +155,19 @@ describe("labelCategory", () => {
   })
 
   it("asks for records to run first when there is no list of acts to label", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "label-"))
-    onTestFinished(() => rm(root, { recursive: true, force: true }))
+    const root = await writeProject()
+    await rm(path.join(root, ".cache"), { recursive: true })
 
     await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("Run records first.")
+  })
+
+  it("refuses an issue with no label classes before submitting anything", async () => {
+    const root = await writeProject()
+    await dropClasses(root)
+
+    await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow(`categories/${CATEGORY_ID}.json has no "labels" block`)
+    expect(createBatchLabeler).not.toHaveBeenCalled()
+    await expect(readFile(path.join(root, "runs", CATEGORY_ID, "labels-batch.json"))).rejects.toThrow("ENOENT")
   })
 })
 
@@ -216,7 +231,7 @@ describe("labelWithBackup", () => {
     await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
 
     expect(label).toHaveBeenCalledWith({
-      system: LABEL_SYSTEM_PROMPT,
+      system: SYSTEM,
       message: buildLabelMessage({ title: "Care Act 1", text: "Summary of bill 1." }),
     })
   })
@@ -254,6 +269,15 @@ describe("labelWithBackup", () => {
     expect(label).not.toHaveBeenCalled()
   })
 
+  it("refuses an issue with no label classes before checking the gate", async () => {
+    const root = await writeProject()
+    await dropClasses(root)
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(`categories/${CATEGORY_ID}.json has no "labels" block`)
+    expect(labelCheckHolds).not.toHaveBeenCalled()
+    expect(label).not.toHaveBeenCalled()
+  })
+
   it("refuses until the label check holds, judged on the API's answers", async () => {
     vi.mocked(labelCheckHolds).mockReturnValue(false)
     const root = await writeProject({})
@@ -262,7 +286,7 @@ describe("labelWithBackup", () => {
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-check.jsonl"), `${JSON.stringify(checkAnswer)}\n`)
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(`Run label-check ${CATEGORY_ID} first.`)
-    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL, cliIdentity)
+    expect(labelCheckHolds).toHaveBeenCalledWith([fromApi], [checkAnswer], MODEL, cliIdentity, SYSTEM)
     expect(label).not.toHaveBeenCalled()
   })
 
@@ -274,7 +298,7 @@ describe("labelWithBackup", () => {
     const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, { onLabeled: (line, done) => seen.push([line.key, done]) })
 
     expect(outcome).toEqual({ status: "complete", answered: 1, changed: 0 })
-    expect(label).toHaveBeenCalledWith({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(toLabel[0]) })
+    expect(label).toHaveBeenCalledWith({ system: SYSTEM, message: buildLabelMessage(toLabel[0]) })
     expect(seen).toEqual([["119-hr-1", 1]])
     expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })

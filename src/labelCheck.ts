@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
 
-import { buildLabelMessage, LABEL_SYSTEM_PROMPT } from "./comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt } from "./comparisons.ts"
 import {
   hasIdentity,
   isApiDraw,
+  loadCategory,
   loadLabelCheckAnswers,
   loadLabelDraws,
   pathsFor,
@@ -70,13 +71,19 @@ export const sampleActs = (draws: ApiLabelDraw[], count: number): LabelSample =>
   }
 }
 
-export const labelPromptHash = (): string => shortHash(`${LABEL_SYSTEM_PROMPT}\n${LABEL_OUTPUT_SCHEMA}`)
+export const labelPromptHash = (system: string): string => shortHash(`${system}\n${LABEL_OUTPUT_SCHEMA}`)
 
 export const labelTextHash = (request: { title: string; text: string | null }): string => shortHash(buildLabelMessage(request))
 
-export const currentCheckAnswers = (answers: LabelCheckAnswer[], sample: LabelSample, model: string, identity: CliIdentity): LabelCheckAnswer[] => {
+export const currentCheckAnswers = (
+  answers: LabelCheckAnswer[],
+  sample: LabelSample,
+  model: string,
+  identity: CliIdentity,
+  system: string,
+): LabelCheckAnswer[] => {
   const sampled = new Set([...sample.twice, ...sample.once])
-  const promptHash = labelPromptHash()
+  const promptHash = labelPromptHash(system)
   const counted = answers.filter(
     (answer) => sampled.has(answer.key) && answer.model === model && answer.promptHash === promptHash && hasIdentity(answer, identity),
   )
@@ -121,22 +128,23 @@ export const checkLabeler = async (
   onAnswer: (progress: LabelCheckProgress) => void,
 ): Promise<LabelCheckResult> => {
   const paths = pathsFor(root, categoryId)
+  const system = buildLabelSystemPrompt(categoryId, await loadCategory(paths.category))
   const draws = (await loadLabelDraws(paths.labelDraws)).filter(isApiDraw)
   refuseOtherLabelModel(categoryId, draws, model)
   const sample = sampleActs(draws, CHECKED_ACTS)
   const requests = await buildLabelRequests(root, [...sample.twice, ...sample.once])
   const textHashes = new Map(requests.map((request) => [request.key, labelTextHash(request)]))
-  const earlier = currentCheckAnswers(await loadLabelCheckAnswers(paths.labelCheck), sample, model, await labeler.identity()).filter(
+  const earlier = currentCheckAnswers(await loadLabelCheckAnswers(paths.labelCheck), sample, model, await labeler.identity(), system).filter(
     (answer) => answer.textHash === textHashes.get(answer.key),
   )
   const answered = new Set(earlier.map(({ key }) => key))
   const unanswered = requests.filter(({ key }) => !answered.has(key))
   const firstReach = new Map([...answersByKey(draws)].map(([key, answers]) => [key, answers[0].reach]))
-  const promptHash = labelPromptHash()
+  const promptHash = labelPromptHash(system)
   const fresh = await inSequence(
     unanswered.map((request, index) => ({ request, index })),
     async ({ request, index }) => {
-      const { label, deliberated, usage } = await labeler.label({ system: LABEL_SYSTEM_PROMPT, message: buildLabelMessage(request) })
+      const { label, deliberated, usage } = await labeler.label({ system, message: buildLabelMessage(request) })
       const answer: LabelCheckAnswer = {
         key: request.key,
         reach: label.reach,
@@ -159,8 +167,8 @@ export const checkLabeler = async (
   return { ...summary, holds: summary.holds && answers.length === requests.length, file: paths.labelCheck }
 }
 
-export const labelCheckHolds = (draws: ApiLabelDraw[], answers: LabelCheckAnswer[], model: string, identity: CliIdentity): boolean => {
+export const labelCheckHolds = (draws: ApiLabelDraw[], answers: LabelCheckAnswer[], model: string, identity: CliIdentity, system: string): boolean => {
   const sample = sampleActs(draws, CHECKED_ACTS)
-  const current = currentCheckAnswers(answers, sample, model, identity)
+  const current = currentCheckAnswers(answers, sample, model, identity, system)
   return current.length === sample.twice.length + sample.once.length && summarizeLabelCheck(draws, sample, current).holds
 }

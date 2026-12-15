@@ -111,5 +111,15 @@
         }
       ]
     }
-  ]
+  ],
+  "labels": {
+    "sort": "You sort proposed laws, amendments and petitions by how broadly they would change limits on greenhouse gases and other pollution, support for or limits on kinds of energy, the protection of land, water and wildlife, or environmental review.",
+    "classes": {
+      "a1": "it creates a new program or body of rules that reaches the whole economy or a whole kind of emission, energy or resource, repeals a whole program or law outright, or replaces one with another, such as a national price or cap on greenhouse gas emissions, or repealing the law that protects endangered species.",
+      "a2": "it changes what a whole existing program or law covers, how strictly it applies, or its funding across the board, such as whether the clean air law covers greenhouse gases, which projects need environmental review, or every tax credit for clean power; or it creates a national program with a narrower purpose. A state option or waiver to change a whole program is a2.",
+      "b": "it changes the limits on, or support for, a broad category of sources, fuels or lands across the country, such as all power plants, all new vehicles, all oil and gas leases, or all public lands.",
+      "c": "it is aimed at a subgroup or a single item: one place, site, project, river or park; one species; one company or facility; one product or chemical; a study or pilot; or a rule on how agencies act that changes no limit or support directly."
+    },
+    "rule": "A change for one place, project or species is c even when its effect is large. If it changes no such limit, support or protection, answer c."
+  }
 }

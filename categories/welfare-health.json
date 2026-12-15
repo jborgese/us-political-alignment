@@ -112,5 +112,15 @@
       ]
     }
   ],
-  "weighing": "Judge the changes a record supports or opposes, whether it enacted them in government, voted on them, pressed for them, or seeks them, by their direction and size. Judge the size of what a record supports, not what it had the power to achieve: a record that backs every change in one direction put before it and seeks larger ones supports more change in that direction than one that enacted smaller changes. The tier shows how firmly an item commits the actor, not how large the change is; where a record's items point in opposite directions, the higher tier governs. A vote against a change counts as support for what the change would have removed, unless the record shows it opposed the change for not going far enough, for example by backing more generous versions of it; then it counts as support for going further. The health coverage and income support a record inherited are not part of its position."
+  "weighing": "Judge the changes a record supports or opposes, whether it enacted them in government, voted on them, pressed for them, or seeks them, by their direction and size. Judge the size of what a record supports, not what it had the power to achieve: a record that backs every change in one direction put before it and seeks larger ones supports more change in that direction than one that enacted smaller changes. The tier shows how firmly an item commits the actor, not how large the change is; where a record's items point in opposite directions, the higher tier governs. A vote against a change counts as support for what the change would have removed, unless the record shows it opposed the change for not going far enough, for example by backing more generous versions of it; then it counts as support for going further. The health coverage and income support a record inherited are not part of its position.",
+  "labels": {
+    "sort": "You sort proposed laws, amendments and petitions by how broadly they would change public programs that provide health coverage, cash, food or housing aid.",
+    "classes": {
+      "a1": "it creates a new program open to the general population or covering a whole kind of aid, repeals a whole program outright, or replaces one with another, such as one public health plan for everyone or a public plan anyone may buy.",
+      "a2": "it changes who is eligible for a whole existing program, or its financing across the board, including making an existing program universal; or it creates a national program with a narrower purpose, such as buying local food for food banks. A state option or waiver to change a whole program is a2, even when it would let a state create a universal program.",
+      "b": "it changes what a whole program covers across a broad category of care or benefits, or what all of its enrollees pay.",
+      "c": "it is aimed at a subgroup or a single item: people defined by one condition, by immigration status or by occupation; one place or community; one type of provider; one service, procedure or drug; a pilot; or a rule on how insurers or administrators act that changes no coverage or cost directly."
+    },
+    "rule": "A change for a subgroup is c even when it changes eligibility. If it changes no such program, answer c."
+  }
 }
