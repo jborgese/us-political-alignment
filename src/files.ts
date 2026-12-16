@@ -263,6 +263,7 @@ const apiLabelDrawSchema = z.strictObject({
   model: z.string().min(1),
   batchId: z.string().min(1),
   drawnAt: z.iso.datetime({ offset: true }),
+  promptHash: z.string().min(1),
 })
 
 const cliLabelDrawSchema = z.strictObject({
@@ -273,6 +274,7 @@ const cliLabelDrawSchema = z.strictObject({
   model: z.string().min(1),
   via: z.literal("claude-code"),
   drawnAt: z.iso.datetime({ offset: true }),
+  promptHash: z.string().min(1),
   inputTokens: z.number().int().nonnegative(),
   ...fingerprintShape,
 })
@@ -300,6 +302,7 @@ const pendingLabelsSchema = z.strictObject({
   batchId: z.string().min(1),
   model: z.string().min(1),
   submittedAt: z.iso.datetime(),
+  promptHash: z.string().min(1),
   requests: z.array(z.strictObject({ id: z.string().min(1), key: z.string().regex(BILL_KEY_PATTERN) })),
 })
 

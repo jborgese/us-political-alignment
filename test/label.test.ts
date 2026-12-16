@@ -5,7 +5,7 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
 import { labelCategory, labelWithBackup } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
@@ -36,6 +36,7 @@ const draw = (key: string, reach: string, deliberated: boolean) => ({
   model: MODEL,
   batchId: "batch-0",
   drawnAt: "2026-12-07T21:25:44.973667+00:00",
+  promptHash: labelPromptHash(SYSTEM),
 })
 
 const writeDraws = async (root: string, draws: object[]): Promise<void> => {
@@ -94,6 +95,7 @@ describe("labelCategory", () => {
     expect(await readJsonAt(root, `runs/${CATEGORY_ID}/labels-batch.json`)).toMatchObject({
       batchId: "batch-1",
       model: MODEL,
+      promptHash: labelPromptHash(SYSTEM),
       requests: [{ id: "label-0", key: "119-hr-2" }],
     })
   })
@@ -122,9 +124,24 @@ describe("labelCategory", () => {
         model: MODEL,
         batchId: "batch-1",
         drawnAt: expect.any(String),
+        promptHash: labelPromptHash(SYSTEM),
       },
     ])
     await expect(readFile(path.join(root, `runs/${CATEGORY_ID}/labels-batch.json`))).rejects.toThrow()
+  })
+
+  it("tags collected answers with the batch's hash, not today's", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
+    await writeFile(
+      path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
+      `${JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-07T21:25:44.973Z", promptHash: "earlier-hash", requests: [{ id: "label-0", key: "119-hr-2" }] })}\n`,
+    )
+    collect.mockResolvedValue({ ended: true, labeled: [{ id: "label-0", label: { reach: "c", reason: "A reason." }, deliberated: false }], failed: [] })
+
+    await labelCategory(root, CATEGORY_ID, MODEL)
+
+    expect(await readDraws(root)).toEqual([expect.objectContaining({ key: "119-hr-2", promptHash: "earlier-hash" })])
   })
 
   it("asks again about an act the labeler deliberated on, and not about one it answered without deliberating", async () => {
@@ -198,6 +215,7 @@ describe("labelWithBackup", () => {
     model: MODEL,
     via: "claude-code",
     drawnAt: expect.any(String),
+    promptHash: labelPromptHash(SYSTEM),
     ...cliUsage,
     thinkingTokens: deliberated ? 300 : 0,
   })
@@ -249,7 +267,7 @@ describe("labelWithBackup", () => {
     await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
     await writeFile(
       path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
-      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", requests: [{ id: "label-0", key: "119-hr-1" }] }),
+      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", promptHash: labelPromptHash(SYSTEM), requests: [{ id: "label-0", key: "119-hr-1" }] }),
     )
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(
@@ -324,7 +342,7 @@ describe("labelWithBackup", () => {
 
     const rows = await readDraws(root)
     expect(rows).toHaveLength(1)
-    rows.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
+    rows.forEach((row) => expect(row).toMatchObject({ via: "claude-code", promptHash: labelPromptHash(SYSTEM), ...cliUsage }))
   })
 
   it("asks a deliberated act again until two answers match", async () => {

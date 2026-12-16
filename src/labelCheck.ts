@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { appendFile } from "node:fs/promises"
 
-import { buildLabelMessage, buildLabelSystemPrompt } from "./comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "./comparisons.ts"
 import {
   hasIdentity,
   isApiDraw,
@@ -13,7 +13,7 @@ import {
   type ApiLabelDraw,
   type LabelCheckAnswer,
 } from "./files.ts"
-import { LABEL_OUTPUT_SCHEMA, type CliIdentity, type CliLabeler } from "./rater.ts"
+import type { CliIdentity, CliLabeler } from "./rater.ts"
 import { LINE_MARGIN } from "./raterCheck.ts"
 import { buildLabelRequests } from "./recordBuilder.ts"
 import { inSequence } from "./voteSources.ts"
@@ -70,8 +70,6 @@ export const sampleActs = (draws: ApiLabelDraw[], count: number): LabelSample =>
     once: inSampleOrder(keysWhere((answers) => answers.length === 1 && !answers[0].deliberated), count),
   }
 }
-
-export const labelPromptHash = (system: string): string => shortHash(`${system}\n${LABEL_OUTPUT_SCHEMA}`)
 
 export const labelTextHash = (request: { title: string; text: string | null }): string => shortHash(buildLabelMessage(request))
 

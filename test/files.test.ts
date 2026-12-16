@@ -41,6 +41,7 @@ describe("label draws", () => {
     model: "test-model",
     batchId: "batch-1",
     drawnAt: "2026-12-07T21:25:44.973667+00:00",
+    promptHash: "a1b2c3d4e5f60718",
   })
 
   it("settles a single draw only when the labeler answered without deliberating", () => {
@@ -64,8 +65,8 @@ describe("label draws", () => {
 })
 
 describe("label-draws.jsonl", () => {
-  const apiAnswer = { key: "119-hr-1", reach: "a2", deliberated: true, reason: "A reason.", model: "test-model", batchId: "batch-1", drawnAt: "2026-12-07T21:25:44.973667+00:00" }
-  const claudeCodeAnswer = { key: "119-hr-1", reach: "a2", deliberated: false, reason: "A reason.", model: "test-model", via: "claude-code", drawnAt: "2026-12-09T08:00:00.000Z", inputTokens: 3300 }
+  const apiAnswer = { key: "119-hr-1", reach: "a2", deliberated: true, reason: "A reason.", model: "test-model", batchId: "batch-1", drawnAt: "2026-12-07T21:25:44.973667+00:00", promptHash: "a1b2c3d4e5f60718" }
+  const claudeCodeAnswer = { key: "119-hr-1", reach: "a2", deliberated: false, reason: "A reason.", model: "test-model", via: "claude-code", drawnAt: "2026-12-09T08:00:00.000Z", inputTokens: 3300, promptHash: "a1b2c3d4e5f60718" }
   const writeLines = async (lines: unknown[]): Promise<string> => {
     const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
     onTestFinished(() => rm(dir, { recursive: true, force: true }))
@@ -76,6 +77,11 @@ describe("label-draws.jsonl", () => {
 
   it("holds answers from the API and from Claude Code", async () => {
     expect(await loadLabelDraws(await writeLines([apiAnswer, claudeCodeAnswer]))).toEqual([apiAnswer, claudeCodeAnswer])
+  })
+
+  it("refuses an answer with no promptHash", async () => {
+    const { promptHash: _promptHash, ...untagged } = apiAnswer
+    await expect(loadLabelDraws(await writeLines([untagged]))).rejects.toThrow("is not valid")
   })
 
   it("refuses an answer that claims to come from both", async () => {

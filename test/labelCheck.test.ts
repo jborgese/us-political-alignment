@@ -6,13 +6,12 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
 import type { ApiLabelDraw, LabelCheckAnswer } from "../src/files.ts"
 import {
   checkLabeler,
   currentCheckAnswers,
   labelCheckHolds,
-  labelPromptHash,
   labelTextHash,
   sampleActs,
   summarizeLabelCheck,
@@ -40,6 +39,7 @@ const apiDraw = (key: string, reach: ApiLabelDraw["reach"], deliberated: boolean
   model: MODEL,
   batchId: "batch-0",
   drawnAt: "2026-12-07T21:25:44.973667+00:00",
+  promptHash: labelPromptHash(SYSTEM),
 })
 
 const keyOf = (number: number): string => `119-hr-${number}`
@@ -293,6 +293,7 @@ describe("checkLabeler", () => {
       model: "other-model",
       via: "claude-code",
       drawnAt: "2026-12-09T08:00:00.000Z",
+      promptHash: labelPromptHash(SYSTEM),
       inputTokens: 3300,
     })
     const root = await writeProject([claudeCode(keyOf(1), "c", true), ...draws, claudeCode(keyOf(5), "c", false)])
@@ -397,13 +398,5 @@ describe("labelCheckHolds", () => {
       labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, configFolder: "folder-2" }, SYSTEM),
       labelCheckHolds(draws, unmarked, MODEL, cliIdentity, SYSTEM),
     ]).toEqual([false, false, false])
-  })
-})
-
-describe("labelPromptHash", () => {
-  it("keeps welfare-health's hash, so its saved label check still counts", () => {
-    const category = JSON.parse(readFileSync(new URL("../categories/welfare-health.json", import.meta.url), "utf8"))
-
-    expect(labelPromptHash(buildLabelSystemPrompt("welfare-health", category))).toBe("ed1fec97142af3f0")
   })
 })

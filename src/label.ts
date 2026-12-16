@@ -1,7 +1,7 @@
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { buildLabelMessage, buildLabelSystemPrompt } from "./comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "./comparisons.ts"
 import {
   hasIdentity,
   isApiDraw,
@@ -89,6 +89,7 @@ const collect = async (
           model: pending.model,
           batchId: pending.batchId,
           drawnAt: pending.submittedAt,
+          promptHash: pending.promptHash,
         }),
       ),
   )
@@ -125,7 +126,7 @@ export const labelCategory = async (root: string, categoryId: string, model: str
   const batchId = await createBatchLabeler(model).submit(
     batch.map((item, index) => ({ id: requests[index].id, system, message: buildLabelMessage(item) })),
   )
-  const saved: PendingLabels = { batchId, model, submittedAt: new Date().toISOString(), requests }
+  const saved: PendingLabels = { batchId, model, submittedAt: new Date().toISOString(), promptHash: labelPromptHash(system), requests }
   await mkdir(paths.runDir, { recursive: true })
   await writeFile(paths.labelsBatch, `${JSON.stringify(saved)}\n`)
   return { status: "submitted", batchId, count: batch.length, remaining: remaining.length - batch.length }
@@ -162,6 +163,7 @@ export const labelWithBackup = async (
       `Claude Code has not passed the label check on ${categoryId} with the current instructions and model, under the current Claude Code version and config folder. Run label-check ${categoryId} first.`,
     )
   }
+  const promptHash = labelPromptHash(system)
   const settled = settledLabels(toLabel, labels, draws)
   if (toLabel.some(({ key }) => settled[key] !== labels[key])) await writeLabels(paths.labels, settled)
 
@@ -180,6 +182,7 @@ export const labelWithBackup = async (
       model,
       via: "claude-code",
       drawnAt: new Date().toISOString(),
+      promptHash,
       ...answer.usage,
     }
     await appendFile(paths.labelDraws, `${JSON.stringify(draw)}\n`)

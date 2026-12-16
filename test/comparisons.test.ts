@@ -8,6 +8,7 @@ import {
   buildSystemPrompt,
   describeEvidence,
   fingerprintRecords,
+  labelPromptHash,
   labelTextOf,
   remainingMatchups,
   stabilityMatchups,
@@ -208,5 +209,13 @@ describe("the label request's instructions", () => {
 
   it("refuses an issue with no label classes, naming the file and the block", () => {
     expect(() => buildLabelSystemPrompt("economics", {})).toThrow('categories/economics.json has no "labels" block')
+  })
+})
+
+describe("labelPromptHash", () => {
+  it("hashes welfare-health's instructions alone, so a new printout of the answer format changes nothing", () => {
+    const category = JSON.parse(readFileSync(new URL("../categories/welfare-health.json", import.meta.url), "utf8"))
+
+    expect(labelPromptHash(buildLabelSystemPrompt("welfare-health", category))).toBe("ca6486ca1ad26d81")
   })
 })
