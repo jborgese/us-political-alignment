@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
 import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
 import { loadLabelDraws } from "../src/files.ts"
-import { labelCategory, labelWithBackup, setAsideLabels } from "../src/label.ts"
+import { describeSetAside, labelCategory, labelWithBackup, setAsideLabels } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
 import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
@@ -565,5 +565,61 @@ describe("setAsideLabels", () => {
         { id: "label-1", key: "119-hr-7-a3" },
       ],
     })
+  })
+})
+
+describe("describeSetAside", () => {
+  const outcome = { current: "now-hash", otherHashes: [], setAside: 0, dropped: [], changed: [], written: [] }
+  const reworded = { ...outcome, otherHashes: ["earlier-hash"], setAside: 2, dropped: ["119-hr-1"] }
+  const repaired = { ...outcome, changed: ["119-hr-2"] }
+  const written = { written: [`labels/${CATEGORY_ID}.json`, `runs/${CATEGORY_ID}/label-draws.jsonl`] }
+
+  it("says nothing needs setting aside when every answer is current and the labels match", () => {
+    expect(describeSetAside(CATEGORY_ID, outcome, true)).toEqual([
+      `Every answer in runs/${CATEGORY_ID}/label-draws.jsonl was given under the current label instructions (now-hash), and labels/${CATEGORY_ID}.json matches them. Nothing to set aside.`,
+    ])
+  })
+
+  it("previews a reword and says to undo the edit if it was not meant", () => {
+    expect(describeSetAside(CATEGORY_ID, reworded, false)).toEqual([
+      `Label instructions in categories/${CATEGORY_ID}.json now hash to now-hash.`,
+      `Would move 2 answers given under other instructions (earlier-hash) to runs/${CATEGORY_ID}/label-draws-superseded.jsonl.`,
+      `labels/${CATEGORY_ID}.json: 1 label to drop, 0 labels to change.`,
+      `Nothing was written. If you changed the "labels" block on purpose, run label-set-aside ${CATEGORY_ID} write. If not, undo that change instead.`,
+    ])
+  })
+
+  it("lists every step to label again after a reword", () => {
+    expect(describeSetAside(CATEGORY_ID, { ...reworded, written: [`runs/${CATEGORY_ID}/label-draws-superseded.jsonl`, ...written.written] }, true)).toEqual([
+      `Label instructions in categories/${CATEGORY_ID}.json now hash to now-hash.`,
+      `Moved 2 answers given under other instructions (earlier-hash) to runs/${CATEGORY_ID}/label-draws-superseded.jsonl.`,
+      `labels/${CATEGORY_ID}.json: 1 label dropped, 0 labels changed.`,
+      `Wrote runs/${CATEGORY_ID}/label-draws-superseded.jsonl, labels/${CATEGORY_ID}.json, runs/${CATEGORY_ID}/label-draws.jsonl. To undo, restore them from git.`,
+      "Next:",
+      `1. records ${CATEGORY_ID} preview, so the list to label holds the acts that lost their label.`,
+      `2. label ${CATEGORY_ID}, to label them through the API. label-backup waits until the API has answered under the new instructions and label-check holds again.`,
+      `3. records ${CATEGORY_ID} write before place or place-backup: placements/${CATEGORY_ID}/ still holds records built from the old labels.`,
+      `4. Check the classes given by hand in bills/${CATEGORY_ID}.json and research/${CATEGORY_ID}.json against the new instructions.`,
+    ])
+  })
+
+  it("previews a repair of the labels file without suggesting the instructions changed", () => {
+    expect(describeSetAside(CATEGORY_ID, repaired, false)).toEqual([
+      `labels/${CATEGORY_ID}.json does not match the answers given under the current label instructions (now-hash).`,
+      `labels/${CATEGORY_ID}.json: 0 labels to drop, 1 label to change.`,
+      `Nothing was written. Run label-set-aside ${CATEGORY_ID} write to rebuild labels/${CATEGORY_ID}.json from the answers.`,
+    ])
+  })
+
+  it("lists the steps after a repair without the ones a reword needs", () => {
+    expect(describeSetAside(CATEGORY_ID, { ...repaired, ...written }, true)).toEqual([
+      `labels/${CATEGORY_ID}.json does not match the answers given under the current label instructions (now-hash).`,
+      `labels/${CATEGORY_ID}.json: 0 labels dropped, 1 label changed.`,
+      `Wrote labels/${CATEGORY_ID}.json, runs/${CATEGORY_ID}/label-draws.jsonl. To undo, restore them from git.`,
+      "Next:",
+      `1. records ${CATEGORY_ID} preview, so the list to label holds the acts that lost their label.`,
+      `2. label ${CATEGORY_ID}, to label them through the API.`,
+      `3. records ${CATEGORY_ID} write before place or place-backup: placements/${CATEGORY_ID}/ still holds records built from the old labels.`,
+    ])
   })
 })

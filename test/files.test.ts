@@ -147,6 +147,14 @@ describe("refuseOtherLabelWording", () => {
     )
   })
 
+  it("does not suggest undoing an edit when only the labels file is out of step", () => {
+    expect(() => refuseOtherLabelWording("welfare-health", [{ ...earlier, promptHash: "now-hash" }], { "119-hr-1": "c" }, "now-hash")).toThrow(
+      new Error(
+        "labels/welfare-health.json disagrees with the answers given under the current instructions on 1 act, such as 119-hr-1. Run label-set-aside welfare-health preview to see how rebuilding it from those answers changes it.",
+      ),
+    )
+  })
+
   it("passes when nothing is out of step", () => {
     expect(() => refuseOtherLabelWording("welfare-health", [{ ...earlier, promptHash: "now-hash" }], { "119-hr-1": "b" }, "now-hash")).not.toThrow()
   })

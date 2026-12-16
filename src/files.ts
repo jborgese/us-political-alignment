@@ -608,7 +608,7 @@ export const labelWordingProblems = (draws: LabelDraw[], labels: Labels, promptH
   }
 }
 
-const counted = (count: number, noun: string): string => `${count} ${count === 1 ? noun : `${noun}s`}`
+export const counted = (count: number, noun: string): string => `${count} ${count === 1 ? noun : `${noun}s`}`
 
 export const refuseOtherLabelWording = (categoryId: string, draws: LabelDraw[], labels: Labels, promptHash: string): void => {
   const { otherWording, disagreeing } = labelWordingProblems(draws, labels, promptHash)
@@ -624,7 +624,9 @@ export const refuseOtherLabelWording = (categoryId: string, draws: LabelDraw[], 
       ...(disagreeing.length > 0
         ? [`labels/${categoryId}.json disagrees with the answers given under the current instructions on ${counted(disagreeing.length, "act")}, such as ${disagreeing[0]}.`]
         : []),
-      `Run label-set-aside ${categoryId} preview to see what setting them aside changes. If you did not mean to change the "labels" block, undo that change instead.`,
+      otherWording.length > 0
+        ? `Run label-set-aside ${categoryId} preview to see what setting them aside changes. If you did not mean to change the "labels" block, undo that change instead.`
+        : `Run label-set-aside ${categoryId} preview to see how rebuilding it from those answers changes it.`,
     ].join(" "),
   )
 }

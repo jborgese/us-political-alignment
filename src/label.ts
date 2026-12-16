@@ -3,6 +3,7 @@ import path from "node:path"
 
 import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "./comparisons.ts"
 import {
+  counted,
   hasIdentity,
   isApiDraw,
   isSettled,
@@ -249,4 +250,36 @@ export const setAsideLabels = async (root: string, categoryId: string, { write }
   await writeFile(paths.labelDraws, asLines(kept))
   const written = [...(otherWording.length > 0 ? [paths.labelDrawsSuperseded] : []), paths.labels, paths.labelDraws]
   return { ...outcome, written: written.map((file) => path.relative(root, file)) }
+}
+
+export const describeSetAside = (categoryId: string, outcome: SetAsideOutcome, write: boolean): string[] => {
+  if (outcome.setAside === 0 && outcome.dropped.length === 0 && outcome.changed.length === 0) {
+    return [
+      `Every answer in runs/${categoryId}/label-draws.jsonl was given under the current label instructions (${outcome.current}), and labels/${categoryId}.json matches them. Nothing to set aside.`,
+    ]
+  }
+  const reworded = outcome.setAside > 0
+  return [
+    ...(reworded
+      ? [
+          `Label instructions in categories/${categoryId}.json now hash to ${outcome.current}.`,
+          `${write ? "Moved" : "Would move"} ${counted(outcome.setAside, "answer")} given under other instructions (${outcome.otherHashes.join(", ")}) to runs/${categoryId}/label-draws-superseded.jsonl.`,
+        ]
+      : [`labels/${categoryId}.json does not match the answers given under the current label instructions (${outcome.current}).`]),
+    `labels/${categoryId}.json: ${counted(outcome.dropped.length, "label")} ${write ? "dropped" : "to drop"}, ${counted(outcome.changed.length, "label")} ${write ? "changed" : "to change"}.`,
+    ...(write
+      ? [
+          `Wrote ${outcome.written.join(", ")}. To undo, restore them from git.`,
+          "Next:",
+          `1. records ${categoryId} preview, so the list to label holds the acts that lost their label.`,
+          `2. label ${categoryId}, to label them through the API.${reworded ? " label-backup waits until the API has answered under the new instructions and label-check holds again." : ""}`,
+          `3. records ${categoryId} write before place or place-backup: placements/${categoryId}/ still holds records built from the old labels.`,
+          ...(reworded ? [`4. Check the classes given by hand in bills/${categoryId}.json and research/${categoryId}.json against the new instructions.`] : []),
+        ]
+      : [
+          reworded
+            ? `Nothing was written. If you changed the "labels" block on purpose, run label-set-aside ${categoryId} write. If not, undo that change instead.`
+            : `Nothing was written. Run label-set-aside ${categoryId} write to rebuild labels/${categoryId}.json from the answers.`,
+        ]),
+  ]
 }
