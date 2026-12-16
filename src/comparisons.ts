@@ -157,6 +157,8 @@ export const buildLabelSystemPrompt = (categoryId: string, { labels }: Pick<Cate
   ].join("\n")
 }
 
+export const labelPromptHash = (system: string): string => createHash("sha256").update(system).digest("hex").slice(0, 16)
+
 export const buildLabelMessage = ({ title, text }: { title: string; text: string | null }): string =>
   ["<title>", title, "</title>", "", "<text>", text ?? "No summary or text is available.", "</text>"].join("\n")
 

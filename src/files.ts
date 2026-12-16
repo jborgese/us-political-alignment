@@ -263,6 +263,7 @@ const apiLabelDrawSchema = z.strictObject({
   model: z.string().min(1),
   batchId: z.string().min(1),
   drawnAt: z.iso.datetime({ offset: true }),
+  promptHash: z.string().min(1),
 })
 
 const cliLabelDrawSchema = z.strictObject({
@@ -273,6 +274,7 @@ const cliLabelDrawSchema = z.strictObject({
   model: z.string().min(1),
   via: z.literal("claude-code"),
   drawnAt: z.iso.datetime({ offset: true }),
+  promptHash: z.string().min(1),
   inputTokens: z.number().int().nonnegative(),
   ...fingerprintShape,
 })
@@ -300,6 +302,7 @@ const pendingLabelsSchema = z.strictObject({
   batchId: z.string().min(1),
   model: z.string().min(1),
   submittedAt: z.iso.datetime(),
+  promptHash: z.string().min(1),
   requests: z.array(z.strictObject({ id: z.string().min(1), key: z.string().regex(BILL_KEY_PATTERN) })),
 })
 
@@ -402,6 +405,7 @@ export interface CategoryPaths {
   labels: string
   labelsBatch: string
   labelDraws: string
+  labelDrawsSuperseded: string
   research: string
   report: string
   spotCheck: string
@@ -434,6 +438,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     labels: path.join(root, "labels", `${categoryId}.json`),
     labelsBatch: path.join(runDir, "labels-batch.json"),
     labelDraws: path.join(runDir, "label-draws.jsonl"),
+    labelDrawsSuperseded: path.join(runDir, "label-draws-superseded.jsonl"),
     research: path.join(root, "research", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),
@@ -582,6 +587,49 @@ export const isSettled = (draws: LabelDraw[]): boolean =>
 
 export const unsettledKeys = (draws: LabelDraw[]): string[] =>
   [...new Set(draws.map((draw) => draw.key))].filter((key) => !isSettled(draws.filter((draw) => draw.key === key)))
+
+export interface LabelWordingProblems {
+  otherWording: LabelDraw[]
+  disagreeing: string[]
+}
+
+export const labelWordingProblems = (draws: LabelDraw[], labels: Labels, promptHash: string): LabelWordingProblems => {
+  const current = draws.filter((draw) => draw.promptHash === promptHash)
+  const disagrees = ([key, reach]: [string, Reach]): boolean => {
+    const answers = current.filter((draw) => draw.key === key)
+    return answers.length === 0 || labelOf(answers) !== reach
+  }
+  return {
+    otherWording: draws.filter((draw) => draw.promptHash !== promptHash),
+    disagreeing: Object.entries(labels)
+      .filter(disagrees)
+      .map(([key]) => key)
+      .toSorted(),
+  }
+}
+
+export const counted = (count: number, noun: string): string => `${count} ${count === 1 ? noun : `${noun}s`}`
+
+export const refuseOtherLabelWording = (categoryId: string, draws: LabelDraw[], labels: Labels, promptHash: string): void => {
+  const { otherWording, disagreeing } = labelWordingProblems(draws, labels, promptHash)
+  if (otherWording.length === 0 && disagreeing.length === 0) return
+  const savedHashes = [...new Set(otherWording.map((draw) => draw.promptHash))].join(", ")
+  throw new Error(
+    [
+      ...(otherWording.length > 0
+        ? [
+            `runs/${categoryId}/label-draws.jsonl holds ${counted(otherWording.length, "answer")} given under other label instructions (${savedHashes}) than categories/${categoryId}.json gives now (${promptHash}).`,
+          ]
+        : []),
+      ...(disagreeing.length > 0
+        ? [`labels/${categoryId}.json disagrees with the answers given under the current instructions on ${counted(disagreeing.length, "act")}, such as ${disagreeing[0]}.`]
+        : []),
+      otherWording.length > 0
+        ? `Run label-set-aside ${categoryId} preview to see what setting them aside changes. If you did not mean to change the "labels" block, undo that change instead.`
+        : `Run label-set-aside ${categoryId} preview to see how rebuilding it from those answers changes it.`,
+    ].join(" "),
+  )
+}
 
 export const loadResearch = async (file: string): Promise<Research> => parseAs(researchSchema, await readJson(file), file)
 

@@ -257,9 +257,9 @@ Each call used 2,415 to 3,978 input tokens and 143 to 492 output tokens.
 - **Deliberation, group T:** Claude Code deliberates within 5 points of how often the API deliberated on its second answer to the same acts. Across all 635 that was 609 (95.9%). Missing deliberation is the costly error, because an unsteady act would settle on one answer.
 - **Same class, group O:** of the acts Claude Code answers without deliberating, at least 95% match the API's answer. The API never asked these twice, so no measured line exists; Jared set 95% on 8 December 2026, above group T's line because these are the acts the API found easy.
 - It holds when all three pass. A labeler as steady as the API should match it about as often as the API matches itself, as with the backup rater.
-- An answer stays valid while the instructions, the schema, the act's text and the model are unchanged. Each line saves a hash of them, and `label-check` asks a changed act again. It refuses a `RATER_MODEL` other than the one behind the issue's labels.
+- An answer stays valid while the instructions, the act's text and the model are unchanged. Each line saves a hash of them, and `label-check` asks a changed act again. It refuses a `RATER_MODEL` other than the one behind the issue's labels.
 - Only the latest answer for each sampled act counts, in the check and in `label-backup`'s gate, so a rerun that fails also closes the gate. Answers for acts that new API labels pushed out of the sample do not count.
-- `label-backup`'s gate checks that the saved check answers came from the current instructions, schema and model. It does not rebuild the 200 sampled texts on every run, since a changed act text says nothing about whether Claude Code labels like the API.
+- `label-backup`'s gate checks that the saved check answers came from the current instructions and model. It does not rebuild the 200 sampled texts on every run, since a changed act text says nothing about whether Claude Code labels like the API.
 
 **Callouts:**
 - Jared chose the full backup over a tie-break-only one on 8 December 2026 (Appendix A).
@@ -267,6 +267,7 @@ Each call used 2,415 to 3,978 input tokens and 143 to 492 output tokens.
 - After the check, labeling costs about 4,000 input tokens an act: the API run averaged 1.26 answers an act (3,333 for 2,637).
 - H.R. 2763 is settled this way: one more answer, after the check holds.
 - Each issue's label instructions come from the `labels` block of its category file, so each issue needs API labels under its own instructions before its own check can run.
+- Each saved label answer carries a hash of the instructions it was given under. After a change to an issue's `labels` block, the label commands and `records` refuse until `label-set-aside` moves the old answers aside and rebuilds the labels. Jared chose this over ignoring old answers automatically on 15 December 2026.
 
 **Open questions:**
 - None.

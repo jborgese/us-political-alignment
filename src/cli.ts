@@ -5,7 +5,7 @@ import process from "node:process"
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type LabelDraw, type RatingSet } from "./files.ts"
-import { labelCategory, labelWithBackup, type LabelOutcome } from "./label.ts"
+import { describeSetAside, labelCategory, labelWithBackup, setAsideLabels, type LabelOutcome } from "./label.ts"
 import { checkLabeler, type LabelCheckProgress } from "./labelCheck.ts"
 import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
@@ -33,6 +33,7 @@ const USAGE = [
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
   "       node src/cli.ts label-check <category-id>",
   "       node src/cli.ts label-backup <category-id> [limit]",
+  "       node src/cli.ts label-set-aside <category-id> <preview|write>",
   "       node src/cli.ts rate-backup <category-id> [limit]",
   "       node src/cli.ts stability-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
@@ -154,6 +155,12 @@ const labelBackup = async (root: string, categoryId: string, limit?: string): Pr
   const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(await openCliSession(run.model)), { limit: run.limit, onLabeled: describeBackupLabel })
   const said = `Claude Code gave ${outcome.answered} answers, which changed the label of ${outcome.changed} acts.`
   console.log(outcome.status === "limited" ? `${said} ${outcome.remaining} acts still need an answer; run the same command again.` : said)
+}
+
+const labelSetAside = async (root: string, categoryId: string, mode?: string): Promise<void> => {
+  if (mode !== "preview" && mode !== "write") throw new Error(USAGE)
+  const write = mode === "write"
+  console.log(describeSetAside(categoryId, await setAsideLabels(root, categoryId, { write }), write).join("\n"))
 }
 
 const report = async (root: string, categoryId: string): Promise<void> => {
@@ -341,6 +348,7 @@ const COMMANDS = [
   { name: "rater-check", run: raterCheck },
   { name: "label-check", run: labelCheck },
   { name: "label-backup", run: labelBackup },
+  { name: "label-set-aside", run: labelSetAside },
 ]
 
 const main = async (args: string[]): Promise<void> => {

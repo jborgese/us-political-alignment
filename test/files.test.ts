@@ -4,7 +4,21 @@ import path from "node:path"
 
 import { describe, expect, it, onTestFinished } from "vitest"
 
-import { hasIdentity, isSettled, labelOf, loadCategory, loadLabelDraws, loadPlannedCategories, loadRatingSet, unsettledKeys, type LabelDraw } from "../src/files.ts"
+import { buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
+import {
+  hasIdentity,
+  isSettled,
+  labelOf,
+  labelWordingProblems,
+  loadCategory,
+  loadLabelDraws,
+  loadLabels,
+  loadPlannedCategories,
+  loadRatingSet,
+  refuseOtherLabelWording,
+  unsettledKeys,
+  type LabelDraw,
+} from "../src/files.ts"
 import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 
 const writeTemp = async (content: unknown): Promise<string> => {
@@ -41,6 +55,7 @@ describe("label draws", () => {
     model: "test-model",
     batchId: "batch-1",
     drawnAt: "2026-12-07T21:25:44.973667+00:00",
+    promptHash: "a1b2c3d4e5f60718",
   })
 
   it("settles a single draw only when the labeler answered without deliberating", () => {
@@ -63,9 +78,91 @@ describe("label draws", () => {
   })
 })
 
+describe("labelWordingProblems", () => {
+  const answer = (key: string, reach: LabelDraw["reach"], promptHash = "now-hash"): LabelDraw => ({
+    key,
+    reach,
+    deliberated: false,
+    reason: "A reason.",
+    model: "test-model",
+    batchId: "batch-1",
+    drawnAt: "2026-12-07T21:25:44.973667+00:00",
+    promptHash,
+  })
+
+  it("lists the answers given under other instructions", () => {
+    const earlier = [answer("119-hr-1", "b", "earlier-hash"), answer("119-hr-2", "c", "older-hash")]
+
+    expect(labelWordingProblems([...earlier, answer("119-hr-3", "c")], { "119-hr-3": "c" }, "now-hash")).toEqual({ otherWording: earlier, disagreeing: [] })
+  })
+
+  it("finds a label with no current answer behind it", () => {
+    expect(labelWordingProblems([], { "119-hr-2": "b", "119-hr-1": "c" }, "now-hash")).toEqual({ otherWording: [], disagreeing: ["119-hr-1", "119-hr-2"] })
+  })
+
+  it("finds a label other than the one its current answers settle to", () => {
+    expect(labelWordingProblems([answer("119-hr-1", "c")], { "119-hr-1": "a1" }, "now-hash").disagreeing).toEqual(["119-hr-1"])
+  })
+
+  it("accepts an answer whose act has no label yet", () => {
+    expect(labelWordingProblems([answer("119-hr-1", "c")], {}, "now-hash")).toEqual({ otherWording: [], disagreeing: [] })
+  })
+
+  it("finds nothing when the answers and labels match", () => {
+    expect(labelWordingProblems([answer("119-hr-1", "c"), answer("119-hr-2", "a2")], { "119-hr-1": "c", "119-hr-2": "a2" }, "now-hash")).toEqual({
+      otherWording: [],
+      disagreeing: [],
+    })
+  })
+
+  it("finds welfare-health's saved answers and labels in step with its instructions", async () => {
+    const [category, draws, labels] = await Promise.all([
+      loadCategory(path.join("categories", "welfare-health.json")),
+      loadLabelDraws(path.join("runs", "welfare-health", "label-draws.jsonl")),
+      loadLabels(path.join("labels", "welfare-health.json")),
+    ])
+
+    expect(labelWordingProblems(draws, labels, labelPromptHash(buildLabelSystemPrompt("welfare-health", category)))).toEqual({
+      otherWording: [],
+      disagreeing: [],
+    })
+  })
+})
+
+describe("refuseOtherLabelWording", () => {
+  const earlier: LabelDraw = {
+    key: "119-hr-1",
+    reach: "b",
+    deliberated: false,
+    reason: "A reason.",
+    model: "test-model",
+    batchId: "batch-1",
+    drawnAt: "2026-12-07T21:25:44.973667+00:00",
+    promptHash: "earlier-hash",
+  }
+
+  it("names how many answers, both hashes and the command that sets them aside", () => {
+    expect(() => refuseOtherLabelWording("welfare-health", [earlier, { ...earlier, key: "119-hr-2" }], { "119-hr-1": "b" }, "now-hash")).toThrow(
+      'runs/welfare-health/label-draws.jsonl holds 2 answers given under other label instructions (earlier-hash) than categories/welfare-health.json gives now (now-hash). labels/welfare-health.json disagrees with the answers given under the current instructions on 1 act, such as 119-hr-1. Run label-set-aside welfare-health preview to see what setting them aside changes. If you did not mean to change the "labels" block, undo that change instead.',
+    )
+  })
+
+  it("does not suggest undoing an edit when only the labels file is out of step", () => {
+    expect(() => refuseOtherLabelWording("welfare-health", [{ ...earlier, promptHash: "now-hash" }], { "119-hr-1": "c" }, "now-hash")).toThrow(
+      new Error(
+        "labels/welfare-health.json disagrees with the answers given under the current instructions on 1 act, such as 119-hr-1. Run label-set-aside welfare-health preview to see how rebuilding it from those answers changes it.",
+      ),
+    )
+  })
+
+  it("passes when nothing is out of step", () => {
+    expect(() => refuseOtherLabelWording("welfare-health", [{ ...earlier, promptHash: "now-hash" }], { "119-hr-1": "b" }, "now-hash")).not.toThrow()
+  })
+})
+
 describe("label-draws.jsonl", () => {
-  const apiAnswer = { key: "119-hr-1", reach: "a2", deliberated: true, reason: "A reason.", model: "test-model", batchId: "batch-1", drawnAt: "2026-12-07T21:25:44.973667+00:00" }
-  const claudeCodeAnswer = { key: "119-hr-1", reach: "a2", deliberated: false, reason: "A reason.", model: "test-model", via: "claude-code", drawnAt: "2026-12-09T08:00:00.000Z", inputTokens: 3300 }
+  const apiAnswer = { key: "119-hr-1", reach: "a2", deliberated: true, reason: "A reason.", model: "test-model", batchId: "batch-1", drawnAt: "2026-12-07T21:25:44.973667+00:00", promptHash: "a1b2c3d4e5f60718" }
+  const claudeCodeAnswer = { key: "119-hr-1", reach: "a2", deliberated: false, reason: "A reason.", model: "test-model", via: "claude-code", drawnAt: "2026-12-09T08:00:00.000Z", inputTokens: 3300, promptHash: "a1b2c3d4e5f60718" }
   const writeLines = async (lines: unknown[]): Promise<string> => {
     const dir = await mkdtemp(path.join(tmpdir(), "alignment-files-"))
     onTestFinished(() => rm(dir, { recursive: true, force: true }))
@@ -76,6 +173,11 @@ describe("label-draws.jsonl", () => {
 
   it("holds answers from the API and from Claude Code", async () => {
     expect(await loadLabelDraws(await writeLines([apiAnswer, claudeCodeAnswer]))).toEqual([apiAnswer, claudeCodeAnswer])
+  })
+
+  it("refuses an answer with no promptHash", async () => {
+    const { promptHash: _promptHash, ...untagged } = apiAnswer
+    await expect(loadLabelDraws(await writeLines([untagged]))).rejects.toThrow("is not valid")
   })
 
   it("refuses an answer that claims to come from both", async () => {

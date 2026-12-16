@@ -5,14 +5,18 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
-import { labelCategory, labelWithBackup } from "../src/label.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
+import { loadLabelDraws } from "../src/files.ts"
+import { describeSetAside, labelCategory, labelWithBackup, setAsideLabels } from "../src/label.ts"
 import { labelCheckHolds } from "../src/labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
 import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
-vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
+vi.mock("../src/labelCheck.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../src/labelCheck.ts")>()),
+  labelCheckHolds: vi.fn(),
+}))
 vi.mock("../src/billSources.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/billSources.ts")>()),
   createBillSources: vi.fn(),
@@ -36,7 +40,10 @@ const draw = (key: string, reach: string, deliberated: boolean) => ({
   model: MODEL,
   batchId: "batch-0",
   drawnAt: "2026-12-07T21:25:44.973667+00:00",
+  promptHash: labelPromptHash(SYSTEM),
 })
+
+const answersFor = (labels: Record<string, string>) => Object.entries(labels).map(([key, reach]) => draw(key, reach, false))
 
 const writeDraws = async (root: string, draws: object[]): Promise<void> => {
   await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
@@ -59,6 +66,7 @@ const writeProject = async (labels?: Record<string, string>): Promise<string> =>
   if (labels) {
     await mkdir(path.join(root, "labels"), { recursive: true })
     await writeFile(path.join(root, "labels", `${CATEGORY_ID}.json`), JSON.stringify(labels))
+    await writeDraws(root, answersFor(labels))
   }
   return root
 }
@@ -94,6 +102,7 @@ describe("labelCategory", () => {
     expect(await readJsonAt(root, `runs/${CATEGORY_ID}/labels-batch.json`)).toMatchObject({
       batchId: "batch-1",
       model: MODEL,
+      promptHash: labelPromptHash(SYSTEM),
       requests: [{ id: "label-0", key: "119-hr-2" }],
     })
   })
@@ -114,6 +123,7 @@ describe("labelCategory", () => {
       `${JSON.stringify({ "119-hr-1": "b", "119-hr-7-a3": "a2" }, null, 2)}\n`,
     )
     expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-1": "b" }),
       {
         key: "119-hr-7-a3",
         reach: "a2",
@@ -122,9 +132,24 @@ describe("labelCategory", () => {
         model: MODEL,
         batchId: "batch-1",
         drawnAt: expect.any(String),
+        promptHash: labelPromptHash(SYSTEM),
       },
     ])
     await expect(readFile(path.join(root, `runs/${CATEGORY_ID}/labels-batch.json`))).rejects.toThrow()
+  })
+
+  it("tags collected answers with the batch's hash, not today's", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
+    await writeFile(
+      path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
+      `${JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-07T21:25:44.973Z", promptHash: "earlier-hash", requests: [{ id: "label-0", key: "119-hr-2" }] })}\n`,
+    )
+    collect.mockResolvedValue({ ended: true, labeled: [{ id: "label-0", label: { reach: "c", reason: "A reason." }, deliberated: false }], failed: [] })
+
+    await labelCategory(root, CATEGORY_ID, MODEL)
+
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-1": "b" }), expect.objectContaining({ key: "119-hr-2", promptHash: "earlier-hash" })])
   })
 
   it("asks again about an act the labeler deliberated on, and not about one it answered without deliberating", async () => {
@@ -152,6 +177,27 @@ describe("labelCategory", () => {
     expect(outcome).toEqual({ status: "collected", labeled: 1, changed: 1, failed: 0, remaining: 0 })
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "c", "119-hr-7-a3": "c" })
     expect(await readDraws(root)).toHaveLength(5)
+  })
+
+  it("refuses to submit after the instructions change, naming label-set-aside", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [{ ...draw("119-hr-1", "b", false), promptHash: "earlier-hash" }])
+
+    await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(submit).not.toHaveBeenCalled()
+  })
+
+  it("collects a pending batch before refusing", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [draw("119-hr-1", "b", false)])
+    await writeFile(
+      path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
+      `${JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-07T21:25:44.973Z", promptHash: "earlier-hash", requests: [{ id: "label-0", key: "119-hr-2" }] })}\n`,
+    )
+    collect.mockResolvedValue({ ended: true, labeled: [{ id: "label-0", label: { reach: "c", reason: "A reason." }, deliberated: false }], failed: [] })
+
+    expect(await labelCategory(root, CATEGORY_ID, MODEL)).toMatchObject({ status: "collected", labeled: 1 })
+    await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("label-set-aside welfare-health preview")
   })
 
   it("asks for records to run first when there is no list of acts to label", async () => {
@@ -198,6 +244,7 @@ describe("labelWithBackup", () => {
     model: MODEL,
     via: "claude-code",
     drawnAt: expect.any(String),
+    promptHash: labelPromptHash(SYSTEM),
     ...cliUsage,
     thinkingTokens: deliberated ? 300 : 0,
   })
@@ -249,13 +296,29 @@ describe("labelWithBackup", () => {
     await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
     await writeFile(
       path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
-      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", requests: [{ id: "label-0", key: "119-hr-1" }] }),
+      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", promptHash: labelPromptHash(SYSTEM), requests: [{ id: "label-0", key: "119-hr-1" }] }),
     )
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow(
       `A label batch is still pending for ${CATEGORY_ID}. Run label ${CATEGORY_ID} to collect it first.`,
     )
     expect(label).not.toHaveBeenCalled()
+  })
+
+  it("refuses on other wording before checking the gate", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [{ ...draw("119-hr-1", "b", false), promptHash: "earlier-hash" }])
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(labelCheckHolds).not.toHaveBeenCalled()
+  })
+
+  it("says to label through the API first when no API answer can be sampled", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [draw("119-hr-1", "b", true)])
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Label acts through the API first with label welfare-health.")
+    expect(labelCheckHolds).not.toHaveBeenCalled()
   })
 
   it("refuses a model other than the labels' model before checking the gate", async () => {
@@ -300,7 +363,7 @@ describe("labelWithBackup", () => {
     expect(outcome).toEqual({ status: "complete", answered: 1, changed: 0 })
     expect(label).toHaveBeenCalledWith({ system: SYSTEM, message: buildLabelMessage(toLabel[0]) })
     expect(seen).toEqual([["119-hr-1", 1]])
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "a2", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
   })
 
@@ -313,7 +376,7 @@ describe("labelWithBackup", () => {
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Claude Code changed from 2.1.341 to 2.1.342 during this run")
 
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "a2", false)])
   })
 
   it("saves the fingerprint with each label draw", async () => {
@@ -322,9 +385,10 @@ describe("labelWithBackup", () => {
 
     await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
 
-    const rows = await readDraws(root)
-    expect(rows).toHaveLength(1)
-    rows.forEach((row) => expect(row).toMatchObject({ via: "claude-code", ...cliUsage }))
+    expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }),
+      expect.objectContaining({ via: "claude-code", promptHash: labelPromptHash(SYSTEM), ...cliUsage }),
+    ])
   })
 
   it("asks a deliberated act again until two answers match", async () => {
@@ -335,6 +399,7 @@ describe("labelWithBackup", () => {
 
     expect(outcome).toEqual({ status: "complete", answered: 3, changed: 0 })
     expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }),
       claudeCodeDraw("119-hr-1", "a2", true),
       claudeCodeDraw("119-hr-1", "c", true),
       claudeCodeDraw("119-hr-1", "a2", false),
@@ -344,7 +409,7 @@ describe("labelWithBackup", () => {
 
   it("counts the API's answers and Claude Code's alike", async () => {
     const root = await writeProject({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
-    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a1", true)])
+    await writeDraws(root, [...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), draw("119-hr-1", "a2", true), draw("119-hr-1", "a1", true)])
     label.mockResolvedValue(answer("a1", true))
 
     const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
@@ -354,12 +419,12 @@ describe("labelWithBackup", () => {
   })
 
   it("writes the label of an act its answers already settle, without asking", async () => {
-    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "b" })
-    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a2", true), draw("119-hr-7-a3", "c", false)])
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    await writeDraws(root, [...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), draw("119-hr-1", "a2", true), draw("119-hr-1", "a2", true)])
 
     const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
 
-    expect(outcome).toEqual({ status: "complete", answered: 0, changed: 1 })
+    expect(outcome).toEqual({ status: "complete", answered: 0, changed: 0 })
     expect(label).not.toHaveBeenCalled()
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
   })
@@ -390,7 +455,171 @@ describe("labelWithBackup", () => {
     label.mockResolvedValueOnce(answer("b", false)).mockRejectedValueOnce(new Error("Usage limit reached"))
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Usage limit reached")
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "b", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "b", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "b", "119-hr-7-a3": "c" })
+  })
+})
+
+describe("setAsideLabels", () => {
+  const earlier = (key: string, reach: string, deliberated: boolean) => ({ ...draw(key, reach, deliberated), promptHash: "earlier-hash" })
+  const runFile = (root: string, file: string): string => path.join(root, "runs", CATEGORY_ID, file)
+  const filesOf = (root: string): string[] => [runFile(root, "label-draws-superseded.jsonl"), path.join(root, "labels", `${CATEGORY_ID}.json`), runFile(root, "label-draws.jsonl")]
+  const readAll = (root: string): Promise<string[]> => Promise.all(filesOf(root).map((file) => readFile(file, "utf8")))
+  const oldest = { ...draw("119-hr-9", "c", false), promptHash: "oldest-hash" }
+
+  const writeSetAsideProject = async (draws: object[], labels: Record<string, string>): Promise<string> => {
+    const root = await writeProject(labels)
+    await writeDraws(root, draws)
+    await writeFile(runFile(root, "label-draws-superseded.jsonl"), `${JSON.stringify(oldest)}\n`)
+    return root
+  }
+
+  const reworded = [earlier("119-hr-1", "b", true), earlier("119-hr-1", "a2", true), draw("119-hr-2", "c", false), draw("119-hr-7-a3", "a2", true)]
+  const rewordedLabels = { "119-hr-1": "b", "119-hr-2": "c", "119-hr-7-a3": "a2" }
+
+  it("previews what it would set aside and writes nothing", async () => {
+    const root = await writeSetAsideProject(reworded, rewordedLabels)
+    const before = await readAll(root)
+
+    const outcome = await setAsideLabels(root, CATEGORY_ID, { write: false })
+
+    expect(outcome).toEqual({ current: labelPromptHash(SYSTEM), otherHashes: ["earlier-hash"], setAside: 2, dropped: ["119-hr-1"], changed: [], written: [] })
+    expect(await readAll(root)).toEqual(before)
+  })
+
+  it("moves old answers aside, keeps the rest in order, and rebuilds the labels from them", async () => {
+    const root = await writeSetAsideProject(reworded, rewordedLabels)
+
+    const outcome = await setAsideLabels(root, CATEGORY_ID, { write: true })
+
+    expect(outcome.written).toEqual(filesOf(root).map((file) => path.relative(root, file)))
+    expect(await loadLabelDraws(runFile(root, "label-draws-superseded.jsonl"))).toEqual([oldest, ...reworded.slice(0, 2)])
+    expect(await loadLabelDraws(runFile(root, "label-draws.jsonl"))).toEqual(reworded.slice(2))
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-2": "c", "119-hr-7-a3": "a2" })
+  })
+
+  it("keeps an unsettled act's first answer as its label", async () => {
+    const root = await writeSetAsideProject([...reworded, draw("119-hr-7-a3", "b", true)], rewordedLabels)
+
+    await setAsideLabels(root, CATEGORY_ID, { write: true })
+
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-2": "c", "119-hr-7-a3": "a2" })
+  })
+
+  it("repairs a label that disagrees with the answers, with nothing to move", async () => {
+    const root = await writeSetAsideProject([draw("119-hr-2", "c", false)], { "119-hr-2": "a1" })
+
+    const outcome = await setAsideLabels(root, CATEGORY_ID, { write: true })
+
+    expect(outcome).toMatchObject({ otherHashes: [], setAside: 0, dropped: [], changed: ["119-hr-2"] })
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-2": "c" })
+  })
+
+  it("leaves the answers file empty when every answer is old, and labels nothing", async () => {
+    const root = await writeSetAsideProject([earlier("119-hr-1", "b", false)], { "119-hr-1": "b" })
+
+    await setAsideLabels(root, CATEGORY_ID, { write: true })
+
+    expect(await loadLabelDraws(runFile(root, "label-draws.jsonl"))).toEqual([])
+    expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({})
+  })
+
+  it("does nothing when every answer is current and the labels match", async () => {
+    const root = await writeSetAsideProject([draw("119-hr-2", "c", false)], { "119-hr-2": "c" })
+    const before = await readAll(root)
+
+    expect(await setAsideLabels(root, CATEGORY_ID, { write: true })).toEqual({
+      current: labelPromptHash(SYSTEM),
+      otherHashes: [],
+      setAside: 0,
+      dropped: [],
+      changed: [],
+      written: [],
+    })
+    expect(await readAll(root)).toEqual(before)
+  })
+
+  it("refuses while a label batch is pending", async () => {
+    const root = await writeSetAsideProject(reworded, rewordedLabels)
+    await writeFile(
+      runFile(root, "labels-batch.json"),
+      JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-09T08:00:00.000Z", promptHash: "earlier-hash", requests: [{ id: "label-0", key: "119-hr-1" }] }),
+    )
+
+    await expect(setAsideLabels(root, CATEGORY_ID, { write: true })).rejects.toThrow(
+      `A label batch is still pending for ${CATEGORY_ID}. Run label ${CATEGORY_ID} to collect it before setting anything aside.`,
+    )
+  })
+
+  it("lets label submit the acts that lost their label", async () => {
+    const root = await writeSetAsideProject(reworded, rewordedLabels)
+    const submit = vi.fn<(requests: { id: string; system: string; message: string }[]) => Promise<string>>().mockResolvedValue("batch-2")
+    vi.mocked(createBatchLabeler).mockReset().mockReturnValue({ submit, collect: vi.fn() })
+
+    await setAsideLabels(root, CATEGORY_ID, { write: true })
+
+    expect(await labelCategory(root, CATEGORY_ID, MODEL)).toMatchObject({ status: "submitted", count: 2 })
+    expect(await readJsonAt(root, `runs/${CATEGORY_ID}/labels-batch.json`)).toMatchObject({
+      requests: [
+        { id: "label-0", key: "119-hr-1" },
+        { id: "label-1", key: "119-hr-7-a3" },
+      ],
+    })
+  })
+})
+
+describe("describeSetAside", () => {
+  const outcome = { current: "now-hash", otherHashes: [], setAside: 0, dropped: [], changed: [], written: [] }
+  const reworded = { ...outcome, otherHashes: ["earlier-hash"], setAside: 2, dropped: ["119-hr-1"] }
+  const repaired = { ...outcome, changed: ["119-hr-2"] }
+  const written = { written: [`labels/${CATEGORY_ID}.json`, `runs/${CATEGORY_ID}/label-draws.jsonl`] }
+
+  it("says nothing needs setting aside when every answer is current and the labels match", () => {
+    expect(describeSetAside(CATEGORY_ID, outcome, true)).toEqual([
+      `Every answer in runs/${CATEGORY_ID}/label-draws.jsonl was given under the current label instructions (now-hash), and labels/${CATEGORY_ID}.json matches them. Nothing to set aside.`,
+    ])
+  })
+
+  it("previews a reword and says to undo the edit if it was not meant", () => {
+    expect(describeSetAside(CATEGORY_ID, reworded, false)).toEqual([
+      `Label instructions in categories/${CATEGORY_ID}.json now hash to now-hash.`,
+      `Would move 2 answers given under other instructions (earlier-hash) to runs/${CATEGORY_ID}/label-draws-superseded.jsonl.`,
+      `labels/${CATEGORY_ID}.json: 1 label to drop, 0 labels to change.`,
+      `Nothing was written. If you changed the "labels" block on purpose, run label-set-aside ${CATEGORY_ID} write. If not, undo that change instead.`,
+    ])
+  })
+
+  it("lists every step to label again after a reword", () => {
+    expect(describeSetAside(CATEGORY_ID, { ...reworded, written: [`runs/${CATEGORY_ID}/label-draws-superseded.jsonl`, ...written.written] }, true)).toEqual([
+      `Label instructions in categories/${CATEGORY_ID}.json now hash to now-hash.`,
+      `Moved 2 answers given under other instructions (earlier-hash) to runs/${CATEGORY_ID}/label-draws-superseded.jsonl.`,
+      `labels/${CATEGORY_ID}.json: 1 label dropped, 0 labels changed.`,
+      `Wrote runs/${CATEGORY_ID}/label-draws-superseded.jsonl, labels/${CATEGORY_ID}.json, runs/${CATEGORY_ID}/label-draws.jsonl. To undo, restore them from git.`,
+      "Next:",
+      `1. records ${CATEGORY_ID} preview, so the list to label holds the acts that lost their label.`,
+      `2. label ${CATEGORY_ID}, to label them through the API. label-backup waits until the API has answered under the new instructions and label-check holds again.`,
+      `3. records ${CATEGORY_ID} write before place or place-backup: placements/${CATEGORY_ID}/ still holds records built from the old labels.`,
+      `4. Check the classes given by hand in bills/${CATEGORY_ID}.json and research/${CATEGORY_ID}.json against the new instructions.`,
+    ])
+  })
+
+  it("previews a repair of the labels file without suggesting the instructions changed", () => {
+    expect(describeSetAside(CATEGORY_ID, repaired, false)).toEqual([
+      `labels/${CATEGORY_ID}.json does not match the answers given under the current label instructions (now-hash).`,
+      `labels/${CATEGORY_ID}.json: 0 labels to drop, 1 label to change.`,
+      `Nothing was written. Run label-set-aside ${CATEGORY_ID} write to rebuild labels/${CATEGORY_ID}.json from the answers.`,
+    ])
+  })
+
+  it("lists the steps after a repair without the ones a reword needs", () => {
+    expect(describeSetAside(CATEGORY_ID, { ...repaired, ...written }, true)).toEqual([
+      `labels/${CATEGORY_ID}.json does not match the answers given under the current label instructions (now-hash).`,
+      `labels/${CATEGORY_ID}.json: 0 labels dropped, 1 label changed.`,
+      `Wrote labels/${CATEGORY_ID}.json, runs/${CATEGORY_ID}/label-draws.jsonl. To undo, restore them from git.`,
+      "Next:",
+      `1. records ${CATEGORY_ID} preview, so the list to label holds the acts that lost their label.`,
+      `2. label ${CATEGORY_ID}, to label them through the API.`,
+      `3. records ${CATEGORY_ID} write before place or place-backup: placements/${CATEGORY_ID}/ still holds records built from the old labels.`,
+    ])
   })
 })

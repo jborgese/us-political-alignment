@@ -1,12 +1,14 @@
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { buildLabelMessage, buildLabelSystemPrompt } from "./comparisons.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "./comparisons.ts"
 import {
+  counted,
   hasIdentity,
   isApiDraw,
   isSettled,
   labelOf,
+  labelWordingProblems,
   loadCategory,
   loadLabelCheckAnswers,
   loadLabelDraws,
@@ -14,11 +16,12 @@ import {
   loadPendingLabels,
   pathsFor,
   refuseOtherLabelModel,
+  refuseOtherLabelWording,
   type LabelDraw,
   type Labels,
   type PendingLabels,
 } from "./files.ts"
-import { labelCheckHolds } from "./labelCheck.ts"
+import { labelCheckHolds, refuseEmptySample } from "./labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "./rater.ts"
 import { buildLabelRequests, TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
 
@@ -31,6 +34,15 @@ export type LabelOutcome =
 export type BackupOutcome =
   | { status: "complete"; answered: number; changed: number }
   | { status: "limited"; answered: number; changed: number; remaining: number }
+
+export interface SetAsideOutcome {
+  current: string
+  otherHashes: string[]
+  setAside: number
+  dropped: string[]
+  changed: string[]
+  written: string[]
+}
 
 export interface BackupOptions {
   limit?: number
@@ -89,6 +101,7 @@ const collect = async (
           model: pending.model,
           batchId: pending.batchId,
           drawnAt: pending.submittedAt,
+          promptHash: pending.promptHash,
         }),
       ),
   )
@@ -118,6 +131,7 @@ export const labelCategory = async (root: string, categoryId: string, model: str
     readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
   ])
   if (pending) return collect(paths, labels, draws, toLabel, pending)
+  refuseOtherLabelWording(categoryId, draws, labels, labelPromptHash(system))
   const remaining = needsDraw(toLabel, labels, draws)
   const batch = remaining.slice(0, limit ?? remaining.length)
   if (batch.length === 0) return { status: "complete" }
@@ -125,7 +139,7 @@ export const labelCategory = async (root: string, categoryId: string, model: str
   const batchId = await createBatchLabeler(model).submit(
     batch.map((item, index) => ({ id: requests[index].id, system, message: buildLabelMessage(item) })),
   )
-  const saved: PendingLabels = { batchId, model, submittedAt: new Date().toISOString(), requests }
+  const saved: PendingLabels = { batchId, model, submittedAt: new Date().toISOString(), promptHash: labelPromptHash(system), requests }
   await mkdir(paths.runDir, { recursive: true })
   await writeFile(paths.labelsBatch, `${JSON.stringify(saved)}\n`)
   return { status: "submitted", batchId, count: batch.length, remaining: remaining.length - batch.length }
@@ -154,8 +168,11 @@ export const labelWithBackup = async (
     readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
   ])
   if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it first.`)
+  const promptHash = labelPromptHash(system)
+  refuseOtherLabelWording(categoryId, draws, labels, promptHash)
   const apiDraws = draws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, apiDraws, model)
+  refuseEmptySample(categoryId, apiDraws)
   const identity = await labeler.identity()
   if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, identity, system)) {
     throw new Error(
@@ -180,6 +197,7 @@ export const labelWithBackup = async (
       model,
       via: "claude-code",
       drawnAt: new Date().toISOString(),
+      promptHash,
       ...answer.usage,
     }
     await appendFile(paths.labelDraws, `${JSON.stringify(draw)}\n`)
@@ -203,4 +221,65 @@ export const labelWithBackup = async (
   const remaining = needsDraw(toLabel, final.labels, final.draws).length
   const changed = toLabel.filter(({ key }) => key in labels && labels[key] !== final.labels[key]).length
   return remaining > 0 ? { status: "limited", answered: final.answered, changed, remaining } : { status: "complete", answered: final.answered, changed }
+}
+
+const asLines = (draws: LabelDraw[]): string => draws.map((draw) => `${JSON.stringify(draw)}\n`).join("")
+
+export const setAsideLabels = async (root: string, categoryId: string, { write }: { write: boolean }): Promise<SetAsideOutcome> => {
+  const paths = pathsFor(root, categoryId)
+  const current = labelPromptHash(buildLabelSystemPrompt(categoryId, await loadCategory(paths.category)))
+  const [labels, draws, pending] = await Promise.all([loadLabels(paths.labels), loadLabelDraws(paths.labelDraws), loadPendingLabels(paths.labelsBatch)])
+  if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it before setting anything aside.`)
+  const { otherWording } = labelWordingProblems(draws, labels, current)
+  const kept = draws.filter((draw) => draw.promptHash === current)
+  const rebuilt: Labels = Object.fromEntries([...new Set(kept.map((draw) => draw.key))].map((key) => [key, labelOf(drawsOf(kept, key))]))
+  const outcome = {
+    current,
+    otherHashes: [...new Set(otherWording.map((draw) => draw.promptHash))],
+    setAside: otherWording.length,
+    dropped: Object.keys(labels)
+      .filter((key) => !(key in rebuilt))
+      .toSorted(),
+    changed: Object.keys(rebuilt)
+      .filter((key) => labels[key] !== rebuilt[key])
+      .toSorted(),
+  }
+  if (!write || (outcome.setAside === 0 && outcome.dropped.length === 0 && outcome.changed.length === 0)) return { ...outcome, written: [] }
+  if (otherWording.length > 0) await appendFile(paths.labelDrawsSuperseded, asLines(otherWording))
+  await writeLabels(paths.labels, rebuilt)
+  await writeFile(paths.labelDraws, asLines(kept))
+  const written = [...(otherWording.length > 0 ? [paths.labelDrawsSuperseded] : []), paths.labels, paths.labelDraws]
+  return { ...outcome, written: written.map((file) => path.relative(root, file)) }
+}
+
+export const describeSetAside = (categoryId: string, outcome: SetAsideOutcome, write: boolean): string[] => {
+  if (outcome.setAside === 0 && outcome.dropped.length === 0 && outcome.changed.length === 0) {
+    return [
+      `Every answer in runs/${categoryId}/label-draws.jsonl was given under the current label instructions (${outcome.current}), and labels/${categoryId}.json matches them. Nothing to set aside.`,
+    ]
+  }
+  const reworded = outcome.setAside > 0
+  return [
+    ...(reworded
+      ? [
+          `Label instructions in categories/${categoryId}.json now hash to ${outcome.current}.`,
+          `${write ? "Moved" : "Would move"} ${counted(outcome.setAside, "answer")} given under other instructions (${outcome.otherHashes.join(", ")}) to runs/${categoryId}/label-draws-superseded.jsonl.`,
+        ]
+      : [`labels/${categoryId}.json does not match the answers given under the current label instructions (${outcome.current}).`]),
+    `labels/${categoryId}.json: ${counted(outcome.dropped.length, "label")} ${write ? "dropped" : "to drop"}, ${counted(outcome.changed.length, "label")} ${write ? "changed" : "to change"}.`,
+    ...(write
+      ? [
+          `Wrote ${outcome.written.join(", ")}. To undo, restore them from git.`,
+          "Next:",
+          `1. records ${categoryId} preview, so the list to label holds the acts that lost their label.`,
+          `2. label ${categoryId}, to label them through the API.${reworded ? " label-backup waits until the API has answered under the new instructions and label-check holds again." : ""}`,
+          `3. records ${categoryId} write before place or place-backup: placements/${categoryId}/ still holds records built from the old labels.`,
+          ...(reworded ? [`4. Check the classes given by hand in bills/${categoryId}.json and research/${categoryId}.json against the new instructions.`] : []),
+        ]
+      : [
+          reworded
+            ? `Nothing was written. If you changed the "labels" block on purpose, run label-set-aside ${categoryId} write. If not, undo that change instead.`
+            : `Nothing was written. Run label-set-aside ${categoryId} write to rebuild labels/${categoryId}.json from the answers.`,
+        ]),
+  ]
 }

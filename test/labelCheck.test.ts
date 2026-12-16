@@ -6,13 +6,12 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
-import { buildLabelMessage, buildLabelSystemPrompt } from "../src/comparisons.ts"
-import type { ApiLabelDraw, LabelCheckAnswer } from "../src/files.ts"
+import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
+import { labelOf, type ApiLabelDraw, type LabelCheckAnswer, type LabelDraw } from "../src/files.ts"
 import {
   checkLabeler,
   currentCheckAnswers,
   labelCheckHolds,
-  labelPromptHash,
   labelTextHash,
   sampleActs,
   summarizeLabelCheck,
@@ -40,6 +39,7 @@ const apiDraw = (key: string, reach: ApiLabelDraw["reach"], deliberated: boolean
   model: MODEL,
   batchId: "batch-0",
   drawnAt: "2026-12-07T21:25:44.973667+00:00",
+  promptHash: labelPromptHash(SYSTEM),
 })
 
 const keyOf = (number: number): string => `119-hr-${number}`
@@ -209,6 +209,10 @@ describe("checkLabeler", () => {
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), lines.map((line) => `${JSON.stringify(line)}\n`).join(""))
     await mkdir(path.join(root, "categories"), { recursive: true })
     await writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile(TEST_LABELS)))
+    const drawn = lines as LabelDraw[]
+    const settled = Object.fromEntries([...new Set(drawn.map(({ key }) => key))].map((key) => [key, labelOf(drawn.filter((line) => line.key === key))]))
+    await mkdir(path.join(root, "labels"), { recursive: true })
+    await writeFile(path.join(root, "labels", `${CATEGORY_ID}.json`), JSON.stringify(settled))
     return root
   }
 
@@ -293,6 +297,7 @@ describe("checkLabeler", () => {
       model: "other-model",
       via: "claude-code",
       drawnAt: "2026-12-09T08:00:00.000Z",
+      promptHash: labelPromptHash(SYSTEM),
       inputTokens: 3300,
     })
     const root = await writeProject([claudeCode(keyOf(1), "c", true), ...draws, claudeCode(keyOf(5), "c", false)])
@@ -329,6 +334,20 @@ describe("checkLabeler", () => {
     expect(label).toHaveBeenCalledTimes(1)
     expect(label.mock.calls[0][0].message).toBe(buildLabelMessage(requestFor(1, "A new summary of bill 1.")))
     expect(result).toMatchObject({ answers: 4, twice: { agreement: 0.5 }, holds: false })
+  })
+
+  it("refuses on other wording before asking", async () => {
+    const root = await writeProject(draws.map((line) => ({ ...line, promptHash: "earlier-hash" })))
+
+    await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(label).not.toHaveBeenCalled()
+  })
+
+  it("says to label through the API first when no API answer can be sampled", async () => {
+    const root = await writeProject([apiDraw(keyOf(1), "a2", true)])
+
+    await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow("Label acts through the API first with label welfare-health.")
+    expect(label).not.toHaveBeenCalled()
   })
 
   it("refuses a model other than the labels' model", async () => {
@@ -397,13 +416,5 @@ describe("labelCheckHolds", () => {
       labelCheckHolds(draws, passing, MODEL, { ...cliIdentity, configFolder: "folder-2" }, SYSTEM),
       labelCheckHolds(draws, unmarked, MODEL, cliIdentity, SYSTEM),
     ]).toEqual([false, false, false])
-  })
-})
-
-describe("labelPromptHash", () => {
-  it("keeps welfare-health's hash, so its saved label check still counts", () => {
-    const category = JSON.parse(readFileSync(new URL("../categories/welfare-health.json", import.meta.url), "utf8"))
-
-    expect(labelPromptHash(buildLabelSystemPrompt("welfare-health", category))).toBe("ed1fec97142af3f0")
   })
 })
