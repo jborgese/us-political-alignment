@@ -60,6 +60,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `npm run rater-check -- <category-id> [pairs|close]`: asks Claude Code, signed in to the user's Claude account, to rate a fixed sample of pairs the API rated in both orders (100 by default, or with `close` every close pair of the API core: the part of the scale the API rated in full, with pairs less than 10 points apart), and reports how often it agrees with the API rater, never with a backup answer. It uses no API credit but does use the user's plan limits, so ask the user before running it.
 - `npm run label-check -- <category-id>`: asks Claude Code, signed in to the user's Claude account, to label a fixed sample of 200 acts the API labeler has answered, and reports whether it labels like the API labeler. It uses no API credit but does use the user's plan limits, so ask the user before running it.
 - `npm run label-backup -- <category-id> [limit]`: the same as `label` through Claude Code on the user's Claude plan, saving each answer as it arrives. It refuses until `label-check <category-id>` holds on the category under the current Claude Code version and config folder. It uses no API credit but does use the user's plan limits, so ask first.
+- `npm run label-set-aside -- <category-id> <preview|write>`: after a change to the category's `labels` block, moves the label answers given under other instructions to `label-draws-superseded.jsonl` and rebuilds `labels/<category-id>.json` from the rest. `label`, `label-backup`, `label-check` and `records` refuse until it has run. No network; `write` changes run files, so prefer `preview` unless the user asks.
 
 ---
 
@@ -72,7 +73,7 @@ Rating calls the Anthropic API. Copy `.env.example` to `.env` and set `ANTHROPIC
 - `categories/`: one file per issue category, holding the question put to the rater, the slots every record fills, and the anchor records
 - `events/`: one file per issue category, holding the shared wording of each program change, listed by legislature
 - `key.json`: maps each blinded id to a name, a legislature, and a member's roll call ID, and lists the terms no record may contain
-- `labels/<category-id>.json`: the reach class of each act a built record may cite, written by `label` or `label-backup`
+- `labels/<category-id>.json`: the reach class of each act a built record may cite, written by `label` or `label-backup` and rebuilt by `label-set-aside`
 - `packets/<category-id>/`: one evidence packet per subject, named by blinded id
 - `placements/<category-id>/`: packets placed on the finished scale against a fixed panel instead of rated into it; `<id>.<label>.json` is a calibration copy of a subject on the scale
 - `research/<category-id>.json`: reach classes given by hand, blind to the member, for the acts that can change a researched record's acts, and the members' official acts the builder cannot see; read by `picks`

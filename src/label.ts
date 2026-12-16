@@ -7,6 +7,7 @@ import {
   isApiDraw,
   isSettled,
   labelOf,
+  labelWordingProblems,
   loadCategory,
   loadLabelCheckAnswers,
   loadLabelDraws,
@@ -32,6 +33,15 @@ export type LabelOutcome =
 export type BackupOutcome =
   | { status: "complete"; answered: number; changed: number }
   | { status: "limited"; answered: number; changed: number; remaining: number }
+
+export interface SetAsideOutcome {
+  current: string
+  otherHashes: string[]
+  setAside: number
+  dropped: string[]
+  changed: string[]
+  written: string[]
+}
 
 export interface BackupOptions {
   limit?: number
@@ -210,4 +220,33 @@ export const labelWithBackup = async (
   const remaining = needsDraw(toLabel, final.labels, final.draws).length
   const changed = toLabel.filter(({ key }) => key in labels && labels[key] !== final.labels[key]).length
   return remaining > 0 ? { status: "limited", answered: final.answered, changed, remaining } : { status: "complete", answered: final.answered, changed }
+}
+
+const asLines = (draws: LabelDraw[]): string => draws.map((draw) => `${JSON.stringify(draw)}\n`).join("")
+
+export const setAsideLabels = async (root: string, categoryId: string, { write }: { write: boolean }): Promise<SetAsideOutcome> => {
+  const paths = pathsFor(root, categoryId)
+  const current = labelPromptHash(buildLabelSystemPrompt(categoryId, await loadCategory(paths.category)))
+  const [labels, draws, pending] = await Promise.all([loadLabels(paths.labels), loadLabelDraws(paths.labelDraws), loadPendingLabels(paths.labelsBatch)])
+  if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it before setting anything aside.`)
+  const { otherWording } = labelWordingProblems(draws, labels, current)
+  const kept = draws.filter((draw) => draw.promptHash === current)
+  const rebuilt: Labels = Object.fromEntries([...new Set(kept.map((draw) => draw.key))].map((key) => [key, labelOf(drawsOf(kept, key))]))
+  const outcome = {
+    current,
+    otherHashes: [...new Set(otherWording.map((draw) => draw.promptHash))],
+    setAside: otherWording.length,
+    dropped: Object.keys(labels)
+      .filter((key) => !(key in rebuilt))
+      .toSorted(),
+    changed: Object.keys(rebuilt)
+      .filter((key) => labels[key] !== rebuilt[key])
+      .toSorted(),
+  }
+  if (!write || (outcome.setAside === 0 && outcome.dropped.length === 0 && outcome.changed.length === 0)) return { ...outcome, written: [] }
+  if (otherWording.length > 0) await appendFile(paths.labelDrawsSuperseded, asLines(otherWording))
+  await writeLabels(paths.labels, rebuilt)
+  await writeFile(paths.labelDraws, asLines(kept))
+  const written = [...(otherWording.length > 0 ? [paths.labelDrawsSuperseded] : []), paths.labels, paths.labelDraws]
+  return { ...outcome, written: written.map((file) => path.relative(root, file)) }
 }

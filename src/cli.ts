@@ -5,7 +5,7 @@ import process from "node:process"
 import { BILL_CACHE_DIR, createBillSources, type BillDetails, type ListedBill } from "./billSources.ts"
 import { estimateInputTokens, remainingMatchups, supersededComparisons } from "./comparisons.ts"
 import { CATEGORY_ID_PATTERN, loadRatingSet, loadVotesConfig, type Comparison, type LabelDraw, type RatingSet } from "./files.ts"
-import { labelCategory, labelWithBackup, type LabelOutcome } from "./label.ts"
+import { labelCategory, labelWithBackup, setAsideLabels, type LabelOutcome, type SetAsideOutcome } from "./label.ts"
 import { checkLabeler, type LabelCheckProgress } from "./labelCheck.ts"
 import { listenForVotes } from "./listener.ts"
 import { checkPicks } from "./picks.ts"
@@ -33,6 +33,7 @@ const USAGE = [
   "       node src/cli.ts rater-check <category-id> [pairs|close]",
   "       node src/cli.ts label-check <category-id>",
   "       node src/cli.ts label-backup <category-id> [limit]",
+  "       node src/cli.ts label-set-aside <category-id> <preview|write>",
   "       node src/cli.ts rate-backup <category-id> [limit]",
   "       node src/cli.ts stability-backup <category-id> [limit]",
   "       node src/cli.ts place-backup <category-id> [limit]",
@@ -154,6 +155,39 @@ const labelBackup = async (root: string, categoryId: string, limit?: string): Pr
   const outcome = await labelWithBackup(root, categoryId, run.model, createCliLabeler(await openCliSession(run.model)), { limit: run.limit, onLabeled: describeBackupLabel })
   const said = `Claude Code gave ${outcome.answered} answers, which changed the label of ${outcome.changed} acts.`
   console.log(outcome.status === "limited" ? `${said} ${outcome.remaining} acts still need an answer; run the same command again.` : said)
+}
+
+const describeSetAside = (categoryId: string, outcome: SetAsideOutcome, write: boolean): string[] => {
+  if (outcome.setAside === 0 && outcome.dropped.length === 0 && outcome.changed.length === 0) {
+    return [
+      `Every answer in runs/${categoryId}/label-draws.jsonl was given under the current label instructions (${outcome.current}), and labels/${categoryId}.json matches them. Nothing to set aside.`,
+    ]
+  }
+  return [
+    `Label instructions in categories/${categoryId}.json now hash to ${outcome.current}.`,
+    ...(outcome.setAside > 0
+      ? [
+          `${write ? "Moved" : "Would move"} ${outcome.setAside} answers given under other instructions (${outcome.otherHashes.join(", ")}) to runs/${categoryId}/label-draws-superseded.jsonl.`,
+        ]
+      : []),
+    `labels/${categoryId}.json: ${outcome.dropped.length} labels ${write ? "dropped" : "to drop"}, ${outcome.changed.length} ${write ? "changed" : "to change"}.`,
+    ...(write
+      ? [
+          `Wrote ${outcome.written.join(", ")}. To undo, restore them from git.`,
+          "Next:",
+          `1. records ${categoryId} preview, so the list to label holds the acts that lost their label.`,
+          `2. label ${categoryId}, to label them through the API. label-backup waits until the API has answered under the new instructions and label-check holds again.`,
+          `3. records ${categoryId} write before place or place-backup: placements/${categoryId}/ still holds records built from the old labels.`,
+          `4. Check the classes given by hand in bills/${categoryId}.json and research/${categoryId}.json against the new instructions.`,
+        ]
+      : [`Nothing was written. If you changed the "labels" block on purpose, run label-set-aside ${categoryId} write. If not, undo that change instead.`]),
+  ]
+}
+
+const labelSetAside = async (root: string, categoryId: string, mode?: string): Promise<void> => {
+  if (mode !== "preview" && mode !== "write") throw new Error(USAGE)
+  const write = mode === "write"
+  console.log(describeSetAside(categoryId, await setAsideLabels(root, categoryId, { write }), write).join("\n"))
 }
 
 const report = async (root: string, categoryId: string): Promise<void> => {
@@ -341,6 +375,7 @@ const COMMANDS = [
   { name: "rater-check", run: raterCheck },
   { name: "label-check", run: labelCheck },
   { name: "label-backup", run: labelBackup },
+  { name: "label-set-aside", run: labelSetAside },
 ]
 
 const main = async (args: string[]): Promise<void> => {

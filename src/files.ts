@@ -405,6 +405,7 @@ export interface CategoryPaths {
   labels: string
   labelsBatch: string
   labelDraws: string
+  labelDrawsSuperseded: string
   research: string
   report: string
   spotCheck: string
@@ -437,6 +438,7 @@ export const pathsFor = (root: string, categoryId: string): CategoryPaths => {
     labels: path.join(root, "labels", `${categoryId}.json`),
     labelsBatch: path.join(runDir, "labels-batch.json"),
     labelDraws: path.join(runDir, "label-draws.jsonl"),
+    labelDrawsSuperseded: path.join(runDir, "label-draws-superseded.jsonl"),
     research: path.join(root, "research", `${categoryId}.json`),
     report: path.join(runDir, "report.md"),
     spotCheck: path.join(runDir, "spot-check.md"),

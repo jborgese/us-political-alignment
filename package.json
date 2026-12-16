@@ -26,6 +26,7 @@
     "rater-check": "node --env-file-if-exists=.env src/cli.ts rater-check",
     "label-check": "node --env-file-if-exists=.env src/cli.ts label-check",
     "label-backup": "node --env-file-if-exists=.env src/cli.ts label-backup",
+    "label-set-aside": "node src/cli.ts label-set-aside",
     "test": "vitest --run",
     "typecheck": "tsc --noEmit"
   },

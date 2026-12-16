@@ -36,6 +36,7 @@ Only `rate`, `stability`, `place`, `votes`, and the backup commands (`rate-backu
 | `npm run rater-check -- welfare-health` | Asks Claude Code on your Claude plan to rate a fixed sample of pairs again, and measures how often it agrees with the API rater. See [Testing a backup rater](#testing-a-backup-rater). | Yes, Claude plan |
 | `npm run label-check -- welfare-health` | Asks Claude Code on your Claude plan to label a fixed sample of acts the API labeler has answered, and measures how often it agrees. See [Testing a backup labeler](#testing-a-backup-labeler). | Yes, Claude plan and free key |
 | `npm run label-backup -- welfare-health` | Labels the acts `records` listed through Claude Code on your Claude plan once it has passed the label check. See [Testing a backup labeler](#testing-a-backup-labeler). | Yes, Claude plan and free key |
+| `npm run label-set-aside -- welfare-health preview` | After a change to the category's `labels` block, shows which saved label answers were given under other instructions; `write` moves them to `label-draws-superseded.jsonl` and rebuilds `labels/welfare-health.json` from the answers left. See [Changing things after a run has started](#changing-things-after-a-run-has-started). | No |
 | `npm test` | Runs the tests. | No |
 | `npm run typecheck` | Type-checks the source. | No |
 
@@ -55,7 +56,7 @@ To spend less before a full run:
 | `bills/<category-id>.json` | Optional. Each bill, amendment or petition (`119-petition-10`) a built record may cite, worded once and blinded, with its slot, its progress (`introduced`, `reported`, `passed-chamber` or `law`) and its sources, or marked `{ "skip": "<reason>" }` when it is not about the issue. A petition adds its `reach` and `signers`; an act on an event's bill adds the `event` and its `way`; an amendment that repeats a bill adds `sameAs`. `check` refuses a revealing term or an unknown slot in a wording |
 | `events/<category-id>.json` | For each legislature, the program changes of the period, each worded once |
 | `key.json` | The name and legislature behind each blinded id, each member's roll call ID and party, and the terms no record may contain |
-| `labels/<category-id>.json` | The reach class, `a1`, `a2`, `b` or `c`, of each act a built record may cite, written by `label` or `label-backup` from the answers in `runs/<category-id>/label-draws.jsonl` |
+| `labels/<category-id>.json` | The reach class, `a1`, `a2`, `b` or `c`, of each act a built record may cite, written by `label` or `label-backup`, or rebuilt by `label-set-aside`, from the answers in `runs/<category-id>/label-draws.jsonl` |
 | `packets/<category-id>/<subject-id>.json` | The evidence for one subject in one category |
 | `placements/<category-id>/<subject-id>.json` | The evidence for one subject placed on the finished scale rather than rated into it |
 | `research/<category-id>.json` | The reach class given by hand to each act that can change a researched record's acts, and each member's official acts the builder cannot see, read by `picks` |
@@ -67,7 +68,7 @@ To spend less before a full run:
 | `runs/<category-id>/panel.json` | The records every placed record is compared with, chosen on the first `place` run |
 | `runs/<category-id>/placements.jsonl` | One saved answer per line for the placed records |
 | `runs/<category-id>/rater-check.jsonl` | One answer per line from Claude Code, for the backup rater test |
-| `runs/<category-id>/label-draws-superseded.jsonl` | The labeler's answers on acts whose text has changed since, kept as a record; nothing reads them |
+| `runs/<category-id>/label-draws-superseded.jsonl` | The labeler's answers set aside, because the act's text changed or the category's label instructions did; kept as a record; nothing reads them |
 | `runs/<category-id>/label-check.jsonl` | One answer per line from Claude Code, for the backup labeler test |
 | `runs/<category-id>/report.md` | Scores with names |
 | `runs/<category-id>/spot-check.md` | Ten random pairs with no names or ids, for a human to judge |
@@ -308,7 +309,7 @@ How it asks:
 - Claude Code deliberated when it reports thinking tokens. An answer that reports no count stops the run, rather than counting as one it did not deliberate over.
 - Each act's text is built the way `records` builds it today, from the same Congress.gov cache, so it needs `CONGRESS_API_KEY`. Answers go to `label-check.jsonl` as they arrive, with a hash of the instructions and of the text, so a stopped run resumes where it left off and an act whose text has changed is asked again.
 - Only the latest answer for each sampled act counts. It refuses a `RATER_MODEL` other than the one behind the category's labels. The sample comes from the API labeler's answers, so run the check again after `label` adds some.
-- It compares Claude Code's answers on today's text with the API labeler's answers on the text it was sent then. If the way act text is built has changed since, as it did on 9 December 2026 when the lines naming a bill's sponsors were dropped, take the API answers on the acts whose text changed out of `label-draws.jsonl` before running the check, or it fails on the change of text rather than on Claude Code.
+- It compares Claude Code's answers on today's text with the API labeler's answers on the text it was sent then. If the way act text is built has changed since, as it did on 9 December 2026 when the lines naming a bill's sponsors were dropped, take the API answers on the acts whose text changed out of `label-draws.jsonl`, into `label-draws-superseded.jsonl`, then run `label-set-aside <category-id> write`, which rebuilds the labels from the answers left, before running the check, or it fails on the change of text rather than on Claude Code.
 
 The backup holds when all three of these pass:
 
@@ -409,6 +410,7 @@ Run the same command again to fetch only what is missing, and keep going until n
 - When you change what a packet says, change its rewordings to match. `check` catches a different number of items or a changed number, but not a changed fact.
 - `report` refuses to run until every pair has a current answer.
 - A run uses one model. `rate` refuses to add answers from a second model to an existing run.
+- Each saved label answer records a hash of the label instructions it was given under. After you change a category's `labels` block, `label`, `label-backup`, `label-check` and `records` refuse until `npm run label-set-aside -- <category-id> write` moves the old answers to `label-draws-superseded.jsonl` and rebuilds the labels from the answers left; it then lists the steps to label again. Every act it drops is labeled again through the API, since `label-check` compares Claude Code with the API's answers under the same instructions. They also refuse when `labels/<category-id>.json` disagrees with the saved answers, which the same command repairs. The hash covers the instructions only, not an act's text or the model, and editing the closing lines every issue shares changes every issue's hash at once.
 
 ## Limits
 
