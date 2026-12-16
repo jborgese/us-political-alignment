@@ -8,8 +8,10 @@ import {
   loadCategory,
   loadLabelCheckAnswers,
   loadLabelDraws,
+  loadLabels,
   pathsFor,
   refuseOtherLabelModel,
+  refuseOtherLabelWording,
   type ApiLabelDraw,
   type LabelCheckAnswer,
 } from "./files.ts"
@@ -71,6 +73,13 @@ export const sampleActs = (draws: ApiLabelDraw[], count: number): LabelSample =>
   }
 }
 
+export const refuseEmptySample = (categoryId: string, draws: ApiLabelDraw[]): void => {
+  const sample = sampleActs(draws, CHECKED_ACTS)
+  if (sample.twice.length + sample.once.length === 0) {
+    throw new Error(`No act in runs/${categoryId}/label-draws.jsonl has an API answer the label check can sample. Label acts through the API first with label ${categoryId}.`)
+  }
+}
+
 export const labelTextHash = (request: { title: string; text: string | null }): string => shortHash(buildLabelMessage(request))
 
 export const currentCheckAnswers = (
@@ -127,8 +136,11 @@ export const checkLabeler = async (
 ): Promise<LabelCheckResult> => {
   const paths = pathsFor(root, categoryId)
   const system = buildLabelSystemPrompt(categoryId, await loadCategory(paths.category))
-  const draws = (await loadLabelDraws(paths.labelDraws)).filter(isApiDraw)
+  const [allDraws, labels] = await Promise.all([loadLabelDraws(paths.labelDraws), loadLabels(paths.labels)])
+  refuseOtherLabelWording(categoryId, allDraws, labels, labelPromptHash(system))
+  const draws = allDraws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, draws, model)
+  refuseEmptySample(categoryId, draws)
   const sample = sampleActs(draws, CHECKED_ACTS)
   const requests = await buildLabelRequests(root, [...sample.twice, ...sample.once])
   const textHashes = new Map(requests.map((request) => [request.key, labelTextHash(request)]))

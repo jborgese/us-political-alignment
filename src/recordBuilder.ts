@@ -3,7 +3,7 @@ import path from "node:path"
 
 import { BILL_CACHE_DIR, createBillSources, readCacheJson, writeCacheFile, type BillSources, type ListedBill } from "./billSources.ts"
 import { BUILT_LABEL, buildRecord, isCitable, rosterSubjects, type BuiltRecord, type CandidateBill } from "./build.ts"
-import { labelTextOf } from "./comparisons.ts"
+import { buildLabelSystemPrompt, labelPromptHash, labelTextOf } from "./comparisons.ts"
 import {
   loadAmendments,
   loadLabelDraws,
@@ -11,6 +11,7 @@ import {
   loadRatingSet,
   loadVotesConfig,
   pathsFor,
+  refuseOtherLabelWording,
   unsettledKeys,
   wordedBills,
   type Amendments,
@@ -271,6 +272,9 @@ export const buildRecords = async (
   const textAreas = config.textAreas[categoryId] ?? {}
   const paths = pathsFor(root, categoryId)
   const [amendments, labels, draws] = await Promise.all([loadAmendments(root), loadLabels(paths.labels), loadLabelDraws(paths.labelDraws)])
+  if (draws.length > 0 || Object.keys(labels).length > 0) {
+    refuseOtherLabelWording(categoryId, draws, labels, labelPromptHash(buildLabelSystemPrompt(categoryId, set.category)))
+  }
   const unsettled = unsettledKeys(draws)
   const { congress } = congressOn(options.now)
   const cacheDir = path.join(root, BILL_CACHE_DIR)

@@ -14,11 +14,12 @@ import {
   loadPendingLabels,
   pathsFor,
   refuseOtherLabelModel,
+  refuseOtherLabelWording,
   type LabelDraw,
   type Labels,
   type PendingLabels,
 } from "./files.ts"
-import { labelCheckHolds } from "./labelCheck.ts"
+import { labelCheckHolds, refuseEmptySample } from "./labelCheck.ts"
 import { createBatchLabeler, type CliLabeler } from "./rater.ts"
 import { buildLabelRequests, TO_LABEL_DIR, type BillToLabel } from "./recordBuilder.ts"
 
@@ -119,6 +120,7 @@ export const labelCategory = async (root: string, categoryId: string, model: str
     readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
   ])
   if (pending) return collect(paths, labels, draws, toLabel, pending)
+  refuseOtherLabelWording(categoryId, draws, labels, labelPromptHash(system))
   const remaining = needsDraw(toLabel, labels, draws)
   const batch = remaining.slice(0, limit ?? remaining.length)
   if (batch.length === 0) return { status: "complete" }
@@ -155,15 +157,17 @@ export const labelWithBackup = async (
     readToLabel(path.join(root, TO_LABEL_DIR, `${categoryId}.json`)),
   ])
   if (pending) throw new Error(`A label batch is still pending for ${categoryId}. Run label ${categoryId} to collect it first.`)
+  const promptHash = labelPromptHash(system)
+  refuseOtherLabelWording(categoryId, draws, labels, promptHash)
   const apiDraws = draws.filter(isApiDraw)
   refuseOtherLabelModel(categoryId, apiDraws, model)
+  refuseEmptySample(categoryId, apiDraws)
   const identity = await labeler.identity()
   if (!labelCheckHolds(apiDraws, await loadLabelCheckAnswers(paths.labelCheck), model, identity, system)) {
     throw new Error(
       `Claude Code has not passed the label check on ${categoryId} with the current instructions and model, under the current Claude Code version and config folder. Run label-check ${categoryId} first.`,
     )
   }
-  const promptHash = labelPromptHash(system)
   const settled = settledLabels(toLabel, labels, draws)
   if (toLabel.some(({ key }) => settled[key] !== labels[key])) await writeLabels(paths.labels, settled)
 

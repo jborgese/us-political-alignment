@@ -586,6 +586,47 @@ export const isSettled = (draws: LabelDraw[]): boolean =>
 export const unsettledKeys = (draws: LabelDraw[]): string[] =>
   [...new Set(draws.map((draw) => draw.key))].filter((key) => !isSettled(draws.filter((draw) => draw.key === key)))
 
+export interface LabelWordingProblems {
+  otherWording: LabelDraw[]
+  disagreeing: string[]
+}
+
+export const labelWordingProblems = (draws: LabelDraw[], labels: Labels, promptHash: string): LabelWordingProblems => {
+  const current = draws.filter((draw) => draw.promptHash === promptHash)
+  const disagrees = ([key, reach]: [string, Reach]): boolean => {
+    const answers = current.filter((draw) => draw.key === key)
+    return answers.length === 0 || labelOf(answers) !== reach
+  }
+  return {
+    otherWording: draws.filter((draw) => draw.promptHash !== promptHash),
+    disagreeing: Object.entries(labels)
+      .filter(disagrees)
+      .map(([key]) => key)
+      .toSorted(),
+  }
+}
+
+const counted = (count: number, noun: string): string => `${count} ${count === 1 ? noun : `${noun}s`}`
+
+export const refuseOtherLabelWording = (categoryId: string, draws: LabelDraw[], labels: Labels, promptHash: string): void => {
+  const { otherWording, disagreeing } = labelWordingProblems(draws, labels, promptHash)
+  if (otherWording.length === 0 && disagreeing.length === 0) return
+  const savedHashes = [...new Set(otherWording.map((draw) => draw.promptHash))].join(", ")
+  throw new Error(
+    [
+      ...(otherWording.length > 0
+        ? [
+            `runs/${categoryId}/label-draws.jsonl holds ${counted(otherWording.length, "answer")} given under other label instructions (${savedHashes}) than categories/${categoryId}.json gives now (${promptHash}).`,
+          ]
+        : []),
+      ...(disagreeing.length > 0
+        ? [`labels/${categoryId}.json disagrees with the answers given under the current instructions on ${counted(disagreeing.length, "act")}, such as ${disagreeing[0]}.`]
+        : []),
+      `Run label-set-aside ${categoryId} preview to see what setting them aside changes. If you did not mean to change the "labels" block, undo that change instead.`,
+    ].join(" "),
+  )
+}
+
 export const loadResearch = async (file: string): Promise<Research> => parseAs(researchSchema, await readJson(file), file)
 
 export const loadCategory = async (file: string): Promise<Category> => parseAs(categorySchema, await readJson(file), file)

@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources } from "../src/billSources.ts"
 import { buildLabelMessage, buildLabelSystemPrompt, labelPromptHash } from "../src/comparisons.ts"
-import type { ApiLabelDraw, LabelCheckAnswer } from "../src/files.ts"
+import { labelOf, type ApiLabelDraw, type LabelCheckAnswer, type LabelDraw } from "../src/files.ts"
 import {
   checkLabeler,
   currentCheckAnswers,
@@ -209,6 +209,10 @@ describe("checkLabeler", () => {
     await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), lines.map((line) => `${JSON.stringify(line)}\n`).join(""))
     await mkdir(path.join(root, "categories"), { recursive: true })
     await writeFile(path.join(root, "categories", `${CATEGORY_ID}.json`), JSON.stringify(categoryFile(TEST_LABELS)))
+    const drawn = lines as LabelDraw[]
+    const settled = Object.fromEntries([...new Set(drawn.map(({ key }) => key))].map((key) => [key, labelOf(drawn.filter((line) => line.key === key))]))
+    await mkdir(path.join(root, "labels"), { recursive: true })
+    await writeFile(path.join(root, "labels", `${CATEGORY_ID}.json`), JSON.stringify(settled))
     return root
   }
 
@@ -330,6 +334,20 @@ describe("checkLabeler", () => {
     expect(label).toHaveBeenCalledTimes(1)
     expect(label.mock.calls[0][0].message).toBe(buildLabelMessage(requestFor(1, "A new summary of bill 1.")))
     expect(result).toMatchObject({ answers: 4, twice: { agreement: 0.5 }, holds: false })
+  })
+
+  it("refuses on other wording before asking", async () => {
+    const root = await writeProject(draws.map((line) => ({ ...line, promptHash: "earlier-hash" })))
+
+    await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(label).not.toHaveBeenCalled()
+  })
+
+  it("says to label through the API first when no API answer can be sampled", async () => {
+    const root = await writeProject([apiDraw(keyOf(1), "a2", true)])
+
+    await expect(checkLabeler(root, CATEGORY_ID, MODEL, labeler, onAnswer)).rejects.toThrow("Label acts through the API first with label welfare-health.")
+    expect(label).not.toHaveBeenCalled()
   })
 
   it("refuses a model other than the labels' model", async () => {

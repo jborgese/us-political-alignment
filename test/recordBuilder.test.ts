@@ -5,11 +5,11 @@ import path from "node:path"
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 
 import { createBillSources, type BillDetails, type BillSources, type ListedBill } from "../src/billSources.ts"
-import { labelTextOf } from "../src/comparisons.ts"
+import { buildLabelSystemPrompt, labelPromptHash, labelTextOf } from "../src/comparisons.ts"
 import { buildRecords, labelRequestFor } from "../src/recordBuilder.ts"
 import type { BillRef } from "../src/votes.ts"
 import { createVoteSources, noAnswerError, type VoteSources } from "../src/voteSources.ts"
-import { introducedBillText } from "./fixtures.ts"
+import { introducedBillText, TEST_LABELS } from "./fixtures.ts"
 
 vi.mock("../src/voteSources.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/voteSources.ts")>()),
@@ -37,7 +37,23 @@ const category = {
     { id: "anchor-high", items: [{ slot: "keeps", tier: "official_act", text: "Voted to expand public coverage." }] },
     { id: "anchor-low", items: [{ slot: "keeps", tier: "official_act", text: "Voted to cut public coverage." }] },
   ],
+  labels: TEST_LABELS,
 }
+
+const answersBehind = (classes: Record<string, string>): string =>
+  Object.entries(classes)
+    .map(([key, reach]) => ({
+      key,
+      reach,
+      deliberated: false,
+      reason: "A reason.",
+      model: "test-model",
+      batchId: "batch-1",
+      drawnAt: "2026-12-07T21:25:44.973667+00:00",
+      promptHash: labelPromptHash(buildLabelSystemPrompt(CATEGORY_ID, { labels: TEST_LABELS })),
+    }))
+    .map((line) => `${JSON.stringify(line)}\n`)
+    .join("")
 
 const events = {
   legislatures: [
@@ -96,6 +112,8 @@ const writeProject = async (extra: Record<string, unknown> = {}): Promise<string
   await Promise.all(
     Object.entries(files).map(([file, content]) => writeFile(path.join(root, file), `${JSON.stringify(content, null, 2)}\n`)),
   )
+  await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
+  await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), answersBehind(files[`labels/${CATEGORY_ID}.json`] as Record<string, string>))
   return root
 }
 
@@ -381,6 +399,19 @@ describe("buildRecords", () => {
 
     expect(rollCall).toHaveBeenCalledTimes(1)
     expect(again.builds[0].record.content.items[0]).toEqual({ event: "budget", stance: "Voted for" })
+  })
+  it("refuses when labels has a class no saved answer gives", async () => {
+    const root = await writeProject()
+    await rm(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"))
+
+    await expect(buildRecords(root, CATEGORY_ID, { write: false, all: false, now })).rejects.toThrow("label-set-aside welfare-health preview")
+  })
+
+  it("builds an issue with no label classes, answers or labels", async () => {
+    const { labels: _labels, ...withoutClasses } = category
+    const root = await writeProject({ [`categories/${CATEGORY_ID}.json`]: withoutClasses, [`labels/${CATEGORY_ID}.json`]: {} })
+
+    await expect(buildRecords(root, CATEGORY_ID, { write: false, all: false, now })).resolves.toMatchObject({ written: [] })
   })
 })
 

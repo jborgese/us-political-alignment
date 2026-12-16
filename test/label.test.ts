@@ -12,7 +12,10 @@ import { createBatchLabeler, type CliLabeler } from "../src/rater.ts"
 import { categoryFile, cliIdentity, cliUsage, TEST_LABELS } from "./fixtures.ts"
 
 vi.mock("../src/rater.ts", () => ({ createBatchLabeler: vi.fn() }))
-vi.mock("../src/labelCheck.ts", () => ({ labelCheckHolds: vi.fn() }))
+vi.mock("../src/labelCheck.ts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../src/labelCheck.ts")>()),
+  labelCheckHolds: vi.fn(),
+}))
 vi.mock("../src/billSources.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/billSources.ts")>()),
   createBillSources: vi.fn(),
@@ -39,6 +42,8 @@ const draw = (key: string, reach: string, deliberated: boolean) => ({
   promptHash: labelPromptHash(SYSTEM),
 })
 
+const answersFor = (labels: Record<string, string>) => Object.entries(labels).map(([key, reach]) => draw(key, reach, false))
+
 const writeDraws = async (root: string, draws: object[]): Promise<void> => {
   await mkdir(path.join(root, "runs", CATEGORY_ID), { recursive: true })
   await writeFile(path.join(root, "runs", CATEGORY_ID, "label-draws.jsonl"), draws.map((line) => `${JSON.stringify(line)}\n`).join(""))
@@ -60,6 +65,7 @@ const writeProject = async (labels?: Record<string, string>): Promise<string> =>
   if (labels) {
     await mkdir(path.join(root, "labels"), { recursive: true })
     await writeFile(path.join(root, "labels", `${CATEGORY_ID}.json`), JSON.stringify(labels))
+    await writeDraws(root, answersFor(labels))
   }
   return root
 }
@@ -116,6 +122,7 @@ describe("labelCategory", () => {
       `${JSON.stringify({ "119-hr-1": "b", "119-hr-7-a3": "a2" }, null, 2)}\n`,
     )
     expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-1": "b" }),
       {
         key: "119-hr-7-a3",
         reach: "a2",
@@ -141,7 +148,7 @@ describe("labelCategory", () => {
 
     await labelCategory(root, CATEGORY_ID, MODEL)
 
-    expect(await readDraws(root)).toEqual([expect.objectContaining({ key: "119-hr-2", promptHash: "earlier-hash" })])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-1": "b" }), expect.objectContaining({ key: "119-hr-2", promptHash: "earlier-hash" })])
   })
 
   it("asks again about an act the labeler deliberated on, and not about one it answered without deliberating", async () => {
@@ -169,6 +176,27 @@ describe("labelCategory", () => {
     expect(outcome).toEqual({ status: "collected", labeled: 1, changed: 1, failed: 0, remaining: 0 })
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "c", "119-hr-7-a3": "c" })
     expect(await readDraws(root)).toHaveLength(5)
+  })
+
+  it("refuses to submit after the instructions change, naming label-set-aside", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [{ ...draw("119-hr-1", "b", false), promptHash: "earlier-hash" }])
+
+    await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(submit).not.toHaveBeenCalled()
+  })
+
+  it("collects a pending batch before refusing", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [draw("119-hr-1", "b", false)])
+    await writeFile(
+      path.join(root, "runs", CATEGORY_ID, "labels-batch.json"),
+      `${JSON.stringify({ batchId: "batch-1", model: MODEL, submittedAt: "2026-12-07T21:25:44.973Z", promptHash: "earlier-hash", requests: [{ id: "label-0", key: "119-hr-2" }] })}\n`,
+    )
+    collect.mockResolvedValue({ ended: true, labeled: [{ id: "label-0", label: { reach: "c", reason: "A reason." }, deliberated: false }], failed: [] })
+
+    expect(await labelCategory(root, CATEGORY_ID, MODEL)).toMatchObject({ status: "collected", labeled: 1 })
+    await expect(labelCategory(root, CATEGORY_ID, MODEL)).rejects.toThrow("label-set-aside welfare-health preview")
   })
 
   it("asks for records to run first when there is no list of acts to label", async () => {
@@ -276,6 +304,22 @@ describe("labelWithBackup", () => {
     expect(label).not.toHaveBeenCalled()
   })
 
+  it("refuses on other wording before checking the gate", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [{ ...draw("119-hr-1", "b", false), promptHash: "earlier-hash" }])
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("label-set-aside welfare-health preview")
+    expect(labelCheckHolds).not.toHaveBeenCalled()
+  })
+
+  it("says to label through the API first when no API answer can be sampled", async () => {
+    const root = await writeProject({ "119-hr-1": "b" })
+    await writeDraws(root, [draw("119-hr-1", "b", true)])
+
+    await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Label acts through the API first with label welfare-health.")
+    expect(labelCheckHolds).not.toHaveBeenCalled()
+  })
+
   it("refuses a model other than the labels' model before checking the gate", async () => {
     const root = await writeProject({})
     await writeDraws(root, [draw("119-hr-1", "c", false)])
@@ -318,7 +362,7 @@ describe("labelWithBackup", () => {
     expect(outcome).toEqual({ status: "complete", answered: 1, changed: 0 })
     expect(label).toHaveBeenCalledWith({ system: SYSTEM, message: buildLabelMessage(toLabel[0]) })
     expect(seen).toEqual([["119-hr-1", 1]])
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "a2", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
   })
 
@@ -331,7 +375,7 @@ describe("labelWithBackup", () => {
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Claude Code changed from 2.1.341 to 2.1.342 during this run")
 
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "a2", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "a2", false)])
   })
 
   it("saves the fingerprint with each label draw", async () => {
@@ -340,9 +384,10 @@ describe("labelWithBackup", () => {
 
     await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
 
-    const rows = await readDraws(root)
-    expect(rows).toHaveLength(1)
-    rows.forEach((row) => expect(row).toMatchObject({ via: "claude-code", promptHash: labelPromptHash(SYSTEM), ...cliUsage }))
+    expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }),
+      expect.objectContaining({ via: "claude-code", promptHash: labelPromptHash(SYSTEM), ...cliUsage }),
+    ])
   })
 
   it("asks a deliberated act again until two answers match", async () => {
@@ -353,6 +398,7 @@ describe("labelWithBackup", () => {
 
     expect(outcome).toEqual({ status: "complete", answered: 3, changed: 0 })
     expect(await readDraws(root)).toEqual([
+      ...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }),
       claudeCodeDraw("119-hr-1", "a2", true),
       claudeCodeDraw("119-hr-1", "c", true),
       claudeCodeDraw("119-hr-1", "a2", false),
@@ -362,7 +408,7 @@ describe("labelWithBackup", () => {
 
   it("counts the API's answers and Claude Code's alike", async () => {
     const root = await writeProject({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
-    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a1", true)])
+    await writeDraws(root, [...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), draw("119-hr-1", "a2", true), draw("119-hr-1", "a1", true)])
     label.mockResolvedValue(answer("a1", true))
 
     const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
@@ -372,12 +418,12 @@ describe("labelWithBackup", () => {
   })
 
   it("writes the label of an act its answers already settle, without asking", async () => {
-    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "b" })
-    await writeDraws(root, [draw("119-hr-1", "a2", true), draw("119-hr-1", "a2", true), draw("119-hr-7-a3", "c", false)])
+    const root = await writeProject({ "119-hr-2": "b", "119-hr-7-a3": "c" })
+    await writeDraws(root, [...answersFor({ "119-hr-2": "b", "119-hr-7-a3": "c" }), draw("119-hr-1", "a2", true), draw("119-hr-1", "a2", true)])
 
     const outcome = await labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})
 
-    expect(outcome).toEqual({ status: "complete", answered: 0, changed: 1 })
+    expect(outcome).toEqual({ status: "complete", answered: 0, changed: 0 })
     expect(label).not.toHaveBeenCalled()
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "a2", "119-hr-2": "b", "119-hr-7-a3": "c" })
   })
@@ -408,7 +454,7 @@ describe("labelWithBackup", () => {
     label.mockResolvedValueOnce(answer("b", false)).mockRejectedValueOnce(new Error("Usage limit reached"))
 
     await expect(labelWithBackup(root, CATEGORY_ID, MODEL, labeler, {})).rejects.toThrow("Usage limit reached")
-    expect(await readDraws(root)).toEqual([claudeCodeDraw("119-hr-1", "b", false)])
+    expect(await readDraws(root)).toEqual([...answersFor({ "119-hr-7-a3": "c" }), claudeCodeDraw("119-hr-1", "b", false)])
     expect(await readJsonAt(root, `labels/${CATEGORY_ID}.json`)).toEqual({ "119-hr-1": "b", "119-hr-7-a3": "c" })
   })
 })
